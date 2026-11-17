@@ -1,0 +1,91 @@
+// Chapitre 1 — Lois relatives aux masses molaires et méthodes de séparation des isotopes
+const TABLE_CRYO = `| Solvant | Température de congélation $\\theta_0$ (°C) | Constante cryométrique $K$ |
+|:---|:---:|:---:|
+| Eau | $0$ | $1\\,860$ |
+| Acide éthanoïque (acétique) | $16{,}6$ | $3\\,900$ |
+| Benzène | $5{,}5$ | $5\\,100$ |
+| Naphtalène | $80$ | $6\\,900$ |
+| Phénol | $41$ | $7\\,200$ |
+| Camphre | $178$ | $40\\,000$ |
+
+*$K$ en °C·g·mol⁻¹, à utiliser avec $m$ et $m'$ en grammes.*`
+
+export default {
+  h: {
+    4: '### 1) Définitions',
+    7: '#### 1-1) La mole',
+    30: '#### 1-2) Masse molaire',
+    36: '**a) Masse molaire atomique**',
+    54: '**b) Masse molaire moléculaire**',
+    97: '### 2) Volume molaire',
+    100: '**a) Définition**',
+    119: '**b) Relation entre la quantité de matière et le volume d\'un corps gazeux**',
+    146: '### 3) Loi des gaz parfaits',
+    168: '$T$ : température en kelvin ($\\text{K}$)',
+    182: 'Si la pression $P$ est en atmosphère ($\\text{atm}$), le volume $V$ en litre ($\\text{L}$), la température $T$ en kelvin ($\\text{K}$), alors $R = 0{,}082 \\text{ L}\\cdot\\text{atm}\\cdot\\text{K}^{-1}\\cdot\\text{mol}^{-1}$',
+    198: '### 4) Équation de changement d\'état',
+    226: '### 5) Détermination de la masse molaire moléculaire d\'un composé',
+    270: '**Combustion du composé dans l\'air**',
+    352: '**Composition centésimale**',
+    371: '**Composition massique**',
+    391: '### 6) Densité d\'un gaz par rapport à l\'air',
+    395: '**a) Définition**',
+    412: '**b) Relation pratique**',
+    443: '$$d = \\frac{M}{29} \\quad \\text{et} \\quad M = 29\\,d$$',
+    447: '### 7) Cas des liquides (méthode de Meyer)',
+    454: '**a) Principe**',
+    458: 'La méthode de Meyer consiste à peser une masse $m$ du liquide à étudier, qu\'on vaporise complètement afin d\'obtenir un volume $V$ gazeux.',
+    502: '**b) Relation pratique**',
+    555: '## II- Lois relatives aux solutions diluées : lois de Raoult',
+    559: '### 1) Définitions',
+    563: '**Soluté :** on appelle soluté tout corps qui est dissous dans un liquide.',
+    566: '**Solvant :** on appelle solvant le liquide qui dissout le soluté.',
+    569: '**Solution :** on appelle solution le mélange du solvant et du soluté.',
+    572: '**Cryométrie :** on appelle cryométrie la science des mesures relatives à la congélation.',
+    575: '**Ébulliométrie :** on appelle ébulliométrie la science des mesures relatives à la vaporisation.',
+    582: '### 2) Concentration massique',
+    599: '### 3) 1ʳᵉ loi de Raoult : la cryométrie',
+    613: '**Énoncé de la 1ʳᵉ loi de Raoult**',
+    625: '$$\\Delta\\theta = \\theta_0 - \\theta = \\frac{KC}{M}$$',
+    652: '**Tableau de quelques constantes cryométriques des solvants purs**',
+    743: '**Application :** dans le but de déterminer la masse molaire approchée d\'un composé organique non électrolysable, on dissout $1{,}3\\text{ g}$ de ce composé dans $260\\text{ g}$ de phénol. On observe l\'apparition des premiers cristaux de glace à la température de $40{,}5^\\circ\\text{C}$.',
+    752: '**Solution**',
+    772: '### 4) 2ᵉ loi de Raoult : l\'ébulliométrie',
+    776: '**a) Expérience**',
+    790: '**b) Élévation ébulliométrique**',
+    796: '**c) Énoncé de la 2ᵉ loi de Raoult**',
+    824: '**Si le solvant est l\'eau :**',
+    829: '**Remarque :**',
+    842: '#### Applications',
+    858: '**Solution de l\'application 1**',
+    864: 'Données :',
+    888: '**Solution de l\'application 2**',
+    913: '## III- Méthodes de séparation des isotopes',
+    916: '### 1) Définition',
+    934: '**Remarque :** la masse atomique moyenne d\'un élément chimique est donnée par la relation suivante :',
+    982: '- la spectrographie de masse ;',
+    985: '- la diffusion gazeuse ;',
+    988: '- l\'ultracentrifugation ;',
+    991: '- l\'électrolyse.',
+  },
+  del: [[464, 464], [603, 603]],
+  ins: {
+    652: TABLE_CRYO,
+    966: '### 2) Méthodes de séparation des isotopes',
+  },
+  box: [
+    [27, 27, '📐 Formule — quantité de matière'],
+    [77, 79, '📐 Formule'],
+    [124, 130, '📐 Formule'],
+    [151, 171, '📐 Formule — loi des gaz parfaits'],
+    [223, 223, '📐 Formule — équation de changement d\'état'],
+    [241, 241, '📐 Formule'],
+    [443, 443, '📐 Formule — densité d\'un gaz'],
+    [540, 540, '📐 Formule'],
+    [589, 594, '📐 Formule — concentration massique'],
+    [625, 647, '📐 Formule — 1ʳᵉ loi de Raoult'],
+    [810, 821, '📐 Formule — 2ᵉ loi de Raoult'],
+    [839, 839, '📐 Formule'],
+    [939, 947, '📐 Formule — masse atomique moyenne'],
+  ],
+}

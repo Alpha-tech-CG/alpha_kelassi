@@ -13,7 +13,7 @@ Le **prétérit** (*simple past*) est le temps du **passé révolu** : une actio
 
 **Orthographe :** consonne + y → **-ied** (*study → studied*) ; verbe court voyelle+consonne → on double (*stop → stopped*).
 
-**Prononciation du -ed :** /t/ après son sourd (*worked*), /d/ après son sonore (*played*), /ɪd/ après *t/d* (*wanted, needed*).
+**Prononciation du -ed :** /t/ après un son « sourd » (*worked*), /d/ après un son « sonore » (*played*), /ɪd/ après *t/d* (*wanted, needed*).
 
 ## 2. Les verbes irréguliers
 
