@@ -9,6 +9,7 @@
  * Sauvegarde préalable : export.mjs (backups/chimie-tle-cd-*.json).
  */
 import { readFileSync, readdirSync } from 'fs'
+import { encadrer } from '../reformat/encadrer.mjs'
 import { fileURLToPath } from 'url'
 import { dirname, join } from 'path'
 
@@ -28,10 +29,10 @@ const backup = JSON.parse(readFileSync(join(__dirname, 'backups', backups[0]), '
 const index = {}
 for (const c of backup.bac_c) for (const l of c.lessons) index[`c${c.order_index + 1}-l${l.order_index}`] = { lesson: l.id, chapter: c.id }
 
-const render = (md) => md.replace(/\{\{fig:([\w-]+)\|([^}]+)\}\}/g, (_, key, caption) => {
+const render = (md) => encadrer(md.replace(/\{\{fig:([\w-]+)\|([^}]+)\}\}/g, (_, key, caption) => {
   if (!figures[key]) throw new Error(`Figure inconnue : ${key}`)
   return `![${caption}](${figures[key]})\n\n*${caption}*`
-}).replace(/\n{3,}/g, '\n\n').trim() + '\n'
+}).replace(/\n{3,}/g, '\n\n').trim() + '\n')
 
 const chapters = new Set()
 for (const name of names) {

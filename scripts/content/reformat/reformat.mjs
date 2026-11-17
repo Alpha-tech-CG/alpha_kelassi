@@ -14,6 +14,7 @@
  * Le texte n'est pas réécrit : seule la présentation change.
  */
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 'fs'
+import { encadrer } from './encadrer.mjs'
 import { fileURLToPath, pathToFileURL } from 'url'
 import { dirname, join } from 'path'
 
@@ -131,6 +132,7 @@ if (cmd === 'export') {
       if (!figures[key]) throw new Error(`Figure inconnue : ${key}`)
       return `![${caption}](${figures[key]})\n\n*${caption}*`
     })
+    md = encadrer(md)
     writeFileSync(join(__dirname, 'lecons', lot, `${k}.md`), md)
     const heads = md.split('\n').filter((x) => /^#{2,4} /.test(x))
     console.log(`${k} ${l.title.slice(0, 60)} — ${heads.length} titres`)
