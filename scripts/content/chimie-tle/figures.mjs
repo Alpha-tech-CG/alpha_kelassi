@@ -325,6 +325,115 @@ FIG['dosage-acide-fort'] = dosage('af-bf')
 FIG['dosage-acide-faible'] = dosage('afaible-bf')
 FIG['dosage-base-faible'] = dosage('bf-af')
 
+// ---------- Physique Tle C : rappels mathématiques (préfixe phy-, dossier physique-tle/) ----------
+const vec = (x1, y1, x2, y2, color, label, lx, ly) => line(x1, y1, x2, y2, { color, w: 3.5, arrow: { [BLUE]: 'blue', [RED]: 'red', [GREEN]: 'green', [INK]: 'ink', [ORANGE]: 'orange' }[color] }) + (label ? t(lx, ly, label, { size: 22, color, weight: 'bold', style: 'italic' }) : '')
+const arrowOver = (x, y, s, color) => t(x, y, s, { size: 22, color, weight: 'bold', style: 'italic' }) + line(x - 1, y - 22, x + 13, y - 22, { color, w: 1.6 })
+FIG['phy-vecteurs-meme-sens'] = svg(700, 150, [
+  vec(60, 80, 260, 80, BLUE), arrowOver(150, 62, 'u', BLUE),
+  vec(360, 80, 640, 80, GREEN), arrowOver(495, 62, 'v', GREEN),
+  t(350, 130, 'deux vecteurs colinéaires et de même sens', { anchor: 'middle', size: 17, color: GREY }),
+].join('\n'))
+FIG['phy-addition-meme-sens'] = svg(700, 210, [
+  vec(60, 70, 260, 70, BLUE), arrowOver(150, 52, 'u', BLUE),
+  vec(260, 70, 540, 70, GREEN), arrowOver(395, 52, 'v', GREEN),
+  vec(60, 140, 540, 140, RED), arrowOver(290, 178, 'F', RED),
+  t(620, 146, 'F = u + v', { anchor: 'middle', size: 19, color: RED, weight: 'bold' }),
+].join('\n'))
+FIG['phy-sens-contraires'] = svg(700, 230, [
+  vec(300, 70, 140, 70, BLUE), arrowOver(215, 52, 'u', BLUE),
+  vec(300, 70, 560, 70, GREEN), arrowOver(425, 52, 'v', GREEN),
+  t(300, 98, 'O', { anchor: 'middle', size: 17, color: GREY }),
+  vec(200, 150, 300, 150, RED), arrowOver(245, 182, 'F', RED),
+  t(320, 156, 'F = u + v (sens de v, le plus grand)', { size: 16, color: RED, weight: 'bold' }),
+  t(350, 210, 'en module : F = |v − u|', { anchor: 'middle', size: 18, color: GREY }),
+].join('\n'))
+FIG['phy-parallelogramme'] = svg(640, 330, [
+  line(80, 270, 330, 270, { color: BLUE, w: 3.5, arrow: 'blue' }), arrowOver(195, 298, 'u', BLUE),
+  line(80, 270, 230, 90, { color: GREEN, w: 3.5, arrow: 'green' }), arrowOver(128, 175, 'v', GREEN),
+  line(330, 270, 480, 90, { color: GREY, w: 1.5, dash: '6 5' }), line(230, 90, 480, 90, { color: GREY, w: 1.5, dash: '6 5' }),
+  line(80, 270, 478, 92, { color: RED, w: 3.5, arrow: 'red' }), arrowOver(300, 160, 'S', RED),
+  path('M120,270 A40,40 0 0 0 106,239', { color: INK, w: 1.8 }), t(128, 252, 'θ', { size: 18 }),
+  t(320, 320, 'S = u + v  (règle du parallélogramme), θ = angle (u, v)', { anchor: 'middle', size: 16, color: GREY }),
+].join('\n'))
+FIG['phy-projection'] = svg(560, 420, [
+  line(70, 360, 520, 360, { arrow: 'ink' }), t(522, 390, 'x', { anchor: 'end', size: 20, style: 'italic' }),
+  line(70, 360, 70, 30, { arrow: 'ink' }), t(84, 40, 'y', { size: 20, style: 'italic' }),
+  t(58, 384, 'O', { size: 18 }),
+  line(70, 360, 380, 110, { color: RED, w: 3.5, arrow: 'red' }), arrowOver(212, 214, 'v', RED),
+  line(380, 110, 380, 360, { color: GREY, w: 1.4, dash: '6 5' }), line(380, 110, 70, 110, { color: GREY, w: 1.4, dash: '6 5' }),
+  line(70, 360, 376, 360, { color: BLUE, w: 3.5, arrow: 'blue' }), t(215, 392, 'vₓ = v cos α', { size: 18, color: BLUE, weight: 'bold' }),
+  line(70, 360, 70, 114, { color: GREEN, w: 3.5, arrow: 'green' }), t(80, 240, 'v_y = v sin α', { size: 18, color: GREEN, weight: 'bold' }),
+  path('M130,360 A60,60 0 0 0 117,323', { color: INK, w: 1.8 }), t(138, 342, 'α', { size: 20 }),
+].join('\n'))
+FIG['phy-triangle-rectangle'] = svg(520, 360, [
+  path('M90,300 L430,300 L90,80 Z', { color: INK, w: 3, fill: '#f0f7ff' }),
+  path('M90,280 L110,280 L110,300', { color: INK, w: 1.6 }),
+  t(70, 320, 'A', { size: 22, weight: 'bold' }), t(440, 320, 'B', { size: 22, weight: 'bold' }), t(70, 76, 'C', { size: 22, weight: 'bold' }),
+  path('M372,300 A58,58 0 0 0 381,268', { color: BLUE, w: 2 }), t(352, 290, 'α', { size: 20, color: BLUE, weight: 'bold' }),
+  path('M90,136 A56,56 0 0 0 122,123', { color: GREEN, w: 2 }), t(102, 160, 'β', { size: 20, color: GREEN, weight: 'bold' }),
+  t(260, 175, 'hypoténuse BC', { size: 16, color: GREY }),
+].join('\n'))
+FIG['phy-triangle-quelconque'] = svg(560, 360, [
+  path('M70,300 L490,300 L190,70 Z', { color: INK, w: 3, fill: '#f0f7ff' }),
+  line(190, 70, 190, 300, { color: GREY, w: 1.6, dash: '6 5' }), t(198, 200, 'h', { size: 20, color: GREY, style: 'italic' }),
+  path('M190,282 L208,282 L208,300', { color: GREY, w: 1.4 }),
+  t(170, 60, 'A', { size: 22, weight: 'bold' }), t(50, 322, 'B', { size: 22, weight: 'bold' }), t(498, 322, 'C', { size: 22, weight: 'bold' }),
+  path('M180,98 A30,30 0 0 0 214,92', { color: RED, w: 2 }), t(188, 122, 'α', { size: 19, color: RED, weight: 'bold' }),
+  path('M120,300 A50,50 0 0 0 110,269', { color: BLUE, w: 2 }), t(126, 290, 'β', { size: 19, color: BLUE, weight: 'bold' }),
+  path('M430,300 A60,60 0 0 1 443,264', { color: GREEN, w: 2 }), t(410, 290, 'γ', { size: 19, color: GREEN, weight: 'bold' }),
+].join('\n'))
+
+// ---------- SVT CEPE (préfixe svt-, dossier svt-cepe/) ----------
+const label = (x1, y1, x2, y2, txt, anchor = 'start') => line(x1, y1, x2, y2, { color: GREY, w: 1.4 }) + t(x2 + (anchor === 'start' ? 8 : -8), y2 + 6, txt, { size: 17, anchor })
+FIG['svt-articulation'] = svg(760, 520, [
+  // muscle et tendon
+  path('M150,60 C120,120 120,190 165,215 L215,215 C260,190 260,120 230,60 Z', { color: '#b91c1c', w: 2, fill: '#fca5a5' }),
+  path('M190,215 L190,262', { color: '#a16207', w: 6 }),
+  // os du haut et du bas
+  path('M300,40 L300,190 Q300,250 360,250 Q420,250 420,190 L420,40 Z', { color: INK, w: 2.5, fill: '#fef3c7' }),
+  path('M300,470 L300,330 Q300,270 360,270 Q420,270 420,330 L420,470 Z', { color: INK, w: 2.5, fill: '#fef3c7' }),
+  // cartilages
+  path('M302,205 Q310,248 360,248 Q410,248 418,205 Q410,236 360,236 Q310,236 302,205 Z', { color: BLUE, w: 1.5, fill: '#93c5fd' }),
+  path('M302,315 Q310,272 360,272 Q410,272 418,315 Q410,284 360,284 Q310,284 302,315 Z', { color: BLUE, w: 1.5, fill: '#93c5fd' }),
+  // capsule + membrane synoviale + liquide
+  path('M282,170 Q260,260 282,350 L438,350 Q460,260 438,170', { color: GREEN, w: 3, fill: 'none' }),
+  path('M290,180 Q272,260 290,340 M430,180 Q448,260 430,340', { color: PURPLE, w: 2, dash: '5 4' }),
+  `<ellipse cx="360" cy="260" rx="70" ry="9" fill="#bae6fd" stroke="${BLUE}" stroke-width="1"/>`,
+  // ligament
+  path('M440,150 Q470,260 440,370', { color: ORANGE, w: 5 }),
+  path('M190,262 L300,300', { color: '#a16207', w: 6 }),
+  label(230, 120, 560, 70, 'Muscle'),
+  label(250, 280, 560, 110, 'Tendon (muscle → os)'),
+  label(420, 100, 560, 150, 'Os'),
+  label(410, 243, 560, 195, 'Cartilage articulaire'),
+  label(285, 255, 560, 240, 'Capsule articulaire'),
+  label(432, 220, 560, 285, 'Membrane synoviale'),
+  label(400, 260, 560, 330, 'Liquide synovial'),
+  label(457, 300, 560, 375, 'Ligament (os → os)'),
+  t(380, 505, 'Structure d’une articulation mobile', { anchor: 'middle', size: 18, weight: 'bold', color: GREEN }),
+].join('\n'))
+FIG['svt-dent'] = svg(720, 560, [
+  // gencive et os de la mâchoire
+  `<rect x="120" y="230" width="360" height="270" fill="#fecaca" opacity="0.55"/>`,
+  `<rect x="120" y="300" width="360" height="200" fill="#e7e5e4"/>`,
+  // dent : cément/racine, ivoire, émail, pulpe
+  path('M220,90 Q300,40 380,90 L388,230 Q380,330 345,470 Q330,490 315,470 L300,330 L285,470 Q270,490 255,470 Q220,330 212,230 Z', { color: INK, w: 2.5, fill: '#fef9c3' }),
+  path('M220,90 Q300,40 380,90 L384,170 Q300,140 216,170 Z', { color: '#64748b', w: 1.5, fill: '#e0f2fe' }),
+  path('M265,150 Q300,125 335,150 L338,240 Q330,330 320,440 L312,440 L300,300 L288,440 L280,440 Q270,330 262,240 Z', { color: '#be123c', w: 1.8, fill: '#fda4af' }),
+  line(316, 440, 330, 480, { color: '#be123c', w: 2 }), line(284, 440, 270, 480, { color: '#be123c', w: 2 }),
+  label(330, 75, 520, 60, 'Émail'),
+  label(235, 215, 110, 180, 'Ivoire', 'end'),
+  label(300, 200, 520, 160, 'Pulpe (nerfs, vaisseaux)'),
+  label(385, 245, 520, 245, 'Collet'),
+  label(140, 265, 110, 280, 'Gencive', 'end'),
+  label(345, 400, 520, 395, 'Racine'),
+  label(225, 380, 110, 400, 'Cément', 'end'),
+  label(150, 470, 110, 470, 'Mâchoire', 'end'),
+  line(500, 90, 500, 230, { color: GREY, w: 1.4 }), t(510, 115, 'Couronne', { size: 17, weight: 'bold' }),
+  line(500, 250, 500, 470, { color: GREY, w: 1.4 }),
+  t(360, 545, 'Structure d’une dent (coupe)', { anchor: 'middle', size: 18, weight: 'bold', color: GREEN }),
+].join('\n'))
+
 // ---------- rendu + dépôt ----------
 const env = Object.fromEntries(readFileSync(join(__dirname, '..', '..', '..', 'apps', 'web', '.env.local'), 'utf-8').split('\n').filter(l => l.includes('=') && !l.startsWith('#')).map(l => { const i = l.indexOf('='); return [l.slice(0, i).trim(), l.slice(i + 1).trim()] }))
 const URL = env.NEXT_PUBLIC_SUPABASE_URL, KEY = env.SUPABASE_SERVICE_ROLE_KEY
@@ -336,7 +445,7 @@ for (const [key, s] of Object.entries(FIG)) {
   writeFileSync(join(outDir, `${key}.svg`), s)
   const png = await sharp(Buffer.from(s), { density: 96 }).resize({ width: 960, withoutEnlargement: true }).flatten({ background: '#ffffff' }).png({ compressionLevel: 9 }).toBuffer()
   writeFileSync(join(outDir, `${key}.png`), png)
-  const p = `chimie-tle/${key}.png`
+  const p = key.startsWith('phy-') ? `physique-tle/${key}.png` : key.startsWith('svt-') ? `svt-cepe/${key}.png` : `chimie-tle/${key}.png`
   if (upload) {
     const res = await fetch(`${URL}/storage/v1/object/course-images/${p}`, { method: 'POST', headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': 'image/png', 'x-upsert': 'true' }, body: png })
     if (!res.ok) throw new Error(`${key} -> HTTP ${res.status}: ${await res.text()}`)

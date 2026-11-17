@@ -15,5 +15,14 @@
  "predominance": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/chimie-tle/predominance.png?v=2",
  "dosage-acide-fort": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/chimie-tle/dosage-acide-fort.png?v=2",
  "dosage-acide-faible": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/chimie-tle/dosage-acide-faible.png?v=2",
- "dosage-base-faible": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/chimie-tle/dosage-base-faible.png?v=2"
+ "dosage-base-faible": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/chimie-tle/dosage-base-faible.png?v=2",
+ "phy-vecteurs-meme-sens": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/physique-tle/phy-vecteurs-meme-sens.png?v=2",
+ "phy-addition-meme-sens": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/physique-tle/phy-addition-meme-sens.png?v=2",
+ "phy-sens-contraires": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/physique-tle/phy-sens-contraires.png?v=2",
+ "phy-parallelogramme": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/physique-tle/phy-parallelogramme.png?v=2",
+ "phy-projection": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/physique-tle/phy-projection.png?v=2",
+ "phy-triangle-rectangle": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/physique-tle/phy-triangle-rectangle.png?v=2",
+ "phy-triangle-quelconque": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/physique-tle/phy-triangle-quelconque.png?v=2",
+ "svt-articulation": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/svt-cepe/svt-articulation.png?v=2",
+ "svt-dent": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/svt-cepe/svt-dent.png?v=2"
 }
