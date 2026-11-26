@@ -3,6 +3,7 @@ import { ScrollView, View, Text, TouchableOpacity, TextInput, StyleSheet } from 
 import { useLocalSearchParams } from 'expo-router'
 import { colors, radius, cardShadow, fonts } from '../lib/theme'
 import { api, dateFr, formatFcfa, planLabel, type PlanId, type PlanOffer } from '../lib/billing'
+import { PAYMENTS_ENABLED } from '../lib/config'
 import { useBilling } from '../hooks/useBilling'
 import { QuotaBar } from '../components/QuotaBar'
 import { BackButton, BACK_BUTTON_WIDTH } from '../components/BackButton'
@@ -32,7 +33,7 @@ export default function AbonnementScreen() {
     if (res.ok && res.json.data) { setPlans(res.json.data); setLoadError(null) }
     else setLoadError(res.json.error?.message ?? 'Les formules n’ont pas pu être chargées.')
   }, [])
-  useEffect(() => { loadPlans() }, [loadPlans])
+  useEffect(() => { if (PAYMENTS_ENABLED) loadPlans() }, [loadPlans])
   useEffect(() => { track('paywall_viewed', { plan: (params.plan as string | undefined) ?? null }) }, [params.plan])
 
   // Arrivée depuis un écran verrouillé : /abonnement?plan=pro
@@ -126,7 +127,18 @@ export default function AbonnementScreen() {
         </View>
       )}
 
+      {!PAYMENTS_ENABLED && (
+        <View style={styles.card}>
+          <Text style={styles.payTitle} accessibilityRole="header">🎉 Tout est gratuit</Text>
+          <Text style={styles.muted}>
+            Toutes les fonctionnalités de Cognix sont débloquées et gratuites pour le moment :
+            cours, annales, tuteur IA, flashcards, groupes… Profite de tout, sans limite.
+          </Text>
+        </View>
+      )}
+
       {/* Période */}
+      {PAYMENTS_ENABLED && (<>
       <View style={styles.toggle} accessibilityRole="radiogroup">
         {(['month', 'year'] as const).map((i) => (
           <TouchableOpacity
@@ -240,6 +252,7 @@ export default function AbonnementScreen() {
       <Text style={styles.legal}>
         À l’échéance, ton compte repasse en Gratuit : ta progression, tes badges et ton historique sont conservés.
       </Text>
+      </>)}
     </ScrollView>
   )
 }
