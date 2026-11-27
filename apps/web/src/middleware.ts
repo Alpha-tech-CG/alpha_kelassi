@@ -71,5 +71,7 @@ export async function middleware(request: NextRequest) {
 export const config = {
   // sw.js et le manifeste restent hors middleware : un service worker ou un
   // manifeste redirigé vers /login ne s'installe pas pour un visiteur.
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|sw\\.js|sw-off\\.js|manifest\\.webmanifest|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)'],
+  // robots.txt et sitemap.xml aussi : redirigés vers /login, ils seraient
+  // illisibles pour les moteurs de recherche (référencement cassé).
+  matcher: ['/((?!_next/static|_next/image|favicon.ico|sw\\.js|sw-off\\.js|manifest\\.webmanifest|robots\\.txt|sitemap\\.xml|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)'],
 }
