@@ -73,5 +73,6 @@ export const config = {
   // manifeste redirigé vers /login ne s'installe pas pour un visiteur.
   // robots.txt et sitemap.xml aussi : redirigés vers /login, ils seraient
   // illisibles pour les moteurs de recherche (référencement cassé).
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|sw\\.js|sw-off\\.js|manifest\\.webmanifest|robots\\.txt|sitemap\\.xml|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)'],
+  // .well-known/ : fichiers de vérification de propriété du domaine.
+  matcher: ['/((?!_next/static|_next/image|favicon.ico|sw\\.js|sw-off\\.js|manifest\\.webmanifest|robots\\.txt|sitemap\\.xml|\\.well-known/|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)'],
 }
