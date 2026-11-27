@@ -1,7 +1,9 @@
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { WebView } from 'react-native-webview'
+import * as FileSystem from 'expo-file-system/legacy'
 import { colors } from '../lib/theme'
+import { imageMime, localImageUris } from '../lib/richContent'
 import { KATEX_CSS, KATEX_JS_B64, MARKED_JS_B64 } from '../lib/katexBundle'
 import { keepLessonInWebView, LESSON_BASE_URL } from '../lib/webviewLinks'
 import { CognixLoader } from './CognixLoader'
@@ -26,8 +28,12 @@ import { CognixLoader } from './CognixLoader'
 export function MathLessonView({ content }: { content: string }) {
   const [height, setHeight] = useState(60)
   const last = useRef(0)
-  const html = useMemo(() => buildHtml(content ?? ''), [content])
+  const images = useLocalImages(content ?? '')
+  const html = useMemo(() => (images ? buildHtml(content ?? '', {}, images) : ''), [content, images])
 
+  // Images hors-ligne en cours de lecture (quelques ms) : on attend pour ne pas
+  // charger la page deux fois.
+  if (!images) return <View style={{ height }} />
   return (
     <WebView
       originWhitelist={['*']}
@@ -51,7 +57,18 @@ export function MathLessonView({ content }: { content: string }) {
 
 /** Lecteur plein écran : la WebView défile elle-même (à placer dans un parent `flex: 1`). */
 export function MathLessonReader({ content, title }: { content: string; title?: string }) {
-  const html = useMemo(() => buildHtml(content ?? '', { reader: true, title: title ?? '' }), [content, title])
+  const images = useLocalImages(content ?? '')
+  const html = useMemo(
+    () => (images ? buildHtml(content ?? '', { reader: true, title: title ?? '' }, images) : ''),
+    [content, title, images]
+  )
+  if (!images) {
+    return (
+      <View style={{ flex: 1, backgroundColor: '#fff', justifyContent: 'center' }}>
+        <CognixLoader compact label="Ouverture du cours…" />
+      </View>
+    )
+  }
   return (
     <WebView
       originWhitelist={['*']}
@@ -73,9 +90,54 @@ export function MathLessonReader({ content, title }: { content: string; title?: 
   )
 }
 
-function buildHtml(md: string, opts: { reader?: boolean; title?: string } = {}): string {
+type LocalImages = Record<string, string>
+const NO_IMAGES: LocalImages = {}
+
+/**
+ * Images du cache hors-ligne (`file://…`) d'un contenu, lues en base64 :
+ * la WebView, chargée depuis une adresse https (LESSON_BASE_URL), n'a pas le
+ * droit d'ouvrir les fichiers de l'appareil — sur Android, `allowFileAccess`
+ * vaut false par défaut. Elle les reçoit donc en `data:` URI.
+ *
+ * Renvoie null tant que la lecture n'est pas finie. Une image illisible est
+ * laissée telle quelle (elle ne s'affichera pas, comme avant).
+ */
+function useLocalImages(content: string): LocalImages | null {
+  const uris = useMemo(() => localImageUris(content), [content])
+  const key = uris.join('\n')
+  const [done, setDone] = useState<{ key: string; images: LocalImages } | null>(null)
+
+  useEffect(() => {
+    if (!key) return
+    let cancelled = false
+    Promise.all(
+      key.split('\n').map(async (uri): Promise<[string, string] | null> => {
+        try {
+          const b64 = await FileSystem.readAsStringAsync(uri, { encoding: 'base64' })
+          return b64 ? [uri, `data:${imageMime(uri)};base64,${b64}`] : null
+        } catch {
+          return null
+        }
+      })
+    ).then((pairs) => {
+      if (cancelled) return
+      const images: LocalImages = {}
+      for (const p of pairs) if (p) images[p[0]] = p[1]
+      setDone({ key, images })
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [key])
+
+  if (!key) return NO_IMAGES
+  return done && done.key === key ? done.images : null
+}
+
+function buildHtml(md: string, opts: { reader?: boolean; title?: string } = {}, images: LocalImages = NO_IMAGES): string {
   const payload = JSON.stringify(md)
   const titlePayload = JSON.stringify(opts.title ?? '')
+  const imagesPayload = JSON.stringify(images)
   return `<!DOCTYPE html><html><head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
@@ -205,7 +267,17 @@ function buildHtml(md: string, opts: { reader?: boolean; title?: string } = {}):
       catch(e){ return o.t; }
     });
     var c = document.getElementById('c');
-    c.innerHTML = sanitize(html);
+    html = sanitize(html);
+    // Images du cache hors-ligne : chemin file:// remplacé par son data: URI
+    // (marked peut l'avoir passé par encodeURI : on essaie les deux formes).
+    var localImgs = ${imagesPayload};
+    for(var u in localImgs){
+      if(!Object.prototype.hasOwnProperty.call(localImgs, u)) continue;
+      html = html.split(u).join(localImgs[u]);
+      var eu = encodeURI(u);
+      if(eu !== u) html = html.split(eu).join(localImgs[u]);
+    }
+    c.innerHTML = html;
     // Encadrés : blockquote dont le texte commence par un emoji de type (cf. apps/web/src/components/callouts.ts).
     var kinds = [['📘','definition'],['🏛','theoreme'],['📐','formule'],['💡','comprendre'],['✏','exemple'],['🧭','methode'],['⚠','attention'],['🎯','retenir']];
     // Intitulés en gras en tête de paragraphe (« **💡 Je retiens :** », « **Remarque :** »…) : même liste

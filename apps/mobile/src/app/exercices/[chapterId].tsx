@@ -9,9 +9,8 @@ import { LessonContent } from '../../components/LessonContent'
 import { MathLessonView } from '../../components/MathLessonView'
 import { BackButton } from '../../components/BackButton'
 import { CognixLoader } from '../../components/CognixLoader'
-
-// Formules LaTeX ou tableaux → rendu riche ; le rendu léger ne gère ni l'un ni l'autre.
-const needsRich = (s?: string | null) => !!s && (/\$[^$\n]+\$|\$\$|^[ \t]*\$[ \t]*$/m.test(s) || /^\|.+\|\s*$/m.test(s))
+// Formules, tableaux, encadrés, italique, images… → rendu riche (le rendu léger ne les gère pas).
+import { needsRichRender } from '../../lib/richContent'
 
 interface Exercise { id: string; title: string; statement: string; difficulty: number; order_index: number }
 const DIFF: Record<number, { label: string; bg: string; fg: string }> = {
@@ -22,7 +21,7 @@ const DIFF: Record<number, { label: string; bg: string; fg: string }> = {
 const MIN_ANSWER = 2
 
 function Markdown({ content }: { content: string }) {
-  return needsRich(content) ? <MathLessonView content={content} /> : <LessonContent content={content} />
+  return needsRichRender(content) ? <MathLessonView content={content} /> : <LessonContent content={content} />
 }
 
 export default function ExercicesScreen() {
