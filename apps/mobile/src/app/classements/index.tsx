@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback } from 'react'
 import { View, Text, TouchableOpacity, FlatList, StyleSheet, ScrollView } from 'react-native'
 import { supabase } from '../../lib/supabase'
-import { colors, radius, cardShadow, fonts } from '../../lib/theme'
+import { colors, radius, fonts } from '../../lib/theme'
 import { BackButton, BACK_BUTTON_WIDTH } from '../../components/BackButton'
 import { CognixLoader } from '../../components/CognixLoader'
 

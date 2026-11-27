@@ -6,7 +6,7 @@ import {
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import { supabase } from '../../lib/supabase'
 import { API_URL } from '../../lib/config'
-import { colors, radius, fonts } from '../../lib/theme'
+import { colors, fonts } from '../../lib/theme'
 import { newRequestKey, planErrorOf } from '../../lib/billing'
 import { useBilling } from '../../hooks/useBilling'
 import { BackButton, BACK_BUTTON_WIDTH } from '../../components/BackButton'

@@ -29,7 +29,6 @@ async function api(path: string, init?: RequestInit) {
 export default function PlanningScreen() {
   const router = useRouter()
   const [loading, setLoading] = useState(true)
-  const [level, setLevel] = useState<string | null>(null)
   const [plan, setPlan] = useState<Plan | null>(null)
   const [exams, setExams] = useState<ExamEvent[]>([])
   const [subjects, setSubjects] = useState<Subject[]>([])
@@ -49,7 +48,6 @@ export default function PlanningScreen() {
       if (!user) { setLoading(false); return }
       const { data: profile } = await supabase.from('users').select('study_level_pref').eq('id', user.id).single()
       const lvl = (profile as unknown as { study_level_pref?: string } | null)?.study_level_pref ?? null
-      setLevel(lvl)
 
       const planJson = await api('/plan')
       setPlan(planJson.data)
