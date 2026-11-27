@@ -2,7 +2,7 @@ import { createServerClient, type CookieOptions } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 import { buildCsp, createNonce } from '@/lib/csp'
 
-const PUBLIC_ROUTES = ['/', '/login', '/register', '/forgot-password', '/update-password', '/verify-otp', '/mfa-challenge', '/confirmer', '/cgu', '/confidentialite', '/telecharger', '/offline']
+const PUBLIC_ROUTES = ['/', '/login', '/register', '/forgot-password', '/update-password', '/verify-otp', '/mfa-challenge', '/confirmer', '/cgu', '/confidentialite', '/suppression-compte', '/telecharger', '/offline']
 const AUTH_ROUTES = ['/login', '/register']
 
 /**
