@@ -3,7 +3,14 @@
     "name": "Cognix",
     "slug": "kelassi",
     "version": "1.0.16",
-    "runtimeVersion": "1.0.6",
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/ad3730f4-1cad-4acb-b4b9-f1f7bf722fcc",
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 0
+    },
     "scheme": "kelassi",
     "orientation": "portrait",
     "jsEngine": "hermes",
