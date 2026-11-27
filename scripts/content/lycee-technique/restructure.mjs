@@ -22,7 +22,8 @@ const KEEP_HYPHEN = /(?:^|[\s'’(])(?:sous|non|auto|contre|demi|semi|néo|post|
 const WORDS_IN_MATH = /[A-Za-zÀ-ÿ]{4,}/g
 
 /** Lettres et chiffres seulement : ce qui doit rester identique. */
-export const letters = (s) => s.normalize('NFC').toLowerCase().replace(/\\(?:frac|text|mathrm|times|quad|infty|cdot|left|right|dfrac)\b/g, '').replace(/[^\p{L}\p{N}]/gu, '')
+// \times compte comme « x » (« 1 200 x 20 » → « 1\,200 \times 20 »), \Delta comme « Δ », « ^{o} » (n°) sans lettre
+export const letters = (s) => s.normalize('NFC').replace(/\\times\b/g, 'x').replace(/\\Delta\b/g, 'Δ').replace(/\^\{o\}/g, '').toLowerCase().replace(/\\(?:frac|text|mathrm|quad|infty|cdot|left|right|dfrac)\b/g, '').replace(/[^\p{L}\p{N}]/gu, '')
 export const sameWords = (a, b) => letters(a) === letters(b)
 
 /** Un « $…$ » qui n'est pas une formule : titre souligné pris pour une fraction, ou texte avalé. */
@@ -55,7 +56,7 @@ function fixFakeMath(md) {
   }
   md = lines.join('\n')
   // « $1^{ère}$ partie », « $XX^{e}$ siècle » : un ordinal n'est pas une formule
-  md = md.replace(/\$(\d{1,3}|[IVXLC]{1,6})\s*\^\{\s*(ère|ème|er|ere|eme|e|re|nd|nde)\s*\}\$/g, '$1$2')
+  md = md.replace(/\$(\d{1,3}|[IVXLC]{1,6})\s*\^\{\s*(ères|èmes|ers|ère|ème|er|eres|emes|ere|eme|e|re|nd|nde)\s*\}\$/g, '$1$2')
   // $ … $ qui contient au moins trois mots français : on retire les dollars, on garde les exposants simples
   // (toutes les paires sont lues dans l'ordre, même courtes : sinon le texte ENTRE deux
   // formules serait pris pour une formule)
@@ -64,10 +65,23 @@ function fixFakeMath(md) {
     const plain = inner.replace(/\\[a-zA-Z]+/g, '')
     const words = (plain.match(/\p{L}{3,}/gu) || []).filter((w) => !/^(frac|text|lim|sin|cos|tan|ln|log|exp|max|min|infty|times)$/.test(w))
     // du texte avec un ordinal en exposant (« Tout au long du XX^{e} ») ou au moins trois mots
-    const ordinal = /\^\{(e|er|ère|ème|re)\}/.test(inner)
-    if (words.length < (ordinal ? 1 : 3)) return all
+    const ordinal = /\^\{(e|er|ère|ème|re|ères|ers|ere)\}/.test(inner)
+    // un mot d'au moins 5 lettres, sans indice (« $\Delta ° stocks M/ses$ », « $Atelier N^{o}$ ») : du texte
+    const long = !inner.includes('_') && words.some((w) => w.length >= 5)
+    if (words.length < (ordinal ? 1 : 3) && !long) return all
     if (/\\(frac|sqrt|sum|int|lim|text)|[=<>]/.test(inner)) return all
-    return inner.replace(/\^\{(e|er|ère|ème|re)\}/g, '$1').replace(/\^\{([^{}]+)\}/g, '$1').replace(/_\{([^{}]+)\}/g, '$1')
+    return inner.replace(/\\Delta\s*/g, 'Δ').replace(/\^\{o\}/g, '°').replace(/\^\{(e|er|ère|ème|re|ères|ers|ere)\}/g, '$1').replace(/\^\{([^{}]+)\}/g, '$1').replace(/_\{([^{}]+)\}/g, '$1')
+  })
+  // dans les formules restantes : KaTeX retire les espaces (« 1 200 000 » → « 1200000 ») et
+  // affiche « x » comme une lettre : séparateur de milliers « \, » et vrai signe ×
+  md = md.replace(/(?<!\$)\$(?!\$)([^$\n]{1,300}?)\$(?!\$)/g, (all, inner) => {
+    let f = inner
+    for (let k = 0; k < 4; k++) f = f.replace(/(\d) (\d{3})(?!\d)/g, '$1\\,$2')
+    f = f.replace(/(\d|\))\s+x\s+(?=[\d(])/g, '$1 \\times ')
+    if (/(^|[^A-Za-z])[A-Za-z] x [A-Za-z] x [A-Za-z]([^A-Za-z]|$)/.test(f)) f = f.replace(/ x /g, ' \\times ')
+    // mots français dans une formule (« quantité vendue ») : en texte droit, espaces gardés
+    if (!/\\text\{/.test(f)) f = f.replace(/(?<![\\\p{L}{_^])((?:\p{L}[\p{L}’']{2,}\s+)+\p{L}[\p{L}’']{2,}|\p{L}*[À-ÿ]\p{L}*)(?![\p{L}}])/gu, (w) => (/^(times|frac|dfrac|sqrt|cdot|Delta|left|right|text|sum|prod|infty|quad)$/.test(w) ? w : `\\text{${w}}`))
+    return `$${f}$`
   })
   // « dé-but » : coupure de mot restée dans la ligne après le retrait des dollars
   md = md.replace(/\b(dé|re|pro|ma|con|com|in|ex|tra|pré)-(but|veloppement|ment|tion|sion|rique|tique|nomique)\b/gu, '$1$2')
@@ -99,6 +113,21 @@ function normalizeExport(md, { english = false } = {}) {
     if (j < L.length && !/^(#|>|\||- |\d{1,2}\.)/.test(L[j].trim())) { L[i] = `**${L[i].trim()}** ${L[j].trim()}`; L.splice(i + 1, j - i) }
   }
   L = L.map((l, i) => (/^[a-h]\)\s/.test(l.trim()) && (/^[a-h]\)\s/.test((L[i - 1] ?? '').trim()) || /^[a-h]\)\s/.test((L[i + 1] ?? '').trim())) ? `- ${l.trim()}` : l))
+  // « 1ère étape : … », « 2ème étape : … » sur des lignes qui se suivent → liste
+  const ORD = /^\d{1,2}(ère|er|ème|e|re)\s+\p{L}/u
+  L = L.map((l, i) => (ORD.test(l.trim()) && (ORD.test((L[i - 1] ?? '').trim()) || ORD.test((L[i + 1] ?? '').trim())) ? `- ${l.trim()}` : l))
+  // exercices résolus : « ### Solution » (un titre par corrigé encombre le sommaire), « Application 2 »,
+  // « Travail à faire : » / « TAF : » → intitulés en gras
+  if (!english) L = L.map((l) => {
+    const t = l.trim()
+    let m = /^(?:#{1,6}\s+)?(Solution|Corrigé)\s*(\d{0,2})\s*(?:[:-]\s*(.*))?$/.exec(t)
+    if (m && (t.startsWith('#') || t.length <= 14)) return m[3] ? `**${m[1]}${m[2] ? ' ' + m[2] : ''} :** ${m[3]}` : `**${m[1]}${m[2] ? ' ' + m[2] : ''}**`
+    m = /^(?:#{1,6}\s+)?(Application|Exemple d[’']application|Cas pratique)\s*(n°\s*)?(\d{0,2})\s*:?$/i.exec(t)
+    if (m) return `**${t.replace(/^#{1,6}\s+/, '').replace(/\s*:$/, '')}**`
+    m = /^(Travail à faire|TAF)\s*:\s*(.*)$/.exec(t)
+    if (m) return `**${m[1]} :** ${m[2]}`.trimEnd()
+    return l
+  })
   if (english) L = englishCallouts(L)
   L = L.map((l) => l.replace(/^\s*⸻\s*$/, ''))
 
@@ -200,6 +229,10 @@ const INTRO = /^-?\s*(INTRODUCTION|CONCLUSION)\s*:?\s*(.*)$/
 
 const SUBHEAD = /^(\d{1,2}(?:[.-]\d{1,2}){0,2})\s*[-.)]?\s*[-–]?\s*([A-ZÉÈÊÀÂÎÔÛÇ«(][^]{1,110})$/
 const headingLevel = (l) => /^(#{1,6})\s/.exec(l)?.[1].length
+// « II-1 Le cycle d'exploitation », « II-3-1 Les fonctions », « IV– 1-1) Le coût d'achat »
+const ROMAN_SUB = /^([IVX]{1,4}(?:\s*[-–]\s*\d{1,2}){1,2})\s*\)?\s*[-–]?\s*\/?\s*([A-ZÉÈÊÀÂÎÔÛÇ«(][^]{2,100})$/
+// « V-/ Détermination graphique », « 2-/ Le seuil », « 5- / La marge »
+const SLASH_HEAD = /^([IVX]{1,4}|\d{1,2})\s*[-–]\s*\/\s*([A-ZÉÈÊÀÂÎÔÛÇ«(][^]{2,100})$/
 // « Section I : … », « Paragraphe 2 : … » (cours de droit)
 const LEGAL_HEAD = /^(Section|Sous-section|Paragraphe)\s+([IVXLC]+|\d{1,2})(?:er|ère|e)?\s*[:.–—-]\s*(.{2,110})$/i
 // « A) La preuve en matière civile », « a. Comment définir la conscience ? »
@@ -233,6 +266,7 @@ const isLetterHead = (t, next, before = '') => {
 }
 const headingish = (t, next = '') => isLetterHead(t, next)
   || (ROMAN_HEAD.test(t) && !/[.;,:]$/.test(t))
+  || ((ROMAN_SUB.test(t) || SLASH_HEAD.test(t)) && !/[.;,]$/.test(t))
   || (SUBHEAD.test(t) && t.length <= 110 && !/[.;,]$/.test(t) && !/\d\s*[x×*+=]\s*\d/.test(t))
 
 /**
@@ -364,6 +398,20 @@ export function restructure(md, { wrapped, english = false } = {}) {
     }
 
     // sous-titre numéroté resté en texte
+    // « II-1 Le cycle », « IV– 1-1) Le coût », « V-/ Détermination », « 2-/ Le seuil » (cours de compta)
+    const rsub = ROMAN_SUB.exec(t) ?? SLASH_HEAD.exec(t)
+    if (rsub && t.length <= 110 && !/[.;,]$/.test(rsub[2]) && !/[.:;!?]\s+\S/.test(rsub[2]) && !/^[a-zàâçéèêëîïôûù(]/.test(next)) {
+      const parts = rsub[1].split(/\s*[-–.]\s*/).filter(Boolean)
+      const roman = /^[IVX]+$/.test(parts[0])
+      const key = roman ? `r${parts.length}` : parts.length
+      const base = roman ? (depthLevel.roman ?? 3) : null
+      const lvl = Math.min(6, depthLevel[key] ?? (roman ? base + parts.length - 1 : depthLevel[parts.length - 1] ? depthLevel[parts.length - 1] + 1 : lastHeading + 1))
+      depthLevel[key] ??= lvl
+      if (roman && parts.length === 1) depthLevel.roman ??= lvl
+      lastHeading = lvl
+      push('', `${'#'.repeat(lvl)} ${parts.join('.')}. ${rsub[2].replace(/[\s.:]+$/, '')}`, '')
+      continue
+    }
     const sub = SUBHEAD.exec(t)
     if (sub && t.length <= 110 && !/[.;,]$/.test(sub[2].replace(/\s*[.:]$/, '')) && !/^[a-zàâçéèêëîïôûù(]/.test(next) && !/[.:;!?]\s+\S/.test(sub[2]) && !/\d\s*[x×*+=]\s*\d/.test(t)) {
       const depth = sub[1].split(/[.-]/).filter(Boolean).length
@@ -408,8 +456,9 @@ export function restructure(md, { wrapped, english = false } = {}) {
       }
       // nouvelle ligne logique dans le même bloc : nouveau paragraphe
       push('')
-    } else if (!wrapped && p && !/ {2}$/.test(prev())) {
-      // texte non coupé : chaque ligne est un paragraphe (sinon le site les colle en un pavé)
+    } else if ((!wrapped && p && !/ {2}$/.test(prev())) || /^\*\*[^*]+\*\*$/.test(p)) {
+      // texte non coupé : chaque ligne est un paragraphe (sinon le site les colle en un pavé) ;
+      // de même après un intitulé seul en gras (« **Application 1** »)
       push('')
     }
     push(t)
@@ -458,17 +507,26 @@ export function restructure(md, { wrapped, english = false } = {}) {
  */
 function headingOrder(md) {
   const L = md.split('\n')
-  let single = 0, fiche = 0
+  let single = 0, fiche = 0, byDepth = {}
   for (let i = 0; i < L.length; i++) {
     const m = /^(#{1,6}) (.*)$/.exec(L[i])
     if (!m) continue
     let lvl = m[1].length
-    let text = m[2].replace(/^([IVX]+|\d{1,2})\s*(?:[-–)]+\s*-?|\/-)\s*(?=[\p{L}«(])/u, '$1. ')
+    // « IV– 1-1) Le coût » → « IV.1.1. Le coût » ; « 2-/ Le seuil » → « 2. Le seuil »
+    let text = m[2].replace(/^([IVX]+|\d{1,2})((?:\s*[-–]\s*\d{1,2})*)\s*(?:[-–)]+\s*\/?\s*-?|\/-?|\.)\s*(?=[\p{L}«(])/u,
+      (_, a, b) => `${[a, ...b.split(/\s*[-–]\s*/).filter(Boolean)].join('.')}. `)
     if (/^(★\s*)?Fiche de révision\b/i.test(text)) { fiche = lvl; L[i] = `${'#'.repeat(lvl)} ${text}`; continue }
     if (fiche && lvl <= fiche) lvl = fiche + 1
     const num = /^((?:[IVX]+|\d{1,2})(?:[.-]\d{1,2})*)[.)]?\s/.exec(text)?.[1]
-    if (num && !/[.-]\d/.test(num)) single = lvl
-    else if (num && single && lvl <= single) lvl = Math.min(6, single + 1)
+    const depth = num ? num.split(/[.-]/).length : 0
+    // numérotations romaine (« IV.2. ») et arabe (« 1.1. ») suivies séparément
+    const kind = num && /^[IVX]+/.test(num) ? 'r' : 'a'
+    byDepth[kind] ??= {}
+    const D = byDepth[kind]
+    if (depth === 1) { single = lvl; byDepth[kind] = { 1: lvl } }
+    // « IV.1. » sous « IV. », « IV.1.1. » sous « IV.1. » : un niveau par profondeur de numérotation
+    else if (depth > 1 && D[depth - 1]) { lvl = Math.min(6, D[depth - 1] + 1); D[depth] = lvl }
+    else if (depth > 1 && single && lvl <= single) { lvl = Math.min(6, single + 1); D[depth] = lvl }
     L[i] = `${'#'.repeat(lvl)} ${text}`
   }
   return L.join('\n')
@@ -529,7 +587,8 @@ function sentenceCase(line) {
   const text = m[2]
   const caps = text.replace(/[^\p{L}]/gu, '')
   if (caps.length < 6 || caps !== caps.toUpperCase()) return line
-  const out = text.replace(/[\p{L}][\p{L}'’-]*/gu, (w, off) => {
+  // un tiret final n'appartient pas au mot (« VI- » reste un numéro romain)
+  const out = text.replace(/\p{L}(?:[\p{L}'’]|-(?=\p{L}))*/gu, (w, off) => {
     const before = text.slice(0, off)
     const tokens = before.split(/\s+/).filter(Boolean)
     // début du titre : rien avant, sinon seulement la numérotation (« I. », « A — », « Section 2 — »)

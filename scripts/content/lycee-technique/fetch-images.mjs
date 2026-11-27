@@ -9,7 +9,7 @@
  *
  * Usage : node scripts/content/lycee-technique/fetch-images.mjs [--upload] [clé…]
  */
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs'
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'fs'
 import { createRequire } from 'module'
 import { fileURLToPath } from 'url'
 import { dirname, join } from 'path'
@@ -93,23 +93,34 @@ async function planche(names) {
   return { img, credit: `<small>Portraits via Wikimedia Commons — ${credits.join(' ; ')}</small>` }
 }
 
+// Figures tirées des polycopiés (figures-<lot>.json : page et cadre dans le PDF, découpées dans
+// cache/<clé>.png par le script de découpe) : tableaux de calcul illisibles une fois convertis.
+for (const f of readdirSync(__dirname).filter((x) => /^figures-.*\.json$/.test(x))) {
+  for (const [key, fig] of Object.entries(JSON.parse(readFileSync(join(__dirname, f), 'utf8')))) SOURCES[key] ??= { local: key, ...fig }
+}
+
 for (const [key, s] of Object.entries(SOURCES)) {
   if (only.length && !only.includes(key)) continue
-  let img, credit
-  if (s.planche) ({ img, credit } = await planche(s.planche))
+  let img, credit, ext = 'jpg', type = 'image/jpeg'
+  if (s.local) {
+    // schéma ou tableau découpé dans le PDF : PNG en palette, net pour du trait et du texte
+    img = await sharp(readFileSync(join(cache, `${s.local}.png`))).resize({ width: 1100, withoutEnlargement: true }).flatten({ background: '#ffffff' }).png({ palette: true, compressionLevel: 9 }).toBuffer()
+    credit = s.bare ? '' : `<small>${s.credit ?? 'Schéma : polycopié « Mes cours à la maison » (METPFQE)'}</small>`
+    ext = 'png'; type = 'image/png'
+  } else if (s.planche) ({ img, credit } = await planche(s.planche))
   else {
     const { buf, info } = await getFile(key, s.file)
     img = await sharp(buf, { density: 150 }).resize({ width: 960, height: 900, fit: 'inside', withoutEnlargement: true }).flatten({ background: '#ffffff' }).jpeg({ quality: 82 }).toBuffer()
     credit = `<small>Image : ${authorOf(info)} — ${info.license}, via [Wikimedia Commons](${info.page})</small>`
   }
-  const path = `lycee-technique/${key}.jpg`
-  writeFileSync(join(cache, `${key}.preview.jpg`), img)
+  const path = `lycee-technique/${key}.${ext}`
+  writeFileSync(join(cache, `${key}.preview.${ext}`), img)
   if (upload) {
-    const res = await fetch(`${URL}/storage/v1/object/course-images/${path}`, { method: 'POST', headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': 'image/jpeg', 'x-upsert': 'true' }, body: img })
+    const res = await fetch(`${URL}/storage/v1/object/course-images/${path}`, { method: 'POST', headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': type, 'x-upsert': 'true' }, body: img })
     if (!res.ok) throw new Error(`${path} -> ${res.status} ${await res.text()}`)
   }
-  out[key] = { url: `${URL}/storage/v1/object/public/course-images/${path}?v=1`, caption: s.caption, credit }
+  out[key] = { url: `${URL}/storage/v1/object/public/course-images/${path}?v=1`, caption: s.caption, credit, ...(s.bare ? { bare: true } : {}) }
   console.log(`${key} : ${Math.round(img.length / 1024)} Ko${upload ? ' (en ligne)' : ''}`)
-  writeFileSync(outFile, JSON.stringify(out, null, 1))
 }
+writeFileSync(outFile, JSON.stringify(out, null, 1))
 console.log(`${Object.keys(out).length} images → images.json`)

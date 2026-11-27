@@ -62,9 +62,22 @@ function mobileSafe(md, { english = false } = {}) {
   return out.join('\n')
 }
 
+/** Écriture avec nouvel essai : Windows verrouille parfois un fichier un court instant (antivirus, aperçu). */
+function writeRetry(file, data) {
+  for (let n = 0; ; n++) {
+    try { return writeFileSync(file, data) } catch (e) {
+      if (n >= 8) throw e
+      const until = Date.now() + 300 * (n + 1)
+      while (Date.now() < until) { /* attente active courte */ }
+    }
+  }
+}
+
 function imageBlock(key) {
   const im = images[key]
   if (!im) throw new Error(`Image inconnue : ${key}`)
+  // tableau du polycopié reproduit en image : ni légende ni crédit sous chacun (note en fin de leçon)
+  if (im.bare) return `![${im.caption}](${im.url})`
   return `![${im.caption}](${im.url})\n\n*${im.caption}*  \n${im.credit}`
 }
 
@@ -131,13 +144,23 @@ if (cmd === 'export') {
     }
     // Titre du cours répété en gras en tête de la leçon (« **CHAPITRE 2 : L'AUTONOMIE …** ») ou
     // bandeau « **🇬🇧 ENGLISH — TERMINALE G2** » : la page affiche déjà le titre.
-    const bare = (s) => letters(s.replace(/^\W*(chapitre|chapter)\s*[\divxlc]*\s*[:—–-]?\s*/i, ''))
-    for (let n = 0; n < 2; n++) {
-      const head = /^\s*\*\*([^*\n]+)\*\*[ \t]*\n/.exec(md)
+    // Même chose pour « ## Introduction à la comptabilité … » puis « ## CHAPITRE N° 1 : L'INTRODUCTION A LA
+    // COMPTABILITE » + « ANALYTIQUE DE GESTION » (fin du titre passée à la ligne) des polycopiés METPFQE.
+    const bare = (s) => letters(s.replace(/^\W*(chapitre|chapter)\s*(n°)?\s*[-–]?\s*[\divxlc]*\s*[:—–-]?\s*/i, '')).normalize('NFD').replace(/\p{M}/gu, '')
+    const lt = bare(g.title)
+    for (let n = 0; n < 3; n++) {
+      const head = /^\s*(?:\*\*([^*\n]+)\*\*|#{1,3}\s+([^\n]+))[ \t]*\n/.exec(md)
       if (!head) break
-      const t = bare(head[1]), lt = bare(g.title)
-      if (/ENGLISH\s+—\s+TERMINALE/i.test(head[1]) || (t.length > 5 && lt.length > 5 && (t === lt || t.includes(lt) || lt.includes(t)))) md = md.slice(head[0].length).replace(/^\s+/, '')
-      else break
+      const text = head[1] ?? head[2]
+      const t = bare(text)
+      const same = t.length > 5 && lt.length > 5 && (t === lt || t.includes(lt) || lt.includes(t) || lt.includes(t.replace(/^l/, '')))
+      if (/ENGLISH\s+—\s+TERMINALE/i.test(text) || same || (head[2] && /^chapitre\s*(n°)?\s*[-–]?\s*[\divxlc]+\b/i.test(text) && lt.startsWith(t.slice(0, 8)))) {
+        md = md.slice(head[0].length).replace(/^\s+/, '')
+        // suite du titre en capitales sur la ligne suivante
+        const cont = /^([A-ZÀ-Ý' ’-]{4,60})\n/.exec(md)
+        const first = cont && letters(cont[1].split(/\s+/)[0]).normalize('NFD').replace(/\p{M}/gu, '')
+        if (cont && first.length > 3 && lt.includes(first)) md = md.slice(cont[0].length).replace(/^\s+/, '')
+      } else break
     }
     for (const [a, b] of spec[k] ?? []) {
       const found = a instanceof RegExp ? a.test(md) : md.includes(a)
@@ -159,7 +182,7 @@ if (cmd === 'export') {
       console.log(`✗ ${k} ${g.title} : texte modifié vers « …${A.slice(Math.max(0, i - 30), i + 30)} » / « …${B.slice(Math.max(0, i - 30), i + 30)} »`)
     }
     // toute formule du résultat doit exister telle quelle dans le texte d'origine
-    const spans = (s) => (s.replace(/\$\$[\s\S]*?\$\$/g, ' ').match(/(?<!\$)\$(?!\$)[^$\n]{1,300}?\$(?!\$)/g) || []).map((x) => x.replace(/\s+/g, ''))
+    const spans = (s) => (s.replace(/\$\$[\s\S]*?\$\$/g, ' ').match(/(?<!\$)\$(?!\$)[^$\n]{1,300}?\$(?!\$)/g) || []).map((x) => x.replace(/\\text\{([^{}]*)\}/g, '$1').replace(/\\,/g, '').replace(/\\times\b/g, 'x').replace(/\s+/g, ''))
     const known = new Set(spans(reference))
     const odd = spans(md).filter((x) => !known.has(x))
     if (odd.length) { bad++; console.log(`✗ ${k} ${g.title} : formule(s) inattendue(s) → ${odd.slice(0, 2).join(' | ')}`) }
@@ -167,7 +190,7 @@ if (cmd === 'export') {
     // même critère que l'appli (hasMath) : une leçon avec formules passe par MathLessonView,
     // qui sait tout afficher ; les autres passent par LessonContent
     if (!/\$[^$\n]+\$|\$\$|^[ \t]*\$[ \t]*$/m.test(md)) md = mobileSafe(md, { english: /anglais/i.test(g.members[0].subject) })
-    writeFileSync(join(__dirname, 'lecons', lot, `${k}.md`), md)
+    writeRetry(join(__dirname, 'lecons', lot, `${k}.md`), md)
     const heads = md.split('\n').filter((x) => /^#{2,6} /.test(x))
     console.log(`${k} ${g.members.length}× ${g.title.slice(0, 60)} — ${g.content.length} → ${md.length} car., ${heads.length} titres, ${(md.match(/^\*\*[^*]+ :\*\*/gm) || []).length} intitulés, ${(md.match(/!\[/g) || []).length} images`)
   }

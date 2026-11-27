@@ -1,5 +1,3 @@
-## Les indices composés : formulaire et applications
-
 ### 1. Définition et propriétés
 
 On appelle **indices composés**, ou synthétiques, les indices qui font intervenir plusieurs grandeurs caractérisant l'évolution des phénomènes économiques, financiers et sociaux. On utilise le plus souvent les quantités et les prix.

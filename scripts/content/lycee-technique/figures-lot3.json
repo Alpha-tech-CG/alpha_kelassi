@@ -1,0 +1,899 @@
+{
+ "t-ba631a10-5": {
+  "pdf": "cag",
+  "page": 13,
+  "bbox": [
+   26.6,
+   98.2,
+   526.1,
+   329.2
+  ],
+  "dpi": 158,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-ba631a10-6": {
+  "pdf": "cag",
+  "page": 16,
+  "bbox": [
+   26.6,
+   590.6,
+   577.2,
+   789.4
+  ],
+  "dpi": 143,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-ba631a10-9": {
+  "pdf": "cag",
+  "page": 19,
+  "bbox": [
+   38.6,
+   19.3,
+   562.9,
+   170.1
+  ],
+  "dpi": 150,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-71985ac5-4": {
+  "pdf": "cag",
+  "page": 27,
+  "bbox": [
+   28.1,
+   508,
+   560.7,
+   802.9
+  ],
+  "dpi": 148,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-71985ac5-5": {
+  "pdf": "cag",
+  "page": 28,
+  "bbox": [
+   26.7,
+   19.4,
+   560.7,
+   287.9
+  ],
+  "dpi": 148,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-71985ac5-6": {
+  "pdf": "cag",
+  "page": 28,
+  "bbox": [
+   26.7,
+   541.1,
+   572.7,
+   789.4
+  ],
+  "dpi": 145,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-71985ac5-7": {
+  "pdf": "cag",
+  "page": 29,
+  "bbox": [
+   26.3,
+   19.4,
+   572.7,
+   170.1
+  ],
+  "dpi": 144,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-71985ac5-13": {
+  "pdf": "cag",
+  "page": 33,
+  "bbox": [
+   25.7,
+   51.6,
+   570.4,
+   275.2
+  ],
+  "dpi": 145,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-71985ac5-14": {
+  "pdf": "cag",
+  "page": 34,
+  "bbox": [
+   26.6,
+   83.9,
+   258,
+   185.9
+  ],
+  "dpi": 200,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-71985ac5-15": {
+  "pdf": "cag",
+  "page": 34,
+  "bbox": [
+   26.6,
+   215.3,
+   513.4,
+   304.4
+  ],
+  "dpi": 162,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-71985ac5-16": {
+  "pdf": "cag",
+  "page": 34,
+  "bbox": [
+   26.6,
+   366.2,
+   520.9,
+   451.6
+  ],
+  "dpi": 160,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-71985ac5-19": {
+  "pdf": "cag",
+  "page": 35,
+  "bbox": [
+   26.6,
+   19.4,
+   513.4,
+   88.2
+  ],
+  "dpi": 162,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-71985ac5-20": {
+  "pdf": "cag",
+  "page": 35,
+  "bbox": [
+   26.6,
+   182.3,
+   527.6,
+   299.9
+  ],
+  "dpi": 157,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-71985ac5-22": {
+  "pdf": "cag",
+  "page": 35,
+  "bbox": [
+   17.6,
+   444.2,
+   264.7,
+   577.7
+  ],
+  "dpi": 200,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-71985ac5-23": {
+  "pdf": "cag",
+  "page": 35,
+  "bbox": [
+   272.9,
+   607.1,
+   527.6,
+   692.6
+  ],
+  "dpi": 200,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-1aa6cb84-5": {
+  "pdf": "cag",
+  "page": 40,
+  "bbox": [
+   38.6,
+   132.7,
+   554.6,
+   479.4
+  ],
+  "dpi": 153,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-1aa6cb84-6": {
+  "pdf": "cag",
+  "page": 40,
+  "bbox": [
+   98.7,
+   600.3,
+   558.4,
+   799.9
+  ],
+  "dpi": 172,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-1aa6cb84-7": {
+  "pdf": "cag",
+  "page": 41,
+  "bbox": [
+   98.7,
+   19.3,
+   558.4,
+   170.1
+  ],
+  "dpi": 172,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-1aa6cb84-12": {
+  "pdf": "cag",
+  "page": 44,
+  "bbox": [
+   26.6,
+   164.9,
+   550.9,
+   609.3
+  ],
+  "dpi": 151,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-1aa6cb84-13": {
+  "pdf": "cag",
+  "page": 45,
+  "bbox": [
+   26.6,
+   51.6,
+   554.6,
+   463.6
+  ],
+  "dpi": 149,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-1aa6cb84-14": {
+  "pdf": "cag",
+  "page": 48,
+  "bbox": [
+   44.6,
+   82.8,
+   554.6,
+   300.7
+  ],
+  "dpi": 155,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-1aa6cb84-15": {
+  "pdf": "cag",
+  "page": 48,
+  "bbox": [
+   44.6,
+   344.6,
+   395.7,
+   447.9
+  ],
+  "dpi": 200,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-5984c8f7-1": {
+  "pdf": "cag",
+  "page": 53,
+  "bbox": [
+   53.6,
+   173.2,
+   469.8,
+   291
+  ],
+  "dpi": 189,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-5984c8f7-2": {
+  "pdf": "cag",
+  "page": 54,
+  "bbox": [
+   46.1,
+   35.8,
+   400,
+   137.1
+  ],
+  "dpi": 200,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-5984c8f7-3": {
+  "pdf": "cag",
+  "page": 54,
+  "bbox": [
+   26.5,
+   706.2,
+   304.6,
+   790.9
+  ],
+  "dpi": 200,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-5984c8f7-5": {
+  "pdf": "cag",
+  "page": 56,
+  "bbox": [
+   46.1,
+   132.7,
+   470.6,
+   266.2
+  ],
+  "dpi": 186,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-5984c8f7-6": {
+  "pdf": "cag",
+  "page": 57,
+  "bbox": [
+   38.6,
+   68.1,
+   470.6,
+   201.6
+  ],
+  "dpi": 182,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-5984c8f7-7": {
+  "pdf": "cag",
+  "page": 57,
+  "bbox": [
+   26.6,
+   535,
+   552.4,
+   620.5
+  ],
+  "dpi": 150,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-5984c8f7-8": {
+  "pdf": "cag",
+  "page": 57,
+  "bbox": [
+   74.6,
+   655.9,
+   499.1,
+   790.2
+  ],
+  "dpi": 186,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-5984c8f7-9": {
+  "pdf": "cag",
+  "page": 58,
+  "bbox": [
+   60.4,
+   640.9,
+   428.5,
+   791.7
+  ],
+  "dpi": 200,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-5984c8f7-10": {
+  "pdf": "cag",
+  "page": 59,
+  "bbox": [
+   60.4,
+   440.4,
+   400,
+   574.7
+  ],
+  "dpi": 200,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-5984c8f7-11": {
+  "pdf": "cag",
+  "page": 59,
+  "bbox": [
+   60.4,
+   610.1,
+   406.7,
+   727.9
+  ],
+  "dpi": 200,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-a925eca8-5": {
+  "pdf": "cag",
+  "page": 68,
+  "bbox": [
+   7.8,
+   89.2,
+   835.2,
+   451.8
+  ],
+  "dpi": 110,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-a925eca8-7": {
+  "pdf": "cag",
+  "page": 70,
+  "bbox": [
+   48.4,
+   80.8,
+   266.3,
+   215.2
+  ],
+  "dpi": 200,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-a925eca8-8": {
+  "pdf": "cag",
+  "page": 70,
+  "bbox": [
+   48.4,
+   255.1,
+   534.4,
+   356.2
+  ],
+  "dpi": 162,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-a925eca8-9": {
+  "pdf": "cag",
+  "page": 70,
+  "bbox": [
+   48.4,
+   395.4,
+   522.4,
+   497.4
+  ],
+  "dpi": 166,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-a925eca8-10": {
+  "pdf": "cag",
+  "page": 70,
+  "bbox": [
+   48.4,
+   536.5,
+   266.3,
+   686.6
+  ],
+  "dpi": 200,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-a925eca8-11": {
+  "pdf": "cag",
+  "page": 71,
+  "bbox": [
+   39.3,
+   55.3,
+   289.6,
+   172.4
+  ],
+  "dpi": 200,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-a925eca8-12": {
+  "pdf": "cag",
+  "page": 71,
+  "bbox": [
+   39.3,
+   201.8,
+   563.7,
+   287.2
+  ],
+  "dpi": 150,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-a925eca8-13": {
+  "pdf": "cag",
+  "page": 71,
+  "bbox": [
+   48.4,
+   326.4,
+   310.6,
+   396
+  ],
+  "dpi": 200,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-a925eca8-16": {
+  "pdf": "cag",
+  "page": 73,
+  "bbox": [
+   43.1,
+   104.9,
+   799.9,
+   403
+  ],
+  "dpi": 110,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-a925eca8-18": {
+  "pdf": "cag",
+  "page": 74,
+  "bbox": [
+   62.7,
+   26.9,
+   322.4,
+   128
+  ],
+  "dpi": 200,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-a925eca8-19": {
+  "pdf": "cag",
+  "page": 75,
+  "bbox": [
+   19.8,
+   34.4,
+   490.8,
+   135.5
+  ],
+  "dpi": 167,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-a925eca8-20": {
+  "pdf": "cag",
+  "page": 75,
+  "bbox": [
+   19.8,
+   175.5,
+   249,
+   341.2
+  ],
+  "dpi": 200,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-a925eca8-21": {
+  "pdf": "cag",
+  "page": 75,
+  "bbox": [
+   19.8,
+   380.4,
+   241.5,
+   472.6
+  ],
+  "dpi": 200,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-4053dae5-1": {
+  "pdf": "cag",
+  "page": 78,
+  "bbox": [
+   38.6,
+   171.7,
+   339.1,
+   337.5
+  ],
+  "dpi": 200,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-4053dae5-2": {
+  "pdf": "cag",
+  "page": 78,
+  "bbox": [
+   20.2,
+   413.4,
+   558.4,
+   757.1
+  ],
+  "dpi": 147,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-48a57151-6": {
+  "pdf": "cag",
+  "page": 87,
+  "bbox": [
+   19.8,
+   373.6,
+   576.4,
+   492.2
+  ],
+  "dpi": 142,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-246d08fe-3": {
+  "pdf": "cf",
+  "page": 9,
+  "bbox": [
+   39.8,
+   197.4,
+   533.3,
+   327.3
+  ],
+  "dpi": 160,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-246d08fe-10": {
+  "pdf": "cf",
+  "page": 12,
+  "bbox": [
+   39.8,
+   18,
+   533.3,
+   106
+  ],
+  "dpi": 160,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-246d08fe-11": {
+  "pdf": "cf",
+  "page": 12,
+  "bbox": [
+   39.8,
+   424.1,
+   506.6,
+   610.3
+  ],
+  "dpi": 169,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-246d08fe-13": {
+  "pdf": "cf",
+  "page": 13,
+  "bbox": [
+   39.8,
+   441.1,
+   506.6,
+   528.5
+  ],
+  "dpi": 169,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-246d08fe-15": {
+  "pdf": "cf",
+  "page": 14,
+  "bbox": [
+   39.8,
+   365.3,
+   510.4,
+   508
+  ],
+  "dpi": 168,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-246d08fe-17": {
+  "pdf": "cf",
+  "page": 15,
+  "bbox": [
+   39.8,
+   338.2,
+   510.4,
+   458
+  ],
+  "dpi": 168,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-246d08fe-21": {
+  "pdf": "cf",
+  "page": 24,
+  "bbox": [
+   39.8,
+   652.8,
+   568.8,
+   795.9
+  ],
+  "dpi": 149,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-246d08fe-23": {
+  "pdf": "cf",
+  "page": 27,
+  "bbox": [
+   39.8,
+   239.9,
+   519.2,
+   299.7
+  ],
+  "dpi": 165,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-246d08fe-24": {
+  "pdf": "cf",
+  "page": 28,
+  "bbox": [
+   38.5,
+   335.2,
+   576,
+   394.9
+  ],
+  "dpi": 147,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-246d08fe-25": {
+  "pdf": "cf",
+  "page": 30,
+  "bbox": [
+   45.2,
+   59.7,
+   554.7,
+   194.5
+  ],
+  "dpi": 155,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-732de9ce-3": {
+  "pdf": "cf",
+  "page": 39,
+  "bbox": [
+   39.8,
+   234.9,
+   526.4,
+   309.6
+  ],
+  "dpi": 162,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-732de9ce-4": {
+  "pdf": "cf",
+  "page": 39,
+  "bbox": [
+   57.8,
+   486,
+   555.7,
+   758.6
+  ],
+  "dpi": 158,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-732de9ce-6": {
+  "pdf": "cf",
+  "page": 45,
+  "bbox": [
+   75.2,
+   327,
+   497.9,
+   639.4
+  ],
+  "dpi": 187,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-732de9ce-7": {
+  "pdf": "cf",
+  "page": 48,
+  "bbox": [
+   57.8,
+   34,
+   574,
+   411.5
+  ],
+  "dpi": 153,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-732de9ce-8": {
+  "pdf": "cf",
+  "page": 50,
+  "bbox": [
+   31,
+   18,
+   554.7,
+   444.4
+  ],
+  "dpi": 151,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-732de9ce-9": {
+  "pdf": "cf",
+  "page": 51,
+  "bbox": [
+   39.8,
+   199.8,
+   462.5,
+   607
+  ],
+  "dpi": 186,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-732de9ce-11": {
+  "pdf": "cf",
+  "page": 54,
+  "bbox": [
+   31,
+   206,
+   511.3,
+   293.3
+  ],
+  "dpi": 164,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-b5979b62-1": {
+  "pdf": "cf",
+  "page": 67,
+  "bbox": [
+   42,
+   480.4,
+   555.8,
+   637.2
+  ],
+  "dpi": 154,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-b5979b62-6": {
+  "pdf": "cf",
+  "page": 81,
+  "bbox": [
+   39.6,
+   285.5,
+   559,
+   763.3
+  ],
+  "dpi": 152,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-6e7e3603-2": {
+  "pdf": "cf",
+  "page": 102,
+  "bbox": [
+   39.8,
+   251.8,
+   555.8,
+   368.6
+  ],
+  "dpi": 153,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ },
+ "t-6e7e3603-3": {
+  "pdf": "cf",
+  "page": 102,
+  "bbox": [
+   39.8,
+   455.1,
+   577.6,
+   534.5
+  ],
+  "dpi": 147,
+  "caption": "Tableau du polycopié d’origine",
+  "bare": true
+ }
+}

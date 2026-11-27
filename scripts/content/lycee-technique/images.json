@@ -173,5 +173,454 @@
   "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/philo-g2-6.jpg?v=1",
   "caption": "Penseurs cités dans ce chapitre : Hobbes, Rousseau, Montesquieu, Weber",
   "credit": "<small>Portraits via Wikimedia Commons — [Hobbes](https://commons.wikimedia.org/wiki/File:Thomas_Hobbes_(portrait).jpg) : John Michael Wright, Public domain ; [Rousseau](https://commons.wikimedia.org/wiki/File:Jean-Jacques_Rousseau_(painted_portrait).jpg) : Maurice Quentin de La Tour, Public domain ; [Montesquieu](https://commons.wikimedia.org/wiki/File:Montesquieu_1.png) : After Jacques-Antoine Dassier, Public domain ; [Weber](https://commons.wikimedia.org/wiki/File:Max_Weber,_1918.jpg) : Ernst Gottmann, Public domain</small>"
+ },
+ "cag-st-1": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/cag-st-1.png?v=1",
+  "caption": "Schéma technique de l’application 1 : une matière M, un atelier, un produit fini A",
+  "credit": "<small>Schéma : polycopié « Mes cours à la maison » (METPFQE)</small>"
+ },
+ "cag-st-2": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/cag-st-2.png?v=1",
+  "caption": "Schéma technique de l’application 2 : le produit « TALK »",
+  "credit": "<small>Schéma : polycopié « Mes cours à la maison » (METPFQE)</small>"
+ },
+ "cag-st-3": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/cag-st-3.png?v=1",
+  "caption": "Schéma technique de l’application 3 : les biscuits de la société « JBM »",
+  "credit": "<small>Schéma : polycopié « Mes cours à la maison » (METPFQE)</small>"
+ },
+ "cag-st-4": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/cag-st-4.png?v=1",
+  "caption": "Schéma technique : matières A et B, ateliers 1 et 2, produits X et Y",
+  "credit": "<small>Schéma : polycopié « Mes cours à la maison » (METPFQE)</small>"
+ },
+ "cag-st-5": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/cag-st-5.png?v=1",
+  "caption": "Schéma technique : matières M et N, ateliers 1, 2 et 3, produit fini R",
+  "credit": "<small>Schéma : polycopié « Mes cours à la maison » (METPFQE)</small>"
+ },
+ "cag-sr-1": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/cag-sr-1.png?v=1",
+  "caption": "Détermination graphique du seuil de rentabilité : la marge sur coût variable couvre les charges fixes à partir de SR = 4 800 000",
+  "credit": "<small>Graphique : d’après l’exemple du cours (M/CV = 0,4375 CA ; charges fixes = 2 100 000)</small>"
+ },
+ "cag-sr-2": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/cag-sr-2.png?v=1",
+  "caption": "Graphique de l’exemple 2 (polycopié d’origine)",
+  "credit": "<small>Schéma : polycopié « Mes cours à la maison » (METPFQE)</small>"
+ },
+ "t-ba631a10-5": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-ba631a10-5.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-ba631a10-6": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-ba631a10-6.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-ba631a10-9": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-ba631a10-9.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-71985ac5-4": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-71985ac5-4.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-71985ac5-5": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-71985ac5-5.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-71985ac5-6": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-71985ac5-6.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-71985ac5-7": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-71985ac5-7.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-71985ac5-13": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-71985ac5-13.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-71985ac5-14": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-71985ac5-14.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-71985ac5-15": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-71985ac5-15.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-71985ac5-16": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-71985ac5-16.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-71985ac5-19": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-71985ac5-19.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-71985ac5-20": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-71985ac5-20.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-71985ac5-22": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-71985ac5-22.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-71985ac5-23": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-71985ac5-23.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-1aa6cb84-5": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-1aa6cb84-5.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-1aa6cb84-6": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-1aa6cb84-6.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-1aa6cb84-7": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-1aa6cb84-7.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-1aa6cb84-12": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-1aa6cb84-12.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-1aa6cb84-13": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-1aa6cb84-13.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-1aa6cb84-14": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-1aa6cb84-14.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-1aa6cb84-15": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-1aa6cb84-15.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-5984c8f7-1": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-5984c8f7-1.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-5984c8f7-2": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-5984c8f7-2.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-5984c8f7-3": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-5984c8f7-3.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-5984c8f7-5": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-5984c8f7-5.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-5984c8f7-6": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-5984c8f7-6.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-5984c8f7-7": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-5984c8f7-7.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-5984c8f7-8": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-5984c8f7-8.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-5984c8f7-9": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-5984c8f7-9.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-5984c8f7-10": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-5984c8f7-10.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-5984c8f7-11": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-5984c8f7-11.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-a925eca8-5": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-a925eca8-5.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-a925eca8-7": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-a925eca8-7.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-a925eca8-8": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-a925eca8-8.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-a925eca8-9": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-a925eca8-9.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-a925eca8-10": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-a925eca8-10.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-a925eca8-11": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-a925eca8-11.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-a925eca8-12": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-a925eca8-12.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-a925eca8-13": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-a925eca8-13.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-a925eca8-16": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-a925eca8-16.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-a925eca8-18": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-a925eca8-18.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-a925eca8-19": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-a925eca8-19.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-a925eca8-20": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-a925eca8-20.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-a925eca8-21": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-a925eca8-21.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-4053dae5-1": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-4053dae5-1.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-4053dae5-2": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-4053dae5-2.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-48a57151-6": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-48a57151-6.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-246d08fe-3": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-246d08fe-3.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-246d08fe-10": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-246d08fe-10.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-246d08fe-11": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-246d08fe-11.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-246d08fe-13": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-246d08fe-13.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-246d08fe-15": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-246d08fe-15.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-246d08fe-17": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-246d08fe-17.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-246d08fe-21": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-246d08fe-21.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-246d08fe-23": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-246d08fe-23.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-246d08fe-24": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-246d08fe-24.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-246d08fe-25": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-246d08fe-25.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-732de9ce-3": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-732de9ce-3.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-732de9ce-4": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-732de9ce-4.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-732de9ce-6": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-732de9ce-6.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-732de9ce-7": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-732de9ce-7.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-732de9ce-8": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-732de9ce-8.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-732de9ce-9": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-732de9ce-9.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-732de9ce-11": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-732de9ce-11.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-b5979b62-1": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-b5979b62-1.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-b5979b62-6": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-b5979b62-6.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-6e7e3603-2": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-6e7e3603-2.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
+ },
+ "t-6e7e3603-3": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/t-6e7e3603-3.png?v=1",
+  "caption": "Tableau du polycopié d’origine",
+  "credit": "",
+  "bare": true
  }
 }

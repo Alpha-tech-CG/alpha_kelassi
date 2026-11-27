@@ -42,6 +42,15 @@ export const SOURCES = {
   // ---------- Vie d'entreprise ----------
   've-offre-demande': { file: 'File:Offre-demande-equilibre.svg', caption: "L'équilibre du marché : le prix d'équilibre se lit à l'intersection de la courbe d'offre et de la courbe de demande" },
 
+  // ---------- Comptabilité analytique : schémas du polycopié (cache/<clé>.png, découpés dans le PDF) ----------
+  'cag-st-1': { local: 'cag-st-1', caption: 'Schéma technique de l’application 1 : une matière M, un atelier, un produit fini A' },
+  'cag-st-2': { local: 'cag-st-2', caption: 'Schéma technique de l’application 2 : le produit « TALK »' },
+  'cag-st-3': { local: 'cag-st-3', caption: 'Schéma technique de l’application 3 : les biscuits de la société « JBM »' },
+  'cag-st-4': { local: 'cag-st-4', caption: 'Schéma technique : matières A et B, ateliers 1 et 2, produits X et Y' },
+  'cag-st-5': { local: 'cag-st-5', caption: 'Schéma technique : matières M et N, ateliers 1, 2 et 3, produit fini R' },
+  'cag-sr-1': { local: 'cag-sr-1', caption: 'Détermination graphique du seuil de rentabilité : la marge sur coût variable couvre les charges fixes à partir de SR = 4 800 000', credit: 'Graphique : d’après l’exemple du cours (M/CV = 0,4375 CA ; charges fixes = 2 100 000)' },
+  'cag-sr-2': { local: 'cag-sr-2', caption: 'Graphique de l’exemple 2 (polycopié d’origine)' },
+
   // ---------- Philosophie G2 : planches de portraits ----------
   'philo-g2-1': { planche: ['aristote', 'kant', 'hegel'], caption: 'Penseurs cités dans ce chapitre : Aristote, Kant, Hegel' },
   'philo-g2-2': { planche: ['descartes', 'spinoza', 'hegel', 'freud'], caption: 'Penseurs cités dans ce chapitre : Descartes, Spinoza, Hegel, Freud' },
