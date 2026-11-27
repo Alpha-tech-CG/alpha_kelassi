@@ -53,5 +53,125 @@
   "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/cn-marche.jpg?v=1",
   "caption": "Secteur tertiaire : le marché de Brazzaville (carte postale ancienne)",
   "credit": "<small>Image : auteur inconnu — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Brazzaville-Le_March%C3%A9.jpg)</small>"
+ },
+ "droit-ohada": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/droit-ohada.jpg?v=1",
+  "caption": "Les 17 États membres de l'OHADA (en vert ; en vert foncé, la RDC, dernier pays à y adhérer, en 2012)",
+  "credit": "<small>Image : SubSaharanAfrica.svg: *Blank_Map-Africa.svg: Andreas 06 derivative work: SisuUnl — CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:SubSaharanAfrica-OHADA.svg)</small>"
+ },
+ "geo-guerre-froide": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/geo-guerre-froide.jpg?v=1",
+  "caption": "Le monde partagé en deux blocs vers 1975 : pays capitalistes (OTAN et alliés, en bleu) et pays socialistes (pacte de Varsovie et alliés, en rouge)",
+  "credit": "<small>Image : Vorziblix — CC0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cold_War_alliances_mid-1975.svg)</small>"
+ },
+ "geo-ligne-brandt": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/geo-ligne-brandt.jpg?v=1",
+  "caption": "La ligne Brandt sépare les pays développés du « Nord » et les pays en développement du « Sud »",
+  "credit": "<small>Image : Jovan.gec — CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_Brandt_Line.png)</small>"
+ },
+ "geo-porte-conteneurs": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/geo-porte-conteneurs.jpg?v=1",
+  "caption": "Un porte-conteneurs : le transport maritime est le moteur des échanges mondiaux",
+  "credit": "<small>Image : Petar Milošević — CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:MAERSK_HANOI_Container_Ship_(Port_Koper_SIKOP,_2023).jpg)</small>"
+ },
+ "geo-bassin-congo": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/geo-bassin-congo.jpg?v=1",
+  "caption": "Le bassin du fleuve Congo : un immense réseau de cours d’eau",
+  "credit": "<small>Image : Harrison, I. J., R. Brummett, and M. L J. Stiassny — CC0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Map_of_the_Congo_River_Basin.jpg)</small>"
+ },
+ "geo-pyramide-congo": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/geo-pyramide-congo.jpg?v=1",
+  "caption": "Pyramide des âges du Congo en 2020 (hommes en bleu, femmes en rouge) : la base très large montre une population majoritairement jeune",
+  "credit": "<small>Image : Sdgedfegw — CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Republic_of_the_Congo_single_age_population_pyramid_2020.png)</small>"
+ },
+ "geo-manioc": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/geo-manioc.jpg?v=1",
+  "caption": "Un champ de manioc, principale culture vivrière de l’agriculture traditionnelle en Afrique centrale",
+  "credit": "<small>Image : Kiskakab — CC0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Champ_de_Manioc_%C3%A0_Ondolea_en_territoire_d%27Aru.jpg)</small>"
+ },
+ "geo-cfco": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/geo-cfco.jpg?v=1",
+  "caption": "Le Chemin de fer Congo-Océan (CFCO) à Brazzaville en 1932",
+  "credit": "<small>Image : auteur inconnu — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Brazzaville-Congo-Ocean_Railway-1932.jpg)</small>"
+ },
+ "geo-odzala": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/geo-odzala.jpg?v=1",
+  "caption": "Éléphant de forêt dans le parc national d'Odzala-Kokoua, un atout du tourisme congolais",
+  "credit": "<small>Image : (c) John P Friel, some rights reserved (CC BY) — CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Loxodonta_cyclotis,_Odzala-Kokoua_National_Park,_Republic_of_the_Congo_53146541.jpg)</small>"
+ },
+ "hist-atlantique": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/hist-atlantique.jpg?v=1",
+  "caption": "Roosevelt et Churchill à bord du HMS Prince of Wales lors de la conférence de l’Atlantique (août 1941)",
+  "credit": "<small>Image : Priest, L C (Lt), Royal Navy official photographer — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:President_Roosevelt_and_Winston_Churchill_seated_on_the_quarterdeck_of_HMS_PRINCE_OF_WALES_for_a_Sunday_service_during_the_Atlantic_Conference,_10_August_1941._A4811.jpg)</small>"
+ },
+ "hist-yalta": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/hist-yalta.jpg?v=1",
+  "caption": "Les « Trois Grands » à Yalta (février 1945) : Churchill, Roosevelt et Staline",
+  "credit": "<small>Image : US government photographer — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Yalta_Conference_(Churchill,_Roosevelt,_Stalin)_(B%26W).jpg)</small>"
+ },
+ "hist-assemblee": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/hist-assemblee.jpg?v=1",
+  "caption": "La salle de l'Assemblée générale des Nations unies à New York",
+  "credit": "<small>Image : Basil D Soufi — CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:United_Nations_General_Assembly_Hall_(3).jpg)</small>"
+ },
+ "hist-conseil": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/hist-conseil.jpg?v=1",
+  "caption": "La salle du Conseil de sécurité des Nations unies",
+  "credit": "<small>Image : Jdforrester — CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:United_Nations_Headquarters_-_Security_Council_chamber,_angled_view_(cropped).jpg)</small>"
+ },
+ "hist-casques-bleus": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/hist-casques-bleus.jpg?v=1",
+  "caption": "Casques bleus de la MINUSCA, mission de maintien de la paix de l'ONU, à Bangui (Centrafrique) en 2018",
+  "credit": "<small>Image : VOA — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:MINUSCA_peacekeepers_in_Bangui,_April_2018.png)</small>"
+ },
+ "hist-pont-aerien": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/hist-pont-aerien.jpg?v=1",
+  "caption": "Blocus de Berlin (1948-1949) : un avion du pont aérien atterrit à Tempelhof sous le regard des Berlinois",
+  "credit": "<small>Image : Henry Ries / USAF — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:C-54_landing_at_Tempelhof.jpg)</small>"
+ },
+ "hist-vienne-1961": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/hist-vienne-1961.jpg?v=1",
+  "caption": "Kennedy et Khrouchtchev au sommet de Vienne (juin 1961)",
+  "credit": "<small>Image : Stanley Tretick — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kennedy_and_Khrushchev_at_Vienna_Meeting_-_NARA_-_193203.jpg)</small>"
+ },
+ "hist-decolonisation": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/hist-decolonisation.jpg?v=1",
+  "caption": "Les dates d'indépendance des pays africains",
+  "credit": "<small>Image : Original uploader was Mehmetaergun; recreated by Nobelium (talk) 2010-05-10 — CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Africa_independence_dates.svg)</small>"
+ },
+ "ve-offre-demande": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/ve-offre-demande.jpg?v=1",
+  "caption": "L'équilibre du marché : le prix d'équilibre se lit à l'intersection de la courbe d'offre et de la courbe de demande",
+  "credit": "<small>Image : Supply-demand-equilibrium.svg: en:User:SilverStar derivative work: VspaceG (talk — CC BY 2.5, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Offre-demande-equilibre.svg)</small>"
+ },
+ "philo-g2-1": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/philo-g2-1.jpg?v=1",
+  "caption": "Penseurs cités dans ce chapitre : Aristote, Kant, Hegel",
+  "credit": "<small>Portraits via Wikimedia Commons — [Aristote](https://commons.wikimedia.org/wiki/File:Aristotle_Altemps_Inv8575.jpg) : After Lysippos, Public domain ; [Kant](https://commons.wikimedia.org/wiki/File:Immanuel_Kant_(portrait).jpg) : J. L. Raab, after a painting by Döbler, Public domain ; [Hegel](https://commons.wikimedia.org/wiki/File:Hegel_portrait_by_Schlesinger_1831.jpg) : Jakob Schlesinger (1792-1855), Public domain</small>"
+ },
+ "philo-g2-2": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/philo-g2-2.jpg?v=1",
+  "caption": "Penseurs cités dans ce chapitre : Descartes, Spinoza, Hegel, Freud",
+  "credit": "<small>Portraits via Wikimedia Commons — [Descartes](https://commons.wikimedia.org/wiki/File:Frans_Hals_-_Portret_van_Ren%C3%A9_Descartes.jpg) : After Frans Hals, Public domain ; [Spinoza](https://commons.wikimedia.org/wiki/File:Spinoza.jpg) : auteur inconnu, Public domain ; [Hegel](https://commons.wikimedia.org/wiki/File:Hegel_portrait_by_Schlesinger_1831.jpg) : Jakob Schlesinger (1792-1855), Public domain ; [Freud](https://commons.wikimedia.org/wiki/File:Sigmund_Freud,_by_Max_Halberstadt_(cropped).jpg) : Max Halberstadt, Public domain</small>"
+ },
+ "philo-g2-3": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/philo-g2-3.jpg?v=1",
+  "caption": "Penseurs cités dans ce chapitre : Descartes (rationalisme), Locke et Hume (empirisme), Kant (criticisme)",
+  "credit": "<small>Portraits via Wikimedia Commons — [Descartes](https://commons.wikimedia.org/wiki/File:Frans_Hals_-_Portret_van_Ren%C3%A9_Descartes.jpg) : After Frans Hals, Public domain ; [Locke](https://commons.wikimedia.org/wiki/File:John_Locke_by_Sir_Godfrey_Kneller,_Bt.jpg) : After Godfrey Kneller, Public domain ; [Hume](https://commons.wikimedia.org/wiki/File:David_Hume_Ramsay.jpg) : Allan Ramsay, Public domain ; [Kant](https://commons.wikimedia.org/wiki/File:Immanuel_Kant_(portrait).jpg) : J. L. Raab, after a painting by Döbler, Public domain</small>"
+ },
+ "philo-g2-4": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/philo-g2-4.jpg?v=1",
+  "caption": "Penseurs cités dans ce chapitre : Aristote, Marx, Heidegger",
+  "credit": "<small>Portraits via Wikimedia Commons — [Aristote](https://commons.wikimedia.org/wiki/File:Aristotle_Altemps_Inv8575.jpg) : After Lysippos, Public domain ; [Marx](https://commons.wikimedia.org/wiki/File:Karl_Marx_001.jpg) : John Jabez Edwin Mayall, Public domain ; [Heidegger](https://commons.wikimedia.org/wiki/File:Heidegger_4_(1960)_cropped.jpg) : Willy Pragher, CC BY-SA 3.0</small>"
+ },
+ "philo-g2-5": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/philo-g2-5.jpg?v=1",
+  "caption": "Deux visions du sens de l'histoire : Hegel (l'Esprit) et Marx (la lutte des classes)",
+  "credit": "<small>Portraits via Wikimedia Commons — [Hegel](https://commons.wikimedia.org/wiki/File:Hegel_portrait_by_Schlesinger_1831.jpg) : Jakob Schlesinger (1792-1855), Public domain ; [Marx](https://commons.wikimedia.org/wiki/File:Karl_Marx_001.jpg) : John Jabez Edwin Mayall, Public domain</small>"
+ },
+ "philo-g2-6": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/philo-g2-6.jpg?v=1",
+  "caption": "Penseurs cités dans ce chapitre : Hobbes, Rousseau, Montesquieu, Weber",
+  "credit": "<small>Portraits via Wikimedia Commons — [Hobbes](https://commons.wikimedia.org/wiki/File:Thomas_Hobbes_(portrait).jpg) : John Michael Wright, Public domain ; [Rousseau](https://commons.wikimedia.org/wiki/File:Jean-Jacques_Rousseau_(painted_portrait).jpg) : Maurice Quentin de La Tour, Public domain ; [Montesquieu](https://commons.wikimedia.org/wiki/File:Montesquieu_1.png) : After Jacques-Antoine Dassier, Public domain ; [Weber](https://commons.wikimedia.org/wiki/File:Max_Weber,_1918.jpg) : Ernst Gottmann, Public domain</small>"
  }
 }

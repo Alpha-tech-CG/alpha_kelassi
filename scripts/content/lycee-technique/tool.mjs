@@ -106,14 +106,28 @@ if (cmd === 'export') {
     if (objectives.has(g.id) && !/🎯 Objectifs/.test(md)) {
       md = /^## .+\n/.test(md) ? md.replace(/^(## .+\n)/, `$1\n${objectives.get(g.id)}\n`) : `${objectives.get(g.id)}\n\n${md}`
     }
+    // Titre du cours répété en gras en tête de la leçon (« **CHAPITRE 2 : L'AUTONOMIE …** ») ou
+    // bandeau « **🇬🇧 ENGLISH — TERMINALE G2** » : la page affiche déjà le titre.
+    const bare = (s) => letters(s.replace(/^\W*(chapitre|chapter)\s*[\divxlc]*\s*[:—–-]?\s*/i, ''))
+    for (let n = 0; n < 2; n++) {
+      const head = /^\s*\*\*([^*\n]+)\*\*[ \t]*\n/.exec(md)
+      if (!head) break
+      const t = bare(head[1]), lt = bare(g.title)
+      if (/ENGLISH\s+—\s+TERMINALE/i.test(head[1]) || (t.length > 5 && lt.length > 5 && (t === lt || t.includes(lt) || lt.includes(t)))) md = md.slice(head[0].length).replace(/^\s+/, '')
+      else break
+    }
     for (const [a, b] of spec[k] ?? []) {
       const found = a instanceof RegExp ? a.test(md) : md.includes(a)
       if (!found) throw new Error(`${k} (${g.title}) : texte introuvable → ${String(a).slice(0, 70)}`)
       md = md.replace(a, b)
     }
+    // specs/<lot>/<id8>.md : leçon réécrite à la main (passages illisibles de l'original,
+    // erreurs de fond) ; elle remplace le texte, sans contrôle des lettres.
+    const manual = join(__dirname, 'specs', lot, `${k}.md`)
+    if (existsSync(manual)) md = readFileSync(manual, 'utf8')
     const reference = md // après corrections volontaires
     // __keep : texte déjà propre, on n'applique que la spec (images, corrections)
-    if (!(spec.__keep ?? []).includes(k)) md = restructure(md)
+    if (!(spec.__keep ?? []).includes(k) && !existsSync(manual)) md = restructure(md, { english: /anglais/i.test(g.members[0].subject) })
     if (!sameWords(reference, md)) {
       bad++
       const A = letters(reference), B = letters(md)

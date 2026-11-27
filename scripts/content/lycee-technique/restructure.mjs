@@ -74,6 +74,108 @@ function fixFakeMath(md) {
   return md
 }
 
+/**
+ * Export d'un traitement de texte : puces « \t•\t », « ♣︎ », « ◆ », numéros « \t1.\t »,
+ * séparateurs « ⸻ » et tableaux à tabulations (« Subject\tVerb\tExample ») → Markdown.
+ * `english` : cours d'anglais bilingues (encadrés d'exemples et d'avertissements).
+ */
+function normalizeExport(md, { english = false } = {}) {
+  let L = md.split('\n').map((l) => l
+    .replace(/^[ \t]*[•♣♠◆●▪■➢➤]︎?️?[ \t]*/, '- ')
+    .replace(/^~\s+(?=[A-ZÀ-Ý])/, '- ')
+    .replace(/^[ \t]+(\d{1,2})[.)][ \t]+/, '$1. ')
+    .replace(/^(#{1,6}\s+\d{1,2}[.)])\t+/, '$1 '))
+  // « FICHE DE RÉVISION — Chapitre 5 : … » resté en texte → titre de partie, comme ailleurs
+  L = L.flatMap((l) => {
+    const f = /^(?:FICHE DE RÉVISION|Fiche de révision)\s*[—:–-]\s*(.+)$/u.exec(l.trim())
+    return f ? ['', '## Fiche de révision', '', `**${f[1].trim()}**`, ''] : [l]
+  })
+  // exercices : « 1. » seul sur sa ligne, puis la question → « **1.** question » (sinon un
+  // élément de liste vide) ; choix « a) … b) … c) … » sur des lignes qui se suivent → liste
+  for (let i = 0; i < L.length; i++) {
+    if (!/^\d{1,2}\.$/.test(L[i].trim())) continue
+    let j = i + 1
+    while (j < L.length && !L[j].trim()) j++
+    if (j < L.length && !/^(#|>|\||- |\d{1,2}\.)/.test(L[j].trim())) { L[i] = `**${L[i].trim()}** ${L[j].trim()}`; L.splice(i + 1, j - i) }
+  }
+  L = L.map((l, i) => (/^[a-h]\)\s/.test(l.trim()) && (/^[a-h]\)\s/.test((L[i - 1] ?? '').trim()) || /^[a-h]\)\s/.test((L[i + 1] ?? '').trim())) ? `- ${l.trim()}` : l))
+  if (english) L = englishCallouts(L)
+  L = L.map((l) => l.replace(/^\s*⸻\s*$/, ''))
+
+  // tableaux : au moins deux lignes consécutives avec le même nombre de cellules
+  const cells = (l) => (!l || !l.includes('\t') || /^(#|>|\||- |\d{1,2}\. )/.test(l) ? 0 : l.replace(/\t+$/, '').split('\t').length)
+  const out = []
+  for (let i = 0; i < L.length; i++) {
+    const k = cells(L[i])
+    if (k >= 2) {
+      let j = i
+      while (j < L.length && cells(L[j]) === k) j++
+      if (j - i >= 2) {
+        const rows = L.slice(i, j).map((l) => l.replace(/\t+$/, '').split('\t').map((c) => c.trim().replace(/\|/g, '\\|')))
+        if (out.length && out[out.length - 1].trim()) out.push('')
+        out.push(`| ${rows[0].join(' | ')} |`, `|${rows[0].map(() => ' --- ').join('|')}|`, ...rows.slice(1).map((r) => `| ${r.join(' | ')} |`), '')
+        i = j - 1
+        continue
+      }
+    }
+    out.push(L[i].includes('\t') && !/^(- |\d{1,2}\. )/.test(L[i]) ? L[i].replace(/\t+/g, ' ') : L[i])
+  }
+  return out.join('\n')
+}
+
+const EX_LABEL = /^(Examples?|Exemples?)\s*:?$/i
+const SIGN = /^(⚠️?|⭐|🧠|📌|💡|🎯)\s*(.+)$/u
+const isTranslation = (t) => /^\(.+\)$/.test(t) && !t.includes('*')
+// ⭐ 🧠 📌 ne sont pas des encadrés reconnus par le site et l'appli : « à retenir » = 🎯
+const toCallout = (t) => t.replace(/^(⭐|🧠|📌)️?\s*/u, '🎯 ')
+
+/** Lignes d'un encadré : une phrase anglaise et sa traduction « (…) » sur la ligne suivante. */
+function quoteBody(body) {
+  const out = []
+  for (const b of body) {
+    const t = b.trim()
+    if (!t) { if (out.length && out[out.length - 1] !== '>') out.push('>'); continue }
+    const prev = out[out.length - 1]
+    if (isTranslation(t) && prev && prev !== '>' && !/^> (- |\d{1,2}\. |\|)/.test(prev)) {
+      // retour à la ligne forcé « \ » : deux espaces finales seraient retirées plus loin
+      out[out.length - 1] = `${prev}\\`
+      out.push(`> *${t}*`)
+    } else {
+      if (prev && prev !== '>' && !/^(- |\d{1,2}\. |\|)/.test(t)) out.push('>')
+      out.push(`> ${t}`)
+    }
+  }
+  while (out[out.length - 1] === '>') out.pop()
+  return out
+}
+
+/**
+ * Cours d'anglais : « Examples: » suivi des exemples, « ⚠️ Règle essentielle » suivi de la règle
+ * → encadrés (jusqu'au prochain titre ou séparateur « ⸻ ») ; « ⚠️ phrase. » → encadré d'une ligne.
+ */
+function englishCallouts(L) {
+  const out = []
+  const stop = (l) => /^#{1,6}\s/.test(l) || /^\s*⸻\s*$/.test(l) || EX_LABEL.test(l.trim()) || SIGN.test(l.trim()) || /\t/.test(l)
+  for (let i = 0; i < L.length; i++) {
+    const t = L[i].trim()
+    const sign = SIGN.exec(t)
+    let title = null
+    if (EX_LABEL.test(t)) title = `✏️ ${t.replace(/\s*:$/, '')}`
+    else if (sign && sign[2].length <= 80 && !/[.!?]$/.test(sign[2])) title = toCallout(t).replace(/\s*:$/, '')
+    else if (sign) { out.push('', `> ${toCallout(t)}`, ''); continue }
+    if (!title) { out.push(L[i]); continue }
+    let j = i + 1
+    const body = []
+    while (j < L.length && !stop(L[j])) body.push(L[j++])
+    while (body.length && !body[0].trim()) body.shift()
+    while (body.length && !body[body.length - 1].trim()) body.pop()
+    if (!body.length) { out.push(L[i]); continue }
+    out.push('', `> **${title}**`, '>', ...quoteBody(body), '')
+    i = j - 1
+  }
+  return out
+}
+
 /** Largeur des lignes du PDF : 90e centile des lignes de prose. */
 function wrapWidth(lines) {
   const prose = lines.map((l) => l.trim()).filter((l) => l && !MARKER.test(l)).map((l) => l.length).sort((a, b) => a - b)
@@ -98,19 +200,73 @@ const INTRO = /^-?\s*(INTRODUCTION|CONCLUSION)\s*:?\s*(.*)$/
 
 const SUBHEAD = /^(\d{1,2}(?:[.-]\d{1,2}){0,2})\s*[-.)]?\s*[-–]?\s*([A-ZÉÈÊÀÂÎÔÛÇ«(][^]{1,110})$/
 const headingLevel = (l) => /^(#{1,6})\s/.exec(l)?.[1].length
+// « Section I : … », « Paragraphe 2 : … » (cours de droit)
+const LEGAL_HEAD = /^(Section|Sous-section|Paragraphe)\s+([IVXLC]+|\d{1,2})(?:er|ère|e)?\s*[:.–—-]\s*(.{2,110})$/i
+// « A) La preuve en matière civile », « a. Comment définir la conscience ? »
+const LETTER_HEAD = /^([A-H]|[a-h])\s?[.)]\s+([A-ZÉÈÊÀÂÎÔÛÇ«].{2,110})$/
+const LETTER_ITEM = /^([A-Ha-h])\s?[.)]\s/
+// « A) … » puis « B) … » (même casse, lettres qui se suivent, sans texte entre) : une liste, pas des titres
+const seqLetters = (a, b) => {
+  const x = LETTER_ITEM.exec(a)?.[1], y = LETTER_ITEM.exec(b)?.[1]
+  return Boolean(x && y && y.charCodeAt(0) === x.charCodeAt(0) + 1)
+}
+// une phrase qui commence par un connecteur n'est pas un élément d'énumération
+const CONNECTOR = /^(Par ailleurs|Ainsi|En effet|Toutefois|Cependant|De toute évidence|Par contre|En outre|Donc|C['’]est pourquoi|Mais|Or|Enfin,|En revanche|Néanmoins|De plus|Grâce à|En somme|Bref)\b/
+const LONE_LABEL = /^(Exemples?|Remarques?|Conséquences?|N\.?\s?B\.?|Définitions?|À retenir|A retenir|Attention|Rappel|Important|Méthode|Conseil)\s*:?$/i
+const headKind = (t) => {
+  const m = LEGAL_HEAD.exec(t)
+  if (m) return m[1].toLowerCase()
+  const l = LETTER_HEAD.exec(t)
+  if (l) return /[A-H]/.test(l[1]) ? 'upper' : 'lower'
+  return null
+}
+/** Une ligne de texte qui est en fait un sous-titre « Paragraphe 1 : … », « A) … », « a. … ». */
+const isLetterHead = (t, next, before = '') => {
+  if (seqLetters(before, t)) return null // choix d'un QCM « A) … B) … C) … »
+  const kind = headKind(t)
+  if (!kind) return null
+  if (kind === 'upper' || kind === 'lower') {
+    const body = LETTER_HEAD.exec(t)[2]
+    if (/[.;,:]$/.test(body) || /[.;:!]\s+\S/.test(body) || seqLetters(t, next)) return null
+  }
+  return kind
+}
+const headingish = (t, next = '') => isLetterHead(t, next)
+  || (ROMAN_HEAD.test(t) && !/[.;,:]$/.test(t))
+  || (SUBHEAD.test(t) && t.length <= 110 && !/[.;,]$/.test(t) && !/\d\s*[x×*+=]\s*\d/.test(t))
 
 /**
  * Restructure une leçon. `wrapped` force (ou interdit) le recollage des lignes ;
- * par défaut, il est décidé d'après le texte.
+ * par défaut, il est décidé d'après le texte. `english` : cours d'anglais bilingue
+ * (traduction « (…) » sous chaque phrase, encadrés d'exemples).
  */
-export function restructure(md, { wrapped = looksWrapped(md) } = {}) {
-  md = fixFakeMath(md.replace(/\r\n/g, '\n'))
+export function restructure(md, { wrapped, english = false } = {}) {
+  md = normalizeExport(fixFakeMath(md.replace(/\r\n/g, '\n')), { english })
+  wrapped ??= looksWrapped(md)
   const lines = md.split('\n').map((l) => l.replace(/[ \t ‭‬‪]+$/, ''))
   const width = wrapWidth(lines)
   const out = []
   // niveau de titre associé à une profondeur de numérotation (« 2 » → 4 si « #### 2. … » existe)
   const depthLevel = {}
   let lastHeading = 2
+
+  // Texte non coupé (une ligne = un paragraphe) : les lignes qui suivent un « … : » sont
+  // une énumération (« Ses caractéristiques sont :\nUne économie…\nUn État… »).
+  if (!wrapped) {
+    for (let i = 0; i < lines.length; i++) {
+      const t = lines[i].trim()
+      if (!/:$/.test(t) || MARKER.test(t) || LONE_LABEL.test(t) || EX_LABEL.test(t)) continue
+      const items = []
+      let j = i + 1
+      while (j < lines.length) {
+        const c = lines[j].trim()
+        if (!c || MARKER.test(c) || /:$/.test(c) || c.length > 250 || LABEL.test(c) || LONE_LABEL.test(c) || headingish(c, (lines[j + 1] ?? '').trim()) || isTranslation(c) || CONNECTOR.test(c)) break
+        items.push(j++)
+      }
+      if (items.length >= 2) for (const k of items) lines[k] = `- ${lines[k].trim()}`
+      i = Math.max(i, j - 1)
+    }
+  }
 
   const push = (...s) => out.push(...s)
   const prev = () => out[out.length - 1] ?? ''
@@ -121,6 +277,40 @@ export function restructure(md, { wrapped = looksWrapped(md) } = {}) {
     const next = (lines[i + 1] ?? '').trim()
 
     if (!t) { push(''); continue }
+
+    // « Paragraphe 1 : … », « A) … », « a. … » : sous-titres restés en texte
+    let b = i - 1
+    while (b >= 0 && !lines[b].trim()) b--
+    const kind = isLetterHead(t, next, (lines[b] ?? '').trim())
+    if (kind) {
+      // grandes parties « A. … » d'un cours qui a déjà un « ## Introduction » : au même niveau qu'elle
+      const top = kind === 'upper' && depthLevel.intro && !depthLevel.roman && !depthLevel.section && !depthLevel.paragraphe ? depthLevel.intro : null
+      const lvl = Math.min(6, depthLevel[kind] ?? top ?? lastHeading + 1)
+      depthLevel[kind] = lvl
+      lastHeading = lvl
+      const title = t.replace(/\s+/g, ' ')
+      push('', `${'#'.repeat(lvl)} ${kind === 'lower' ? title : title.charAt(0).toUpperCase() + title.slice(1)}`, '')
+      continue
+    }
+    // « Exemple » seul sur sa ligne : intitulé du paragraphe suivant
+    const lone = LONE_LABEL.exec(t)
+    if (lone && !english) {
+      const name = lone[1].replace(/^n\.?\s?b\.?$/i, 'NB')
+      let j = i + 1
+      while (j < lines.length && !lines[j].trim()) j++
+      const n = (lines[j] ?? '').trim()
+      const label = `**${name.charAt(0).toUpperCase() + name.slice(1)} :**`
+      if (n && !MARKER.test(n) && !headingish(n, (lines[j + 1] ?? '').trim()) && !LONE_LABEL.test(n) && !LABEL.test(n)) { push('', `${label} ${n}`); i = j; continue }
+      push('', label); continue
+    }
+    // cours d'anglais : la traduction « (…) » sous la phrase, en italique
+    if (english && isTranslation(t)) {
+      const p = prev().trim()
+      if (p && !MARKER.test(p) && !headingLevel(p)) out[out.length - 1] = `${out[out.length - 1]}  `
+      else if (p) push('')
+      push(`*${t}*`)
+      continue
+    }
 
     // le convertisseur a laissé une ligne vide au milieu d'une phrase : on la retire
     if (wrapped && out.length && out[out.length - 1] === '') {
@@ -136,21 +326,31 @@ export function restructure(md, { wrapped = looksWrapped(md) } = {}) {
     const hl = headingLevel(t)
     if (hl) {
       lastHeading = hl
+      const hk = headKind(t.replace(/^#{1,6}\s+/, ''))
+      if (hk) depthLevel[hk] = hl
       const num = /^#{1,6}\s+(\d{1,2}(?:[.-]\d{1,2})*)[.)\-–\s]/.exec(t)?.[1]
       if (num) depthLevel[num.split(/[.-]/).length] = hl
       if (/^#{1,6}\s+(I{1,3}|IV|VI{0,3}|IX|X)\s*[-–.)]/.test(t)) depthLevel.roman ??= hl
+      if (/^#{1,6}\s+(Introduction|Conclusion)\b/i.test(t)) depthLevel.intro ??= hl
       push('', t, ''); continue
     }
-    // « - INTRODUCTION : texte » → titre + paragraphe
-    const intro = INTRO.exec(t)
+    // « - INTRODUCTION : texte » → titre + paragraphe ; « Conclusion » seul sur sa ligne aussi
+    const intro = INTRO.exec(t) ?? /^(Introduction|Conclusion)()$/.exec(t)
     if (intro && (intro[2] || t.length < 20)) {
-      const lvl = Math.max(3, depthLevel.roman ?? 3)
+      // « Introduction » en tête du cours, avant tout titre : partie de premier niveau
+      const lvl = depthLevel.intro ?? (out.some((l) => /^#{1,6} /.test(l)) ? Math.max(3, depthLevel.roman ?? 3) : 2)
+      depthLevel.intro = lvl
       push('', `${'#'.repeat(lvl)} ${intro[1].charAt(0) + intro[1].slice(1).toLowerCase()}`, '')
       if (intro[2]) push(intro[2])
       continue
     }
 
-    if (MARKER.test(t)) { push(line); continue }
+    if (MARKER.test(t)) {
+      // une liste ou un tableau ne se colle pas au paragraphe précédent
+      const p = prev().trim()
+      if (!wrapped && p && /^([-*+]\s|\d{1,2}[.)]\s|\|)/.test(t) && !MARKER.test(p)) push('')
+      push(line); continue
+    }
 
     // partie en chiffres romains restée en texte (« I-Caractéristiques économiques »)
     const rom = ROMAN_HEAD.exec(t)
@@ -208,6 +408,9 @@ export function restructure(md, { wrapped = looksWrapped(md) } = {}) {
       }
       // nouvelle ligne logique dans le même bloc : nouveau paragraphe
       push('')
+    } else if (!wrapped && p && !/ {2}$/.test(prev())) {
+      // texte non coupé : chaque ligne est un paragraphe (sinon le site les colle en un pavé)
+      push('')
     }
     push(t)
   }
@@ -239,6 +442,134 @@ export function restructure(md, { wrapped = looksWrapped(md) } = {}) {
     }
   }
   // pas de gras dans un titre
-  return res.join('\n\n').split('\n').map((l) => (/^#{1,6} /.test(l) ? l.replace(/\*\*/g, '') : l)).join('\n')
-    .replace(/\n{3,}/g, '\n\n').trim() + '\n'
+  md = res.join('\n\n').split('\n').map((l) => (/^#{1,6} /.test(l) ? l.replace(/\*\*/g, '') : l)).join('\n')
+  md = md.split('\n').map((l) => (/^#{1,6} /.test(l) ? sentenceCase(l) : l)).join('\n')
+  if (!english && !wrapped) md = miniTitles(md)
+  md = headingOrder(md)
+  return retainCallouts(md).replace(/\n{3,}/g, '\n\n').trim() + '\n'
+}
+
+/**
+ * Numérotation et niveaux des titres :
+ *  - « 1- », « 2)- », « 3) », « I- » → « 1. », « 2. », « 3. », « I. » ;
+ *  - « III-1. », « 1.1. » au même niveau que « III. » / « 1. » → un niveau plus bas ;
+ *  - après « ## Fiche de révision », les titres de même niveau passent dessous (sinon la
+ *    fiche se découpe en fausses parties du cours).
+ */
+function headingOrder(md) {
+  const L = md.split('\n')
+  let single = 0, fiche = 0
+  for (let i = 0; i < L.length; i++) {
+    const m = /^(#{1,6}) (.*)$/.exec(L[i])
+    if (!m) continue
+    let lvl = m[1].length
+    let text = m[2].replace(/^([IVX]+|\d{1,2})\s*(?:[-–)]+\s*-?|\/-)\s*(?=[\p{L}«(])/u, '$1. ')
+    if (/^(★\s*)?Fiche de révision\b/i.test(text)) { fiche = lvl; L[i] = `${'#'.repeat(lvl)} ${text}`; continue }
+    if (fiche && lvl <= fiche) lvl = fiche + 1
+    const num = /^((?:[IVX]+|\d{1,2})(?:[.-]\d{1,2})*)[.)]?\s/.exec(text)?.[1]
+    if (num && !/[.-]\d/.test(num)) single = lvl
+    else if (num && single && lvl <= single) lvl = Math.min(6, single + 1)
+    L[i] = `${'#'.repeat(lvl)} ${text}`
+  }
+  return L.join('\n')
+}
+
+/**
+ * Fiches de révision : « Le capitalisme » seul sur sa ligne avant un paragraphe → intertitre en
+ * gras ; suivi d'au moins deux lignes courtes sans ponctuation finale → intertitre + liste.
+ */
+function miniTitles(md) {
+  const blocks = md.split(/\n{2,}/)
+  const plain = (b) => b && !b.includes('\n') && !MARKER.test(b) && !/^\*\*/.test(b) && !/^\*/.test(b)
+  const isTitle = (b) => plain(b) && b.length <= 90 && /^[A-ZÉÈÀÂÎÔÛÇ]/.test(b) && !/[.;,:!?»]$/.test(b) && !/[:→=+]/.test(b) && /\p{L}{3}/u.test(b) && !headingish(b)
+  const isItem = (b) => plain(b) && b.length <= 160 && !/[.;:!?]$/.test(b) && !/ — |«/.test(b) && /\p{L}{3}/u.test(b) && !headingish(b)
+  const out = []
+  for (let k = 0; k < blocks.length; k++) {
+    const b = blocks[k]
+    // « Minerais : » puis des lignes courtes séparées par des lignes vides → liste
+    if (plain(b) && /:$/.test(b)) {
+      let j = k + 1
+      while (j < blocks.length && isItem(blocks[j])) j++
+      if (j - k - 1 >= 2) { out.push(b, blocks.slice(k + 1, j).map((x) => `- ${x}`).join('\n')); k = j - 1; continue }
+    }
+    if (!isTitle(b)) { out.push(b); continue }
+    let j = k + 1
+    const firstWord = (x) => x.split(/\s+/)[0].toLowerCase()
+    while (j < blocks.length && isItem(blocks[j])) {
+      // « Conséquences négatives » après la liste de « Conséquences positives » : nouvel intertitre
+      if (j > k + 1 && blocks[j].length <= 40 && firstWord(blocks[j]) === firstWord(b)) break
+      j++
+    }
+    // la dernière ligne courte, juste avant un paragraphe rédigé, en est l'intertitre
+    if (j - k - 1 >= 3 && plain(blocks[j]) && /[.!?]$/.test(blocks[j]) && isTitle(blocks[j - 1])) j--
+    if (j - k - 1 >= 2) {
+      out.push(`**${b}**`, blocks.slice(k + 1, j).map((x) => `- ${x}`).join('\n'))
+      k = j - 1
+    } else if (plain(blocks[k + 1]) && (blocks[k + 1].length > b.length + 20 || /[.!?]$/.test(blocks[k + 1]))) out.push(`**${b}**`)
+    // « Citations à mémoriser » juste avant une liste ou un tableau
+    else if (b.length <= 50 && /^(- |\d{1,2}\. |\| )/.test(blocks[k + 1] ?? '')) out.push(`**${b}**`)
+    else out.push(b)
+  }
+  return out.join('\n\n')
+}
+
+// sigles à garder en capitales quand un titre écrit tout en capitales passe en minuscules
+const ACRONYMS = new Set('ONU OHADA CEMAC CEEAC UDEAC UNESCO UNICEF ONUDI ECOSOC HCR UNHCR CIJ AIEA BIT FIDA OMPI UIT UPU OMM OACI OMI ONUSIDA PAM OTAN URSS USA UE CEE NOEM TEI PIB PNB IDH FMI OMC CNUCED OUA UA RCCM TGI CCJA AUDCG OIT OMS FAO PNUD BIRD BM SDN PVD PED PMA NPI BRICS RDC RCA CFA FCFA XAF SA SARL SNC SCS GIE PME PMI TVA OPEP ALENA ASEAN MERCOSUR CAF FOB EPIC OK TV II III IV VI VII VIII IX XI XII XIII XIV XV XVI XVII XVIII XIX XX XXI'.split(' '))
+const PROPER = new Map(['Congo', 'Brazzaville', 'Pointe-Noire', 'Afrique', 'Europe', 'Asie', 'Amérique', 'Océanie', 'Nord', 'Sud', 'Est', 'Ouest', 'État', 'États', 'États-Unis', 'Nations', 'Unies', 'Conseil', 'Assemblée', 'Secrétariat', 'Cour', 'Charte', 'Guerre', 'Yalta', 'Potsdam', 'Téhéran', 'Moscou', 'Washington', 'Londres', 'Atlantique', 'Casablanca', 'Dumbarton', 'Oaks', 'San', 'Francisco', 'Nuremberg', 'Tokyo', 'Bretton', 'Woods', 'Kouilou', 'Niari', 'Sangha', 'Likouala', 'Cuvette', 'Plateaux', 'Pool', 'Lékoumou', 'Bouenza', 'Mayombe', 'Chaillu', 'Batéké', 'Allemagne', 'France', 'Japon', 'Chine', 'Russie', 'Royaume-Uni', 'Bandung', 'Africa', 'America', 'Asia', 'English', 'French', 'Monday', 'January'].map((p) => [p.toLowerCase(), p]))
+// mots de numérotation qui peuvent précéder le début d'un titre (« SECTION 2 — LA CONFÉRENCE »)
+const NUM_TOKEN = /^(?:[IVXLC]+|\d+(?:er|e|ère)?|\p{L}|Section|Sous-section|Paragraphe|Chapitre|Chapter|Partie|Part|Unit|Leçon)?[.):\-–—]*$/iu
+const NUM_WORD = /^(Section|Sous-section|Paragraphe|Chapitre|Chapter|Partie|Part|Unit|Leçon)$/i
+
+/**
+ * Titre écrit tout en capitales → minuscules, sauf le premier mot, les sigles, les noms
+ * propres et la numérotation (« SECTION 4 — LE RÈGLEMENT » → « Section 4 — Le règlement »).
+ */
+function sentenceCase(line) {
+  const m = /^(#{1,6} )(.*)$/.exec(line)
+  const text = m[2]
+  const caps = text.replace(/[^\p{L}]/gu, '')
+  if (caps.length < 6 || caps !== caps.toUpperCase()) return line
+  const out = text.replace(/[\p{L}][\p{L}'’-]*/gu, (w, off) => {
+    const before = text.slice(0, off)
+    const tokens = before.split(/\s+/).filter(Boolean)
+    // début du titre : rien avant, sinon seulement la numérotation (« I. », « A — », « Section 2 — »)
+    const punct = (x) => /^[\p{P}\p{S}]+$/u.test(x ?? '')
+    // une lettre seule ne numérote que suivie d'une ponctuation (« A. », « A — ») : « À RETENIR » non
+    const start = tokens.every((x, n) => punct(x) || (NUM_TOKEN.test(x) && (!/^\p{L}$/u.test(x) || punct(tokens[n + 1]))))
+    const afterNumWord = NUM_WORD.test(tokens[tokens.length - 1] ?? '')
+    const numbering = /^[.)]/.test(text.slice(off + w.length)) || afterNumWord
+    if (/^[IVXLC]+$/.test(w) && (start || numbering)) return w // numéro romain
+    // lettre seule : numérotation « A. » ou pronom anglais « I » ; sinon « à », « -s », article « a »
+    if (w.length === 1) return start || w === 'I' || numbering ? w : w.toLowerCase()
+    const el = /^([LDJNSCMQ]U?)(['’])(.+)$/.exec(w)
+    const [pre, apo, bare] = el ? [el[1], el[2], el[3]] : ['', '', w]
+    const elide = (s) => (pre ? (start ? pre.charAt(0) + pre.slice(1).toLowerCase() : pre.toLowerCase()) + apo : '') + s
+    if (ACRONYMS.has(bare)) return elide(bare)
+    const lw = bare.toLowerCase()
+    const proper = PROPER.get(lw)
+    if (proper) return elide(proper)
+    return elide(start && !pre ? lw.charAt(0).toUpperCase() + lw.slice(1) : lw)
+  })
+  return m[1] + out
+}
+
+/** « ## À retenir » suivi de quelques lignes sans sous-titre → encadré 🎯. */
+function retainCallouts(md) {
+  const L = md.split('\n'), out = []
+  const RETAIN = /^#{2,6}\s+(?:[🧠🎯📌⭐]️?\s*)?((?:À|A) retenir\b.*|L['’]essentiel\b.*|(?:Fiche de révision )?à mémoriser\b.*|To remember\b.*)$/iu
+  for (let i = 0; i < L.length; i++) {
+    const m = RETAIN.exec(L[i])
+    if (!m) { out.push(L[i]); continue }
+    let j = i + 1
+    while (j < L.length && !/^#{1,6}\s/.test(L[j])) j++
+    const body = L.slice(i + 1, j)
+    while (body.length && !body[0].trim()) body.shift()
+    while (body.length && !body[body.length - 1].trim()) body.pop()
+    if (!body.length || body.length > 40 || body.some((l) => /^\s*(\||>)/.test(l))) { out.push(L[i]); continue }
+    let title = m[1].trim()
+    if (title === title.toUpperCase()) title = title.charAt(0) + title.slice(1).toLowerCase()
+    out.push(`> **🎯 ${title}**`, '>', ...body.map((l) => (l.trim() ? `> ${l}` : '>')), '')
+    i = j - 1
+  }
+  return out.join('\n')
 }

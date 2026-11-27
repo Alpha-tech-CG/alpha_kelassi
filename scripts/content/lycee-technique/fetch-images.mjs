@@ -13,7 +13,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs'
 import { createRequire } from 'module'
 import { fileURLToPath } from 'url'
 import { dirname, join } from 'path'
-import { SOURCES } from './images-sources.mjs'
+import { SOURCES, PORTRAITS } from './images-sources.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = join(__dirname, '..', '..', '..')
@@ -55,34 +55,61 @@ async function meta(title) {
 
 const outFile = join(__dirname, 'images.json')
 const out = existsSync(outFile) ? JSON.parse(readFileSync(outFile, 'utf8')) : {}
+const authorOf = (info) => (/^(auteur inconnu|(unknown author)+|anonymous|anonyme)$/i.test(info.author.replace(/\s+/g, ' ').replace(/(Unknown author)\s*\1/i, '$1')) ? 'auteur inconnu' : info.author)
+
+/** Fichier Commons en cache (cache/<clé>.bin + .json), téléchargé poliment s'il manque. */
+async function getFile(key, file) {
+  const bin = join(cache, `${key}.bin`), mf = join(cache, `${key}.json`)
+  if (existsSync(bin) && existsSync(mf)) return { buf: readFileSync(bin), info: JSON.parse(readFileSync(mf, 'utf8')) }
+  const info = await meta(file)
+  if (!LICENCES.test(info.license)) throw new Error(`${key} : licence non retenue (${info.license})`)
+  await wait(3000)
+  const r = await politeFetch(info.url)
+  if (!r.ok) throw new Error(`${key} : HTTP ${r.status}`)
+  const buf = Buffer.from(await r.arrayBuffer())
+  writeFileSync(bin, buf)
+  writeFileSync(mf, JSON.stringify(info))
+  await wait(4000)
+  return { buf, info }
+}
+
+/** Planche : portraits côte à côte, le nom sous chacun (une seule image, crédits de chaque portrait). */
+async function planche(names) {
+  const W = 220, H = 270, PAD = 14, LABEL = 34
+  const tiles = [], credits = []
+  for (const n of names) {
+    const p = PORTRAITS[n]
+    if (!p) throw new Error(`Portrait inconnu : ${n}`)
+    const { buf, info } = await getFile(`portrait-${n}`, p.file)
+    tiles.push(await sharp(buf).resize(W, H, { fit: 'cover', position: 'top' }).toBuffer())
+    credits.push(`[${p.name}](${info.page}) : ${authorOf(info)}, ${info.license}`)
+  }
+  const width = names.length * W + (names.length + 1) * PAD, height = H + LABEL + PAD * 2
+  const labels = names.map((n, i) => `<text x="${PAD + i * (W + PAD) + W / 2}" y="${PAD + H + 24}" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#1f2937" text-anchor="middle">${PORTRAITS[n].name}</text>`).join('')
+  const svg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">${labels}</svg>`)
+  const img = await sharp({ create: { width, height, channels: 3, background: '#ffffff' } })
+    .composite([...tiles.map((t, i) => ({ input: t, left: PAD + i * (W + PAD), top: PAD })), { input: svg, left: 0, top: 0 }])
+    .jpeg({ quality: 84 }).toBuffer()
+  return { img, credit: `<small>Portraits via Wikimedia Commons — ${credits.join(' ; ')}</small>` }
+}
+
 for (const [key, s] of Object.entries(SOURCES)) {
   if (only.length && !only.includes(key)) continue
-  const bin = join(cache, `${key}.bin`), mf = join(cache, `${key}.json`)
-  let info
-  if (existsSync(bin) && existsSync(mf)) info = JSON.parse(readFileSync(mf, 'utf8'))
+  let img, credit
+  if (s.planche) ({ img, credit } = await planche(s.planche))
   else {
-    info = await meta(s.file)
-    if (!LICENCES.test(info.license)) throw new Error(`${key} : licence non retenue (${info.license})`)
-    await wait(3000)
-    const r = await politeFetch(info.url)
-    if (!r.ok) throw new Error(`${key} : HTTP ${r.status}`)
-    writeFileSync(bin, Buffer.from(await r.arrayBuffer()))
-    writeFileSync(mf, JSON.stringify(info))
-    await wait(4000)
+    const { buf, info } = await getFile(key, s.file)
+    img = await sharp(buf, { density: 150 }).resize({ width: 960, height: 900, fit: 'inside', withoutEnlargement: true }).flatten({ background: '#ffffff' }).jpeg({ quality: 82 }).toBuffer()
+    credit = `<small>Image : ${authorOf(info)} — ${info.license}, via [Wikimedia Commons](${info.page})</small>`
   }
-  const img = await sharp(readFileSync(bin), { density: 150 }).resize({ width: 960, height: 900, fit: 'inside', withoutEnlargement: true }).flatten({ background: '#ffffff' }).jpeg({ quality: 82 }).toBuffer()
   const path = `lycee-technique/${key}.jpg`
+  writeFileSync(join(cache, `${key}.preview.jpg`), img)
   if (upload) {
     const res = await fetch(`${URL}/storage/v1/object/course-images/${path}`, { method: 'POST', headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': 'image/jpeg', 'x-upsert': 'true' }, body: img })
     if (!res.ok) throw new Error(`${path} -> ${res.status} ${await res.text()}`)
   }
-  const author = /^(auteur inconnu|(unknown author)+|anonymous|anonyme)$/i.test(info.author.replace(/\s+/g, ' ').replace(/(Unknown author)\s*\1/i, '$1')) ? 'auteur inconnu' : info.author
-  out[key] = {
-    url: `${URL}/storage/v1/object/public/course-images/${path}?v=1`,
-    caption: s.caption,
-    credit: `<small>Image : ${author} — ${info.license}, via [Wikimedia Commons](${info.page})</small>`,
-  }
-  console.log(`${key} : ${Math.round(img.length / 1024)} Ko, ${info.license} — ${author}${upload ? ' (en ligne)' : ''}`)
+  out[key] = { url: `${URL}/storage/v1/object/public/course-images/${path}?v=1`, caption: s.caption, credit }
+  console.log(`${key} : ${Math.round(img.length / 1024)} Ko${upload ? ' (en ligne)' : ''}`)
+  writeFileSync(outFile, JSON.stringify(out, null, 1))
 }
-writeFileSync(outFile, JSON.stringify(out, null, 1))
 console.log(`${Object.keys(out).length} images → images.json`)
