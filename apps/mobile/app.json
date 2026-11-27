@@ -2,7 +2,7 @@
   "expo": {
     "name": "Cognix",
     "slug": "kelassi",
-    "version": "1.0.15",
+    "version": "1.0.16",
     "runtimeVersion": "1.0.6",
     "scheme": "kelassi",
     "orientation": "portrait",
@@ -31,7 +31,7 @@
         "backgroundColor": "#00030C"
       },
       "package": "com.kelassi.app",
-      "versionCode": 16,
+      "versionCode": 17,
       "allowBackup": false,
       "permissions": [
         "android.permission.INTERNET"
