@@ -39,6 +39,29 @@ const oldest = () => {
 const images = existsSync(join(__dirname, 'images.json')) ? JSON.parse(readFileSync(join(__dirname, 'images.json'), 'utf8')) : {}
 
 /** Bloc image + légende + crédit (auteur, licence, lien vers la page Commons). */
+/**
+ * Compatibilité avec l'appli mobile : une leçon SANS « $ » y est affichée par LessonContent,
+ * qui ne connaît que **gras**, titres, listes, tableaux et images, et fait une boîte par ligne
+ * « > ». On évite donc : les lignes « > » vides (boîtes vides → retour à la ligne forcé « ␣␣ »),
+ * le retour à la ligne « \ » (affiché tel quel) et, en anglais, l'italique des traductions.
+ */
+function mobileSafe(md, { english = false } = {}) {
+  const L = md.split('\n'), out = []
+  for (let i = 0; i < L.length; i++) {
+    const l = L[i].replace(/\\$/, '  ')
+    if (/^>\s*$/.test(l)) {
+      const p = out[out.length - 1] ?? '', n = L[i + 1] ?? ''
+      // une ligne vide reste nécessaire avant un tableau ; sinon le paragraphe suivant
+      // de l'encadré passe à la ligne
+      if (/^> \|/.test(n) || (/^> (- |\d{1,2}\. )/.test(p) && !/^> (- |\d{1,2}\. )/.test(n))) { out.push('>'); continue }
+      if (/^> /.test(p) && /^> /.test(n) && !/ {2}$/.test(p)) out[out.length - 1] = `${p}  `
+      continue
+    }
+    out.push(english ? l.replace(/(?<!\*)\*(\([^*\n]+\))\*(?!\*)/g, '$1') : l)
+  }
+  return out.join('\n')
+}
+
 function imageBlock(key) {
   const im = images[key]
   if (!im) throw new Error(`Image inconnue : ${key}`)
@@ -127,7 +150,8 @@ if (cmd === 'export') {
     if (existsSync(manual)) md = readFileSync(manual, 'utf8')
     const reference = md // après corrections volontaires
     // __keep : texte déjà propre, on n'applique que la spec (images, corrections)
-    if (!(spec.__keep ?? []).includes(k) && !existsSync(manual)) md = restructure(md, { english: /anglais/i.test(g.members[0].subject) })
+    // __keepAll : relecture d'un lot déjà publié (seule la passe mobile s'applique)
+    if (!spec.__keepAll && !(spec.__keep ?? []).includes(k) && !existsSync(manual)) md = restructure(md, { english: /anglais/i.test(g.members[0].subject) })
     if (!sameWords(reference, md)) {
       bad++
       const A = letters(reference), B = letters(md)
@@ -140,6 +164,9 @@ if (cmd === 'export') {
     const odd = spans(md).filter((x) => !known.has(x))
     if (odd.length) { bad++; console.log(`✗ ${k} ${g.title} : formule(s) inattendue(s) → ${odd.slice(0, 2).join(' | ')}`) }
     md = md.replace(/\{\{img:([\w-]+)\}\}/g, (_, key) => imageBlock(key))
+    // même critère que l'appli (hasMath) : une leçon avec formules passe par MathLessonView,
+    // qui sait tout afficher ; les autres passent par LessonContent
+    if (!/\$[^$\n]+\$|\$\$|^[ \t]*\$[ \t]*$/m.test(md)) md = mobileSafe(md, { english: /anglais/i.test(g.members[0].subject) })
     writeFileSync(join(__dirname, 'lecons', lot, `${k}.md`), md)
     const heads = md.split('\n').filter((x) => /^#{2,6} /.test(x))
     console.log(`${k} ${g.members.length}× ${g.title.slice(0, 60)} — ${g.content.length} → ${md.length} car., ${heads.length} titres, ${(md.match(/^\*\*[^*]+ :\*\*/gm) || []).length} intitulés, ${(md.match(/!\[/g) || []).length} images`)

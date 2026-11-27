@@ -2,7 +2,7 @@ Le **present perfect** relie le **passé au présent** : une action passée qui 
 
 > **📘 Structure**
 > **Sujet + have / has + participe passé (3ᵉ colonne du verbe)**
-> Exemple : *I **have finished** my work.* *(J'ai fini mon travail — c'est fait, maintenant.)*
+> Exemple : *I **have finished** my work.* (J'ai fini mon travail — c'est fait, maintenant.)
 
 ## 1. Formation
 
