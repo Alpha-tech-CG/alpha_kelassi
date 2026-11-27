@@ -1,0 +1,57 @@
+{
+ "eco-marx": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/eco-marx.jpg?v=1",
+  "caption": "Karl Marx (1818-1883) : pour lui, le mode de production — forces productives et rapports de production — façonne toute la société",
+  "credit": "<small>Image : John Jabez Edwin Mayall — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Karl_Marx_001.jpg)</small>"
+ },
+ "eco-lascaux": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/eco-lascaux.jpg?v=1",
+  "caption": "Peinture de la grotte de Lascaux (vers 17 000 ans avant notre ère) : les chasseurs-cueilleurs de la société primitive",
+  "credit": "<small>Image : EU — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lascaux_painting.jpg)</small>"
+ },
+ "eco-feodal": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/eco-feodal.jpg?v=1",
+  "caption": "Des paysans travaillent la terre au pied du château du seigneur (Très Riches Heures du duc de Berry, XVe siècle)",
+  "credit": "<small>Image : Limbourg brothers / Barthélemy d'Eyck — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Les_Tr%C3%A8s_Riches_Heures_du_duc_de_Berry_mars.jpg)</small>"
+ },
+ "eco-smith": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/eco-smith.jpg?v=1",
+  "caption": "Adam Smith (1723-1790), père du libéralisme économique",
+  "credit": "<small>Image : auteur inconnu — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Adam_Smith_The_Muir_portrait_(cropped).jpg)</small>"
+ },
+ "eco-mur-berlin": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/eco-mur-berlin.jpg?v=1",
+  "caption": "La chute du mur de Berlin (novembre 1989) annonce la fin du bloc socialiste en Europe",
+  "credit": "<small>Image : Vietinghoff — CC0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Berlin-Mauerfall-3-10-November-1989.jpg)</small>"
+ },
+ "eco-nord-sud": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/eco-nord-sud.jpg?v=1",
+  "caption": "Les pays développés du « Nord » et les pays en développement du « Sud »",
+  "credit": "<small>Image : Kingj123 — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Global_North_and_Global_South.svg)</small>"
+ },
+ "eco-idh": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/eco-idh.jpg?v=1",
+  "caption": "L'indice de développement humain (IDH) par pays en 2021 : les valeurs les plus faibles se concentrent en Afrique subsaharienne",
+  "credit": "<small>Image : Allice Hunter and JackintheBox — CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Countries_by_Human_Development_Index_(2021)_2.png)</small>"
+ },
+ "cn-quesnay": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/cn-quesnay.jpg?v=1",
+  "caption": "Le « Tableau économique » de François Quesnay (1758), ancêtre de la comptabilité nationale",
+  "credit": "<small>Image : Francois Quesnay — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Quesnay_Tableau.jpg)</small>"
+ },
+ "cn-leontief": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/cn-leontief.jpg?v=1",
+  "caption": "Wassily Leontief (1906-1999), inventeur du tableau des échanges interindustriels, prix Nobel d'économie 1973",
+  "credit": "<small>Image : Keystone — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wassily_Leontief_1973.jpg)</small>"
+ },
+ "cn-bois": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/cn-bois.jpg?v=1",
+  "caption": "Secteur primaire : grumes de bois destinées à l'exportation au port de Pointe-Noire",
+  "credit": "<small>Image : David Stanley — CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Timber_for_export_at_the_Port_of_Pointe-Noire,_Republic_of_Congo.jpg)</small>"
+ },
+ "cn-marche": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/cn-marche.jpg?v=1",
+  "caption": "Secteur tertiaire : le marché de Brazzaville (carte postale ancienne)",
+  "credit": "<small>Image : auteur inconnu — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Brazzaville-Le_March%C3%A9.jpg)</small>"
+ }
+}
