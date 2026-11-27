@@ -187,10 +187,10 @@ export default function TelechargerPage() {
             <p className="text-muted-foreground mt-6 text-xs">
               Un souci pendant l’installation ? Écris à{' '}
               <a
-                href="mailto:support@kelassi.app"
+                href="mailto:info@alphatechcongo.com"
                 className="text-secondary font-semibold hover:underline"
               >
-                support@kelassi.app
+                info@alphatechcongo.com
               </a>
               .
             </p>

@@ -53,7 +53,7 @@ Cognix est gratuit pour commencer, avec des formules premium pour débloquer dav
 |---|---|
 | Catégorie d'application | **Éducation** |
 | Tags | éducation, examen, révision, lycée, collège |
-| E-mail développeur | **support@kelassi.app** *(⚠️ doit exister — voir check-list)* |
+| E-mail développeur | **info@alphatechcongo.com** (boîte réelle Alpha Tech) |
 | Site web | `https://alpha-kelassi-web.vercel.app` |
 | Politique de confidentialité | `https://alpha-kelassi-web.vercel.app/confidentialite` |
 

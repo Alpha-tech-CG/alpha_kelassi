@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   },
 }
 
-const CONTACT_EMAIL = 'support@kelassi.app'
+const CONTACT_EMAIL = 'info@alphatechcongo.com'
 
 /* ── Contenus ──────────────────────────────────────────────────────────────── */
 

@@ -33,7 +33,7 @@ function trustedHosts(extraHosts: string[] = []): Set<string> {
   add(process.env['NEXT_PUBLIC_SITE_URL'])
   add(process.env['VERCEL_URL'])
   // Domaines de prod connus (cf. NEXT_PUBLIC_SITE_URL fallback dans layout.tsx / README).
-  add('https://kelassi.app')
+  add('https://cognixlearning.com')
   add('https://alpha-kelassi-web.vercel.app')
   if (process.env['NODE_ENV'] !== 'production') add('http://localhost:3000')
   extraHosts.forEach(add)

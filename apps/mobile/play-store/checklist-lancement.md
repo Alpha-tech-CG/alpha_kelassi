@@ -49,7 +49,7 @@ Public cible mineur → Politique Familles. Point sensible = **chat de groupe** 
 
 ## 4. E-mails de contact
 
-- ❌ **`support@kelassi.app`** et **`privacy@kelassi.app`** : cités dans la politique de confidentialité et la fiche, mais la boîte n'existe peut-être pas encore.
+- ✅ **Contact = `info@alphatechcongo.com`** (boîte réelle existante). Le site (confidentialité, CGU, 404, téléchargement) et la fiche pointent désormais dessus. Resend enverra depuis `no-reply@cognixlearning.com` avec Reply-To `info@alphatechcongo.com`.
 - Solution rapide et gratuite une fois `kelassi.app` sur Cloudflare : **Email Routing** → redirige `support@`/`privacy@` vers `foxdev51@gmail.com`. (Alternative : Zoho Mail gratuit, ou Google Workspace payant.)
 - Nécessaire : une adresse qui **reçoit vraiment** (Google et les parents peuvent écrire).
 

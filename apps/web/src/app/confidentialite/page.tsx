@@ -24,8 +24,8 @@ export default function ConfidentialitePage() {
                 Cognix est une application éducative développée par Alpha-Tech, destinée aux élèves
                 congolais préparant le BEPC et le BAC. Siège social : Brazzaville, République du
                 Congo. Contact :{' '}
-                <a href="mailto:privacy@kelassi.app" className="text-blue-600">
-                  privacy@kelassi.app
+                <a href="mailto:info@alphatechcongo.com" className="text-blue-600">
+                  info@alphatechcongo.com
                 </a>
                 .
               </p>
@@ -154,8 +154,8 @@ export default function ConfidentialitePage() {
                   supprimer mon compte
                 </Link>{' '}
                 ou écrire à{' '}
-                <a href="mailto:privacy@kelassi.app" className="text-blue-600">
-                  privacy@kelassi.app
+                <a href="mailto:info@alphatechcongo.com" className="text-blue-600">
+                  info@alphatechcongo.com
                 </a>
                 .
               </p>

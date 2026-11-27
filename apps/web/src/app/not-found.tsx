@@ -105,7 +105,7 @@ export default function PageIntrouvable() {
               <SolarIcon name="arrow-right-bold" className="text-accent" />
             </Link>
             <a
-              href="mailto:support@kelassi.app?subject=Lien%20introuvable%20sur%20Cognix"
+              href="mailto:info@alphatechcongo.com?subject=Lien%20introuvable%20sur%20Cognix"
               className="border-border text-primary hover:bg-muted inline-flex items-center justify-center rounded-2xl border px-6 py-3.5 text-sm font-bold transition"
             >
               Signaler ce lien cassé
