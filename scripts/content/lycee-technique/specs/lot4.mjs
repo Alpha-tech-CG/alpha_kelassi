@@ -8,10 +8,14 @@
 // Mathématiques générales (G2/G3/BG/R) : trop abîmées pour une remise en forme automatique
 // (limites sans « x → a », racines coupées, systèmes éclatés). Elles sont réécrites chapitre
 // par chapitre dans specs/lot4/ ; tant qu'un chapitre n'est pas prêt, il reste ignoré ici.
+import { existsSync } from 'fs'
+
 const MATHS_GENERALES = ['6306fc5f', '1f8384eb', 'f3e2afee', '4d8d806f', 'fbe21393', '036e54e8', '188b137c', '5c9fae9d', '6867840f', '396b7b28']
+const ready = (k) => existsSync(new URL(`./lot4/${k}.md`, import.meta.url))
 
 export default {
-  __skip: MATHS_GENERALES,
+  // un chapitre de maths générales n'est publié qu'une fois réécrit
+  __skip: MATHS_GENERALES.filter((k) => !ready(k)),
 }
 
 // Titres des leçons et des chapitres après réécriture (appliqués par specs/lot4-titres.mjs).
