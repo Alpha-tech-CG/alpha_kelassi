@@ -2,7 +2,7 @@
   "expo": {
     "name": "Cognix",
     "slug": "kelassi",
-    "version": "1.0.19",
+    "version": "1.0.20",
     "runtimeVersion": {
       "policy": "fingerprint"
     },
@@ -38,7 +38,7 @@
         "backgroundColor": "#00030C"
       },
       "package": "com.kelassi.app",
-      "versionCode": 20,
+      "versionCode": 21,
       "allowBackup": false,
       "permissions": [
         "android.permission.INTERNET"
@@ -66,7 +66,10 @@
           "android": {
             "compileSdkVersion": 36,
             "targetSdkVersion": 36,
-            "minSdkVersion": 24
+            "minSdkVersion": 24,
+            "enableProguardInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true,
+            "extraProguardRules": "-keep class com.shockwave.** { *; }\n-dontwarn com.shockwave.**"
           }
         }
       ]
