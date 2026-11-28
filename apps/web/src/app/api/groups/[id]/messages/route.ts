@@ -20,6 +20,8 @@ const schema = z.object({
   content: z.string().max(2000).optional().default(''),
   media_path: z.string().max(300).optional(),
   duration_ms: z.number().int().min(0).max(10 * 60 * 1000).optional(),
+  /** Réponse à un message du même groupe. */
+  reply_to_id: z.string().uuid().optional(),
   /** Question prioritaire : mise en avant pour les enseignants et tuteurs du groupe (Pro). */
   priority: z.boolean().optional().default(false),
 })
@@ -70,6 +72,11 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   ])
   if (!member || !group) return NextResponse.json({ error: { code: 'NOT_MEMBER', message: 'Rejoins le groupe pour écrire.' } }, { status: 403 })
 
+  if (body.reply_to_id) {
+    const { data: parent } = await supabaseAdmin.from('group_messages').select('group_id').eq('id', body.reply_to_id).maybeSingle()
+    if (!parent || parent.group_id !== id) body.reply_to_id = undefined
+  }
+
   const requestKey = requestKeyOf(req)
   if (body.priority) {
     try {
@@ -85,8 +92,9 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     .insert({
       group_id: id, sender_id: user.id, content, ai_blocked: false, is_priority: body.priority,
       kind: body.kind, media_path: body.media_path ?? null, duration_ms: body.duration_ms ?? null,
+      reply_to_id: body.reply_to_id ?? null,
     })
-    .select('id, group_id, sender_id, content, is_priority, kind, media_path, duration_ms, removed_reason, created_at').single()
+    .select('id, group_id, sender_id, content, is_priority, kind, media_path, duration_ms, removed_reason, reply_to_id, created_at').single()
   if (error || !msg) {
     if (body.priority) await refundUsage(user.id, 'priority_group_questions', requestKey)
     console.error('[/api/groups/[id]/messages]', error)

@@ -62,3 +62,56 @@ export async function signGroupMedia(paths: string[]) {
   for (const d of data ?? []) if (d.path && d.signedUrl) out[d.path] = d.signedUrl
   return out
 }
+
+// ── Mise en forme partagée (liste des discussions + chat) ────────────────────
+
+const NAME_COLORS = ['#1E74E8', '#0F8F4F', '#C2410C', '#7C3AED', '#BE185D', '#0E7490', '#A16207', '#4D7C0F']
+
+/** Couleur stable par membre (nom et avatar), comme dans les messageries. */
+export function colorFor(id: string) {
+  let h = 0
+  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0
+  return NAME_COLORS[h % NAME_COLORS.length]!
+}
+
+export function initials(name: string | null | undefined) {
+  const parts = (name ?? '').trim().split(/\s+/).filter(Boolean)
+  if (!parts.length) return '?'
+  return ((parts[0]![0] ?? '') + (parts.length > 1 ? parts[parts.length - 1]![0] ?? '' : '')).toUpperCase()
+}
+
+export function hhmm(iso: string) {
+  const d = new Date(iso)
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
+}
+
+function sameDay(a: Date, b: Date) {
+  return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate()
+}
+
+/** « Aujourd'hui », « Hier », puis « lundi 24 novembre ». */
+export function dayLabel(iso: string) {
+  const d = new Date(iso); const today = new Date()
+  const yesterday = new Date(today); yesterday.setDate(today.getDate() - 1)
+  if (sameDay(d, today)) return "Aujourd'hui"
+  if (sameDay(d, yesterday)) return 'Hier'
+  return d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })
+}
+
+/** Heure dans la liste des discussions : 14:05, Hier, lun., 24/11. */
+export function listTime(iso: string) {
+  const d = new Date(iso); const today = new Date()
+  const yesterday = new Date(today); yesterday.setDate(today.getDate() - 1)
+  if (sameDay(d, today)) return hhmm(iso)
+  if (sameDay(d, yesterday)) return 'Hier'
+  if (today.getTime() - d.getTime() < 6 * 86400000) return d.toLocaleDateString('fr-FR', { weekday: 'short' })
+  return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`
+}
+
+/** Aperçu d'un message : texte, 📷 Photo, 🎤 Message vocal, ou message supprimé. */
+export function messagePreview(m: { kind?: string | null; content?: string | null; removed_reason?: string | null }) {
+  if (m.removed_reason) return '🚫 Message supprimé'
+  if (m.kind === 'image') return m.content ? `📷 ${m.content}` : '📷 Photo'
+  if (m.kind === 'audio') return '🎤 Message vocal'
+  return m.content ?? ''
+}
