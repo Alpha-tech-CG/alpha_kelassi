@@ -7,6 +7,9 @@ import {
 } from 'expo-audio'
 import { colors } from '../lib/theme'
 
+/** 1.0.21+ : module audio natif présent (la 1.0.20 reçoit une version sans micro). */
+export const VOICE_ENABLED = true
+
 export function fmtDuration(ms: number) {
   const s = Math.max(0, Math.round(ms / 1000))
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
@@ -18,6 +21,9 @@ export function VoicePlayer({ uri, durationMs, tint }: { uri: string | undefined
   const status = useAudioPlayerStatus(player)
   const total = (status.duration || (durationMs ?? 0) / 1000) || 0
   const progress = total > 0 ? Math.min(1, status.currentTime / total) : 0
+  // Sur ma bulle bleue, la teinte est blanche : icône bleue, piste et durée claires.
+  const onDark = tint.toLowerCase() === '#fff' || tint.toLowerCase() === '#ffffff'
+  const iconColor = onDark ? colors.primary : '#fff'
 
   useEffect(() => {
     if (status.didJustFinish) { player.pause(); player.seekTo(0).catch(() => null) }
@@ -33,12 +39,12 @@ export function VoicePlayer({ uri, durationMs, tint }: { uri: string | undefined
   return (
     <View style={styles.player}>
       <TouchableOpacity onPress={toggle} style={[styles.playBtn, { backgroundColor: tint }]} accessibilityLabel={status.playing ? 'Pause' : 'Écouter'}>
-        {!uri ? <ActivityIndicator color="#fff" size="small" />
-          : <Ionicons name={status.playing ? 'pause' : 'play'} size={20} color="#fff" style={!status.playing && { marginLeft: 2 }} />}
+        {!uri ? <ActivityIndicator color={iconColor} size="small" />
+          : <Ionicons name={status.playing ? 'pause' : 'play'} size={20} color={iconColor} style={!status.playing && { marginLeft: 2 }} />}
       </TouchableOpacity>
       <View style={{ flex: 1 }}>
-        <View style={styles.track}><View style={[styles.trackFill, { width: `${progress * 100}%`, backgroundColor: tint }]} /></View>
-        <Text style={styles.dur}>{fmtDuration((status.playing || status.currentTime > 0 ? status.currentTime : total) * 1000)}</Text>
+        <View style={[styles.track, onDark && { backgroundColor: 'rgba(255,255,255,0.35)' }]}><View style={[styles.trackFill, { width: `${progress * 100}%`, backgroundColor: tint }]} /></View>
+        <Text style={[styles.dur, onDark && { color: 'rgba(255,255,255,0.85)' }]}>{fmtDuration((status.playing || status.currentTime > 0 ? status.currentTime : total) * 1000)}</Text>
       </View>
       <Ionicons name="mic" size={18} color={tint} />
     </View>
