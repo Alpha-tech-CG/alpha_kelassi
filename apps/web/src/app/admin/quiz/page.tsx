@@ -44,7 +44,7 @@ export default function AdminQuizPage() {
         body: JSON.stringify({ document_id: documentId, count, is_premium: isPremium }),
       })
       if (!res.ok) { setMsg(res.error ?? 'Erreur de génération'); return }
-      setMsg(`✅ QCM créé — ${res.data?.question_count ?? 0} questions`)
+      setMsg(`QCM créé — ${res.data?.question_count ?? 0} questions`)
       await load()
     } finally {
       setGenerating(false)
@@ -96,7 +96,7 @@ export default function AdminQuizPage() {
             <span className="text-sm text-gray-700 font-medium">Réservé aux abonnés (dès Starter)</span>
           </label>
           <button type="submit" disabled={generating || !documentId} className="px-6 py-2.5 bg-blue-700 text-white rounded-full text-sm font-bold hover:bg-blue-800 disabled:opacity-50">
-            {generating ? 'Génération IA…' : '✨ Générer le QCM'}
+            {generating ? 'Génération IA…' : 'Générer le QCM'}
           </button>
         </div>
       </form>
@@ -111,7 +111,7 @@ export default function AdminQuizPage() {
           {quizzes.map((q) => (
             <div key={q.id} className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 flex items-center justify-between">
               <div>
-                <p className="font-semibold text-gray-900">{q.title} {q.is_premium ? '⭐' : ''}</p>
+                <p className="font-semibold text-gray-900">{q.title} {q.is_premium ? '· Premium' : ''}</p>
                 <p className="text-xs text-gray-400 mt-0.5">{q.subject_name ? `${q.subject_name} · ` : ''}{q.level.replace('_', ' ').toUpperCase()} · {q.question_count} questions</p>
               </div>
               <button onClick={() => remove(q.id)} className="px-3 py-1.5 bg-red-50 text-red-600 rounded-xl text-xs font-bold hover:bg-red-100">Supprimer</button>

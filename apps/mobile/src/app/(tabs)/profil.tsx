@@ -95,7 +95,7 @@ export default function ProfilScreen() {
   }
 
   async function share() {
-    await Share.share({ message: 'Je révise pour mon examen d\'État avec Cognix 🎓 — cours, QCM et IA. Rejoins-moi !' }).catch(() => null)
+    await Share.share({ message: 'Je révise pour mon examen d\'État avec Cognix — cours, QCM et IA. Rejoins-moi !' }).catch(() => null)
   }
   function signOut() {
     Alert.alert('Déconnexion', 'Voulez-vous vous déconnecter ?', [
@@ -151,10 +151,9 @@ export default function ProfilScreen() {
       <View style={styles.header}>
         <View style={styles.avatarWrap}>
           <View style={styles.avatar}><Text style={styles.avatarText}>{name[0]?.toUpperCase()}</Text></View>
-          {!!me && me.plan !== 'free' && <View style={styles.crown}><Text style={{ fontSize: 16 }}>👑</Text></View>}
         </View>
         <Text style={styles.name}>{name}</Text>
-        <View style={styles.pill}><Text style={styles.pillText}>🎖️ Élève {level ? `· ${LEVEL_LABEL[level]}` : ''} · Niveau {niveau}</Text></View>
+        <View style={styles.pill}><Text style={styles.pillText}>Élève {level ? `· ${LEVEL_LABEL[level]}` : ''} · Niveau {niveau}</Text></View>
         {!!me && <View style={styles.pill}><Text style={styles.pillText}>Formule {me.is_admin ? 'admin · accès complet' : me.plan_label}</Text></View>}
       </View>
 
@@ -162,12 +161,11 @@ export default function ProfilScreen() {
         {/* Stats */}
         <View style={styles.stats}>
           {[
-            { icon: '🔥', v: String(streak), l: 'Jours série' },
-            { icon: '⭐', v: xp >= 1000 ? (xp / 1000).toFixed(1) + 'k' : String(xp), l: 'XP Total' },
-            { icon: '🏆', v: String(badges), l: 'Badges' },
+            { v: String(streak), l: 'Jours série' },
+            { v: xp >= 1000 ? (xp / 1000).toFixed(1) + 'k' : String(xp), l: 'XP Total' },
+            { v: String(badges), l: 'Badges' },
           ].map((s) => (
             <View key={s.l} style={styles.stat}>
-              <Text style={{ fontSize: 26 }}>{s.icon}</Text>
               <Text style={styles.statV}>{s.v}</Text>
               <Text style={styles.statL}>{s.l}</Text>
             </View>
@@ -177,7 +175,6 @@ export default function ProfilScreen() {
         <Text style={styles.sectionTitle}>Paramètres & Abonnement</Text>
         <View style={styles.settingsCard}>
           <View style={styles.settingRow}>
-            <View style={[styles.settingIcon, { backgroundColor: colors.primaryTint }]}><Text style={{ fontSize: 18 }}>🔔</Text></View>
             <View style={{ flex: 1 }}>
               <Text style={styles.settingTitle}>Notifications</Text>
               <Text style={styles.settingSub}>Rappels de révision WhatsApp{me && !can('whatsapp_reminders') ? ' · dès Starter' : ''}</Text>
@@ -186,7 +183,6 @@ export default function ProfilScreen() {
           </View>
           <View style={styles.divider} />
           <TouchableOpacity style={styles.settingRow} onPress={() => router.push('/onboarding' as any)}>
-            <View style={[styles.settingIcon, { backgroundColor: '#FEF9E7' }]}><Text style={{ fontSize: 18 }}>🎓</Text></View>
             <View style={{ flex: 1 }}>
               <Text style={styles.settingTitle}>Niveau d'examen</Text>
               <Text style={styles.settingSub}>Actuel : {level ? LEVEL_LABEL[level] : 'non défini'}</Text>
@@ -195,9 +191,6 @@ export default function ProfilScreen() {
           </TouchableOpacity>
           <View style={styles.divider} />
           <TouchableOpacity style={styles.settingRow} onPress={() => router.push('/hors-ligne' as never)}   /* route neuve : types expo-router régénérés au build */>
-            <View style={[styles.settingIcon, { backgroundColor: '#E8F5E9' }]}>
-              <Text style={{ fontSize: 18 }}>📴</Text>
-            </View>
             <View style={{ flex: 1 }}>
               <Text style={styles.settingTitle}>Mes cours hors-ligne</Text>
               <Text style={styles.settingSub}>Ce que contient ton téléphone, place occupée, mise à jour</Text>
@@ -223,7 +216,6 @@ export default function ProfilScreen() {
           </TouchableOpacity>
           <View style={styles.divider} />
           <TouchableOpacity style={styles.settingRow} onPress={() => router.push('/analyse' as any)} accessibilityRole="button">
-            <View style={[styles.settingIcon, { backgroundColor: '#EDE7FB' }]}><Text style={{ fontSize: 18 }}>📊</Text></View>
             <View style={{ flex: 1 }}>
               <Text style={styles.settingTitle}>Mon analyse</Text>
               <Text style={styles.settingSub}>Erreurs, progression et recommandations{me && !can('ai_error_analysis') ? ' · dès Pro' : ''}</Text>
@@ -232,7 +224,6 @@ export default function ProfilScreen() {
           </TouchableOpacity>
           <View style={styles.divider} />
           <TouchableOpacity style={styles.settingRow} onPress={() => router.push('/abonnement' as any)} accessibilityRole="button">
-            <View style={[styles.settingIcon, { backgroundColor: '#FDE2E1' }]}><Text style={{ fontSize: 18 }}>⭐</Text></View>
             <View style={{ flex: 1 }}>
               <Text style={styles.settingTitle}>{me && me.plan !== 'free' ? `Ma formule : ${me.plan_label}` : 'Découvrir les formules'}</Text>
               <Text style={styles.settingSub}>
@@ -248,19 +239,16 @@ export default function ProfilScreen() {
         <Text style={styles.sectionTitle}>Compte & confidentialité</Text>
         <View style={styles.settingsCard}>
           <TouchableOpacity style={styles.settingRow} onPress={() => openPage('/cgu')} accessibilityRole="link">
-            <View style={[styles.settingIcon, { backgroundColor: colors.primaryTint }]}><Text style={{ fontSize: 18 }}>📄</Text></View>
             <View style={{ flex: 1 }}><Text style={styles.settingTitle}>Conditions d’utilisation</Text></View>
             <Text style={styles.chevron}>›</Text>
           </TouchableOpacity>
           <View style={styles.divider} />
           <TouchableOpacity style={styles.settingRow} onPress={() => openPage('/confidentialite')} accessibilityRole="link">
-            <View style={[styles.settingIcon, { backgroundColor: '#E8F5E9' }]}><Text style={{ fontSize: 18 }}>🔒</Text></View>
             <View style={{ flex: 1 }}><Text style={styles.settingTitle}>Politique de confidentialité</Text></View>
             <Text style={styles.chevron}>›</Text>
           </TouchableOpacity>
           <View style={styles.divider} />
           <TouchableOpacity style={styles.settingRow} onPress={deleteAccount} disabled={deleting} accessibilityRole="button">
-            <View style={[styles.settingIcon, { backgroundColor: '#FDF1F1' }]}><Text style={{ fontSize: 18 }}>🗑️</Text></View>
             <View style={{ flex: 1 }}>
               <Text style={[styles.settingTitle, { color: colors.red }]}>Supprimer mon compte</Text>
               <Text style={styles.settingSub}>Efface définitivement toutes tes données</Text>
@@ -269,7 +257,7 @@ export default function ProfilScreen() {
           </TouchableOpacity>
         </View>
 
-        <TouchableOpacity style={styles.shareBtn} onPress={share}><Text style={styles.shareText}>🔗  Partager avec des amis</Text></TouchableOpacity>
+        <TouchableOpacity style={styles.shareBtn} onPress={share}><Text style={styles.shareText}>Partager avec des amis</Text></TouchableOpacity>
         <TouchableOpacity style={styles.logoutBtn} onPress={signOut}><Text style={styles.logoutText}>Se déconnecter</Text></TouchableOpacity>
       </View>
     </ScrollView>

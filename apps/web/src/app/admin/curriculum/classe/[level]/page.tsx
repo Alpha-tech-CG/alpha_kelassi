@@ -105,7 +105,7 @@ export default function AdminClassSubjectsPage() {
           </div>
           <div className="col-span-12 sm:col-span-4 md:col-span-2">
             <label className="block text-xs font-bold text-gray-600 mb-1.5 uppercase">Icône</label>
-            <input value={icon} onChange={(e) => setIcon(e.target.value)} placeholder="📐" maxLength={4}
+            <input value={icon} onChange={(e) => setIcon(e.target.value)} placeholder="" maxLength={4}
               className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm text-center" />
           </div>
           <div className="col-span-12 sm:col-span-8 md:col-span-3">
@@ -140,7 +140,6 @@ export default function AdminClassSubjectsPage() {
             const chapters = chapCount[s.id] ?? 0
             return (
               <div key={s.id} className="bg-white rounded-2xl border border-gray-100 shadow-sm px-4 py-3 flex items-center gap-3">
-                <span className="text-2xl w-9 text-center flex-shrink-0" aria-hidden="true">{s.icon ?? '📘'}</span>
                 <div className="flex-1 min-w-0">
                   <p className="font-semibold text-gray-900 truncate">
                     {s.name}
@@ -161,7 +160,7 @@ export default function AdminClassSubjectsPage() {
                 </Link>
                 <button onClick={() => remove(s)} disabled={busy === s.id}
                   className="p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg disabled:opacity-40"
-                  title="Supprimer la matière">🗑️</button>
+                  title="Supprimer la matière">Supprimer</button>
               </div>
             )
           })}

@@ -73,7 +73,7 @@ export default function TuteurEspace() {
       {/* Non inscrit */}
       {!profile && (
         <View style={styles.hero}>
-          <Text style={styles.heroEmoji}>🧑‍🏫</Text>
+          
           <Text style={styles.heroTitle}>Deviens tuteur Kelassi</Text>
           <Text style={styles.heroSub}>Corrige des exercices d’élèves et gagne de l’argent. 250 FCFA par correction validée.</Text>
           <TouchableOpacity style={styles.heroBtn} onPress={() => router.push('/tuteur-espace/inscription')}>
@@ -85,7 +85,7 @@ export default function TuteurEspace() {
       {/* En attente de validation */}
       {profile && !profile.is_verified && (
         <View style={styles.hero}>
-          <Text style={styles.heroEmoji}>⏳</Text>
+          
           <Text style={styles.heroTitle}>En attente de validation</Text>
           <Text style={styles.heroSub}>Ton dossier est en cours de vérification par l’équipe Cognix (sous 24h). Tu recevras une notification dès qu’il est validé.</Text>
         </View>
@@ -121,7 +121,6 @@ export default function TuteurEspace() {
           ) : (
             missions.map((m) => (
               <TouchableOpacity key={m.id} style={styles.missionCard} onPress={() => router.push(`/tuteur-espace/mission/${m.id}?subject=${encodeURIComponent(m.subjects?.name ?? '')}`)}>
-                <View style={styles.missionIcon}><Text style={{ fontSize: 20 }}>✍️</Text></View>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.missionSubject}>{m.subjects?.name ?? 'Exercice'}</Text>
                   <Text style={styles.missionDate}>Reçue {new Date(m.created_at).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</Text>

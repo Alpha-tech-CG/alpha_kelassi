@@ -202,7 +202,7 @@ export default function QuizTakePage({ params, searchParams }: { params: Promise
                 </ul>
                 {corr?.explanation && (
                   <div className="mt-2 ml-7 text-sm text-gray-500 italic flex items-start gap-1.5">
-                    <span>💡</span>
+                    
                     <MarkdownRenderer content={corr.explanation} className="min-w-0" />
                   </div>
                 )}
@@ -233,7 +233,7 @@ export default function QuizTakePage({ params, searchParams }: { params: Promise
             <Clock className="w-4 h-4" /> {fmt(remaining)}
           </span>
         ) : (
-          <span className="text-sm font-semibold text-emerald-700">🎯 Sans chrono</span>
+          <span className="text-sm font-semibold text-emerald-700">Sans chrono</span>
         )}
       </div>
       <div className="h-1.5 bg-gray-200 rounded-full mb-6 overflow-hidden">

@@ -31,11 +31,11 @@ interface Result {
 }
 
 type Mode = 'entrainement' | 'bac_test' | 'bac_blanc' | 'bac_rouge'
-const MODE_META: Record<Mode, { label: string; emoji: string; timed: boolean }> = {
-  entrainement: { label: 'Entraînement libre', emoji: '🎯', timed: false },
-  bac_test:     { label: 'Bac test',           emoji: '⏱️', timed: true },
-  bac_blanc:    { label: 'Bac blanc',          emoji: '📝', timed: true },
-  bac_rouge:    { label: 'Bac rouge',          emoji: '🔴', timed: true },
+const MODE_META: Record<Mode, { label: string; timed: boolean }> = {
+  entrainement: { label: 'Entraînement libre', timed: false },
+  bac_test:     { label: 'Bac test', timed: true },
+  bac_blanc:    { label: 'Bac blanc', timed: true },
+  bac_rouge:    { label: 'Bac rouge', timed: true },
 }
 
 function fmt(sec: number) {
@@ -136,11 +136,10 @@ export default function QuizTakeScreen() {
     return (
       <ScrollView style={styles.container} contentContainerStyle={styles.content}>
         <View style={styles.resultCard}>
-          <Text style={styles.resultEmoji}>{pct >= 50 ? '🏆' : '💪'}</Text>
           <Text style={styles.resultScore}>{shownScore}/{result.total}</Text>
-          <Text style={styles.resultPct}>{meta.emoji} {meta.label} · {pct}%</Text>
+          <Text style={styles.resultPct}>{meta.label} · {pct}%</Text>
           {mode === 'bac_rouge' && (result.wrong ?? 0) > 0 && (
-            <Text style={styles.penalty}>🔴 {result.wrong} erreur{(result.wrong ?? 0) > 1 ? 's' : ''} · pénalité −{result.wrong} (brut : {result.score})</Text>
+            <Text style={styles.penalty}>{result.wrong} erreur{(result.wrong ?? 0) > 1 ? 's' : ''} · pénalité −{result.wrong} (brut : {result.score})</Text>
           )}
           {result.score > 0 && <Text style={styles.xp}>+{result.score * 5} XP</Text>}
         </View>
@@ -148,10 +147,10 @@ export default function QuizTakeScreen() {
         {result.details ? (
           <View style={styles.resultCard}>
             <Text style={{ fontSize: 15, fontWeight: '900', marginBottom: 6 }}>Résultats détaillés</Text>
-            <Text>✅ {result.details.correct} bonne(s) · ❌ {result.details.wrong} erreur(s) · ○ {result.details.blank} sans réponse</Text>
-            {result.details.seconds_per_question !== null && <Text>⏱️ {result.details.seconds_per_question} s par question</Text>}
-            <Text>🏅 Meilleur résultat sur ce sujet : {result.details.best_rate} %</Text>
-            {result.details.delta_vs_last !== null && <Text>📈 Par rapport à la dernière fois : {result.details.delta_vs_last >= 0 ? '+' : ''}{result.details.delta_vs_last} points</Text>}
+            <Text>{result.details.correct} bonne(s) · {result.details.wrong} erreur(s) · ○ {result.details.blank} sans réponse</Text>
+            {result.details.seconds_per_question !== null && <Text>{result.details.seconds_per_question} s par question</Text>}
+            <Text>Meilleur résultat sur ce sujet : {result.details.best_rate} %</Text>
+            {result.details.delta_vs_last !== null && <Text>Par rapport à la dernière fois : {result.details.delta_vs_last >= 0 ? '+' : ''}{result.details.delta_vs_last} points</Text>}
             <Text style={{ fontWeight: '800', marginTop: 6, textAlign: 'center' }}>{result.details.advice}</Text>
           </View>
         ) : (
@@ -168,11 +167,11 @@ export default function QuizTakeScreen() {
             <View key={q.id} style={styles.reviewCard}>
               {isRichMarkdown(q.prompt) ? (
                 <>
-                  <Text style={styles.reviewPrompt}>{ok ? '✅' : '❌'} {q.position}.</Text>
+                  <Text style={styles.reviewPrompt}>{ok ? '✓' : '✗'} {q.position}.</Text>
                   <LessonContent content={latexToText(q.prompt)} />
                 </>
               ) : (
-                <Text style={styles.reviewPrompt}>{ok ? '✅' : '❌'} {q.position}. {latexToText(q.prompt)}</Text>
+                <Text style={styles.reviewPrompt}>{ok ? '✓' : '✗'} {q.position}. {latexToText(q.prompt)}</Text>
               )}
               {q.options.map((opt, i) => {
                 const isRight = corr?.correct_index === i
@@ -188,11 +187,11 @@ export default function QuizTakeScreen() {
               })}
               {corr?.explanation && (isRichMarkdown(corr.explanation) ? (
                 <View style={styles.explanationRich}>
-                  <Text style={styles.explanation}>💡</Text>
+                  
                   <LessonContent content={latexToText(corr.explanation)} />
                 </View>
               ) : (
-                <Text style={styles.explanation}>💡 {latexToText(corr.explanation)}</Text>
+                <Text style={styles.explanation}>{latexToText(corr.explanation)}</Text>
               ))}
             </View>
           )
@@ -216,9 +215,9 @@ export default function QuizTakeScreen() {
   return (
     <View style={styles.container}>
       <View style={styles.topBar}>
-        <Text style={styles.counter}>{meta.emoji} {meta.label} · {current + 1}/{quiz.questions.length}</Text>
+        <Text style={styles.counter}>{meta.label} · {current + 1}/{quiz.questions.length}</Text>
         {meta.timed
-          ? <Text style={[styles.timer, lowTime && styles.timerLow]}>⏱ {fmt(remaining)}</Text>
+          ? <Text style={[styles.timer, lowTime && styles.timerLow]}>{fmt(remaining)}</Text>
           : <Text style={styles.timer}>Libre</Text>}
       </View>
       <View style={styles.progressBar}>

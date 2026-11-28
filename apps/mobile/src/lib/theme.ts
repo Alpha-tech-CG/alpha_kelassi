@@ -95,16 +95,3 @@ export function subjectAccent(_name: string): string {
   return colors.primary
 }
 
-/** Émoji d'icône par matière (fallback si la colonne icon est vide). */
-export function subjectIcon(name: string): string {
-  const n = name.toLowerCase()
-  if (n.includes('math')) return '🧮'
-  if (n.includes('phys') || n.includes('chim')) return '⚗️'
-  if (n.includes('svt') || n.includes('bio') || n.includes('natur')) return '🧬'
-  if (n.includes('franç') || n.includes('franc')) return '📖'
-  if (n.includes('angl')) return '🗣️'
-  if (n.includes('philo')) return '💭'
-  if (n.includes('hist') || n.includes('géo') || n.includes('geo')) return '🌍'
-  if (n.includes('info')) return '💻'
-  return '📚'
-}

@@ -120,7 +120,7 @@ export default function AdminVideosPage() {
                 <img src={v.thumbnail_url} alt="" className="w-24 h-16 object-cover rounded-lg flex-shrink-0" />
               )}
               <div className="flex-1 min-w-0">
-                <p className="font-semibold text-gray-900 text-sm line-clamp-2">{v.title} {v.is_premium ? '⭐' : ''}</p>
+                <p className="font-semibold text-gray-900 text-sm line-clamp-2">{v.title} {v.is_premium ? '· Premium' : ''}</p>
                 <p className="text-xs text-gray-400 mt-1">{v.subjects?.name ? `${v.subjects.name} · ` : ''}{v.level.replace('_', ' ').toUpperCase()} · {v.provider}</p>
                 <button onClick={() => remove(v.id)} className="mt-2 text-xs text-red-600 hover:underline">Supprimer</button>
               </div>

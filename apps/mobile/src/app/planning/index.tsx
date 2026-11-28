@@ -127,7 +127,7 @@ export default function PlanningScreen() {
 
       {!plan ? (
         <View style={styles.card}>
-          <Text style={styles.cardTitle}>🎯 Choisis ton examen</Text>
+          <Text style={styles.cardTitle}>Choisis ton examen</Text>
           {exams.length === 0
             ? <Text style={styles.empty}>Aucune date disponible pour ton niveau.</Text>
             : exams.map((e) => (
@@ -146,7 +146,7 @@ export default function PlanningScreen() {
           </View>
 
           <View style={styles.card}>
-            <Text style={styles.cardTitle}>✨ Générer mon emploi du temps</Text>
+            <Text style={styles.cardTitle}>Générer mon emploi du temps</Text>
             <View style={styles.chips}>
               {subjects.map((s) => {
                 const on = picked.has(s.id)
@@ -184,7 +184,7 @@ export default function PlanningScreen() {
             ? <Text style={styles.empty}>Aucune révision prévue aujourd'hui.</Text>
             : todaySessions.map((s) => (
               <TouchableOpacity key={s.id} style={styles.sessionRow} onPress={() => toggle(s)}>
-                <Text style={styles.checkbox}>{s.is_done ? '✅' : '⬜'}</Text>
+                <Text style={styles.checkbox}>{s.is_done ? '✓' : '○'}</Text>
                 <Text style={[styles.sessionTitle, s.is_done && styles.sessionDone]}>{s.title}</Text>
                 <Text style={styles.sessionDur}>{s.duration_min} min</Text>
               </TouchableOpacity>

@@ -9,7 +9,7 @@ interface DashboardData {
   level_label: string
   next_level_xp: number
   streak: number
-  badges: { code: string; label: string; icon: string; description: string; earned_at: string }[]
+  badges: { code: string; label: string; description: string; earned_at: string }[]
   progress: {
     subject_id: string
     flashcards_reviewed: number
@@ -75,7 +75,7 @@ export default async function ProgressionPage() {
   const badgesWithMeta = (badges ?? []).map((b) => ({
     code:      b.badge_code,
     earned_at: b.earned_at,
-    ...(BADGES[b.badge_code as keyof typeof BADGES] ?? { label: b.badge_code, icon: '🏅', description: '' }),
+    ...(BADGES[b.badge_code as keyof typeof BADGES] ?? { label: b.badge_code, description: '' }),
   }))
 
   const d: DashboardData = {
@@ -153,25 +153,21 @@ export default async function ProgressionPage() {
 
         {/* Streak */}
         <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm flex flex-col items-center justify-center text-center">
-          <div className="text-4xl mb-2">{d.streak >= 7 ? '🔥' : d.streak >= 3 ? '⚡' : '📅'}</div>
           <p className="text-4xl font-black text-gray-900">{d.streak}</p>
           <p className="text-sm text-gray-500 mt-1">jour{d.streak > 1 ? 's' : ''} de suite</p>
           {d.streak === 0 && <p className="text-xs text-blue-600 font-semibold mt-2">Révise aujourd'hui !</p>}
-          {d.streak >= 7 && <p className="text-xs text-orange-600 font-semibold mt-2">Serie en feu 🔥</p>}
+          {d.streak >= 7 && <p className="text-xs text-orange-600 font-semibold mt-2">Serie en feu</p>}
         </div>
       </div>
 
       {/* Stats globales */}
       <div className="grid grid-cols-3 gap-4">
         {[
-          { label: 'Documents vus', value: d.stats.documents_viewed, icon: '📄', color: 'bg-blue-50 text-blue-600' },
-          { label: 'Questions IA', value: d.stats.questions_asked, icon: '🤖', color: 'bg-emerald-50 text-emerald-600' },
-          { label: 'Flashcards', value: d.stats.flashcards_reviewed, icon: '🃏', color: 'bg-blue-50 text-blue-600' },
+          { label: 'Documents vus', value: d.stats.documents_viewed, color: 'bg-blue-50 text-blue-600' },
+          { label: 'Questions IA', value: d.stats.questions_asked, color: 'bg-emerald-50 text-emerald-600' },
+          { label: 'Flashcards', value: d.stats.flashcards_reviewed, color: 'bg-blue-50 text-blue-600' },
         ].map((s) => (
           <div key={s.label} className="bg-white rounded-2xl border border-gray-100 p-4 shadow-sm text-center">
-            <div className={`w-10 h-10 ${s.color} rounded-xl flex items-center justify-center text-xl mx-auto mb-2`}>
-              {s.icon}
-            </div>
             <p className="text-2xl font-black text-gray-900">{s.value}</p>
             <p className="text-xs text-gray-500 mt-0.5 leading-tight">{s.label}</p>
           </div>
@@ -181,7 +177,7 @@ export default async function ProgressionPage() {
       {/* Flashcard à réviser */}
       {d.next_review && (
         <div className="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-100 rounded-2xl p-5 flex items-center gap-4">
-          <div className="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center text-2xl flex-shrink-0">⏰</div>
+          
           <div className="flex-1 min-w-0">
             <p className="text-sm font-bold text-amber-800">Flashcard à réviser maintenant</p>
             <p className="text-sm text-amber-700 truncate mt-0.5">{d.next_review.front}</p>
@@ -208,7 +204,7 @@ export default async function ProgressionPage() {
         </div>
         {d.badges.length === 0 ? (
           <div className="text-center py-6">
-            <p className="text-3xl mb-3">🏆</p>
+            
             <p className="text-sm text-gray-500">Aucun badge encore — continue à réviser !</p>
           </div>
         ) : (
@@ -219,7 +215,6 @@ export default async function ProgressionPage() {
                 className="flex items-center gap-2.5 bg-gray-50 border border-gray-100 rounded-xl px-4 py-2.5 hover:bg-gray-100 transition-colors"
                 title={b.description}
               >
-                <span className="text-2xl">{b.icon}</span>
                 <div>
                   <p className="text-sm font-bold text-gray-900">{b.label}</p>
                   <p className="text-xs text-gray-400">
@@ -253,7 +248,7 @@ export default async function ProgressionPage() {
                       <p className="text-xs text-gray-400">Score</p>
                       <p className="text-sm font-black text-gray-900">{Math.round(p.score_avg * 100)}%</p>
                     </div>
-                    <div className="text-orange-500 font-bold text-sm">🔥 {p.streak_days}j</div>
+                    <div className="text-orange-500 font-bold text-sm">{p.streak_days}j</div>
                   </div>
                 </div>
                 <div className="w-full bg-gray-100 rounded-full h-2">

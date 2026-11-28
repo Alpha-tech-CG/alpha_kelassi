@@ -94,7 +94,7 @@ export default function DefisScreen() {
           <View key={c.id} style={[styles.card, isHebdo && styles.cardHebdo]}>
             <View style={styles.cardHead}>
               <View style={[styles.typeBadge, isHebdo ? styles.badgeHebdo : styles.badgeSolo]}>
-                <Text style={[styles.typeBadgeText, { color: isHebdo ? '#C77700' : colors.primary }]}>{isHebdo ? '🏆 Défi Cognix' : '🎯 Perso'}</Text>
+                <Text style={[styles.typeBadgeText, { color: isHebdo ? '#C77700' : colors.primary }]}>{isHebdo ? 'Défi Cognix' : 'Perso'}</Text>
               </View>
               <Text style={styles.reward}>+{c.xp_reward} XP</Text>
             </View>
@@ -107,7 +107,7 @@ export default function DefisScreen() {
             </View>
 
             {c.completed ? (
-              <Text style={styles.doneText}>✅ Défi réussi ! +{c.xp_reward} XP</Text>
+              <Text style={styles.doneText}>Défi réussi ! +{c.xp_reward} XP</Text>
             ) : c.joined ? (
               <Text style={styles.joinedText}>En cours — {c.metric === 'lessons' ? 'termine des leçons' : 'passe des quiz'}</Text>
             ) : (

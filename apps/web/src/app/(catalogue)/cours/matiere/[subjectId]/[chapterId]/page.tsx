@@ -5,12 +5,12 @@ import type { Lesson, LessonType } from '@alpha-kelassi/types'
 import { LessonBlocks } from './lesson-blocks'
 import { BookOpen, Lock } from 'lucide-react'
 
-const BLOCK_LABEL: Record<string, { icon: string; label: string }> = {
-  cours: { icon: '📖', label: 'Cours' },
-  resume: { icon: '📝', label: 'Résumé' },
-  fiche: { icon: '🗂️', label: 'Fiche' },
-  quiz: { icon: '✅', label: 'Quiz' },
-  video: { icon: '🎥', label: 'Vidéo' },
+const BLOCK_LABEL: Record<string, { label: string }> = {
+  cours: { label: 'Cours' },
+  resume: { label: 'Résumé' },
+  fiche: { label: 'Fiche' },
+  quiz: { label: 'Quiz' },
+  video: { label: 'Vidéo' },
 }
 
 export default async function ChapterPage({
@@ -103,15 +103,12 @@ export default async function ChapterPage({
 
         <div className="mb-8 space-y-2">
           {lessonList.map((l) => {
-            const meta = BLOCK_LABEL[l.type] ?? { icon: '📄', label: l.type }
+            const meta = BLOCK_LABEL[l.type] ?? { label: l.type }
             return (
               <div
                 key={l.id}
                 className="flex items-center gap-3 rounded-2xl border border-gray-100 bg-white p-4"
               >
-                <span className="text-xl" aria-hidden="true">
-                  {meta.icon}
-                </span>
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-bold text-gray-800">{l.title}</p>
                   <p className="mt-0.5 text-xs text-gray-400">
@@ -194,9 +191,7 @@ export default async function ChapterPage({
           href={`/cours/matiere/${subjectId}/${chapterId}/flashcards`}
           className="mt-8 flex items-center gap-4 rounded-2xl border-2 border-amber-200 bg-gradient-to-r from-amber-50 to-white px-5 py-4 transition-all hover:border-amber-400 hover:shadow-md"
         >
-          <span className="text-2xl" aria-hidden="true">
-            🃏
-          </span>
+          
           <div className="min-w-0 flex-1">
             <p className="text-sm font-bold text-gray-900">Flashcards du chapitre</p>
             <p className="text-xs text-gray-500">15 cartes tirées au hasard · les notions clés à retenir</p>
@@ -209,9 +204,7 @@ export default async function ChapterPage({
             href={`/quiz/${quiz.id}`}
             className="mt-8 flex items-center gap-4 rounded-2xl border-2 border-blue-200 bg-gradient-to-r from-blue-50 to-blue-50 px-5 py-4 transition-all hover:border-blue-400 hover:shadow-md"
           >
-            <span className="text-2xl" aria-hidden="true">
-              ✅
-            </span>
+            
             <div className="min-w-0 flex-1">
               <p className="text-sm font-bold text-gray-900">{quiz.title}</p>
               <p className="text-xs text-gray-500">

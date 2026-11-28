@@ -22,19 +22,19 @@ export function examName(level: string | null): string {
 export function rayonMeta(rayon: PrepaRayon, level: string | null) {
   const exam = examName(level)
   switch (rayon) {
-    case 'bac_test':   return { label: `${exam} test`,  emoji: '⏱️', desc: 'Chronométré, pour te tester',            mode: 'bac_test' as ExamMode,  plan: 'starter', planLabel: 'Starter' }
-    case 'bac_blanc':  return { label: `${exam} blanc`, emoji: '📝', desc: 'Chronométré et noté, comme le jour J',  mode: 'bac_blanc' as ExamMode, plan: 'pro',     planLabel: 'Pro' }
-    case 'bac_rouge':  return { label: `${exam} rouge`, emoji: '🔴', desc: 'Difficile : −1 point par erreur',      mode: 'bac_rouge' as ExamMode, plan: 'pro',     planLabel: 'Pro' }
-    case 'ancien_bac': return { label: `Anciens ${exam}`, emoji: '📜', desc: 'Les sujets des sessions passées',   mode: null,                    plan: 'starter', planLabel: 'Starter' }
-    case 'td':         return { label: 'TD',            emoji: '✏️', desc: 'Exercices corrigés, chapitre par chapitre', mode: null,             plan: null,      planLabel: '' }
+    case 'bac_test':   return { label: `${exam} test`, desc: 'Chronométré, pour te tester',            mode: 'bac_test' as ExamMode,  plan: 'starter', planLabel: 'Starter' }
+    case 'bac_blanc':  return { label: `${exam} blanc`, desc: 'Chronométré et noté, comme le jour J',  mode: 'bac_blanc' as ExamMode, plan: 'pro',     planLabel: 'Pro' }
+    case 'bac_rouge':  return { label: `${exam} rouge`, desc: 'Difficile : −1 point par erreur',      mode: 'bac_rouge' as ExamMode, plan: 'pro',     planLabel: 'Pro' }
+    case 'ancien_bac': return { label: `Anciens ${exam}`, desc: 'Les sujets des sessions passées',   mode: null,                    plan: 'starter', planLabel: 'Starter' }
+    case 'td':         return { label: 'TD', desc: 'Exercices corrigés, chapitre par chapitre', mode: null,             plan: null,      planLabel: '' }
   }
 }
 
-export const MODE_LABEL: Record<ExamMode, { label: string; emoji: string; plan: 'starter' | 'pro'; planLabel: string }> = {
-  entrainement: { label: 'Entraînement libre', emoji: '🎯', plan: 'starter', planLabel: 'Starter' },
-  bac_test:     { label: 'Test chronométré',   emoji: '⏱️', plan: 'starter', planLabel: 'Starter' },
-  bac_blanc:    { label: 'Blanc (noté)',       emoji: '📝', plan: 'pro',     planLabel: 'Pro' },
-  bac_rouge:    { label: 'Rouge (−1/erreur)',  emoji: '🔴', plan: 'pro',     planLabel: 'Pro' },
+export const MODE_LABEL: Record<ExamMode, { label: string; plan: 'starter' | 'pro'; planLabel: string }> = {
+  entrainement: { label: 'Entraînement libre', plan: 'starter', planLabel: 'Starter' },
+  bac_test:     { label: 'Test chronométré', plan: 'starter', planLabel: 'Starter' },
+  bac_blanc:    { label: 'Blanc (noté)', plan: 'pro',     planLabel: 'Pro' },
+  bac_rouge:    { label: 'Rouge (−1/erreur)', plan: 'pro',     planLabel: 'Pro' },
 }
 
 export const isRayon = (v: unknown): v is PrepaRayon =>

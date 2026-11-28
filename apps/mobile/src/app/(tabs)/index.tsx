@@ -96,7 +96,7 @@ export default function HomeScreen() {
               <View style={styles.avatarBadge}><Text style={styles.avatarBadgeText}>{lvl}</Text></View>
             </TouchableOpacity>
             <View style={{ flex: 1 }}>
-              <Text style={styles.hello} numberOfLines={1}>Salut, {name} ! 👋</Text>
+              <Text style={styles.hello} numberOfLines={1}>Salut, {name} !</Text>
               <View style={styles.chips}>
                 <View style={styles.chip}><SolarIcon name="fire" size={12} color="#FDBA31" /><Text style={styles.chipText}>{streak} Jours</Text></View>
                 <View style={styles.chip}><SolarIcon name="star" size={12} color={colors.yellow} /><Text style={styles.chipText}>{xp.toLocaleString('fr-FR')} XP</Text></View>

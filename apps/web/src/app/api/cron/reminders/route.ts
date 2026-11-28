@@ -65,7 +65,7 @@ export async function GET(req: Request) {
       userId,
       dedupKey: `reminder:${userId}:${today}`,
       template: { name: 'revision_reminder', lang: 'fr', params: [String(count)] },
-      smsBody: `📚 Kelassi : tu as ${count} révision${count > 1 ? 's' : ''} prévue${count > 1 ? 's' : ''} aujourd'hui. Bon courage !`,
+      smsBody: `Kelassi : tu as ${count} révision${count > 1 ? 's' : ''} prévue${count > 1 ? 's' : ''} aujourd'hui. Bon courage !`,
     })
     if (res.status === 'sent') notified++
   }

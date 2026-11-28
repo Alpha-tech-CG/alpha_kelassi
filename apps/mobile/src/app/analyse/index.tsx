@@ -98,7 +98,7 @@ export default function AnalyseScreen() {
             <View key={m.question_id} style={styles.card}>
               <Text style={styles.meta}>{m.subject_name}{m.chapter_title ? ` — ${m.chapter_title}` : ''} · ratée {m.times_wrong} fois</Text>
               <Text style={styles.body}>{clip(latexToText(m.prompt))}</Text>
-              {!!m.explanation && <Text style={styles.explanation}>💡 {clip(latexToText(m.explanation), 220)}</Text>}
+              {!!m.explanation && <Text style={styles.explanation}>{clip(latexToText(m.explanation), 220)}</Text>}
             </View>
           ))}
 

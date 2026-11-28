@@ -115,7 +115,7 @@ export default async function ExamenDetailPage({ params }: { params: Promise<{ i
             </span>
             {doc.year && (
               <span className="text-xs text-gray-500 bg-gray-100 px-2.5 py-1 rounded-full font-medium">
-                📅 {doc.year}
+                {doc.year}
               </span>
             )}
             {doc.session && (
@@ -124,7 +124,7 @@ export default async function ExamenDetailPage({ params }: { params: Promise<{ i
                   ? 'bg-orange-100 text-orange-700'
                   : 'bg-green-100 text-green-700'
               }`}>
-                {doc.session === 'rattrapage' ? '🔄' : '✅'} Session {doc.session}
+                Session {doc.session}
               </span>
             )}
             {subjectName && (
@@ -133,12 +133,12 @@ export default async function ExamenDetailPage({ params }: { params: Promise<{ i
             {/* Badge corrigé */}
             {hasCorrige && !doc.is_premium && (
               <span className="text-xs bg-green-50 text-green-700 px-2.5 py-1 rounded-full font-medium border border-green-100">
-                ✅ Corrigé disponible
+                Corrigé disponible
               </span>
             )}
             {hasCorrige && doc.is_premium && (
               <span className="text-xs bg-amber-50 text-amber-700 px-2.5 py-1 rounded-full font-semibold border border-amber-100">
-                ⭐ Corrigé inclus pour les abonnés
+                Corrigé inclus pour les abonnés
               </span>
             )}
             {!hasCorrige && (
@@ -154,7 +154,7 @@ export default async function ExamenDetailPage({ params }: { params: Promise<{ i
           href={`/tuteur?document=${doc.id}`}
           className="flex-shrink-0 inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-600 text-white rounded-xl text-sm font-semibold hover:bg-emerald-700 transition-colors shadow-sm"
         >
-          🤖 Demander à Cognix
+          Demander à Cognix
         </Link>
       </div>
 
@@ -180,7 +180,7 @@ export default async function ExamenDetailPage({ params }: { params: Promise<{ i
           </div>
         ) : (
           <div className="bg-gray-100 rounded-xl p-8 text-center text-gray-400">
-            <p className="text-2xl mb-2">⏳</p>
+            
             <p className="font-medium text-gray-600">Contenu en cours de traitement</p>
             <p className="text-sm mt-1">Reviens dans quelques instants.</p>
           </div>

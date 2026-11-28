@@ -17,21 +17,18 @@ interface SearchParams {
 const TRACKS = [
   {
     value: 'generale',
-    emoji: '🎓',
     title: 'Enseignement général',
     desc: 'BEPC, BAC A / C / D',
     color: 'border-blue-300 bg-blue-50 hover:border-blue-500',
   },
   {
     value: 'technique',
-    emoji: '🔧',
     title: 'Enseignement technique',
     desc: 'BAC G1, G2, F3…',
     color: 'border-slate-300 bg-slate-50 hover:border-slate-500',
   },
   {
     value: 'professionnel',
-    emoji: '🛠️',
     title: 'Enseignement professionnel',
     desc: 'Filières pro (à venir)',
     color: 'border-amber-300 bg-amber-50 hover:border-amber-500',
@@ -80,7 +77,6 @@ export default async function ParcoursPage({
               href={`/cours/matiere?track=${t.value}`}
               className={`rounded-2xl border-2 p-5 transition-all hover:scale-[1.01] ${t.color}`}
             >
-              <p className="mb-2 text-3xl">{t.emoji}</p>
               <p className="text-lg font-bold text-gray-900">{t.title}</p>
               <p className="text-sm text-gray-500">{t.desc}</p>
             </Link>
@@ -187,7 +183,7 @@ export default async function ParcoursPage({
       <p className="mb-8 text-sm text-gray-400">Choisis une matière pour accéder aux chapitres.</p>
       {subjectRows.length === 0 ? (
         <div className="py-16 text-center">
-          <p className="mb-3 text-4xl">📭</p>
+          
           <p className="text-gray-500">Aucune matière pour ce parcours pour l'instant.</p>
         </div>
       ) : (

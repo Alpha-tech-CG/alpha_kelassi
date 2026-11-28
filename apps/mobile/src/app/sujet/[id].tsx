@@ -146,7 +146,7 @@ export default function SujetScreen() {
     <View style={styles.container}>
       <View style={styles.header}>
         <BackButton />
-        <Text style={styles.kicker}>{meta.emoji}  {meta.label.toUpperCase()}</Text>
+        <Text style={styles.kicker}>{meta.label.toUpperCase()}</Text>
         <Text style={styles.title}>{paper.title}</Text>
         <Text style={styles.subtitle}>{originLabel(paper)} · durée {fmt(paper.duration_min * 60)}</Text>
       </View>

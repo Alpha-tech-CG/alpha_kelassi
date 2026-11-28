@@ -3,7 +3,7 @@ import { ScrollView, View, Text, TouchableOpacity, TextInput, StyleSheet, Alert 
 import { useRouter } from 'expo-router'
 import { supabase } from '../../lib/supabase'
 import { API_URL } from '../../lib/config'
-import { colors, radius, cardShadow, fonts, subjectIcon } from '../../lib/theme'
+import { colors, radius, cardShadow, fonts } from '../../lib/theme'
 import { pickAndUpload } from '../../lib/uploads'
 import { BackButton, BACK_BUTTON_WIDTH } from '../../components/BackButton'
 import { CognixLoader, LoaderDots } from '../../components/CognixLoader'
@@ -65,7 +65,7 @@ export default function InscriptionTuteur() {
       Alert.alert('Erreur', json.error?.code === 'ALREADY_TUTOR' ? 'Tu as déjà un profil tuteur.' : (json.error?.message ?? 'Inscription impossible.'))
       return
     }
-    Alert.alert('Dossier envoyé ✅', 'Ton compte tuteur sera validé sous 24h.', [{ text: 'OK', onPress: () => router.replace('/tuteur-espace') }])
+    Alert.alert('Dossier envoyé', 'Ton compte tuteur sera validé sous 24h.', [{ text: 'OK', onPress: () => router.replace('/tuteur-espace') }])
   }
 
   if (loading) return <CognixLoader />
@@ -85,7 +85,7 @@ export default function InscriptionTuteur() {
           const on = picked.has(s.id)
           return (
             <TouchableOpacity key={s.id} style={[styles.chip, on && styles.chipOn]} onPress={() => setPicked((p) => { const n = new Set(p); n.has(s.id) ? n.delete(s.id) : n.add(s.id); return n })}>
-              <Text style={[styles.chipText, on && styles.chipTextOn]}>{subjectIcon(s.name)} {s.name}</Text>
+              <Text style={[styles.chipText, on && styles.chipTextOn]}>{s.name}</Text>
             </TouchableOpacity>
           )
         })}

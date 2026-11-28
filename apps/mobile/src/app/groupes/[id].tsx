@@ -107,7 +107,7 @@ export default function GroupChatScreen() {
       // Repli si le temps réel n'a pas encore livré le message.
       if (json.data) setMessages((prev) => prev.some((x) => x.id === json.data.id) ? prev : [...prev, json.data])
     } else if (json.error?.code === 'BLOCKED') {
-      Alert.alert('Message bloqué 🛡️', json.error.message ?? 'Ce message enfreint les règles de la communauté.')
+      Alert.alert('Message bloqué', json.error.message ?? 'Ce message enfreint les règles de la communauté.')
     } else {
       Alert.alert('Erreur', json.error?.message ?? 'Envoi impossible.')
     }
@@ -148,7 +148,7 @@ export default function GroupChatScreen() {
           return (
             <TouchableOpacity activeOpacity={0.8} onLongPress={() => flag(item)} style={[styles.row, mine && styles.rowMine]}>
               <View style={[styles.bubble, mine ? styles.bubbleMine : styles.bubbleOther, item.is_priority && styles.bubblePriority]}>
-                {item.is_priority && <Text style={[styles.priorityTag, mine && { color: '#fff' }]}>⚡ Question prioritaire</Text>}
+                {item.is_priority && <Text style={[styles.priorityTag, mine && { color: '#fff' }]}>Question prioritaire</Text>}
                 {!mine && <Text style={styles.sender}>{names[item.sender_id] ?? 'Membre'}</Text>}
                 <Text style={[styles.msgText, mine && { color: '#fff' }]}>{item.content}</Text>
               </View>
@@ -177,7 +177,7 @@ export default function GroupChatScreen() {
           accessibilityRole="switch"
           accessibilityState={{ checked: priority }}
         >
-          <Text style={styles.priorityText}>{priority ? '⚡ Question prioritaire activée' : '⚡ Marquer comme question prioritaire'}{me && !can('priority_study_groups') ? ' · Pro' : ''}</Text>
+          <Text style={styles.priorityText}>{priority ? 'Question prioritaire activée' : 'Marquer comme question prioritaire'}{me && !can('priority_study_groups') ? ' · Pro' : ''}</Text>
         </TouchableOpacity>
       )}
       <View style={styles.inputBar}>
@@ -187,7 +187,7 @@ export default function GroupChatScreen() {
           {sending ? <LoaderDots color={"#fff"} size={6} /> : <Text style={styles.sendText}>↑</Text>}
         </TouchableOpacity>
       </View>
-      <Text style={styles.modHint}>🛡️ Messages modérés par IA · appui long pour signaler</Text>
+      <Text style={styles.modHint}>Messages modérés par IA · appui long pour signaler</Text>
     </KeyboardAvoidingView>
   )
 }

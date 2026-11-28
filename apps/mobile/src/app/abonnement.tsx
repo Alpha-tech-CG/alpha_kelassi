@@ -129,7 +129,7 @@ export default function AbonnementScreen() {
 
       {!PAYMENTS_ENABLED && (
         <View style={styles.card}>
-          <Text style={styles.payTitle} accessibilityRole="header">🎉 Tout est gratuit</Text>
+          <Text style={styles.payTitle} accessibilityRole="header">Tout est gratuit</Text>
           <Text style={styles.muted}>
             Toutes les fonctionnalités de Cognix sont débloquées et gratuites pour le moment :
             cours, annales, tuteur IA, flashcards, groupes… Profite de tout, sans limite.
@@ -176,9 +176,9 @@ export default function AbonnementScreen() {
             )}
 
             <View style={styles.facts}>
-              <Text style={styles.fact}>🤖 {p.ai_daily_limit} questions Cognix IA / jour</Text>
-              <Text style={styles.fact}>✍️ {p.tutor_corrections_monthly ? `${p.tutor_corrections_monthly} corrections par tuteur / mois` : 'Correction par tuteur non incluse'}</Text>
-              <Text style={styles.fact}>📝 Simulations : {p.exam_modes.length ? p.exam_modes.join(', ') : 'aucune'}</Text>
+              <Text style={styles.fact}>{p.ai_daily_limit} questions Cognix IA / jour</Text>
+              <Text style={styles.fact}>{p.tutor_corrections_monthly ? `${p.tutor_corrections_monthly} corrections par tuteur / mois` : 'Correction par tuteur non incluse'}</Text>
+              <Text style={styles.fact}>Simulations : {p.exam_modes.length ? p.exam_modes.join(', ') : 'aucune'}</Text>
             </View>
 
             {p.features.map((f) => <Text key={f} style={styles.feature}>✓ {f}</Text>)}

@@ -48,7 +48,7 @@ export function ChapterFlashcards({ deck, chapterTitle, subjectName, backHref, l
         {header}
         {locked ? (
           <Link href="/billing" className="block rounded-2xl border border-amber-200 bg-amber-50 px-4 py-6 text-center text-sm font-semibold text-amber-900">
-            🔒 Les flashcards de ce chapitre sont incluses dès la formule Starter. Voir les formules ›
+            Les flashcards de ce chapitre sont incluses dès la formule Starter. Voir les formules ›
           </Link>
         ) : (
           <p className="py-16 text-center text-gray-500">Les flashcards de ce chapitre arrivent bientôt.</p>
@@ -95,7 +95,7 @@ export function ChapterFlashcards({ deck, chapterTitle, subjectName, backHref, l
     <div className="mx-auto max-w-2xl px-4 py-8">
       {header}
       <div className="mb-3 flex items-center justify-between text-sm">
-        <span className="font-semibold text-gray-500">🃏 {subjectName}</span>
+        <span className="font-semibold text-gray-500">{subjectName}</span>
         <span className="font-bold text-gray-700">{index + 1} / {session.length}</span>
       </div>
       <div className="mb-5 h-1.5 overflow-hidden rounded-full bg-blue-50">

@@ -106,7 +106,7 @@ export default function AdminExercisesPage() {
           placeholder="Corrigé détaillé, étape par étape (Markdown)…" className="mb-3" />
         <div className="flex items-center justify-between">
           <label className="flex items-center gap-2 text-sm text-gray-600">
-            <input type="checkbox" checked={premium} onChange={(e) => setPremium(e.target.checked)} /> Réservé aux abonnés (dès Starter) ⭐
+            <input type="checkbox" checked={premium} onChange={(e) => setPremium(e.target.checked)} /> Réservé aux abonnés (dès Starter)
           </label>
           <button type="submit" disabled={saving} className="px-5 py-2.5 bg-blue-700 text-white rounded-full text-sm font-bold hover:bg-blue-800 disabled:opacity-50">
             {saving ? 'Ajout…' : 'Ajouter l\'exercice'}
@@ -125,12 +125,11 @@ export default function AdminExercisesPage() {
               <div className="flex items-center gap-3 mb-2">
                 <span className="text-xs font-black text-gray-400 uppercase">Exercice {i + 1}</span>
                 <span className={`px-2.5 py-1 rounded-full text-xs font-bold ${(DIFF[ex.difficulty] ?? DIFF[1]!).cls}`}>{(DIFF[ex.difficulty] ?? DIFF[1]!).label}</span>
-                {ex.is_premium && <span className="text-xs">⭐</span>}
                 <button onClick={() => del(ex.id)} disabled={busy === ex.id} className="ml-auto text-red-500 text-sm hover:text-red-700 disabled:opacity-50">Supprimer</button>
               </div>
               {ex.title && <p className="font-semibold text-gray-900 mb-1">{ex.title}</p>}
               <p className="text-sm text-gray-600 whitespace-pre-wrap line-clamp-3">{ex.statement}</p>
-              <p className="text-xs text-blue-700 mt-2 whitespace-pre-wrap line-clamp-2">✅ {solOf(ex)}</p>
+              <p className="text-xs text-blue-700 mt-2 whitespace-pre-wrap line-clamp-2">{solOf(ex)}</p>
             </div>
           ))}
         </div>

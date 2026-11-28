@@ -103,7 +103,7 @@ export default async function SubjectDomainsPage({
 
       {domains.length === 0 ? (
         <div className="py-16 text-center">
-          <p className="mb-3 text-4xl">📭</p>
+          
           <p className="text-gray-500">Domaines bientôt disponibles.</p>
         </div>
       ) : (

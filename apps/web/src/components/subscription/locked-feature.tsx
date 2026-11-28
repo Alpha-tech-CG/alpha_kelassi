@@ -28,7 +28,7 @@ export function LockedFeature({
       aria-labelledby={headingId}
       className={`rounded-2xl border border-amber-200 bg-amber-50 text-center ${compact ? 'p-4' : 'p-6 sm:p-8 max-w-md mx-auto'}`}
     >
-      <p className={compact ? 'text-2xl mb-1' : 'text-4xl mb-3'} aria-hidden="true">🔒</p>
+      
       <h2 id={headingId} className={`font-black text-gray-900 ${compact ? 'text-sm' : 'text-lg'} mb-2`}>{i.title}</h2>
       <p className="text-sm text-gray-600 leading-relaxed">{i.body}</p>
       <p className="text-sm font-semibold text-amber-800 mt-3">

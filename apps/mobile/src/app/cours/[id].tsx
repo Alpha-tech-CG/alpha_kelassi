@@ -64,7 +64,7 @@ export default function CoursDetailScreen() {
         <View style={styles.hero}>
           <Text style={styles.title}>{course.title}</Text>
           {course.subtitle ? <Text style={styles.subtitle}>{course.subtitle}</Text> : null}
-          {course.is_premium ? <Text style={styles.premiumBadge}>⭐ Premium</Text> : null}
+          {course.is_premium ? <Text style={styles.premiumBadge}>Premium</Text> : null}
         </View>
 
         <Text style={styles.sectionLabel}>Objectifs généraux</Text>

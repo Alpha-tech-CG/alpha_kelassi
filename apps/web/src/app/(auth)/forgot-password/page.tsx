@@ -42,7 +42,7 @@ export default function ForgotPasswordPage(): React.JSX.Element {
         <div className="bg-white rounded-[40px] shadow-[0_30px_80px_-40px_rgba(15,27,45,0.35)] p-8">
           {sent ? (
             <>
-              <div className="text-4xl text-center mb-4">📬</div>
+              
               <h1 className="text-2xl font-black text-gray-900 mb-1 text-center">Vérifie ta boîte mail</h1>
               <p className="text-sm text-gray-500 text-center mb-7 leading-relaxed">
                 Si un compte existe pour <strong>{email}</strong>, tu vas recevoir un email avec un lien pour

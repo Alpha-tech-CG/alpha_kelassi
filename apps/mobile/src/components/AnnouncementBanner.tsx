@@ -10,7 +10,6 @@ import {
 const ACCENT: Record<AnnouncementType, string> = {
   annonce: colors.primary, promo: '#F59E0B', pub: colors.primary, alerte: colors.red,
 }
-const EMOJI: Record<AnnouncementType, string> = { annonce: '📢', promo: '🎁', pub: '📣', alerte: '⚠️' }
 
 /**
  * Annonce de la console admin en haut de l'Accueil. Une seule à la fois (la
@@ -51,7 +50,7 @@ export function AnnouncementBanner({ plan }: { plan: string | null | undefined }
     <View style={styles.card} accessibilityRole="summary">
       <View style={[styles.accent, { backgroundColor: accent }]} />
       <View style={{ flex: 1 }}>
-        <Text style={styles.title}>{EMOJI[current.type] ?? '📢'} {current.title}</Text>
+        <Text style={styles.title}>{current.title}</Text>
         <Text style={styles.message}>{current.message}</Text>
         {target && (
           <TouchableOpacity onPress={open} accessibilityRole="button" style={styles.ctaWrap}>

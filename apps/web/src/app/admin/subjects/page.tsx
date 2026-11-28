@@ -114,7 +114,7 @@ export default function AdminSubjectsPage() {
           <div className="col-span-12 sm:col-span-6 md:col-span-2">
             <label className="block text-xs font-bold text-gray-600 mb-1.5 uppercase">Icône</label>
             <input value={form.icon} onChange={(e) => setForm((f) => ({ ...f, icon: e.target.value }))}
-              placeholder="📐" maxLength={4} className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm text-center" />
+              placeholder="" maxLength={4} className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm text-center" />
           </div>
           <div className="col-span-12 sm:col-span-6 md:col-span-4">
             <label className="block text-xs font-bold text-gray-600 mb-1.5 uppercase">Nom de la matière</label>
@@ -161,7 +161,6 @@ export default function AdminSubjectsPage() {
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                           {items.map((s) => (
                             <div key={s.id} className="bg-white rounded-2xl border border-gray-100 shadow-sm px-4 py-3 flex items-center gap-3">
-                              <span className="text-2xl w-9 text-center flex-shrink-0">{s.icon ?? '📘'}</span>
                               <div className="flex-1 min-w-0">
                                 {editing === s.id ? (
                                   <input
@@ -183,11 +182,11 @@ export default function AdminSubjectsPage() {
                                 <button
                                   onClick={() => { setEditing(s.id); setEditName(s.name) }}
                                   className="p-1.5 text-gray-400 hover:text-blue-700 hover:bg-blue-50 rounded-lg" title="Renommer"
-                                >✏️</button>
+                                >Renommer</button>
                                 <button
                                   onClick={() => remove(s)}
                                   className="p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg" title="Supprimer"
-                                >🗑️</button>
+                                >Supprimer</button>
                               </div>
                             </div>
                           ))}

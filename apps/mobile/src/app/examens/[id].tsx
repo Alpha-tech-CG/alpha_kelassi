@@ -37,7 +37,7 @@ export default function ExamenDetailScreen() {
   if (isPremiumBlocked) {
     return (
       <View style={styles.blocked}>
-        <Text style={styles.blockedIcon}>🔒</Text>
+        
         <Text style={styles.blockedTitle}>L’accès complet aux annales est disponible avec la formule Starter.</Text>
         <Text style={styles.blockedSub}>En Gratuit, une annale par matière est ouverte. Passe à Starter (4 000 FCFA / mois) pour toutes les annales disponibles.</Text>
         <TouchableOpacity style={styles.upgradeBtn} onPress={() => router.push('/abonnement?plan=starter' as any)} accessibilityRole="button">

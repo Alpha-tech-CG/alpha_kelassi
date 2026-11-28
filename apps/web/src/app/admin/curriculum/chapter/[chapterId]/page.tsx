@@ -13,10 +13,10 @@ interface Lesson {
   video_url: string | null; duration_min: number | null; is_premium: boolean; order_index: number
 }
 
-const TYPES: { value: LessonType; label: string; icon: string }[] = [
-  { value: 'cours', label: 'Cours', icon: '📖' }, { value: 'resume', label: 'Résumé', icon: '📝' },
-  { value: 'fiche', label: 'Fiche', icon: '🗂️' },
-  { value: 'quiz', label: 'Quiz', icon: '✅' }, { value: 'video', label: 'Vidéo', icon: '🎥' },
+const TYPES: { value: LessonType; label: string; }[] = [
+  { value: 'cours', label: 'Cours' }, { value: 'resume', label: 'Résumé' },
+  { value: 'fiche', label: 'Fiche' },
+  { value: 'quiz', label: 'Quiz' }, { value: 'video', label: 'Vidéo' },
 ]
 
 export default function AdminLessonsPage() {
@@ -105,11 +105,11 @@ export default function AdminLessonsPage() {
         <div className="flex items-center gap-2 flex-wrap">
           <Link href={`/admin/curriculum/chapter/${chapterId}/qcm`}
             className="px-4 py-2 bg-blue-50 text-blue-700 rounded-xl text-sm font-bold border border-blue-200 hover:bg-blue-100">
-            ✅ QCM de fin de chapitre →
+            QCM de fin de chapitre →
           </Link>
           <Link href={`/admin/curriculum/chapter/${chapterId}/exercices`}
             className="px-4 py-2 bg-blue-50 text-blue-700 rounded-xl text-sm font-bold border border-blue-200 hover:bg-blue-100">
-            ✏️ Gérer les exercices →
+            Gérer les exercices →
           </Link>
         </div>
       </div>
@@ -127,7 +127,7 @@ export default function AdminLessonsPage() {
           {TYPES.map((t) => (
             <button key={t.value} type="button" onClick={() => setType(t.value)}
               className={`px-3 py-2 rounded-xl text-sm font-bold border-2 ${type === t.value ? 'border-blue-600 bg-blue-50 text-blue-700' : 'border-gray-200 text-gray-500'}`}>
-              {t.icon} {t.label}
+              {t.label}
             </button>
           ))}
         </div>
@@ -143,7 +143,7 @@ export default function AdminLessonsPage() {
         )}
         <div className="flex items-center justify-between">
           <label className="flex items-center gap-2 text-sm text-gray-600">
-            <input type="checkbox" checked={premium} onChange={(e) => setPremium(e.target.checked)} /> Réservé aux abonnés (dès Starter) ⭐
+            <input type="checkbox" checked={premium} onChange={(e) => setPremium(e.target.checked)} /> Réservé aux abonnés (dès Starter)
           </label>
           <button type="submit" disabled={saving} className="px-5 py-2.5 bg-blue-700 text-white rounded-full text-sm font-bold hover:bg-blue-800 disabled:opacity-50">
             {saving ? 'Ajout…' : 'Ajouter la leçon'}
@@ -164,15 +164,14 @@ export default function AdminLessonsPage() {
             return (
               <div key={l.id} className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4">
                 <div className="flex items-center gap-3">
-                  <span className="text-lg">{meta.icon}</span>
                   <div className="flex-1 min-w-0">
-                    <p className="font-semibold text-gray-900 truncate">{l.title} {l.is_premium && '⭐'}</p>
+                    <p className="font-semibold text-gray-900 truncate">{l.title} {l.is_premium && '· Premium'}</p>
                     <p className="text-xs text-gray-400">{meta.label}{l.video_url ? ` · ${l.video_url}` : ''}</p>
                   </div>
                   {l.type === 'resume' && (
                     <button onClick={() => generateResume(l)} disabled={busy === l.id}
                       className="px-3 py-1.5 bg-blue-100 text-blue-700 rounded-lg text-xs font-bold hover:bg-blue-200 disabled:opacity-50">
-                      {busy === l.id ? '…' : '✨ Générer IA'}
+                      {busy === l.id ? '…' : 'Générer IA'}
                     </button>
                   )}
                   {l.type !== 'video' && (
@@ -181,7 +180,7 @@ export default function AdminLessonsPage() {
                       {editing ? 'Fermer' : 'Éditer'}
                     </button>
                   )}
-                  <button onClick={() => remove(l)} className="p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg" title="Supprimer">🗑️</button>
+                  <button onClick={() => remove(l)} className="p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg" title="Supprimer">Supprimer</button>
                 </div>
                 {editing && (
                   <div className="mt-3">

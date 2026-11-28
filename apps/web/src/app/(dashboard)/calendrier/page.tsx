@@ -29,7 +29,7 @@ export default async function CalendrierPage() {
   if (profile?.study_level_pref !== 'cepe') {
     return (
       <div className="max-w-2xl mx-auto px-4 py-16 text-center">
-        <p className="text-4xl mb-3">📅</p>
+        
         <h1 className="text-xl font-bold text-gray-900 mb-2">Calendrier scolaire</h1>
         <p className="text-gray-500">Le calendrier scolaire n'est disponible que pour le niveau CEPE pour l'instant.</p>
       </div>
@@ -106,7 +106,7 @@ export default async function CalendrierPage() {
       <div className="bg-gradient-to-br from-blue-600 to-blue-700 rounded-2xl px-6 py-5 mb-8 shadow-sm">
         <p className="text-white text-xl font-black">{calendar?.month?.label ?? '—'}</p>
         <p className="text-blue-100 text-sm mt-1">{calendar?.term?.label ?? ''}</p>
-        {calendar?.is_holiday && <p className="text-blue-200 text-xs mt-3">🏖️ Hors période scolaire — dernier mois affiché</p>}
+        {calendar?.is_holiday && <p className="text-blue-200 text-xs mt-3">Hors période scolaire — dernier mois affiché</p>}
       </div>
 
       <Section title="Ce mois-ci" empty="Rien de programmé pour ce mois.">
@@ -115,7 +115,7 @@ export default async function CalendrierPage() {
 
       <Section title="À réviser" empty="Rien à réviser pour l'instant — continue comme ça !">
         {revision.map((it) => (
-          <ChapterCard key={it.id} item={it} badge={it.weakness_score >= 50 ? '⚠️ À revoir' : '🔁 Entretien'} />
+          <ChapterCard key={it.id} item={it} badge={it.weakness_score >= 50 ? 'À revoir' : 'Entretien'} />
         ))}
       </Section>
 
@@ -126,7 +126,7 @@ export default async function CalendrierPage() {
             href={`/quiz/${examSuggestion.id}`}
             className="flex items-center gap-4 bg-white rounded-2xl border border-gray-100 p-5 shadow-sm hover:border-blue-200 hover:shadow-md transition-all"
           >
-            <span className="text-2xl">📝</span>
+            
             <div className="flex-1 min-w-0">
               <p className="text-sm font-bold text-gray-900 truncate">{examSuggestion.title}</p>
               <p className="text-xs text-gray-400 mt-0.5">{examSuggestion.is_dedicated ? 'Composition du trimestre' : 'Annale suggérée'}</p>
@@ -158,9 +158,7 @@ function ChapterCard({ item, badge }: { item: ChapterRow; badge?: string }) {
       href={`/cours/matiere/${item.subject_id}/${item.chapter_id}`}
       className="flex items-center gap-3 bg-white rounded-xl border border-gray-100 p-4 hover:border-blue-200 hover:shadow-sm transition-all"
     >
-      <div className="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center flex-shrink-0 text-lg">
-        📘
-      </div>
+      
       <div className="min-w-0 flex-1">
         <p className="text-sm font-semibold text-gray-900 truncate">{item.chapters?.title ?? '—'}</p>
         <p className="text-xs text-gray-400 truncate">{item.subjects?.name ?? ''}</p>

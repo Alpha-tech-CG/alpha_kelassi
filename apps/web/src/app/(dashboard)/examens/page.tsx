@@ -69,13 +69,12 @@ export default async function PrepaPage({ searchParams }: { searchParams: Promis
             return (
               <Link key={r} href={`/examens?rayon=${r}${lvlQuery}`}
                 className={`group flex items-center gap-4 rounded-2xl border p-5 transition-all hover:shadow-lg hover:-translate-y-0.5 ${featured ? 'bg-emerald-700 border-emerald-700 text-white' : 'bg-white border-gray-100'}`}>
-                <span className={`w-14 h-14 rounded-2xl flex items-center justify-center text-3xl flex-shrink-0 ${featured ? 'bg-white/20' : 'bg-emerald-50'}`}>{m.emoji}</span>
                 <span className="flex-1 min-w-0">
                   <span className={`block text-lg font-black ${featured ? 'text-white' : 'text-gray-900'}`}>{m.label}</span>
                   <span className={`block text-sm ${featured ? 'text-emerald-50' : 'text-gray-500'}`}>{m.desc}</span>
                 </span>
                 {locked
-                  ? <span className={`text-xs font-bold rounded-full px-2.5 py-1 ${featured ? 'bg-white/20 text-white' : 'bg-gray-100 text-gray-500'}`}>🔒 {m.plan === 'pro' ? 'Pro' : 'Starter'}</span>
+                  ? <span className={`text-xs font-bold rounded-full px-2.5 py-1 ${featured ? 'bg-white/20 text-white' : 'bg-gray-100 text-gray-500'}`}>{m.plan === 'pro' ? 'Pro' : 'Starter'}</span>
                   : <span className={`text-2xl ${featured ? 'text-white' : 'text-emerald-600'}`}>›</span>}
               </Link>
             )
@@ -164,7 +163,7 @@ export default async function PrepaPage({ searchParams }: { searchParams: Promis
     return (
       <div className="max-w-4xl mx-auto px-4 py-8">
         {breadcrumb}
-        <h1 className="text-2xl font-black text-gray-900">{meta.emoji} {meta.label} — choisis ta matière</h1>
+        <h1 className="text-2xl font-black text-gray-900">{meta.label} — choisis ta matière</h1>
         <p className="text-gray-500 text-sm mt-1 mb-6">{meta.desc}</p>
         {ordered.length === 0 ? (
           <p className="text-center text-gray-400 py-16">Aucune matière pour ta classe pour l&apos;instant.</p>
@@ -227,24 +226,24 @@ export default async function PrepaPage({ searchParams }: { searchParams: Promis
   return (
     <div className="max-w-3xl mx-auto px-4 py-8">
       {breadcrumb}
-      <h1 className="text-2xl font-black text-gray-900 mb-1">{meta.emoji} {meta.label} — {subject.name}</h1>
+      <h1 className="text-2xl font-black text-gray-900 mb-1">{meta.label} — {subject.name}</h1>
       <p className="text-gray-500 text-sm mb-6">{meta.desc}</p>
 
       {locked && (
         <Link href="/billing" className="block bg-amber-50 border border-amber-200 text-amber-900 rounded-2xl px-4 py-3 text-sm font-semibold mb-4">
-          🔒 Le {meta.label} est inclus dans la formule {meta.plan === 'pro' ? 'Pro' : 'Starter'}. Voir les formules ›
+          Le {meta.label} est inclus dans la formule {meta.plan === 'pro' ? 'Pro' : 'Starter'}. Voir les formules ›
         </Link>
       )}
 
       {redige.length > 0 && meta.mode && (
         <Link href={locked ? '/billing' : `/examens/simulation?rayon=${rayon}&subject=${subject.id}`}
           className="flex items-center gap-4 rounded-2xl bg-emerald-700 text-white p-5 mb-4 hover:bg-emerald-800 transition-colors">
-          <span className="text-3xl">🎲</span>
+          
           <span className="flex-1 min-w-0">
             <span className="block text-lg font-black">Lancer une simulation</span>
             <span className="block text-sm text-emerald-50">Un sujet complet, chronométré, corrigé avec le barème. On alterne sujets officiels et sujets inédits.</span>
           </span>
-          <span className="text-2xl">{locked ? '🔒' : '›'}</span>
+          <span className="text-2xl">{locked ? '' : '›'}</span>
         </Link>
       )}
 
@@ -254,12 +253,11 @@ export default async function PrepaPage({ searchParams }: { searchParams: Promis
           <div className="space-y-2 mb-8">
             {redige.map((p) => (
               <Link key={p.id} href={paperHref(p)} className={card}>
-                <span className="text-2xl">{p.origin === 'reel' ? '📜' : '✨'}</span>
                 <span className="flex-1 min-w-0">
                   <span className="block font-bold text-gray-900">{p.title}</span>
                   <span className="block text-xs text-gray-400 mt-0.5">{originLabel(p)} · {Math.floor(p.duration_min / 60)} h{p.duration_min % 60 ? ` ${p.duration_min % 60}` : ''} · corrigé et barème</span>
                 </span>
-                <span className="text-emerald-600 text-xl">{locked ? '🔒' : '›'}</span>
+                <span className="text-emerald-600 text-xl">{locked ? '' : '›'}</span>
               </Link>
             ))}
           </div>
@@ -278,25 +276,24 @@ export default async function PrepaPage({ searchParams }: { searchParams: Promis
           if (meta.mode) {
             return (
               <Link key={ep.id} href={locked ? '/billing' : `/quiz/${ep.id}?mode=${meta.mode}`} className={card}>
-                <span className="text-2xl">{meta.emoji}</span>
                 <span className="flex-1 min-w-0">
-                  <span className="block font-bold text-gray-900">{ep.title} {ep.is_premium ? '⭐' : ''}</span>
+                  <span className="block font-bold text-gray-900">{ep.title} {ep.is_premium ? '· Premium' : ''}</span>
                   <span className="block text-xs text-gray-400 mt-0.5">{info}</span>
                 </span>
-                <span className="text-emerald-600 text-xl">{locked ? '🔒' : '›'}</span>
+                <span className="text-emerald-600 text-xl">{locked ? '' : '›'}</span>
               </Link>
             )
           }
           return (
             <div key={ep.id} className="bg-white rounded-2xl border border-gray-100 p-4">
-              <p className="font-bold text-gray-900">{ep.title} {ep.is_premium ? '⭐' : ''}</p>
+              <p className="font-bold text-gray-900">{ep.title} {ep.is_premium ? '· Premium' : ''}</p>
               <p className="text-xs text-gray-400 mt-0.5 mb-3">{info}</p>
               <div className="flex flex-wrap gap-2">
                 {ALL_MODES.map((m) => allowed.has(m) ? (
                   <Link key={m} href={`/quiz/${ep.id}?mode=${m}`}
                     className="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-800 hover:bg-emerald-100">{EXAM_MODE_LABELS[m]}</Link>
                 ) : (
-                  <Link key={m} href="/billing" className="px-3 py-1.5 rounded-xl text-xs font-bold bg-gray-50 text-gray-400">🔒 {EXAM_MODE_LABELS[m]}</Link>
+                  <Link key={m} href="/billing" className="px-3 py-1.5 rounded-xl text-xs font-bold bg-gray-50 text-gray-400">{EXAM_MODE_LABELS[m]}</Link>
                 ))}
               </div>
             </div>
@@ -310,9 +307,9 @@ export default async function PrepaPage({ searchParams }: { searchParams: Promis
           <div className="space-y-2">
             {pdfs.map((d) => (
               <Link key={d.id} href={`/examens/${d.id}`} className={card}>
-                <span className="text-2xl">📄</span>
+                
                 <span className="flex-1 min-w-0">
-                  <span className="block font-bold text-gray-900">{d.title} {d.is_premium ? '⭐' : ''}</span>
+                  <span className="block font-bold text-gray-900">{d.title} {d.is_premium ? '· Premium' : ''}</span>
                   <span className="block text-xs text-gray-400 mt-0.5">
                     {[d.year, d.session].filter(Boolean).join(' · ') || 'Sujet'}{d.corrige_url ? ' · corrigé disponible' : ''}
                   </span>

@@ -41,7 +41,7 @@ export default function ParentScreen() {
     }
     setCode('')
     await load()
-    Alert.alert('Compte lié ✅', `Tu suis maintenant ${(data as { child_name?: string })?.child_name ?? 'cet élève'}.`)
+    Alert.alert('Compte lié', `Tu suis maintenant ${(data as { child_name?: string })?.child_name ?? 'cet élève'}.`)
   }
 
   if (loading) return <CognixLoader />

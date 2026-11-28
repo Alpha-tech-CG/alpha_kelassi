@@ -75,11 +75,11 @@ function classDetail(s: Series): string {
 }
 
 const CITIES = ['Brazzaville', 'Pointe-Noire', 'Dolisie', 'Nkayi', 'Ouesso', 'Owando', 'Impfondo', 'Madingou']
-const GOALS: { value: Goal; emoji: string; title: string }[] = [
-  { value: 'examen', emoji: '🎓', title: 'Réussir mon examen' },
-  { value: 'notes', emoji: '📈', title: 'Améliorer mes notes' },
-  { value: 'retard', emoji: '⏱️', title: 'Rattraper mon retard' },
-  { value: 'rythme', emoji: '🌱', title: 'Apprendre à mon rythme' },
+const GOALS: { value: Goal; title: string }[] = [
+  { value: 'examen', title: 'Réussir mon examen' },
+  { value: 'notes', title: 'Améliorer mes notes' },
+  { value: 'retard', title: 'Rattraper mon retard' },
+  { value: 'rythme', title: 'Apprendre à mon rythme' },
 ]
 
 const STEPS = ['prenom', 'nom', 'naissance', 'classe', 'ecole', 'ville', 'objectif', 'compte'] as const
@@ -294,7 +294,7 @@ export default function RegisterScreen() {
 
           {step === 'nom' && (
             <>
-              <Text style={styles.title}>Enchanté, {firstName.trim()} 👋</Text>
+              <Text style={styles.title}>Enchanté, {firstName.trim()}</Text>
               <Text style={styles.subtitle}>Et ton nom de famille ?</Text>
               <TextInput
                 placeholderTextColor={colors.outlineVariant}
@@ -465,7 +465,6 @@ export default function RegisterScreen() {
                     setError(null)
                   }}
                 >
-                  <Text style={styles.goalEmoji}>{g.emoji}</Text>
                   <Text style={[styles.optionTitle, goal === g.value && styles.optionTitleOn]}>{g.title}</Text>
                 </TouchableOpacity>
               ))}
@@ -474,7 +473,7 @@ export default function RegisterScreen() {
 
           {step === 'compte' && (
             <>
-              <Text style={styles.title}>Dernière étape 🚀</Text>
+              <Text style={styles.title}>Dernière étape</Text>
               <Text style={styles.subtitle}>Ton e-mail et un mot de passe pour te connecter.</Text>
               <TextInput
                 placeholderTextColor={colors.outlineVariant}

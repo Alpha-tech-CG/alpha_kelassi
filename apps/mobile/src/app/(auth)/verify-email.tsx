@@ -73,7 +73,7 @@ export default function VerifyEmailScreen() {
       setError(/rate limit|seconds/i.test(err.message) ? 'Patiente un peu avant de redemander un code.' : 'Envoi impossible pour le moment.')
       return
     }
-    setInfo('Nouveau code envoyé ✅')
+    setInfo('Nouveau code envoyé')
     setWait(RESEND_DELAY)
   }
 
@@ -83,7 +83,7 @@ export default function VerifyEmailScreen() {
         <BackButton label="Connexion" onPress={() => router.replace('/(auth)/login')} />
       </View>
       <View style={styles.body}>
-        <Text style={styles.emoji}>📩</Text>
+        
         <Text style={styles.title}>{name ? `Plus qu’une étape, ${name} !` : 'Confirme ton e-mail'}</Text>
         <Text style={styles.subtitle}>
           Entre le code à 6 chiffres envoyé à{'\n'}

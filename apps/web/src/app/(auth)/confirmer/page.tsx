@@ -66,14 +66,14 @@ export default function ConfirmerPage(): React.JSX.Element {
       setError(/rate limit|seconds/i.test(err.message) ? 'Patiente un peu avant de redemander un code.' : 'Envoi impossible pour le moment.')
       return
     }
-    setInfo('Nouveau code envoyé ✅')
+    setInfo('Nouveau code envoyé')
     setWait(RESEND_DELAY)
   }
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-cx-paper via-white to-[#BFD9FB] px-4 py-10">
       <div className="w-full max-w-md bg-white rounded-[40px] shadow-[0_30px_80px_-40px_rgba(15,27,45,0.35)] p-8 text-center">
-        <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-3xl mx-auto mb-5">📩</div>
+        
         <h1 className="text-2xl font-black text-gray-900 mb-2">Confirme ton e-mail</h1>
         <p className="text-sm text-gray-500 mb-6">
           Entre le code à 6 chiffres envoyé à

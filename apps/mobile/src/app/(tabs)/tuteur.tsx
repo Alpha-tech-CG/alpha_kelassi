@@ -56,7 +56,7 @@ export default function TuteurScreen() {
     } catch {}
     if (!token) {
       setMessages((prev) => prev.map((m) =>
-        m.id === asstMsgId ? { ...m, content: '❌ Session expirée. Reconnecte-toi.', streaming: false } : m
+        m.id === asstMsgId ? { ...m, content: 'Session expirée. Reconnecte-toi.', streaming: false } : m
       ))
       setLoading(false)
       return
@@ -106,7 +106,7 @@ export default function TuteurScreen() {
             setInput(question) // la question n'est pas perdue
           }
           setMessages((prev) => prev.map((m) =>
-            m.id === asstMsgId ? { ...m, content: `❌ ${err.error?.message ?? 'Erreur'}`, streaming: false } : m
+            m.id === asstMsgId ? { ...m, content: `${err.error?.message ?? 'Erreur'}`, streaming: false } : m
           ))
           return 'http'
         }
@@ -160,7 +160,7 @@ export default function TuteurScreen() {
         } catch {
           setMessages((prev) => prev.map((m) =>
             m.id === asstMsgId
-              ? { ...m, content: received > 0 ? m.content : '❌ Connexion instable. Réessaie dans un instant.', streaming: false }
+              ? { ...m, content: received > 0 ? m.content : 'Connexion instable. Réessaie dans un instant.', streaming: false }
               : m
           ))
         }
@@ -227,7 +227,7 @@ export default function TuteurScreen() {
             <View style={styles.welcome}>
               <Image source={require('../../../assets/cognix-tutor.png')} style={styles.welcomeImg} resizeMode="contain" />
               <View style={styles.welcomeBubble}>
-                <Text style={styles.welcomeTitle}>Salut ! Moi, c’est Cognix 👋</Text>
+                <Text style={styles.welcomeTitle}>Salut ! Moi, c’est Cognix</Text>
                 <Text style={styles.welcomeText}>
                   Pose-moi une question sur tes cours : je t’explique pas à pas, avec des exemples, jusqu’à ce que ce soit clair.
                 </Text>

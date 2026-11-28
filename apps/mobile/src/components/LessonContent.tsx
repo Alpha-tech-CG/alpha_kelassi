@@ -305,9 +305,6 @@ export function LessonContent({ content }: { content: string }) {
         out.push(
           <View key={key++} style={[styles.callout, st]}>
             <View style={styles.calloutHead}>
-              <View style={[styles.calloutIcon, badge]}>
-                <Text style={{ fontSize: 16 }}>{callout.icon}</Text>
-              </View>
               <Text style={styles.calloutTitle}>{callout.label}</Text>
             </View>
             {body}

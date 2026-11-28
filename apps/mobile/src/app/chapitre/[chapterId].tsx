@@ -320,7 +320,7 @@ export default function ChapitreScreen() {
               onPress={() => router.push(`/flashcards/chapitre/${chapterId}` as any)}
               accessibilityLabel="Réviser les flashcards du chapitre"
             >
-              <Text style={[styles.exBtnText, { flex: 0 }]} numberOfLines={1}>🃏 Cartes</Text>
+              <Text style={[styles.exBtnText, { flex: 0 }]} numberOfLines={1}>Cartes</Text>
             </TouchableOpacity>
           ) : null}
         </View>

@@ -25,7 +25,7 @@ export default function VerifyOTPScreen() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.emoji}>📱</Text>
+      
       <Text style={styles.title}>Code SMS</Text>
       <Text style={styles.subtitle}>
         Entrez le code reçu au{'\n'}<Text style={styles.phone}>{phone}</Text>

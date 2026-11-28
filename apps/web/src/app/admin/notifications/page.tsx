@@ -7,10 +7,10 @@ import { adminFetch } from '@/lib/admin-fetch'
 const API_URL = ''  // routes Next.js locales
 
 const TYPE_CONFIG = {
-  annonce: { label: 'Annonce', color: 'bg-blue-100 text-blue-800', emoji: '📢' },
-  promo:   { label: 'Promotion', color: 'bg-amber-100 text-amber-700', emoji: '🎁' },
-  pub:     { label: 'Publicité', color: 'bg-blue-100 text-blue-700', emoji: '📣' },
-  alerte:  { label: 'Alerte', color: 'bg-red-100 text-red-700', emoji: '⚠️' },
+  annonce: { label: 'Annonce', color: 'bg-blue-100 text-blue-800' },
+  promo:   { label: 'Promotion', color: 'bg-amber-100 text-amber-700' },
+  pub:     { label: 'Publicité', color: 'bg-blue-100 text-blue-700' },
+  alerte:  { label: 'Alerte', color: 'bg-red-100 text-red-700' },
 }
 
 interface Notif {
@@ -122,7 +122,7 @@ export default function AdminNotificationsPage() {
                 className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600"
               >
                 {Object.entries(TYPE_CONFIG).map(([k, v]) => (
-                  <option key={k} value={k}>{v.emoji} {v.label}</option>
+                  <option key={k} value={k}>{v.label}</option>
                 ))}
               </select>
             </div>
@@ -218,7 +218,7 @@ export default function AdminNotificationsPage() {
         </div>
       ) : notifs.length === 0 ? (
         <div className="bg-white rounded-2xl border border-gray-100 p-12 text-center">
-          <p className="text-4xl mb-3">🔔</p>
+          
           <p className="text-gray-500 font-medium">Aucune annonce</p>
           <p className="text-gray-400 text-sm mt-1">Créez votre première annonce ci-dessus.</p>
         </div>
@@ -229,7 +229,6 @@ export default function AdminNotificationsPage() {
             return (
               <div key={n.id} className={`bg-white rounded-2xl border shadow-sm p-5 transition-all ${n.is_active ? 'border-gray-100' : 'border-gray-200 opacity-60'}`}>
                 <div className="flex items-start gap-4">
-                  <span className="text-2xl flex-shrink-0 mt-0.5">{cfg.emoji}</span>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1 flex-wrap">
                       <h3 className="font-bold text-gray-900">{n.title}</h3>
@@ -245,7 +244,7 @@ export default function AdminNotificationsPage() {
                       )}
                     </div>
                     <p className="text-sm text-gray-600 leading-relaxed">{n.message}</p>
-                    {n.cta_label && <p className="text-xs text-blue-700 mt-1.5 font-medium">🔗 {n.cta_label}</p>}
+                    {n.cta_label && <p className="text-xs text-blue-700 mt-1.5 font-medium">{n.cta_label}</p>}
                     <p className="text-xs text-gray-400 mt-2">
                       Créée le {new Date(n.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
                     </p>
@@ -298,7 +297,7 @@ function AnnouncementPreview({ n }: { n: typeof EMPTY }) {
           <div className="flex items-start gap-2">
             <span className={`${PREVIEW_BG[n.type]} w-1.5 self-stretch rounded-full`} aria-hidden="true" />
             <div className="flex-1 min-w-0">
-              <p className="text-[13px] font-bold text-gray-900">{TYPE_CONFIG[n.type].emoji} {title}</p>
+              <p className="text-[13px] font-bold text-gray-900">{title}</p>
               <p className="text-xs text-gray-600 mt-0.5">{message}</p>
               {n.cta_label && <p className="text-xs font-bold text-blue-700 mt-1.5">{n.cta_label} →</p>}
             </div>

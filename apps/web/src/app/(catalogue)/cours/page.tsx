@@ -298,7 +298,7 @@ export default async function CoursPage({ searchParams }: { searchParams: Promis
            affirmer à tort que le catalogue est vide. */
         !user ? (
           <div className="rounded-2xl border-2 border-blue-200 bg-gradient-to-r from-blue-50 to-blue-50 px-6 py-16 text-center">
-            <p className="mb-3 text-4xl">🔐</p>
+            
             <p className="mb-1 text-lg font-black text-gray-900">
               Connecte-toi pour voir les cours
             </p>
@@ -322,7 +322,7 @@ export default async function CoursPage({ searchParams }: { searchParams: Promis
           </div>
         ) : (
           <div className="py-20 text-center">
-            <p className="mb-3 text-4xl">📭</p>
+            
             <p className="text-gray-500">Aucune matière pour ce niveau.</p>
           </div>
         )

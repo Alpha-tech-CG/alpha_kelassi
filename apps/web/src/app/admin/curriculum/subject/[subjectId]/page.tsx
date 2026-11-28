@@ -58,7 +58,7 @@ export default function AdminChaptersPage() {
           body: JSON.stringify({ targets: toTargets(alsoIn, subject.name) }),
         })
         if (!cp.ok) setError(`Chapitre créé, mais pas dans les autres séries : ${cp.error}`)
-        else setNotice(`✅ Chapitre créé ici et dans ${cp.data?.created.length ?? 0} autre(s) série(s). Ajoute les leçons ici : elles seront recopiées automatiquement.`)
+        else setNotice(`Chapitre créé ici et dans ${cp.data?.created.length ?? 0} autre(s) série(s). Ajoute les leçons ici : elles seront recopiées automatiquement.`)
       }
       setTitle(''); setDescription(''); setSeriesId(''); setAlsoIn({})
       await load()
@@ -154,12 +154,12 @@ export default function AdminChaptersPage() {
                 <p className="font-semibold text-gray-900 truncate">{ch.title}</p>
                 <p className="text-xs text-gray-400 mt-0.5">
                   {ch.lesson_count} leçon{ch.lesson_count > 1 ? 's' : ''}{ch.description ? ` · ${ch.description}` : ''}
-                  {ch.source_chapter_id && <span className="ml-1 text-amber-700 font-semibold">· 🔗 copie liée</span>}
-                  {ch.copy_count > 0 && <span className="ml-1 text-blue-700 font-semibold">· 🔗 aussi dans {ch.copy_count} autre{ch.copy_count > 1 ? 's' : ''} série{ch.copy_count > 1 ? 's' : ''}</span>}
+                  {ch.source_chapter_id && <span className="ml-1 text-amber-700 font-semibold">· copie liée</span>}
+                  {ch.copy_count > 0 && <span className="ml-1 text-blue-700 font-semibold">· aussi dans {ch.copy_count} autre{ch.copy_count > 1 ? 's' : ''} série{ch.copy_count > 1 ? 's' : ''}</span>}
                 </p>
               </div>
               <Link href={`/admin/curriculum/chapter/${ch.id}`} className="px-3 py-1.5 bg-gray-100 hover:bg-gray-200 rounded-lg text-xs font-bold text-gray-700">Leçons →</Link>
-              <button onClick={() => remove(ch)} className="p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg" title="Supprimer">🗑️</button>
+              <button onClick={() => remove(ch)} className="p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg" title="Supprimer">Supprimer</button>
             </div>
           ))}
         </div>

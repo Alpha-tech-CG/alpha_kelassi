@@ -10,7 +10,7 @@ function OfflineBanner() {
   if (isOnline) return null
   return (
     <View style={styles.banner}>
-      <Text style={styles.bannerText}>📡 Mode hors-ligne</Text>
+      <Text style={styles.bannerText}>Mode hors-ligne</Text>
     </View>
   )
 }
