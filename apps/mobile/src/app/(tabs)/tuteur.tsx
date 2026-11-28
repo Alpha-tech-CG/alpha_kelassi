@@ -10,6 +10,8 @@ import { newRequestKey, planErrorOf } from '../../lib/billing'
 import { colors, fonts, radius, cardShadow } from '../../lib/theme'
 import { SolarIcon } from '../../icons/solar'
 import { LoaderDots } from '../../components/CognixLoader'
+import { LessonContent } from '../../components/LessonContent'
+import { latexToText } from '../../lib/latexText'
 
 interface Message { id: string; role: 'user' | 'assistant'; content: string; streaming?: boolean }
 
@@ -252,6 +254,9 @@ export default function TuteurScreen() {
             <View style={[styles.bubble, item.role === 'user' ? styles.bubbleUser : styles.bubbleAssistant]}>
               {item.role === 'assistant' && item.streaming && !item.content ? (
                 <TypingDots />
+              ) : item.role === 'assistant' && !item.streaming ? (
+                // Réponse terminée : titres, gras, listes et formules mis en forme (sinon « ## » et « $e^{x}$ » bruts).
+                <LessonContent content={latexToText(item.content)} />
               ) : (
                 <Text style={[styles.bubbleText, item.role === 'user' && styles.bubbleTextUser]}>
                   {item.content}
