@@ -3,7 +3,7 @@ import { authenticate } from '@/lib/supabase/api'
 import { createClient as createAdminClient } from '@supabase/supabase-js'
 import type { Database } from '@alpha-kelassi/types'
 import { GoogleGenAI } from '@google/genai'
-import { GEMINI_MODEL } from '@/lib/ai/model'
+import { GEMINI_CHAT_MODELS } from '@/lib/ai/model'
 import { z } from 'zod'
 import { createHash } from 'crypto'
 import { redis } from '@/lib/redis'
@@ -276,17 +276,27 @@ export async function POST(req: NextRequest) {
   }
 
   // thinkingBudget:0 — désactive le mode "réflexion" de Gemini Flash (réponses rapides)
-  let stream: Awaited<ReturnType<GoogleGenAI['models']['generateContentStream']>>
-  try {
-    stream = await getGenai().models.generateContentStream({
-      model:    GEMINI_MODEL,
-      config:   {
-        systemInstruction: SYSTEM_PROMPT,
-        thinkingConfig:    { thinkingBudget: 0 },
-      },
-      contents: [{ role: 'user', parts }],
-    })
-  } catch (err) {
+  // Modèle saturé (503) ou retiré (404) : on bascule sur le suivant avant d'abandonner.
+  let stream: Awaited<ReturnType<GoogleGenAI['models']['generateContentStream']>> | null = null
+  let lastErr: unknown = null
+  for (const model of GEMINI_CHAT_MODELS) {
+    try {
+      stream = await getGenai().models.generateContentStream({
+        model,
+        config:   {
+          systemInstruction: SYSTEM_PROMPT,
+          thinkingConfig:    { thinkingBudget: 0 },
+        },
+        contents: [{ role: 'user', parts }],
+      })
+      break
+    } catch (err) {
+      lastErr = err
+      console.warn(`[chat] ${model} indisponible, modèle suivant:`, err instanceof Error ? err.message.slice(0, 200) : err)
+    }
+  }
+  if (!stream) {
+    const err = lastErr
     // Une requête qui n'aboutit pas ne consomme pas de quota.
     await refund()
     console.error('[chat] Gemini indisponible:', err instanceof Error ? err.message : err)

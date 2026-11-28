@@ -5,7 +5,7 @@ import ReactMarkdown, { type Components } from 'react-markdown'
 import remarkMath from 'remark-math'
 import remarkGfm from 'remark-gfm'
 import rehypeKatex from 'rehype-katex'
-import { calloutKind, labelKind } from './callouts'
+import { calloutKind, labelKind, stripEmoji } from './callouts'
 // katex.min.css est chargé globalement via globals.css
 
 interface Props {
@@ -27,7 +27,27 @@ interface HastNode {
   type: string
   tagName?: string
   value?: string
+  properties?: Record<string, unknown>
   children?: HastNode[]
+}
+
+/**
+ * Pas d'emoji à l'écran : le type d'encadré est d'abord lu sur le repère (« > **📘 Définition** »),
+ * noté dans data-callout, puis les emojis sont retirés du texte affiché. Le contenu en base est intact.
+ */
+function rehypeHideEmoji() {
+  return (tree: HastNode) => {
+    const walk = (n: HastNode) => {
+      if (n.type === 'element' && n.tagName === 'blockquote') {
+        const firstP = n.children?.find((c) => c.type === 'element')
+        const kind = calloutKind(hastText(n)) ?? labelledKind(firstP)
+        if (kind) n.properties = { ...(n.properties ?? {}), dataCallout: kind }
+      }
+      if (n.type === 'text' && n.value) n.value = stripEmoji(n.value)
+      n.children?.forEach(walk)
+    }
+    walk(tree)
+  }
 }
 
 function hastText(node: HastNode | undefined): string {
@@ -161,7 +181,14 @@ const COMPONENTS: Components = {
   blockquote: ({ children, node, ...props }) => {
     const firstP = (node as HastNode | undefined)?.children?.find((c) => c.type === 'element')
     return (
-      <blockquote {...props} data-callout={calloutKind(textContent(children)) ?? labelledKind(firstP)}>
+      <blockquote
+        {...props}
+        data-callout={
+          ((props as Record<string, unknown>)['data-callout'] as string | undefined) ??
+          calloutKind(textContent(children)) ??
+          labelledKind(firstP)
+        }
+      >
         {children}
       </blockquote>
     )
@@ -176,7 +203,7 @@ const COMPONENTS: Components = {
 
 function Markdown({ md }: { md: string }) {
   return (
-    <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeKatex]} components={COMPONENTS}>
+    <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeHideEmoji, rehypeKatex]} components={COMPONENTS}>
       {displayMathLines(md)}
     </ReactMarkdown>
   )
@@ -187,7 +214,7 @@ function InlineMarkdown({ md }: { md: string }) {
   return (
     <ReactMarkdown
       remarkPlugins={[remarkMath]}
-      rehypePlugins={[rehypeKatex]}
+      rehypePlugins={[rehypeHideEmoji, rehypeKatex]}
       components={{ p: ({ children }) => <>{children}</> }}
     >
       {/* « 6. Titre » ou « - Titre » ne doivent pas devenir une liste. */}

@@ -22,6 +22,13 @@ export const CALLOUTS = [
 
 export type CalloutKind = (typeof CALLOUTS)[number]['kind']
 
+const EMOJI_RE = /\p{Extended_Pictographic}[️︎]?(?:‍\p{Extended_Pictographic}[️︎]?)*[ \t ]*/gu
+
+/** Retire les emojis d'un texte affiché (garde ©, ® et ™). Les repères ci-dessus servent avant, à la détection. */
+export function stripEmoji(text: string): string {
+  return text.replace(EMOJI_RE, (m) => (/^[©®™]/.test(m) ? m : ''))
+}
+
 export function calloutKind(text: string): CalloutKind | undefined {
   const t = text.trimStart()
   return CALLOUTS.find((c) => t.startsWith(c.emoji))?.kind

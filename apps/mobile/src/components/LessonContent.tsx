@@ -34,8 +34,12 @@ function LessonImage({ uri }: { uri: string }) {
  * pour « Astuce CEPE » (jaune), « Piège à éviter » (rouge), « Exercice » (vert).
  */
 
+// Pas d'emoji à l'écran : les repères (💡, ⚠️, ✏️…) servent seulement à détecter les encarts (calloutOf).
+const EMOJI_RE = /\p{Extended_Pictographic}[️︎]?(?:‍\p{Extended_Pictographic}[️︎]?)*[ \t ]*/gu
+const stripEmoji = (s: string) => s.replace(EMOJI_RE, (m) => (/^[©®™]/.test(m) ? m : ''))
+
 function inline(text: string, keyBase: string): React.ReactNode[] {
-  const parts = text.split(/\*\*/)
+  const parts = stripEmoji(text).split(/\*\*/)
   return parts.map((p, i) =>
     i % 2 === 1 ? (
       <Text key={`${keyBase}-b${i}`} style={styles.bold}>

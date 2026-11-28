@@ -238,6 +238,16 @@ function buildHtml(md: string, opts: { reader?: boolean; title?: string } = {}):
       var kq = emojiKind(quotes[q].textContent || '') || (fp ? labelKind(fp) : null);
       if(kq) quotes[q].className = 'co co-' + kq;
     }
+    // Pas d'emoji à l'écran : les repères ont servi au classement ci-dessus, on les retire du texte affiché.
+    try {
+      var emo = new RegExp('\\\\p{Extended_Pictographic}[\\\\uFE0F\\\\uFE0E]?(?:\\\\u200D\\\\p{Extended_Pictographic}[\\\\uFE0F\\\\uFE0E]?)*[ \\\\t\\\\u00A0]*', 'gu');
+      var tw = document.createTreeWalker(c, NodeFilter.SHOW_TEXT, null);
+      var tn;
+      while((tn = tw.nextNode())){
+        var v = tn.nodeValue;
+        if(v) tn.nodeValue = v.replace(emo, function(m){ return /^[©®™]/.test(m) ? m : ''; });
+      }
+    } catch(e) {}
     var paras = c.querySelectorAll('p');
     for(var pi=0;pi<paras.length;pi++){
       if(paras[pi].closest('blockquote')) continue;
