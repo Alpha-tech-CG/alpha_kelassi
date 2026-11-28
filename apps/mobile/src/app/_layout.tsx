@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Text as RNText, AppState, AppStateStatus, View, StyleSheet } from 'react-native'
 import { Stack, useRouter, useSegments, useRootNavigationState } from 'expo-router'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { StatusBar } from 'expo-status-bar'
 import {
   useFonts,
@@ -37,6 +38,7 @@ export default function RootLayout() {
   const [ready, setReady] = useState(false)
   const [splashDone, setSplashDone] = useState(false) // animation du logo terminée et effacée
   const [locked, setLocked] = useState(false)
+  const insets = useSafeAreaInsets()
   const segments = useSegments()
   const router = useRouter()
   const navState = useRootNavigationState()
@@ -167,7 +169,17 @@ export default function RootLayout() {
         <>
         {/* Transitions animées entre les écrans : glissement latéral, fondu pour les
             écrans de passage (connexion, choix du parcours). */}
-        <Stack screenOptions={{ headerShown: false, animation: 'slide_from_right', animationDuration: 280 }}>
+        {/* Android edge-to-edge : chaque écran garde ses boutons du bas au-dessus
+            de la barre de navigation du système. Les onglets gèrent eux-mêmes
+            cet espace (barre d'onglets plus haute), d'où l'exception (tabs). */}
+        <Stack
+          screenOptions={({ route }) => ({
+            headerShown: false,
+            animation: 'slide_from_right',
+            animationDuration: 280,
+            contentStyle: route.name === '(tabs)' ? undefined : { paddingBottom: insets.bottom, backgroundColor: '#fff' },
+          })}
+        >
           <Stack.Screen name="(auth)" options={{ animation: 'fade' }} />
           <Stack.Screen name="(tabs)" options={{ animation: 'fade' }} />
           <Stack.Screen name="cours/[id]" options={{ headerShown: false }} />

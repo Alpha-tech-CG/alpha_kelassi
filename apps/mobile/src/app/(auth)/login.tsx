@@ -6,7 +6,6 @@ import {
   TouchableOpacity,
   StyleSheet,
   KeyboardAvoidingView,
-  Platform,
   ScrollView,
   Image,
   ActivityIndicator,
@@ -87,7 +86,7 @@ export default function LoginScreen() {
       <ImageWall />
       <View style={styles.overlay} />
       <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        behavior="padding"
         style={styles.flex}
       >
       <ScrollView
