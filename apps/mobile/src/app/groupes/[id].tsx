@@ -11,7 +11,9 @@ import { newRequestKey, planErrorOf } from '../../lib/billing'
 import { useBilling } from '../../hooks/useBilling'
 import { BackButton, BACK_BUTTON_WIDTH } from '../../components/BackButton'
 import { CognixLoader, LoaderDots } from '../../components/CognixLoader'
+import { shareGroupCode } from '../../lib/groups'
 
+interface GroupInfo { name: string; type: string; invite_code: string; created_by: string }
 interface Msg { id: string; sender_id: string; content: string; created_at: string; is_priority?: boolean }
 
 async function getToken() {
@@ -22,7 +24,8 @@ async function getToken() {
 export default function GroupChatScreen() {
   const { id } = useLocalSearchParams<{ id: string }>()
   const router = useRouter()
-  const [groupName, setGroupName] = useState('Groupe')
+  const [group, setGroup] = useState<GroupInfo | null>(null)
+  const [isMember, setIsMember] = useState(false)
   const [messages, setMessages] = useState<Msg[]>([])
   const [names, setNames] = useState<Record<string, string>>({})
   const [meId, setMeId] = useState<string | null>(null)
@@ -34,43 +37,126 @@ export default function GroupChatScreen() {
   const canWrite = !me || can('study_groups')
   const listRef = useRef<FlatList>(null)
 
-  useEffect(() => {
-    async function load() {
-      const { data: { user } } = await supabase.auth.getUser()
-      setMeId(user?.id ?? null)
-      const { data: g } = await supabase.from('study_groups').select('name').eq('id', id).maybeSingle()
-      setGroupName((g as { name?: string } | null)?.name ?? 'Groupe')
-
-      const { data: msgs } = await supabase.from('group_messages')
-        .select('*').eq('group_id', id)
-        .order('created_at', { ascending: true }).limit(100)
-      setMessages((msgs ?? []) as Msg[])
-
-      const { data: members } = await supabase.from('group_members').select('user_id').eq('group_id', id)
-      const ids = (members ?? []).map((m: any) => m.user_id)
-      if (ids.length) {
-        const { data: profs } = await supabase.from('public_profiles').select('id, full_name').in('id', ids)
-        const map: Record<string, string> = {}
-        for (const p of (profs ?? []) as { id: string; full_name: string | null }[]) map[p.id] = p.full_name ?? 'Membre'
-        setNames(map)
-      }
-      setLoading(false)
-    }
-    load()
+  // Noms des membres (rechargés quand un inconnu écrit : nouveau membre).
+  const loadNames = useCallback(async () => {
+    const { data: members } = await supabase.from('group_members').select('user_id').eq('group_id', id)
+    const ids = (members ?? []).map((m: any) => m.user_id)
+    if (!ids.length) return
+    const { data: profs } = await supabase.from('public_profiles').select('id, full_name').in('id', ids)
+    const map: Record<string, string> = {}
+    for (const p of (profs ?? []) as { id: string; full_name: string | null }[]) map[p.id] = p.full_name ?? 'Membre'
+    setNames(map)
   }, [id])
+
+  const addMessages = useCallback((incoming: Msg[]) => {
+    if (!incoming.length) return
+    setMessages((prev) => {
+      const seen = new Set(prev.map((x) => x.id))
+      const fresh = incoming.filter((m) => !seen.has(m.id))
+      if (!fresh.length) return prev
+      return [...prev, ...fresh].sort((a, b) => a.created_at.localeCompare(b.created_at))
+    })
+  }, [])
+
+  const load = useCallback(async () => {
+    const { data: { user } } = await supabase.auth.getUser()
+    setMeId(user?.id ?? null)
+    const [{ data: g }, { data: mem }] = await Promise.all([
+      supabase.from('study_groups').select('name, type, invite_code, created_by').eq('id', id).maybeSingle(),
+      user
+        ? supabase.from('group_members').select('user_id').eq('group_id', id).eq('user_id', user.id).maybeSingle()
+        : Promise.resolve({ data: null }),
+    ])
+    setGroup((g as GroupInfo | null) ?? null)
+    setIsMember(!!mem)
+    if (mem) {
+      // Les 100 DERNIERS messages (avant : les 100 premiers → plus rien de neuf au-delà).
+      const { data: msgs } = await supabase.from('group_messages')
+        .select('id, sender_id, content, created_at, is_priority').eq('group_id', id)
+        .order('created_at', { ascending: false }).limit(100)
+      setMessages(((msgs ?? []) as Msg[]).reverse())
+      await loadNames()
+    }
+    setLoading(false)
+  }, [id, loadNames])
+  useEffect(() => { load() }, [load])
 
   // Temps réel : nouveaux messages du groupe (RLS filtre déjà les bloqués).
+  // Le jeton de session est passé au socket AVANT l'abonnement : sans lui, la
+  // règle « membres seulement » ne laisse passer aucun message.
   useEffect(() => {
-    const ch = supabase.channel(`group:${id}`)
-      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'group_messages', filter: `group_id=eq.${id}` },
-        (payload) => {
-          const m = payload.new as Msg & { ai_blocked?: boolean }
-          if (m.ai_blocked) return
-          setMessages((prev) => prev.some((x) => x.id === m.id) ? prev : [...prev, m])
-        })
-      .subscribe()
-    return () => { supabase.removeChannel(ch) }
-  }, [id])
+    if (!isMember) return
+    let ch: ReturnType<typeof supabase.channel> | null = null
+    let cancelled = false
+    getToken().then((token) => {
+      if (cancelled) return
+      if (token) supabase.realtime.setAuth(token)
+      ch = supabase.channel(`group:${id}`)
+        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'group_messages', filter: `group_id=eq.${id}` },
+          (payload) => {
+            const m = payload.new as Msg & { ai_blocked?: boolean }
+            if (m.ai_blocked) return
+            addMessages([m])
+          })
+        .subscribe()
+    })
+    return () => { cancelled = true; if (ch) supabase.removeChannel(ch) }
+  }, [id, isMember, addMessages])
+
+  // Relève de secours toutes les 5 s : si le temps réel est coupé (réseau
+  // mobile, veille), les messages arrivent quand même.
+  const lastAt = messages.length ? messages[messages.length - 1]!.created_at : null
+  useEffect(() => {
+    if (!isMember) return
+    const t = setInterval(async () => {
+      let q = supabase.from('group_messages').select('id, sender_id, content, created_at, is_priority').eq('group_id', id)
+      if (lastAt) q = q.gt('created_at', lastAt)
+      const { data } = await q.order('created_at', { ascending: true }).limit(50)
+      addMessages((data ?? []) as Msg[])
+    }, 5000)
+    return () => clearInterval(t)
+  }, [id, isMember, lastAt, addMessages])
+
+  // Un auteur inconnu = nouveau membre : on recharge les noms.
+  const unknownSender = messages.some((m) => m.sender_id !== meId && !names[m.sender_id])
+  useEffect(() => { if (unknownSender) loadNames() }, [unknownSender, loadNames])
+
+  async function joinOpenGroup() {
+    if (!meId) return
+    const { error } = await supabase.from('group_members').insert({ group_id: id, user_id: meId, role: 'member' })
+    if (error && error.code !== '23505') return Alert.alert('Impossible de rejoindre', 'Réessaie dans un instant.')
+    setLoading(true)
+    load()
+  }
+
+  function openMenu() {
+    if (!group) return
+    const owner = group.created_by === meId
+    Alert.alert(group.name, `Code d'invitation : ${group.invite_code}`, [
+      { text: 'Partager le code', onPress: () => { shareGroupCode(group.name, group.invite_code) } },
+      owner
+        ? { text: 'Supprimer le groupe', style: 'destructive', onPress: confirmDelete }
+        : { text: 'Quitter le groupe', style: 'destructive', onPress: leave },
+      { text: 'Fermer', style: 'cancel' },
+    ])
+  }
+
+  async function leave() {
+    if (!meId) return
+    await supabase.from('group_members').delete().eq('group_id', id).eq('user_id', meId)
+    router.back()
+  }
+
+  function confirmDelete() {
+    Alert.alert('Supprimer ce groupe ?', 'Tous les messages seront effacés pour tous les membres. Cette action est définitive.', [
+      { text: 'Annuler', style: 'cancel' },
+      { text: 'Supprimer', style: 'destructive', onPress: async () => {
+        const { error } = await supabase.from('study_groups').delete().eq('id', id)
+        if (error) return Alert.alert('Erreur', 'Suppression impossible.')
+        router.back()
+      } },
+    ])
+  }
 
   useEffect(() => {
     if (messages.length) setTimeout(() => listRef.current?.scrollToEnd({ animated: true }), 80)
@@ -105,13 +191,13 @@ export default function GroupChatScreen() {
       setInput('')
       setPriority(false)
       // Repli si le temps réel n'a pas encore livré le message.
-      if (json.data) setMessages((prev) => prev.some((x) => x.id === json.data.id) ? prev : [...prev, json.data])
+      if (json.data) addMessages([json.data as Msg])
     } else if (json.error?.code === 'BLOCKED') {
       Alert.alert('Message bloqué', json.error.message ?? 'Ce message enfreint les règles de la communauté.')
     } else {
       Alert.alert('Erreur', json.error?.message ?? 'Envoi impossible.')
     }
-  }, [input, sending, id, priority, router])
+  }, [input, sending, id, priority, router, addMessages])
 
   async function flag(m: Msg) {
     if (m.sender_id === meId) return
@@ -133,10 +219,26 @@ export default function GroupChatScreen() {
     <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : 'height'} keyboardVerticalOffset={90}>
       <View style={styles.header}>
         <BackButton />
-        <Text style={styles.title} numberOfLines={1}>{groupName}</Text>
-        <View style={{ width: BACK_BUTTON_WIDTH }} />
+        <Text style={styles.title} numberOfLines={1}>{group?.name ?? 'Groupe'}</Text>
+        {isMember && group ? (
+          <TouchableOpacity style={{ width: BACK_BUTTON_WIDTH, alignItems: 'flex-end' }} onPress={openMenu} accessibilityRole="button" accessibilityLabel="Inviter ou quitter">
+            <Text style={styles.menuBtn}>Inviter</Text>
+          </TouchableOpacity>
+        ) : <View style={{ width: BACK_BUTTON_WIDTH }} />}
       </View>
 
+      {!isMember ? (
+        <View style={styles.gate}>
+          {group && group.type !== 'prive' ? (
+            <>
+              <Text style={styles.gateText}>Rejoins ce groupe pour lire et écrire les messages.</Text>
+              <TouchableOpacity style={styles.gateBtn} onPress={joinOpenGroup}><Text style={styles.gateBtnText}>Rejoindre le groupe</Text></TouchableOpacity>
+            </>
+          ) : (
+            <Text style={styles.gateText}>Ce groupe est privé. Demande son code d'invitation à un membre.</Text>
+          )}
+        </View>
+      ) : (<>
       <FlatList
         ref={listRef}
         data={messages}
@@ -188,6 +290,7 @@ export default function GroupChatScreen() {
         </TouchableOpacity>
       </View>
       <Text style={styles.modHint}>Messages modérés par IA · appui long pour signaler</Text>
+      </>)}
     </KeyboardAvoidingView>
   )
 }
@@ -216,5 +319,10 @@ const styles = StyleSheet.create({
   input: { flex: 1, backgroundColor: colors.background, borderWidth: 1, borderColor: colors.cardBorder, borderRadius: 20, paddingHorizontal: 14, paddingVertical: 9, fontSize: 14, color: colors.text, maxHeight: 110 },
   sendBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
   sendText: { color: '#fff', fontSize: 18, fontWeight: '800' },
+  menuBtn: { fontSize: 13, fontWeight: '800', color: colors.primary },
+  gate: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 14 },
+  gateText: { fontSize: 14, color: colors.textMuted, textAlign: 'center', lineHeight: 20 },
+  gateBtn: { backgroundColor: colors.primary, borderRadius: 14, paddingHorizontal: 22, paddingVertical: 12 },
+  gateBtnText: { color: '#fff', fontWeight: '800', fontSize: 15 },
   modHint: { fontSize: 10, color: colors.textMuted, textAlign: 'center', paddingVertical: 6, backgroundColor: colors.card },
 })
