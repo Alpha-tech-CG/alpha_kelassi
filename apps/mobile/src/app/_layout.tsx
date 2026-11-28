@@ -15,6 +15,7 @@ import { Splash, SPLASH_BG } from '../components/Splash'
 import { LockScreen } from '../components/LockScreen'
 import { startAppLockTracking, shouldRequireUnlock, clearAppLock } from '../lib/appLock'
 import { trackAppOpen } from '../lib/analytics'
+import { UpdateGate } from '../components/UpdateGate'
 import type { Session } from '@supabase/supabase-js'
 
 // Police par défaut de toute l'app = Nunito (design final). Les titres passent
@@ -204,6 +205,8 @@ export default function RootLayout() {
           <Splash ready={appReady} onDone={() => setSplashDone(true)} />
         </View>
       ) : null}
+      {/* Mise à jour OTA appliquée dès l'ouverture (par-dessus tout, splash compris). */}
+      <UpdateGate />
     </>
   )
 }
