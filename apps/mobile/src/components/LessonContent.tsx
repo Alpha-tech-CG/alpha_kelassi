@@ -35,8 +35,16 @@ function LessonImage({ uri }: { uri: string }) {
  */
 
 // Pas d'emoji à l'écran : les repères (💡, ⚠️, ✏️…) servent seulement à détecter les encarts (calloutOf).
-const EMOJI_RE = /\p{Extended_Pictographic}[️︎]?(?:‍\p{Extended_Pictographic}[️︎]?)*[ \t ]*/gu
-const stripEmoji = (s: string) => s.replace(EMOJI_RE, (m) => (/^[©®™]/.test(m) ? m : ''))
+// Pas de \p{Extended_Pictographic} ici : sous Hermes (Android), ce filtre effaçait TOUT le texte
+// (bulles du tuteur vides, 28/11). Plages explicites, sans drapeau u : emojis seulement, les
+// symboles utiles (→ ↔ ✓ ✗ © ≤ ½ ∞ ℝ ⇒) restent.
+const EMOJI_ONE =
+  '(?:\\uD83C[\\uDC00-\\uDFFF]|\\uD83D[\\uDC00-\\uDEFF]|\\uD83E[\\uDD00-\\uDEFF]|' +
+  '[\\u2600-\\u26FF\\u2705\\u270A-\\u270F\\u2712\\u2714\\u2716\\u271D\\u2721\\u2728\\u2733\\u2734\\u2744\\u2747' +
+  '\\u274C\\u274E\\u2753-\\u2755\\u2757\\u2763\\u2764\\u2795-\\u2797\\u27A1\\u27B0\\u27BF\\u2B05-\\u2B07\\u2B1B' +
+  '\\u2B1C\\u2B50\\u2B55\\u231A\\u231B\\u23E9-\\u23F3\\u23F8-\\u23FA\\u3030\\u303D\\u3297\\u3299])'
+const EMOJI_RE = new RegExp(`${EMOJI_ONE}[\\uFE0E\\uFE0F]?(?:\\u200D${EMOJI_ONE}[\\uFE0E\\uFE0F]?)*[ \\t\\u00A0]*`, 'g')
+const stripEmoji = (s: string) => s.replace(EMOJI_RE, '')
 
 function inline(text: string, keyBase: string): React.ReactNode[] {
   const parts = stripEmoji(text).split(/\*\*/)

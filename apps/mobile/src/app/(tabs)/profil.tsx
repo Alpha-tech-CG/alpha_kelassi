@@ -182,13 +182,14 @@ export default function ProfilScreen() {
             <Switch value={notif} onValueChange={toggleNotif} trackColor={{ true: colors.primary, false: '#CBD5C7' }} thumbColor="#fff" />
           </View>
           <View style={styles.divider} />
-          <TouchableOpacity style={styles.settingRow} onPress={() => router.push('/onboarding' as any)}>
+          {/* Classe affichée seulement : la changer permettait de tricher (classements, sujets
+              d'une autre série). Verrouillée aussi côté serveur (migration 081). */}
+          <View style={styles.settingRow}>
             <View style={{ flex: 1 }}>
               <Text style={styles.settingTitle}>Niveau d'examen</Text>
-              <Text style={styles.settingSub}>Actuel : {level ? LEVEL_LABEL[level] : 'non défini'}</Text>
+              <Text style={styles.settingSub}>{level ? LEVEL_LABEL[level] : 'non défini'}</Text>
             </View>
-            <Text style={styles.chevron}>›</Text>
-          </TouchableOpacity>
+          </View>
           <View style={styles.divider} />
           <TouchableOpacity style={styles.settingRow} onPress={() => router.push('/hors-ligne' as never)}   /* route neuve : types expo-router régénérés au build */>
             <View style={{ flex: 1 }}>

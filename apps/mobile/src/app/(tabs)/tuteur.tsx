@@ -10,8 +10,19 @@ import { newRequestKey, planErrorOf } from '../../lib/billing'
 import { colors, fonts, radius, cardShadow } from '../../lib/theme'
 import { SolarIcon } from '../../icons/solar'
 import { LoaderDots } from '../../components/CognixLoader'
-import { LessonContent } from '../../components/LessonContent'
 import { latexToText } from '../../lib/latexText'
+
+/**
+ * Réponse du tuteur en texte simple, sans le balisage Markdown/LaTeX brut (« ## », « ** »,
+ * « $e^{x}$ »). Texte seul, volontairement : le rendu riche via LessonContent laissait les
+ * bulles vides sur Android (28/11).
+ */
+function cleanAnswer(text: string): string {
+  return latexToText(text)
+    .replace(/^#{1,6}\s*/gm, '')
+    .replace(/\*\*(.+?)\*\*/g, '$1')
+    .replace(/^\s*[-*]\s+/gm, '• ')
+}
 
 interface Message { id: string; role: 'user' | 'assistant'; content: string; streaming?: boolean }
 
@@ -254,12 +265,9 @@ export default function TuteurScreen() {
             <View style={[styles.bubble, item.role === 'user' ? styles.bubbleUser : styles.bubbleAssistant]}>
               {item.role === 'assistant' && item.streaming && !item.content ? (
                 <TypingDots />
-              ) : item.role === 'assistant' && !item.streaming ? (
-                // Réponse terminée : titres, gras, listes et formules mis en forme (sinon « ## » et « $e^{x}$ » bruts).
-                <LessonContent content={latexToText(item.content)} />
               ) : (
                 <Text style={[styles.bubbleText, item.role === 'user' && styles.bubbleTextUser]}>
-                  {item.content}
+                  {item.role === 'assistant' ? cleanAnswer(item.content) : item.content}
                   {item.streaming && <Text style={styles.cursor}> ▍</Text>}
                 </Text>
               )}

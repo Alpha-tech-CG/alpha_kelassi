@@ -25,6 +25,24 @@ export async function POST(req: NextRequest) {
   }
 
   const { track_type, level, subject_ids } = body
+
+  // Classe verrouillée après l'inscription (anti-triche, migration 081) : un élève déjà
+  // inscrit ne peut pas changer de classe ; seule l'équipe Cognix le peut depuis l'admin.
+  const { data: current } = await supabase
+    .from('users')
+    .select('onboarding_completed, study_level_pref, track_type')
+    .eq('id', user.id)
+    .maybeSingle()
+  if (
+    current?.onboarding_completed &&
+    (current.study_level_pref !== level || (current.track_type ?? 'generale') !== track_type)
+  ) {
+    return NextResponse.json(
+      { error: { code: 'CLASS_LOCKED', message: 'Ta classe ne peut plus être changée. Contacte l’équipe Cognix si elle est incorrecte.' } },
+      { status: 403 }
+    )
+  }
+
   // Marque l'onboarding terminé + sauvegarde les préférences (filière + parcours)
   const { error: updateError } = await supabase
     .from('users')
