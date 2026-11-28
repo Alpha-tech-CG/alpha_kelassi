@@ -1,5 +1,6 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { GoogleGenAI } from '@google/genai'
+import { GEMINI_MODEL } from '@/lib/ai/model'
 import type { Database } from '@alpha-kelassi/types'
 
 // Client service-role dédié au système tuteurs (bypass RLS après validation
@@ -103,7 +104,7 @@ export async function aiVerifySolution(m: { exercise_url: string; work_url: stri
     '{"ok": true|false, "feedback": "<explication courte en français, localise l’erreur si présente>"}.'
   try {
     const resp = await genai.models.generateContent({
-      model: 'gemini-2.5-flash',
+      model: GEMINI_MODEL,
       contents: [{ role: 'user', parts: [{ text: prompt }, ...(parts as object[])] }],
     })
     const text = resp.text ?? ''
@@ -121,7 +122,7 @@ export async function aiGenerateSolution(m: { exercise_url: string; work_url: st
   const parts = (await Promise.all([imagePart(BUCKET.exercise, m.exercise_url), imagePart(BUCKET.work, m.work_url)])).filter(Boolean)
   try {
     const resp = await genai.models.generateContent({
-      model: 'gemini-2.5-flash',
+      model: GEMINI_MODEL,
       contents: [{ role: 'user', parts: [
         { text: 'Voici l’énoncé (1) et le travail de l’élève (2). Rédige une correction complète, claire et pédagogique en français, étape par étape, pour un lycéen congolais.' },
         ...(parts as object[]),
@@ -143,7 +144,7 @@ export async function aiResolveDispute(m: { exercise_url: string; work_url: stri
   ])).filter(Boolean)
   try {
     const resp = await genai.models.generateContent({
-      model: 'gemini-2.5-flash',
+      model: GEMINI_MODEL,
       contents: [{ role: 'user', parts: [
         { text: `L’élève conteste sa correction. Remarque : « ${m.description} ». Analyse énoncé, travail et correction, puis rends un arbitrage détaillé et pédagogique en français.` },
         ...(parts as object[]),

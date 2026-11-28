@@ -3,6 +3,7 @@ import { authenticate } from '@/lib/supabase/api'
 import { createClient as createAdminClient } from '@supabase/supabase-js'
 import type { Database } from '@alpha-kelassi/types'
 import { GoogleGenAI } from '@google/genai'
+import { GEMINI_MODEL } from '@/lib/ai/model'
 import { z } from 'zod'
 import { createHash } from 'crypto'
 import { redis } from '@/lib/redis'
@@ -271,11 +272,11 @@ export async function POST(req: NextRequest) {
     parts.push({ inlineData: { mimeType: body.image.mimeType, data: body.image.data } })
   }
 
-  // thinkingBudget:0 — désactive le mode "réflexion" de Gemini 2.5 Flash
+  // thinkingBudget:0 — désactive le mode "réflexion" de Gemini Flash (réponses rapides)
   let stream: Awaited<ReturnType<GoogleGenAI['models']['generateContentStream']>>
   try {
     stream = await getGenai().models.generateContentStream({
-      model:    'gemini-2.5-flash',
+      model:    GEMINI_MODEL,
       config:   {
         systemInstruction: SYSTEM_PROMPT,
         thinkingConfig:    { thinkingBudget: 0 },

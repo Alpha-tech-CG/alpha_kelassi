@@ -1,4 +1,5 @@
 import { GoogleGenAI } from '@google/genai'
+import { GEMINI_MODEL } from '@/lib/ai/model'
 
 // Modération d'un message AVANT publication (BLOC D). Deux étages :
 //  1) Filtres regex rapides et déterministes — coordonnées (tel/email) et liens
@@ -43,7 +44,7 @@ export async function moderateMessage(content: string): Promise<ModResult> {
 
   try {
     const resp = await genai.models.generateContent({
-      model: 'gemini-2.5-flash',
+      model: GEMINI_MODEL,
       config: { thinkingConfig: { thinkingBudget: 0 } },
       contents: [{ role: 'user', parts: [{ text: prompt }] }],
     })

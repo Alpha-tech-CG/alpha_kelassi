@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { requireAdmin } from '@/lib/admin-guard'
 import { createClient as createAdminClient } from '@supabase/supabase-js'
 import { GoogleGenAI } from '@google/genai'
+import { GEMINI_MODEL } from '@/lib/ai/model'
 import { z } from 'zod'
 import { EXAM_KINDS } from '@/lib/prepa'
 
@@ -78,7 +79,7 @@ Cours :
 ${context}`
 
   const response = await getGenai().models.generateContent({
-    model:    'gemini-2.5-flash',
+    model:    GEMINI_MODEL,
     config:   { thinkingConfig: { thinkingBudget: 0 } },
     contents: [{ role: 'user', parts: [{ text: prompt }] }],
   })
