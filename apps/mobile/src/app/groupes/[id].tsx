@@ -12,6 +12,7 @@ import { newRequestKey, planErrorOf } from '../../lib/billing'
 import { useBilling } from '../../hooks/useBilling'
 import { CognixLoader } from '../../components/CognixLoader'
 import { pickGroupPhoto, shareGroupInvite, signGroupMedia, uploadGroupMedia, inviteLink } from '../../lib/groups'
+import { VoicePlayer, VoiceRecorder } from '../../components/VoiceMessage'
 
 // Chat de groupe façon messagerie (28/11) : envoi immédiat (la modération IA
 // passe APRÈS, côté serveur, et retire le message pour tous s'il est refusé),
@@ -68,6 +69,7 @@ export default function GroupChatScreen() {
   const [priority, setPriority] = useState(false)
   const [infoOpen, setInfoOpen] = useState(false)
   const [viewer, setViewer] = useState<string | null>(null)
+  const [recording, setRecording] = useState(false)
   const { me, can } = useBilling()
   const canWrite = !me || can('study_groups')
   const isOwner = !!group && group.created_by === meId
@@ -229,6 +231,27 @@ export default function GroupChatScreen() {
     setMessages((prev) => prev.map((m) => m.id === tempId ? { ...m, local: { status: 'sending', uri: asset.uri, retry: run } } : m))
     run()
   }, [id, meId, input, post])
+
+  const sendAudio = useCallback((uri: string, durationMs: number) => {
+    setRecording(false)
+    if (!meId) return
+    const tempId = `tmp-${Date.now()}`
+    const run = async () => {
+      setMessages((prev) => prev.map((m) => m.id === tempId ? { ...m, local: { status: 'sending', uri, retry: run } } : m))
+      try {
+        const path = await uploadGroupMedia(id, uri, 'm4a', 'audio/mp4')
+        setMedia((prev) => ({ ...prev, [path]: uri }))
+        await post(tempId, { kind: 'audio', content: '', media_path: path, duration_ms: Math.round(durationMs) })
+      } catch {
+        setMessages((prev) => prev.map((m) => m.id === tempId ? { ...m, local: { status: 'failed', uri, retry: run } } : m))
+      }
+    }
+    setMessages((prev) => [...prev, {
+      id: tempId, sender_id: meId, content: '', created_at: new Date().toISOString(), kind: 'audio',
+      duration_ms: durationMs, local: { status: 'sending', uri, retry: run },
+    }])
+    run()
+  }, [id, meId, post])
 
   function attach() {
     Alert.alert('Envoyer une photo', undefined, [
@@ -412,6 +435,13 @@ export default function GroupChatScreen() {
                         {img ? <Image source={{ uri: img }} style={styles.photo} /> : <View style={[styles.photo, styles.photoLoading]}><ActivityIndicator color={colors.primary} /></View>}
                       </TouchableOpacity>
                     )}
+                    {m.kind === 'audio' && (
+                      <VoicePlayer
+                        uri={m.local?.uri ?? (m.media_path ? media[m.media_path] : undefined)}
+                        durationMs={m.duration_ms}
+                        tint={mine ? colors.primary : colorFor(m.sender_id)}
+                      />
+                    )}
                     {!!m.content && <Text style={[styles.msgText, m.kind === 'image' && { paddingHorizontal: 6, paddingTop: 4 }]}>{m.content}</Text>}
                   </>
                 )}
@@ -438,6 +468,9 @@ export default function GroupChatScreen() {
       ) : (
         <View style={styles.composer}>
           {priority && <Text style={styles.priorityOn}>★ Question prioritaire : visible en premier par les enseignants et tuteurs</Text>}
+          {recording ? (
+            <VoiceRecorder onCancel={() => setRecording(false)} onDone={sendAudio} />
+          ) : (
           <View style={styles.inputRow}>
             <View style={styles.pill}>
               <TouchableOpacity
@@ -466,14 +499,18 @@ export default function GroupChatScreen() {
                 </TouchableOpacity>
               )}
             </View>
+            {/* Comme dans une messagerie : micro quand le champ est vide, avion en papier sinon. */}
             <TouchableOpacity
-              style={[styles.sendBtn, !hasText && styles.sendBtnIdle]}
-              onPress={sendText} disabled={!hasText}
-              accessibilityRole="button" accessibilityLabel="Envoyer"
+              style={styles.sendBtn}
+              onPress={hasText ? sendText : () => setRecording(true)}
+              accessibilityRole="button" accessibilityLabel={hasText ? 'Envoyer' : 'Enregistrer un message vocal'}
             >
-              <Ionicons name="send" size={20} color="#fff" style={{ marginLeft: 3 }} />
+              {hasText
+                ? <Ionicons name="send" size={20} color="#fff" style={{ marginLeft: 3 }} />
+                : <Ionicons name="mic" size={23} color="#fff" />}
             </TouchableOpacity>
           </View>
+          )}
           <Text style={styles.modHint}>Messages vérifiés par la modération après l'envoi · appui long sur un message pour les options</Text>
         </View>
       )}

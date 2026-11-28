@@ -2,7 +2,7 @@
   "expo": {
     "name": "Cognix",
     "slug": "kelassi",
-    "version": "1.0.20",
+    "version": "1.0.21",
     "runtimeVersion": {
       "policy": "fingerprint"
     },
@@ -38,10 +38,12 @@
         "backgroundColor": "#00030C"
       },
       "package": "com.kelassi.app",
-      "versionCode": 21,
+      "versionCode": 22,
       "allowBackup": false,
       "permissions": [
-        "android.permission.INTERNET"
+        "android.permission.INTERNET",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
       ]
     },
     "plugins": [
@@ -71,6 +73,12 @@
             "enableShrinkResourcesInReleaseBuilds": true,
             "extraProguardRules": "-keep class com.shockwave.** { *; }\n-dontwarn com.shockwave.**"
           }
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Utilisé pour envoyer des messages vocaux dans tes groupes de révision."
         }
       ]
     ],
