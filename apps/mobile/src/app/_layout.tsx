@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Text as RNText, AppState, AppStateStatus, View, StyleSheet } from 'react-native'
 import { Stack, useRouter, useSegments, useRootNavigationState } from 'expo-router'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
@@ -16,6 +16,7 @@ import { LockScreen } from '../components/LockScreen'
 import { startAppLockTracking, shouldRequireUnlock, clearAppLock } from '../lib/appLock'
 import { trackAppOpen } from '../lib/analytics'
 import { UpdateGate } from '../components/UpdateGate'
+import { syncRemindersFromServer, clearReminders, Notifications } from '../lib/reminders'
 import type { Session } from '@supabase/supabase-js'
 
 // Police par défaut de toute l'app = Nunito (design final). Les titres passent
@@ -133,6 +134,34 @@ export default function RootLayout() {
       }
     }
   }, [])
+
+  // Rappels de révision (notifications locales) : reprogrammés à la connexion
+  // et à chaque retour au premier plan, effacés à la déconnexion.
+  const userId = session?.user.id ?? null
+  useEffect(() => {
+    if (!ready) return
+    if (!userId) { clearReminders(); return }
+    syncRemindersFromServer()
+    let sub: { remove: () => void } | null = null
+    try {
+      sub = AppState.addEventListener('change', (state) => {
+        if (state === 'active') syncRemindersFromServer()
+      })
+    } catch { /* no-op */ }
+    return () => { try { sub?.remove() } catch { /* no-op */ } }
+  }, [ready, userId])
+
+  // Toucher un rappel ouvre le planning (y compris quand l'appli était fermée).
+  const lastResponse = Notifications.useLastNotificationResponse()
+  const handledResponse = useRef<string | null>(null)
+  useEffect(() => {
+    if (!navState?.key || !session || !lastResponse) return
+    const id = lastResponse.notification.request.identifier
+    if (handledResponse.current === id) return
+    handledResponse.current = id
+    const url = (lastResponse.notification.request.content.data as { url?: string } | null)?.url
+    if (url === '/planning') router.push('/planning' as any)
+  }, [lastResponse, navState?.key, session, router])
 
   function handleUnlock() {
     setLocked(false)
