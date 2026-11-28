@@ -16,7 +16,7 @@ import { supabase } from '../../lib/supabase'
 import { API_URL } from '../../lib/config'
 import { LEVEL_LABEL, colors, fonts, radius, cardShadow } from '../../lib/theme'
 import { BackButton } from '../../components/BackButton'
-import { PASSWORD_RULES, WEAK_PASSWORD_MESSAGE, isPasswordValid } from '../../lib/password'
+import { PASSWORD_RULES, WEAK_PASSWORD_MESSAGE, isPasswordValid, passwordErrorMessage } from '../../lib/password'
 import { track } from '../../lib/analytics'
 
 /**
@@ -220,10 +220,10 @@ export default function RegisterScreen() {
     setLoading(false)
     if (signUpError) {
       // Mot de passe refusé par Supabase : le dire, jamais « vérifie ta connexion ».
-      const weak = signUpError.code === 'weak_password' || /password should|weak/i.test(signUpError.message)
+      const passwordMsg = passwordErrorMessage(signUpError as { code?: string; message: string; reasons?: string[] })
       setError(
-        weak
-          ? WEAK_PASSWORD_MESSAGE
+        passwordMsg
+          ? passwordMsg
           : /already registered|already exists/i.test(signUpError.message)
           ? 'Un compte existe déjà avec cet e-mail. Connecte-toi.'
           : /rate limit/i.test(signUpError.message)

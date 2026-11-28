@@ -22,3 +22,18 @@ export const isPasswordValid = (p: string) => PASSWORD_RULES.every((r) => r.test
 /** Message unique quand le mot de passe ne respecte pas les règles. */
 export const WEAK_PASSWORD_MESSAGE =
   'Mot de passe trop faible : 8 caractères minimum, avec une minuscule, une majuscule, un chiffre et un symbole (! @ # …).'
+
+/**
+ * Supabase refuse aussi les mots de passe déjà fuités (protection « leaked
+ * passwords » : reasons contient « pwned »), même s'ils respectent les règles.
+ */
+export const PWNED_PASSWORD_MESSAGE =
+  'Ce mot de passe est trop connu (il circule dans des listes de mots de passe piratés). Choisis-en un autre, moins courant.'
+
+/** Message à afficher pour une erreur Supabase de mot de passe, ou null. */
+export function passwordErrorMessage(error: { code?: string; message: string; reasons?: string[] }): string | null {
+  const msg = error.message.toLowerCase()
+  if (error.reasons?.includes('pwned') || msg.includes('known to be weak')) return PWNED_PASSWORD_MESSAGE
+  if (error.code === 'weak_password' || msg.includes('password should') || msg.includes('weak')) return WEAK_PASSWORD_MESSAGE
+  return null
+}
