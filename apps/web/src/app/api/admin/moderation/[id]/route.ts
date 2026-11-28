@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { requireAdmin, supabaseAdmin } from '@/lib/admin-guard'
+import { removeGroupMessage } from '@/lib/groups/messages'
 
 const schema = z.object({
   action: z.enum(['reviewed', 'dismissed']),
@@ -27,7 +28,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
 
   // Suppression du message signalé (masquage définitif) si l'admin le décide.
   if (body.delete_message && flag.message_id) {
-    await supabaseAdmin.from('group_messages').update({ ai_blocked: true }).eq('id', flag.message_id)
+    await removeGroupMessage(flag.message_id, 'admin')
   }
   return NextResponse.json({ data: { ok: true } })
 }

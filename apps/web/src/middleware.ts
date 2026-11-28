@@ -11,7 +11,7 @@ const AUTH_ROUTES = ['/login', '/register']
  * lecture du contenu d'une leçon reste protégée — la garde est posée dans la
  * page de chapitre, pas ici, car elle dépend du contenu affiché.
  */
-const PUBLIC_PREFIXES = ['/cours']
+const PUBLIC_PREFIXES = ['/cours', '/rejoindre']
 
 export async function middleware(request: NextRequest) {
   // CSP à nonce : transmise à Next.js dans la requête (il pose le nonce sur ses

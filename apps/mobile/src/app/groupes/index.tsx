@@ -5,13 +5,13 @@ import { supabase } from '../../lib/supabase'
 import { colors, radius, cardShadow, fonts } from '../../lib/theme'
 import { BackButton } from '../../components/BackButton'
 import { CognixLoader } from '../../components/CognixLoader'
-import { shareGroupCode } from '../../lib/groups'
+import { shareGroupInvite } from '../../lib/groups'
 
 // Les groupes sont créés par les élèves eux-mêmes (migr 082) :
 //  • « Entre amis » (privé) : on y entre seulement avec le code d'invitation ;
 //  • « Ouvert à ma classe » : visible par les élèves de la même classe.
 
-interface Group { id: string; name: string; type: string; invite_code?: string }
+interface Group { id: string; name: string; type: string; invite_code?: string; created_by?: string }
 
 const RPC_ERRORS: Record<string, string> = {
   CODE_NOT_FOUND: 'Aucun groupe ne correspond à ce code. Vérifie-le auprès de ton camarade.',
@@ -34,12 +34,14 @@ export default function GroupesScreen() {
   const [name, setName] = useState('')
   const [isPrivate, setIsPrivate] = useState(true)
   const [code, setCode] = useState('')
+  const [meId, setMeId] = useState<string | null>(null)
 
   const load = useCallback(async () => {
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) { setLoading(false); return }
+    setMeId(user.id)
     const [{ data: memberships }, { data: me }] = await Promise.all([
-      supabase.from('group_members').select('group_id, joined_at, study_groups(id, name, type, invite_code)')
+      supabase.from('group_members').select('group_id, joined_at, study_groups(id, name, type, invite_code, created_by)')
         .eq('user_id', user.id).order('joined_at', { ascending: false }),
       supabase.from('users').select('study_level_pref').eq('id', user.id).maybeSingle(),
     ])
@@ -69,9 +71,9 @@ export default function GroupesScreen() {
     setName(''); setMode('none')
     Alert.alert(
       'Groupe créé',
-      `Invite tes camarades avec le code ${row.invite_code}.`,
+      'Envoie le lien d’invitation à tes camarades pour qu’ils te rejoignent.',
       [
-        { text: 'Partager le code', onPress: () => { shareGroupCode(n, row.invite_code).then(() => router.push(`/groupes/${row.id}`)) } },
+        { text: 'Envoyer le lien', onPress: () => { shareGroupInvite(n, row.invite_code).then(() => router.push(`/groupes/${row.id}`)) } },
         { text: 'Ouvrir le groupe', onPress: () => router.push(`/groupes/${row.id}`) },
       ],
     )
@@ -162,7 +164,7 @@ export default function GroupesScreen() {
           <View style={styles.avatar}><Text style={styles.avatarText}>{g.name[0]?.toUpperCase()}</Text></View>
           <View style={{ flex: 1 }}>
             <Text style={styles.cardName} numberOfLines={1}>{g.name}</Text>
-            <Text style={styles.cardType}>{g.type === 'prive' ? 'Entre amis' : 'Ouvert à la classe'}{g.invite_code ? ` · code ${g.invite_code}` : ''}</Text>
+            <Text style={styles.cardType}>{g.type === 'prive' ? 'Entre amis' : 'Ouvert à la classe'}{g.created_by === meId ? ' · tu es le créateur' : ''}</Text>
           </View>
           <Text style={styles.chevron}>›</Text>
         </TouchableOpacity>
