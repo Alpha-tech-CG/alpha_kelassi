@@ -209,7 +209,19 @@ export async function POST(req: NextRequest) {
   const cached = await redis.get<string>(cacheKey)
   if (cached) {
     saveChatMessages(getAdmin(), sessionId, question, cached).catch(() => {})
-    return new Response(cached, {
+    // Même format SSE que la réponse en direct : renvoyer le texte brut laissait la bulle
+    // vide (web et mobile ne lisent que les lignes « data: {"text": …} »), pour toute
+    // question déjà posée par un autre élève (constaté le 28/11).
+    const sse =
+      `event: meta\ndata: ${JSON.stringify({
+        session_id:      sessionId,
+        quota_remaining: quota.remaining,
+        quota:           { used: quota.used, limit: quota.limit, remaining: quota.remaining, summary: quota.summary, detail: quota.detail },
+        sources_count:   0,
+      })}\n\n` +
+      `data: ${JSON.stringify({ text: cached })}\n\n` +
+      'event: done\ndata: {}\n\n'
+    return new Response(sse, {
       headers: {
         'Content-Type':      'text/event-stream',
         'Cache-Control':     'no-cache',
