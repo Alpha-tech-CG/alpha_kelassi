@@ -9,14 +9,17 @@
 create or replace function public.lock_study_level()
 returns trigger
 language plpgsql
-security definer
+-- invoker (et non definer) : sinon current_user vaut le propriétaire et personne n'est bloqué.
+security invoker
 set search_path = public
 as $$
 begin
   if old.onboarding_completed is true
      and (new.study_level_pref is distinct from old.study_level_pref
           or new.track_type is distinct from old.track_type)
-     and coalesce(auth.role(), '') <> 'service_role'
+     -- Seuls les comptes connectés (élèves via l'app ou le site) sont bloqués : l'éditeur
+     -- SQL, les scripts et le service_role (rôles postgres / service_role) passent.
+     and current_user in ('authenticated', 'anon')
      and coalesce(public.current_user_role()::text, '') <> 'admin'
   then
     raise exception 'CLASS_LOCKED: la classe ne peut être changée que par l''équipe Cognix'
