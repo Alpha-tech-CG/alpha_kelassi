@@ -25,9 +25,8 @@ import { subjectArtwork } from '../../lib/subjectArtwork'
 import { ImageTile } from '../../components/ImageTile'
 import { BackButton } from '../../components/BackButton'
 import { track } from '../../lib/analytics'
-
-// Contenu avec formules LaTeX ($...$) → rendu math natif ; sinon rendu léger (encarts BEPC).
-const hasMath = (s?: string | null) => !!s && /\$[^$\n]+\$|\$\$|^[ \t]*\$[ \t]*$/m.test(s)
+// Formules, encadrés, italique, tableaux, images… → WebView ; sinon rendu natif léger (encarts CEPE/BEPC).
+import { needsRichRender } from '../../lib/richContent'
 
 type LessonType = 'cours' | 'resume' | 'fiche' | 'quiz' | 'video'
 interface LessonVM {
@@ -388,7 +387,7 @@ export default function ChapitreScreen() {
               <Text style={styles.cardTitle}>{openLesson.title}</Text>
               {openLesson.content ? (
                 <View style={{ marginTop: 8 }}>
-                  {hasMath(openLesson.content) ? (
+                  {needsRichRender(openLesson.content) ? (
                     <MathLessonView content={openLesson.content} />
                   ) : (
                     <LessonContent content={openLesson.content} />
@@ -475,7 +474,7 @@ export default function ChapitreScreen() {
                   {l.type === 'quiz' ? (
                     <View style={styles.quizRow}>
                       {l.content ? (
-                        hasMath(l.content) ? (
+                        needsRichRender(l.content) ? (
                           <MathLessonView content={l.content} />
                         ) : (
                           <LessonContent content={l.content} />

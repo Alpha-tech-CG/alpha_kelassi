@@ -5,6 +5,7 @@ import { supabase } from '../../lib/supabase'
 import { colors, radius, cardShadow, fonts } from '../../lib/theme'
 import { LessonContent } from '../../components/LessonContent'
 import { MathLessonView } from '../../components/MathLessonView'
+import { needsRichRender } from '../../lib/richContent'
 import { BackButton } from '../../components/BackButton'
 import { CognixLoader } from '../../components/CognixLoader'
 import { originLabel, parseBareme, rayonMeta, PAPER_COLUMNS, type BaremeItem, type ExamKind, type Paper } from '../../lib/prepa'
@@ -17,9 +18,8 @@ import { originLabel, parseBareme, rayonMeta, PAPER_COLUMNS, type BaremeItem, ty
  * tout ou rien par partie) → note enregistrée dans `exam_results`.
  */
 
-const needsRich = (s?: string | null) => !!s && (/\$[^$\n]+\$|\$\$|^[ \t]*\$[ \t]*$/m.test(s) || /^\|.+\|\s*$/m.test(s))
 function Markdown({ content }: { content: string }) {
-  return needsRich(content) ? <MathLessonView content={content} /> : <LessonContent content={content} />
+  return needsRichRender(content) ? <MathLessonView content={content} /> : <LessonContent content={content} />
 }
 
 const KINDS: ExamKind[] = ['bac_test', 'bac_blanc', 'bac_rouge', 'ancien_bac']
