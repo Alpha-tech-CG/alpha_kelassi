@@ -15,7 +15,7 @@ application mobile (Expo).
 
 ## Stack
 
-- Turborepo pnpm : `apps/web` (Next.js 15 App Router, l'API de production), `apps/mobile` (Expo 52), `packages/types` (règles et types partagés).
+- Turborepo pnpm : `apps/web` (Next.js 15 App Router, l'API de production), `apps/mobile` (Expo 52), `apps/video` (Remotion : rendu des vidéos du Studio sur Lambda), `packages/types` (règles et types partagés).
 - Supabase : Postgres + RLS + Auth + Storage. Migrations SQL numérotées dans `supabase/migrations/`, retour arrière dans `supabase/rollback/`. Pas de Prisma.
 - IA : Gemini (`apps/web/src/lib/ai/model.ts`). Quotas et débit : Upstash Redis + compteurs en base (`consumeUsage`).
 - Paiements : FeexPay (Mobile Money). Pas de Stripe. Tout est gratuit depuis la migration 080.
@@ -35,7 +35,7 @@ application mobile (Expo).
 ## Studio (vidéos et podcasts générés)
 
 Spécification : `docs/course-video-feature.md`. Installation : `docs/media-generation-setup.md`.
-Code : `apps/web/src/lib/media/`, routes `api/generation/*` et `api/voices`, page `(dashboard)/studio`.
+Code : `apps/web/src/lib/media/` (script, voix `speech.ts`, étapes `pipeline.ts`, rendu `video.ts`), routes `api/generation/*`, `api/voices`, `api/webhooks/remotion`, page `(dashboard)/studio` ; composition Remotion `apps/video` ; contrat de rendu `packages/types/src/media-render.ts`. Après toute modification de `apps/video` ou de `media-render.ts` : redéployer le site Remotion (`lambda:deploy-site`).
 
 Pipeline : cours → extraction (droits de l'élève) → script Gemini validé par Zod →
 relecture par l'élève → voix ElevenLabs → rendu Remotion Lambda → stockage S3.

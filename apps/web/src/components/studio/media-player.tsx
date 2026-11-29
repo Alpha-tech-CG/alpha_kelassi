@@ -11,7 +11,7 @@ const ASPECT: Record<string, string> = { '16:9': 'aspect-video', '9:16': 'aspect
 export function MediaPlayer({ job, onRegenerate }: { job: MediaJobView; onRegenerate: () => void }) {
   const videos = job.assets.filter((a) => a.kind === 'video' && a.url)
   const podcast = job.assets.find((a) => a.kind === 'podcast' && a.url)
-  const subtitles = job.assets.find((a) => a.kind === 'subtitles_vtt' && a.url)
+  const subtitles = job.assets.find((a) => a.kind === 'subtitles_vtt')
   const downloads = job.assets.filter((a) => a.url && a.kind !== 'scene_audio')
   const [format, setFormat] = useState(videos[0]?.format ?? '16:9')
   const [shareState, setShareState] = useState<string | null>(null)
@@ -52,7 +52,7 @@ export function MediaPlayer({ job, onRegenerate }: { job: MediaJobView; onRegene
           )}
           <video key={video.url} controls playsInline preload="metadata" className={`mx-auto w-full rounded-2xl bg-black ${ASPECT[video.format ?? '16:9'] ?? 'aspect-video'}`}>
             <source src={video.url!} type="video/mp4" />
-            {subtitles?.url && <track kind="subtitles" src={subtitles.url} srcLang={job.options.language} label="Français" default />}
+            {subtitles && <track kind="subtitles" src={`/api/generation/${job.id}/subtitles`} srcLang={job.options.language} label={job.options.language === 'fr' ? 'Français' : job.options.language} default />}
           </video>
         </div>
       )}

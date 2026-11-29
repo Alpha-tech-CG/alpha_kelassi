@@ -72,7 +72,7 @@ describe('toJobView', () => {
     assert.deepEqual(failed.error, { code: 'LLM_FAILED', message: 'Relance la création.' })
   })
   it('ne propose que les fichiers de la dernière passe, sans l’audio par scène', () => {
-    const asset = (id: string, kind: string, attempt: number) => ({ id, kind, format: null, scene_id: null, attempt, storage_key: id, mime_type: 'x', bytes: 1, duration_seconds: null, url: `https://s3/${id}` })
+    const asset = (id: string, kind: string, attempt: number) => ({ id, kind, format: null, scene_id: null, attempt, storage_provider: "s3" as const, storage_key: id, mime_type: 'x', bytes: 1, duration_seconds: null, url: `https://s3/${id}` })
     const v = toJobView(job({ status: 'completed', attempt: 1 }), [asset('old', 'video', 0), asset('new', 'video', 1), asset('s1', 'scene_audio', 1)])
     assert.deepEqual(v.assets.map((a) => a.id), ['new'])
   })

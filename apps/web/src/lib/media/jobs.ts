@@ -44,7 +44,7 @@ export async function loadUserJob(jobId: string, userId: string): Promise<MediaJ
 
 export async function loadAssets(jobId: string): Promise<MediaAssetRow[]> {
   const { data } = await supabaseAdmin.from(ASSETS)
-    .select('id, kind, format, scene_id, attempt, storage_key, mime_type, bytes, duration_seconds')
+    .select('id, kind, format, scene_id, attempt, storage_provider, storage_key, mime_type, bytes, duration_seconds')
     .eq('job_id', jobId).order('created_at')
   return (data ?? []) as MediaAssetRow[]
 }

@@ -51,6 +51,7 @@ export interface MediaAssetRow {
   format: string | null
   scene_id: string | null
   attempt: number
+  storage_provider: 'supabase' | 's3'
   storage_key: string
   mime_type: string
   bytes: number | null

@@ -26,7 +26,10 @@ export async function GET(req: Request, { params }: { params: Promise<{ jobId: s
     if (isJobStalled(job)) after(() => advanceJob(job.id))
 
     const assets = await loadAssets(job.id)
-    const signed = await Promise.all(assets.map(async (a) => ({ ...a, url: await signAssetUrl(a.storage_key) })))
+    // Seuls les fichiers proposés à l'élève (dernière passe, hors narration par scène) sont signés.
+    const title = job.script?.title ?? job.source_title
+    const shown = assets.filter((a) => a.attempt === job.attempt && a.kind !== 'scene_audio')
+    const signed = await Promise.all(shown.map(async (a) => ({ ...a, url: await signAssetUrl(a, { title }) })))
     return NextResponse.json({ data: toJobView(job, signed) }, { headers: { 'Cache-Control': 'no-store' } })
   } catch (raw) {
     const err = toMediaError(raw)

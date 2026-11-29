@@ -99,7 +99,9 @@ Toutes les routes acceptent la session web (cookies) ou `Authorization: Bearer`
 | `POST /api/generation/:jobId/retry` | `{ from: 'script' }` réécrit le script ; `{ from: 'media' }` repasse en relecture pour relancer voix + rendu (nouvelle réservation). |
 | `POST /api/generation/:jobId/cancel` | Annule et rend les crédits. |
 | `GET /api/voices` | Voix actives et leurs métadonnées (sans l'identifiant fournisseur). |
+| `GET /api/generation/:jobId/subtitles` | Sous-titres WebVTT servis par le site (piste `<track>` du lecteur, même origine). |
 | `GET /api/cron/media-generations` | Cron quotidien (CRON_SECRET). |
+| `POST /api/webhooks/remotion` | Fin de rendu signalée par Remotion Lambda (signature HMAC `X-Remotion-Signature`, secret `REMOTION_WEBHOOK_SECRET`). Relance le job, qui vérifie lui-même l'état du rendu. |
 
 ## Données (migration 085)
 
@@ -128,15 +130,34 @@ L'élève ne lit que ses lignes (RLS) ; toutes les écritures passent par l'API.
 - [x] Le job continue si l'élève ferme la page (verrou + reprise à la lecture + cron).
 - [x] Erreurs compréhensibles (codes stables, messages en français, détail technique jamais exposé).
 - [x] Crédits débités selon une règle claire (réservés à la validation, rendus en cas d'échec).
-- [ ] Vidéo synchronisée avec la voix (lot 3 : durée de scène = durée réelle de l'audio).
-- [ ] Sous-titres générés (lot 2 : alignement ElevenLabs `with-timestamps`).
-- [ ] Podcast MP3 (lot 2).
+- [x] Vidéo synchronisée avec la voix : durée de chaque scène = durée réelle de sa narration, débuts en images entières (`sceneTimeline`, packages/types/src/media-render.ts).
+- [x] Sous-titres générés : mots horodatés d'ElevenLabs (`with-timestamps`) → VTT + SRT, et les mêmes incrustés dans la vidéo.
+- [x] Podcast MP3 : narrations des scènes mises bout à bout (même format, débit constant).
+
+## Pipeline après validation (lots 2-3)
+
+1. `generating_audio` : une requête ElevenLabs par scène (texte des scènes voisines
+   transmis pour une intonation continue). Chaque narration est enregistrée dès
+   qu'elle existe (Supabase Storage, `media_generation_assets.kind = scene_audio`,
+   état dans `provider_state`) : une reprise ne repaie jamais une scène déjà lue.
+   Puis podcast, sous-titres, transcription, résumé (avec le quiz corrigé).
+2. `rendering_video` : un rendu Remotion Lambda par format (`renderMediaOnLambda`,
+   composition `CourseExplainer`, narrations passées en liens signés de 6 h), puis
+   suivi (`getRenderProgress`) jusqu'aux MP4, écrits dans le compartiment S3 de
+   Remotion. Fin signalée par webhook si configuré ; sinon la page (lecture du
+   statut) ou le cron reprennent le suivi. Rendu abandonné après 30 min.
+3. `completed` : l'élève reçoit des liens signés de 3 h (lecture et téléchargement
+   avec un nom de fichier propre).
+
+Stockage : Supabase Storage (compartiment privé `media-generations`, créé au premier
+envoi) pour tout sauf les MP4, qui restent sur S3 (limite de 50 Mo de Supabase).
+Un podcast seul n'a donc besoin que d'ElevenLabs.
 
 ## Lots
 
 1. **Fait** : migration 085, types partagés, extraction, script Gemini validé, API, machine à états, page Studio, éditeur de script, tests.
-2. **Voix** : ElevenLabs par scène (`with-timestamps`), podcast MP3, sous-titres VTT/SRT, extraits des voix.
-3. **Vidéo** : projet Remotion `apps/video` (composition `CourseExplainer`, 3 styles, KaTeX), Remotion Lambda, stockage S3 et liens signés.
+2. **Codé** : ElevenLabs par scène (`with-timestamps`), podcast MP3, sous-titres VTT/SRT, transcription, résumé, script de vérification des voix (`scripts/media/sync-elevenlabs-voices.mjs`). À ouvrir avec une clé ElevenLabs.
+3. **Codé** : projet Remotion `apps/video` (composition `CourseExplainer`, 3 styles, 8 types de scène, KaTeX, sous-titres incrustés, formats 16:9 / 9:16 / 1:1), rendu Remotion Lambda, liens signés S3, webhook. Vérifié par des images rendues en local ; à ouvrir avec un compte AWS.
 4. **Mobile** : écran Studio dans l'application (mêmes routes, Bearer).
 
 ## Hors périmètre MVP

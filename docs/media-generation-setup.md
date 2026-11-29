@@ -32,28 +32,79 @@ Retour arrière : `supabase/rollback/085_media_generations_rollback.sql`.
 | `CRON_SECRET` | 1 | Déjà en place : cron `/api/cron/media-generations` (03 h 30). |
 | `ELEVENLABS_API_KEY` | 2 | Clé ElevenLabs, serveur uniquement. |
 | `ELEVENLABS_MODEL_ID` | 2 | `eleven_multilingual_v2` (parle français). |
-| `MEDIA_SPEECH_ENABLED` | 2 | `true` pour ouvrir la génération de la voix. |
-| `MEDIA_AWS_REGION`, `MEDIA_S3_BUCKET` | 3 | Stockage des fichiers (compartiment Remotion). |
-| `REMOTION_AWS_ACCESS_KEY_ID`, `REMOTION_AWS_SECRET_ACCESS_KEY` | 3 | Utilisateur IAM Remotion. |
-| `REMOTION_FUNCTION_NAME`, `REMOTION_SERVE_URL` | 3 | Fonction Lambda et site Remotion déployés. |
+| `MEDIA_SPEECH_ENABLED` | 2 | `true` pour ouvrir la voix (podcast seul : rien d'autre à poser). |
+| `MEDIA_AWS_REGION` | 3 | Région de la fonction Lambda et du compartiment Remotion (ex. `eu-west-3`). |
+| `REMOTION_AWS_ACCESS_KEY_ID`, `REMOTION_AWS_SECRET_ACCESS_KEY` | 3 | Utilisateur IAM Remotion (rendu + liens signés). |
+| `REMOTION_FUNCTION_NAME`, `REMOTION_SERVE_URL` | 3 | Sorties de `functions deploy` et `sites create` (ci-dessous). |
 | `MEDIA_VIDEO_ENABLED` | 3 | `true` pour ouvrir le rendu vidéo. |
+| `REMOTION_WEBHOOK_SECRET` | 3 | Facultatif : chaîne aléatoire ; active le webhook de fin de rendu (avec `NEXT_PUBLIC_SITE_URL` en https). |
+| `REMOTION_LICENSE_KEY` | 3 | Facultatif : licence entreprise Remotion. |
 
 Tant que `MEDIA_SPEECH_ENABLED` n'est pas à `true`, l'élève peut créer et
 modifier des scripts, mais « Valider et générer » répond « pas encore ouvert »
-sans débiter de crédits. Même chose pour la vidéo avec `MEDIA_VIDEO_ENABLED`.
+sans débiter de crédits. Même chose pour la vidéo avec `MEDIA_VIDEO_ENABLED`
+(il faut aussi les variables AWS) : on peut donc ouvrir le podcast d'abord.
 
-## 3. Comptes à créer
+## 3. Comptes et mise en service
 
-- **ElevenLabs** (lot 2) : un abonnement payant est nécessaire pour un usage
-  commercial. Ordre de grandeur : 1 minute de narration ≈ 1 000 caractères.
-  Vérifier les identifiants des voix (`GET https://api.elevenlabs.io/v1/voices`)
-  et corriger `media_voices.provider_voice_id` si besoin ; y renseigner
-  `sample_url` (champ `preview_url` de l'API) pour le bouton d'écoute.
-- **AWS** (lot 3) : un compte, un utilisateur IAM avec la politique fournie par
-  `npx remotion lambda policies user`, puis `npx remotion lambda functions deploy`
-  et `npx remotion lambda sites create` depuis `apps/video`.
-- **Licence Remotion** : gratuite pour une structure de 3 personnes au plus,
-  licence entreprise au-delà (remotion.dev/license).
+### Voix (lot 2)
+
+1. Créer un compte ElevenLabs avec un abonnement payant (usage commercial).
+   Ordre de grandeur : 1 minute de narration ≈ 1 000 caractères.
+2. Mettre `ELEVENLABS_API_KEY` dans `apps/web/.env.local`, puis vérifier les 6 voix
+   (rapport, puis écriture des extraits d'écoute) :
+
+```powershell
+node scripts/media/sync-elevenlabs-voices.mjs
+```
+
+```powershell
+node scripts/media/sync-elevenlabs-voices.mjs --apply
+```
+
+   Une voix signalée « introuvable » se corrige dans `media_voices.provider_voice_id`
+   (ou se désactive : `is_active = false`).
+3. Poser les variables du lot 2 sur Vercel, `MEDIA_SPEECH_ENABLED=true`, redéployer.
+   Le compartiment Supabase `media-generations` (privé) est créé au premier envoi.
+
+### Vidéo (lot 3)
+
+1. Compte AWS ; un utilisateur IAM avec la politique affichée par :
+
+```powershell
+pnpm --filter @alpha-kelassi/video lambda:policy
+```
+
+2. Ses clés dans `REMOTION_AWS_ACCESS_KEY_ID` / `REMOTION_AWS_SECRET_ACCESS_KEY`
+   (et `REMOTION_AWS_REGION` dans le terminal pour les deux commandes suivantes),
+   puis, depuis la racine :
+
+```powershell
+pnpm --filter @alpha-kelassi/video lambda:deploy-function
+```
+
+```powershell
+pnpm --filter @alpha-kelassi/video lambda:deploy-site
+```
+
+3. Reporter le nom de la fonction et l'URL du site dans `REMOTION_FUNCTION_NAME` et
+   `REMOTION_SERVE_URL`, poser `MEDIA_VIDEO_ENABLED=true`, redéployer le web.
+4. **À chaque modification de `apps/video` ou de `packages/types/src/media-render.ts`**,
+   relancer `lambda:deploy-site`. La version de `remotion`, `@remotion/lambda` et
+   `@remotion/lambda-client` (4.0.543) doit rester la même partout ; en changer impose
+   de redéployer la fonction.
+5. Licence Remotion : gratuite pour une structure de 3 personnes au plus, licence
+   entreprise au-delà (remotion.dev/license).
+
+Aperçu local de la composition (données d'exemple `apps/video/sample-props.json`) :
+
+```powershell
+pnpm --filter @alpha-kelassi/video studio
+```
+
+```powershell
+pnpm --filter @alpha-kelassi/video still
+```
 
 ## 4. Déploiement web
 
@@ -75,5 +126,11 @@ pnpm --filter @alpha-kelassi/web test
 pnpm --filter @alpha-kelassi/web type-check
 ```
 
+```powershell
+pnpm --filter @alpha-kelassi/video type-check
+```
+
 Puis, connecté en élève : `/studio` → choisir un chapitre → « Générer le script »
-→ le script apparaît en moins d'une minute → le modifier → « Enregistrer ».
+→ le script apparaît en moins d'une minute → le modifier → « Valider et générer »
+→ la voix (≈ 4 s par minute de vidéo) puis le rendu (≈ 1 à 3 min) → lecteur,
+téléchargements (MP4, MP3, sous-titres, transcription, résumé).
