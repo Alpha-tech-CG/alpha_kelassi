@@ -4,6 +4,7 @@
   "outputDirectory": ".next",
   "crons": [
     { "path": "/api/cron/subscriptions", "schedule": "0 3 * * *" },
-    { "path": "/api/cron/reminders", "schedule": "0 7 * * *" }
+    { "path": "/api/cron/reminders", "schedule": "0 7 * * *" },
+    { "path": "/api/cron/media-generations", "schedule": "30 3 * * *" }
   ]
 }

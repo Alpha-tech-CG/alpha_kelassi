@@ -1,0 +1,144 @@
+# Studio : vidéos animées et podcasts générés par l'IA
+
+Spécification de la fonctionnalité, adaptée à la stack réelle de Cognix
+(Next.js + Supabase + Gemini + Vercel). Installation et déploiement :
+[media-generation-setup.md](media-generation-setup.md).
+
+## Objectif
+
+L'élève transforme un cours en :
+
+- une vidéo animée expliquée par une voix off (MP4, sous-titres, quiz facultatif) ;
+- un podcast (MP3) ;
+- une transcription et un résumé.
+
+Il n'écrit aucun prompt : il choisit des options dans l'interface (`/studio`).
+
+## Parcours
+
+1. Il choisit un chapitre de sa classe, colle un texte ou importe un PDF (4 Mo au plus).
+   Pour un texte ou un PDF, il confirme avoir le droit d'utiliser le document.
+2. Il choisit un style, une voix, une durée (1, 3, 5 ou 10 min), un ou plusieurs
+   formats (16:9, 9:16, 1:1) et ce qu'il veut recevoir (vidéo, podcast, quiz, sous-titres).
+3. « Générer le script » : Cognix IA (Gemini) écrit un script par scènes. Gratuit.
+4. Il relit et modifie le script (titres, narration, contenu affiché, ordre des scènes).
+5. « Valider et générer » : les crédits sont réservés, puis la voix (ElevenLabs)
+   et le rendu (Remotion Lambda) sont produits. Il peut quitter la page.
+6. Il regarde, télécharge, partage ou régénère.
+
+## Choix proposés
+
+| Option | Valeurs |
+|---|---|
+| Source | chapitre de sa classe, texte collé, PDF (couche texte) |
+| Style | Tableau blanc, Minimal moderne, Cartoon éducatif ; Anime éducatif et Corporate « bientôt » |
+| Durée | 1, 3, 5, 10 minutes |
+| Format | 16:9, 9:16, 1:1 (plusieurs possibles) |
+| Voix | 6 voix (table `media_voices`) : 3 féminines, 3 masculines ; pédagogique, énergique, calme, narratif |
+| Contenu | vidéo, podcast, quiz, sous-titres |
+| Langue | français (extensible : champ `language`, `MEDIA_LIMITS.languages`) |
+
+## Pipeline et statuts
+
+```
+création ─► extraction (droits de l'élève, RLS) ─► scripting (Gemini + Zod)
+        ─► awaiting_script_approval (l'élève relit) ─► [crédits réservés]
+        ─► generating_audio (ElevenLabs, par scène) ─► rendering_video (Remotion Lambda)
+        ─► completed  |  failed (crédits rendus)  |  canceled (crédits rendus)
+```
+
+`status` : `queued`, `extracting`, `scripting`, `awaiting_script_approval`,
+`generating_audio`, `rendering_video`, `completed`, `failed`, `canceled`.
+`currentStep` : `extraction`, `script`, `audio`, `animation`, `render`, `upload`.
+
+Pas de worker permanent (Vercel Hobby). Les jobs vivent dans Postgres avec un
+verrou (`locked_until`) ; chaque étape tourne dans `after()` après la réponse
+HTTP ; un job arrêté en route repart à la lecture suivante de son statut, et le
+cron quotidien `/api/cron/media-generations` reprend ou clôt les jobs oubliés.
+
+## Crédits
+
+Type d'usage `media_credits` sur le compteur de quotas existant (migration 057),
+période mensuelle, montant variable (`consume_usage_amount`, migration 085).
+
+- Coût = narration selon la durée (1 → 1, 3 → 2, 5 → 3, 10 → 5) + 1 par format vidéo.
+  Le podcast réutilise la narration : il ne coûte rien de plus.
+- Écrire ou réécrire le script : gratuit (10 réécritures par heure).
+- Réservés à la validation du script, rendus automatiquement en cas d'échec ou d'annulation.
+- Limites par formule : `MEDIA_CREDITS_MONTHLY` dans `packages/types/src/subscriptions.ts`
+  (2 / 8 / 20 / 30). Tant que la migration 080 met tout le monde en Pro Max, chaque élève a 30 crédits par mois.
+- Garde-fou global : `MEDIA_GLOBAL_DAILY_CREDITS` (crédits par jour, tous élèves confondus).
+
+## Contrat du script
+
+Types `Scene` et `CourseVideoScript` dans `packages/types/src/media-generation.ts`,
+validés par Zod dans `apps/web/src/lib/media/script-schema.ts`. En plus du contrat
+d'origine : `summary` (résumé) et `disclaimer` (santé, droit, argent).
+
+Règles vérifiées :
+
+- la narration est lue par une voix de synthèse : ni LaTeX, ni Markdown, ni symboles ;
+- les formules vont dans `visualData.formula` (LaTeX, affiché par KaTeX) ;
+- `visualData` a une forme précise par `visualType` (`teacher`, `bullet_points`, `code`,
+  `diagram`, `quiz`, `definition`, `example`, `recap`) ;
+- 2 à 40 scènes, identifiants uniques, bonne réponse du quiz parmi les choix ;
+- style, langue et durée visée sont imposés par le serveur ; la durée de chaque
+  scène est recalculée (150 mots/min) en attendant la durée réelle de l'audio.
+
+## API
+
+Toutes les routes acceptent la session web (cookies) ou `Authorization: Bearer`
+(application mobile) et répondent `{ data }` ou `{ error: { code, message, retryable } }`.
+
+| Route | Rôle |
+|---|---|
+| `POST /api/generation` | Crée une demande. JSON `{ sourceType: 'chapter'\|'lesson'\|'text'\|'pdf', courseSourceId?, title?, text?, rightsConfirmed?, contentType: 'video'\|'podcast'\|'both', style, voiceId, duration, formats, includeQuiz, includeSubtitles, language }`, ou multipart (`payload` + `file`) pour un PDF. 201 `{ jobId, status, creditsCost, clipped }`. |
+| `GET /api/generation` | Les 30 dernières générations de l'élève et ses crédits du mois. |
+| `GET /api/generation/:jobId` | `status`, `progress`, `currentStep`, `estimatedTimeRemaining`, `script`, `credits`, `error`, `assets` (liens signés). Relance un job arrêté en route. |
+| `POST /api/generation/:jobId/script` | `{ script, scriptVersion, approve }` : enregistre le script modifié (revalidé) ; `approve: true` réserve les crédits et lance la génération. 409 si la version a changé. |
+| `POST /api/generation/:jobId/retry` | `{ from: 'script' }` réécrit le script ; `{ from: 'media' }` repasse en relecture pour relancer voix + rendu (nouvelle réservation). |
+| `POST /api/generation/:jobId/cancel` | Annule et rend les crédits. |
+| `GET /api/voices` | Voix actives et leurs métadonnées (sans l'identifiant fournisseur). |
+| `GET /api/cron/media-generations` | Cron quotidien (CRON_SECRET). |
+
+## Données (migration 085)
+
+- `media_voices` : catalogue des voix (modifiable sans toucher au code).
+- `media_generation_jobs` : demande, options, texte source, script, statut, crédits, erreurs.
+- `media_generation_assets` : fichiers produits par passe (`attempt`).
+- `usage_events.amount` + `consume_usage_amount()` ; `refund_usage()` rend le montant consommé.
+
+L'élève ne lit que ses lignes (RLS) ; toutes les écritures passent par l'API.
+
+## Sécurité
+
+- Aucune clé côté client : Gemini, ElevenLabs, AWS restent sur le serveur.
+- Entrées validées par Zod ; limites de débit par élève (10 créations/h, 10 réécritures/h).
+- PDF : 4 Mo au plus, en-tête `%PDF-` vérifié, 80 pages lues au plus ; texte : 60 000 caractères.
+- Un chapitre n'est extrait qu'avec le client Supabase de l'élève (classe verrouillée, contenu réservé).
+- Confirmation obligatoire des droits pour un document importé, avant envoi à Gemini.
+- Le texte du cours est isolé entre délimiteurs et traité comme une donnée dans la consigne.
+- Avertissement (`disclaimer`) pour les contenus de santé, de droit ou d'argent.
+- Clonage de voix : hors MVP. Quand il arrivera : case de consentement obligatoire,
+  et l'élève certifie posséder la voix ou en avoir l'autorisation.
+
+## Critères d'acceptation
+
+- [x] Générer sans écrire de prompt (options uniquement).
+- [x] Le job continue si l'élève ferme la page (verrou + reprise à la lecture + cron).
+- [x] Erreurs compréhensibles (codes stables, messages en français, détail technique jamais exposé).
+- [x] Crédits débités selon une règle claire (réservés à la validation, rendus en cas d'échec).
+- [ ] Vidéo synchronisée avec la voix (lot 3 : durée de scène = durée réelle de l'audio).
+- [ ] Sous-titres générés (lot 2 : alignement ElevenLabs `with-timestamps`).
+- [ ] Podcast MP3 (lot 2).
+
+## Lots
+
+1. **Fait** : migration 085, types partagés, extraction, script Gemini validé, API, machine à états, page Studio, éditeur de script, tests.
+2. **Voix** : ElevenLabs par scène (`with-timestamps`), podcast MP3, sous-titres VTT/SRT, extraits des voix.
+3. **Vidéo** : projet Remotion `apps/video` (composition `CourseExplainer`, 3 styles, KaTeX), Remotion Lambda, stockage S3 et liens signés.
+4. **Mobile** : écran Studio dans l'application (mêmes routes, Bearer).
+
+## Hors périmètre MVP
+
+Avatar parlant, montage avancé, traduction automatique complète, collaboration, clonage de voix.
