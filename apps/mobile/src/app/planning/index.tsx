@@ -291,7 +291,7 @@ const styles = StyleSheet.create({
   hourText: { fontSize: 12, color: colors.textMuted, fontWeight: '700' },
   sectionTitle: { fontSize: 16, fontWeight: '800', color: colors.text, marginBottom: 10 },
   sessionRow: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.card, borderRadius: radius.md, padding: 14, marginBottom: 8, borderWidth: 1, borderColor: colors.cardBorder, ...cardShadow },
-  checkbox: { fontSize: 18, marginRight: 12 },
+  checkbox: { color: colors.primary, fontSize: 18, marginRight: 12 },
   sessionTitle: { flex: 1, fontSize: 15, color: colors.text, fontWeight: '600' },
   sessionDone: { textDecorationLine: 'line-through', color: colors.textMuted },
   sessionDur: { fontSize: 12, color: colors.textMuted },

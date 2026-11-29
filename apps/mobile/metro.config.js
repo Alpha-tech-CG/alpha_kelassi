@@ -19,6 +19,7 @@ const SINGLETONS = /^(react|react-dom)(\/.*)?$/
 //    ne sont pas concernés.
 const WEB_STUBS = {
   'expo-secure-store': path.join(__dirname, 'web-stubs', 'expo-secure-store.js'),
+  'expo-notifications': path.join(__dirname, 'web-stubs', 'expo-notifications.js'),
   'react-native-pdf': path.join(__dirname, 'web-stubs', 'react-native-pdf.js'),
   'react-native-webview': path.join(__dirname, 'web-stubs', 'react-native-webview.js'),
 }

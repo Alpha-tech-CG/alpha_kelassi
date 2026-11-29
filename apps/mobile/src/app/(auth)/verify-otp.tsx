@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert } from 'react-native'
 import { useLocalSearchParams } from 'expo-router'
 import { supabase } from '../../lib/supabase'
+import { colors } from '../../lib/theme'
 
 export default function VerifyOTPScreen() {
   const { phone } = useLocalSearchParams<{ phone: string }>()
@@ -52,12 +53,12 @@ export default function VerifyOTPScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F4F8FE', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24 },
+  container: { flex: 1, backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24 },
   emoji: { fontSize: 48, marginBottom: 12 },
-  title: { fontSize: 24, fontWeight: '700', marginBottom: 8 },
-  subtitle: { fontSize: 14, color: '#3E4A3E', textAlign: 'center', marginBottom: 32 },
-  phone: { fontWeight: '700', color: '#171D17' },
-  otpInput: { backgroundColor: '#fff', borderWidth: 1, borderColor: '#E3EADF', borderRadius: 12, paddingHorizontal: 20, paddingVertical: 16, fontSize: 28, letterSpacing: 12, fontFamily: 'monospace', textAlign: 'center', width: '100%', marginBottom: 20 },
+  title: { color: colors.text, fontSize: 24, fontWeight: '700', marginBottom: 8 },
+  subtitle: { fontSize: 14, color: colors.textMuted, textAlign: 'center', marginBottom: 32 },
+  phone: { fontWeight: '700', color: colors.text },
+  otpInput: { color: colors.text, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.divider, borderRadius: 12, paddingHorizontal: 20, paddingVertical: 16, fontSize: 28, letterSpacing: 12, fontFamily: 'monospace', textAlign: 'center', width: '100%', marginBottom: 20 },
   button: { backgroundColor: '#1E74E8', borderRadius: 10, paddingVertical: 15, alignItems: 'center', width: '100%' },
   buttonDisabled: { opacity: 0.5 },
   buttonText: { color: '#fff', fontSize: 16, fontWeight: '600' },

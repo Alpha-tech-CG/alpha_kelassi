@@ -2,7 +2,20 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { WebView } from 'react-native-webview'
 import * as FileSystem from 'expo-file-system/legacy'
-import { colors } from '../lib/theme'
+import { colors, isDark } from '../lib/theme'
+
+/**
+ * Mode sombre : les encadrés de cours gardent leurs fonds clairs (lisibles,
+ * comme sur le site), donc leur texte reste foncé ; les schémas (traits noirs
+ * sur fond transparent) gardent un fond blanc.
+ */
+const DARK_LESSON_CSS = `
+  .co { color:#1F2937; }
+  .co .katex { color:#1F2937; }
+  .co-retenir, .co-retenir .katex, .co-retenir strong { color:#fff; }
+  img { background:#fff; padding:4px; }
+  a { color:#7FB2FF; }
+`
 import { imageMime, localImageUris } from '../lib/richContent'
 import { KATEX_CSS, KATEX_JS_B64, MARKED_JS_B64 } from '../lib/katexBundle'
 import { keepLessonInWebView, LESSON_BASE_URL } from '../lib/webviewLinks'
@@ -64,7 +77,7 @@ export function MathLessonReader({ content, title }: { content: string; title?: 
   )
   if (!images) {
     return (
-      <View style={{ flex: 1, backgroundColor: '#fff', justifyContent: 'center' }}>
+      <View style={{ flex: 1, backgroundColor: colors.card, justifyContent: 'center' }}>
         <CognixLoader compact label="Ouverture du cours…" />
       </View>
     )
@@ -73,7 +86,7 @@ export function MathLessonReader({ content, title }: { content: string; title?: 
     <WebView
       originWhitelist={['*']}
       source={{ html, baseUrl: LESSON_BASE_URL }}
-      style={{ flex: 1, backgroundColor: '#fff' }}
+      style={{ flex: 1, backgroundColor: colors.card }}
       scrollEnabled
       showsVerticalScrollIndicator
       setSupportMultipleWindows={false}
@@ -82,7 +95,7 @@ export function MathLessonReader({ content, title }: { content: string; title?: 
       decelerationRate="normal"
       startInLoadingState
       renderLoading={() => (
-        <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: '#fff', justifyContent: 'center' }}>
+        <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: colors.card, justifyContent: 'center' }}>
           <CognixLoader compact label="Ouverture du cours…" />
         </View>
       )}
@@ -154,7 +167,7 @@ function buildHtml(md: string, opts: { reader?: boolean; title?: string } = {}, 
   html,body { width:100%; max-width:100%; overflow-x:hidden; }
   body { color:${colors.text}; font-family:-apple-system,'Segoe UI',Roboto,sans-serif; font-size:15px; line-height:1.55; word-wrap:break-word; overflow-wrap:break-word; }
   #c { padding-bottom:4px; }
-  body.reader { background:#fff; padding:18px 18px 40px; }
+  body.reader { background:${colors.card}; padding:18px 18px 40px; }
   #rt { font-size:21px; font-weight:800; color:${colors.text}; margin:0 0 14px; line-height:1.25; }
   #rt:empty { display:none; }
   h1,h2,h3,h4 { font-weight:800; margin:18px 0 8px; line-height:1.25; color:${colors.primary}; }
@@ -165,7 +178,7 @@ function buildHtml(md: string, opts: { reader?: boolean; title?: string } = {}, 
   ul,ol { margin:6px 0 10px; padding-left:22px; } li { margin:4px 0; }
   blockquote { margin:10px 0; padding:10px 12px; background:${colors.primaryTint}; border-left:4px solid ${colors.primary}; border-radius:10px; }
   blockquote p:last-child { margin-bottom:0; }
-  code { background:#F1F4F9; padding:1px 5px; border-radius:5px; font-size:13.5px; }
+  code { background:${colors.surface}; padding:1px 5px; border-radius:5px; font-size:13.5px; }
   hr { border:0; border-top:1px solid ${colors.cardBorder}; margin:16px 0; }
   .katex { font-size:1.04em; }
   .katex-display { margin:12px 0; max-width:100%; overflow-x:auto; overflow-y:hidden; padding:4px 0; }
@@ -177,7 +190,7 @@ function buildHtml(md: string, opts: { reader?: boolean; title?: string } = {}, 
   th:last-child,td:last-child { border-right:0; }
   tr:last-child td { border-bottom:0; }
   th { background:${colors.primary}; color:#fff; font-weight:800; }
-  tbody tr:nth-child(even) td { background:#F7FAFF; }
+  tbody tr:nth-child(even) td { background:${colors.surface}; }
   img { max-width:100%; height:auto; border-radius:12px; display:block; margin:10px auto; }
   /* Encadrés de cours (même palette que le site : apps/web/src/app/callouts.css). */
   .co { --bg:#F6F8FB; --bd:#D7DEE8; --ac:#4B5563; --ti:#1F2937; background:var(--bg); border:1px solid var(--bd); border-left:5px solid var(--ac); border-radius:14px; padding:11px 13px; margin:14px 0; color:${colors.text}; }
@@ -197,14 +210,15 @@ function buildHtml(md: string, opts: { reader?: boolean; title?: string } = {}, 
   /* Sommaire : chaque sous-titre est une ligne qu'on touche pour lire la partie. */
   .sec-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px 8px; font-size:12px; color:${colors.textMuted}; margin:14px 0 8px; }
   .sec-head > span:last-child { display:flex; gap:6px; white-space:nowrap; }
-  .sec-head button { border:1px solid ${colors.cardBorder}; background:#fff; color:${colors.primary}; font-weight:700; border-radius:999px; padding:4px 10px; font-size:12px; }
-  details.sec { border:1px solid ${colors.cardBorder}; border-radius:14px; margin:8px 0; background:#fff; overflow:hidden; }
+  .sec-head button { border:1px solid ${colors.cardBorder}; background:${colors.card}; color:${colors.primary}; font-weight:700; border-radius:999px; padding:4px 10px; font-size:12px; }
+  details.sec { border:1px solid ${colors.cardBorder}; border-radius:14px; margin:8px 0; background:${colors.card}; overflow:hidden; }
   details.sec > summary { list-style:none; display:flex; align-items:center; gap:10px; padding:13px 14px; font-weight:800; font-size:15.5px; color:${colors.text}; line-height:1.3; }
   details.sec > summary::-webkit-details-marker { display:none; }
   details.sec > summary::after { content:'›'; margin-left:auto; font-size:22px; line-height:1; color:${colors.primary}; transition:transform .15s; }
   details.sec[open] > summary { background:${colors.primaryTint}; color:${colors.primary}; border-bottom:1px solid ${colors.cardBorder}; }
   details.sec[open] > summary::after { transform:rotate(90deg); }
   details.sec > .sec-body { padding:4px 14px 12px; }
+${isDark ? DARK_LESSON_CSS : ''}
 </style></head>
 <body class="${opts.reader ? 'reader' : ''}">
 <div id="rt"></div>

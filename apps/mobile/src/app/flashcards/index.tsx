@@ -590,7 +590,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     borderWidth: 1,
     borderColor: colors.cardBorder,
-    backgroundColor: '#fff',
+    backgroundColor: colors.card,
   },
   sourceSelected: { borderColor: colors.primary, backgroundColor: '#EEF5FF' },
   sourceDisabled: { opacity: 0.5 },

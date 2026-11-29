@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
     paddingRight: 14,
     paddingVertical: 4,
     borderRadius: 999,
-    backgroundColor: '#fff',
+    backgroundColor: colors.card,
     borderWidth: 1,
     borderColor: colors.cardBorder,
     shadowColor: '#0F1B2D',

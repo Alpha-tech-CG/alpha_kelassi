@@ -13,27 +13,62 @@ import { newRequestKey, planErrorOf } from '../../lib/billing'
 import { useBilling } from '../../hooks/useBilling'
 import { CognixLoader } from '../../components/CognixLoader'
 import {
-  pickGroupPhoto, shareGroupInvite, signGroupMedia, uploadGroupMedia, inviteLink,
-  colorFor, initials, hhmm, dayLabel, messagePreview,
+  pickGroupPhotos, shareGroupInvite, signGroupMedia, uploadGroupMedia, inviteLink,
+  colorFor, initials, hhmm, dayLabel, messagePreview, REACTIONS, reactionSummary, isMissingColumn,
+  changeGroupPhoto, updateGroup,
 } from '../../lib/groups'
+import { WALLPAPERS, getWallpaper, setWallpaper, setWallpaperPhoto, type Wallpaper, type WallpaperId } from '../../lib/wallpapers'
 import { VOICE_ENABLED, VoicePlayer, VoiceRecorder } from '../../components/VoiceMessage'
+import { ActionSheet } from '../../components/ActionSheet'
+import { ChatWallpaper } from '../../components/ChatWallpaper'
+import { Avatar } from '../../components/ProfilePhotos'
+import { signProfilePhotos } from '../../lib/profilePhotos'
 
 // Chat de groupe façon messagerie : envoi immédiat (modération IA après, côté
-// serveur), réponses, photos, messages vocaux (1.0.21), « … écrit », non lus,
+// serveur), réponses, photos (plusieurs d'un coup), messages vocaux (1.0.21),
+// réactions emoji, photos de profil des membres, « … écrit », non lus,
 // suppression pour tous, invitation par lien réservée au créateur.
 
-interface GroupInfo { name: string; type: string; invite_code: string; created_by: string }
+interface GroupInfo {
+  name: string; type: string; invite_code: string; created_by: string
+  /** migr 088 */
+  description?: string | null; photo_path?: string | null
+}
 interface Msg {
   id: string; sender_id: string; content: string; created_at: string
   is_priority?: boolean; kind?: 'text' | 'image' | 'audio'; media_path?: string | null
   duration_ms?: number | null; removed_reason?: string | null; reply_to_id?: string | null
+  /** { "<user_id>": "👍" } (migr 087). */
+  reactions?: Record<string, string> | null
+  /** Épinglé par le créateur (migr 088). */
+  pinned_at?: string | null
   /** Messages locaux pas encore confirmés par le serveur. */
   local?: { status: 'sending' | 'failed'; uri?: string; retry?: () => void }
 }
 type Row = { type: 'msg'; msg: Msg; first: boolean; last: boolean } | { type: 'day'; key: string; label: string }
 
-const COLS = 'id, sender_id, content, created_at, is_priority, kind, media_path, duration_ms, removed_reason, reply_to_id'
-const BG = '#E8EEF7'
+const BASE_COLS = 'id, sender_id, content, created_at, is_priority, kind, media_path, duration_ms, removed_reason, reply_to_id'
+// Colonnes des migrations 087 (réactions) et 088 (épingles) : si la base n'est pas
+// encore à jour, on relit sans la colonne absente plutôt que de laisser le chat vide.
+const missingCols = new Set<string>()
+const hasCol = (c: string) => !missingCols.has(c)
+function cols() { return [BASE_COLS, ...['reactions', 'pinned_at'].filter(hasCol)].join(', ') }
+async function fetchMessages(groupId: string, limit: number, pinnedOnly = false) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    let q = supabase.from('group_messages').select(cols()).eq('group_id', groupId)
+    if (pinnedOnly) q = q.not('pinned_at', 'is', null)
+    const res = await q.order('created_at', { ascending: false }).limit(limit)
+    if (!isMissingColumn(res.error)) return (res.data ?? []) as unknown as Msg[]
+    const col = /(reactions|pinned_at)/.exec(res.error?.message ?? '')?.[1]
+    if (!col) return []
+    // Déjà marquée par une lecture lancée en parallèle : on relit simplement sans elle.
+    missingCols.add(col)
+    if (pinnedOnly && col === 'pinned_at') return []
+  }
+  return []
+}
+const withReactionsCol = () => hasCol('reactions')
+const BG = colors.surface
 const MINE = colors.primary
 
 async function getToken() {
@@ -49,6 +84,15 @@ export default function GroupChatScreen() {
   const [members, setMembers] = useState<string[]>([])
   const [messages, setMessages] = useState<Msg[]>([])
   const [names, setNames] = useState<Record<string, string>>({})
+  const [avatars, setAvatars] = useState<Record<string, string>>({})
+  const [attachOpen, setAttachOpen] = useState(false)
+  const [groupPhoto, setGroupPhoto] = useState<string | undefined>()
+  const [photoBusy, setPhotoBusy] = useState(false)
+  const [descDraft, setDescDraft] = useState<string | null>(null)
+  const [wall, setWall] = useState<Wallpaper | null>(null)
+  const [wallOpen, setWallOpen] = useState(false)
+  const [pinIndex, setPinIndex] = useState(0)
+  const [flashId, setFlashId] = useState<string | null>(null)
   const [media, setMedia] = useState<Record<string, string>>({})
   const [meId, setMeId] = useState<string | null>(null)
   const [input, setInput] = useState('')
@@ -79,10 +123,17 @@ export default function GroupChatScreen() {
     const ids = (rows ?? []).map((m: any) => m.user_id as string)
     setMembers(ids)
     if (!ids.length) return
-    const { data: profs } = await supabase.from('public_profiles').select('id, full_name').in('id', ids)
+    // Photo de profil des membres (migr 087) ; sans la colonne, les noms seuls.
+    let res = await supabase.from('public_profiles').select('id, full_name, avatar_path').in('id', ids)
+    if (isMissingColumn(res.error)) res = await supabase.from('public_profiles').select('id, full_name').in('id', ids) as typeof res
+    const profs = (res.data ?? []) as { id: string; full_name: string | null; avatar_path?: string | null }[]
     const map: Record<string, string> = {}
-    for (const p of (profs ?? []) as { id: string; full_name: string | null }[]) map[p.id] = p.full_name ?? 'Membre'
+    for (const p of profs) map[p.id] = p.full_name ?? 'Membre'
     setNames(map)
+    const urls = await signProfilePhotos(profs.map((p) => p.avatar_path)).catch(() => ({} as Record<string, string>))
+    const pics: Record<string, string> = {}
+    for (const p of profs) if (p.avatar_path && urls[p.avatar_path]) pics[p.id] = urls[p.avatar_path]!
+    setAvatars(pics)
   }, [id])
 
   const addMessages = useCallback((incoming: Msg[]) => {
@@ -103,23 +154,28 @@ export default function GroupChatScreen() {
     const { data: { user } } = await supabase.auth.getUser()
     setMeId(user?.id ?? null)
     const [{ data: g }, { data: mem }] = await Promise.all([
-      supabase.from('study_groups').select('name, type, invite_code, created_by').eq('id', id).maybeSingle(),
+      supabase.from('study_groups').select('name, type, invite_code, created_by, description, photo_path').eq('id', id).maybeSingle()
+        .then((r) => (isMissingColumn(r.error) ? supabase.from('study_groups').select('name, type, invite_code, created_by').eq('id', id).maybeSingle() : r)),
       user
         ? supabase.from('group_members').select('user_id').eq('group_id', id).eq('user_id', user.id).maybeSingle()
         : Promise.resolve({ data: null }),
     ])
     setGroup((g as GroupInfo | null) ?? null)
     setIsMember(!!mem)
+    const photoPath = (g as GroupInfo | null)?.photo_path
+    if (photoPath) signGroupMedia([photoPath]).then((u) => setGroupPhoto(u[photoPath])).catch(() => null)
     if (mem) {
-      const { data: msgs } = await supabase.from('group_messages').select(COLS).eq('group_id', id)
-        .order('created_at', { ascending: false }).limit(150)
-      setMessages(((msgs ?? []) as Msg[]).reverse())
+      const [msgs, pins] = await Promise.all([fetchMessages(id, 150), fetchMessages(id, 3, true)])
+      const known = new Set(msgs.map((m) => m.id))
+      // Les messages épinglés plus anciens que les 150 derniers sont chargés aussi.
+      setMessages([...msgs, ...pins.filter((p) => !known.has(p.id))].sort((a, b) => a.created_at.localeCompare(b.created_at)))
       await loadMembers()
       markRead()
     }
     setLoading(false)
   }, [id, loadMembers, markRead])
   useEffect(() => { load() }, [load])
+  useEffect(() => { getWallpaper(id).then(setWall).catch(() => null) }, [id])
   useEffect(() => () => { markRead() }, [markRead])
 
   // ── Temps réel : messages, retraits, « … écrit » ──────────────────────────
@@ -171,9 +227,7 @@ export default function GroupChatScreen() {
   useEffect(() => {
     if (!isMember) return
     const t = setInterval(async () => {
-      const { data } = await supabase.from('group_messages').select(COLS).eq('group_id', id)
-        .order('created_at', { ascending: false }).limit(30)
-      addMessages((data ?? []) as Msg[])
+      addMessages(await fetchMessages(id, 30))
     }, 5000)
     return () => clearInterval(t)
   }, [id, isMember, addMessages])
@@ -189,6 +243,10 @@ export default function GroupChatScreen() {
   }, [messages, media])
 
   const byId = useMemo(() => new Map(messages.map((m) => [m.id, m])), [messages])
+  const pinned = useMemo(
+    () => messages.filter((m) => m.pinned_at && !m.removed_reason).sort((a, b) => (b.pinned_at ?? '').localeCompare(a.pinned_at ?? '')),
+    [messages],
+  )
 
   // ── Envoi ─────────────────────────────────────────────────────────────────
   const post = useCallback(async (tempId: string, payload: Record<string, unknown>): Promise<boolean> => {
@@ -244,7 +302,7 @@ export default function GroupChatScreen() {
 
   const sendMedia = useCallback((kind: 'image' | 'audio', uri: string, ext: string, mime: string, extra: { content?: string; duration_ms?: number }) => {
     if (!meId) return
-    const tempId = `tmp-${Date.now()}`
+    const tempId = `tmp-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`
     const reply = replyTo?.id
     const run = async () => {
       setMessages((prev) => prev.map((m) => m.id === tempId ? { ...m, local: { status: 'sending', uri, retry: run } } : m))
@@ -265,13 +323,16 @@ export default function GroupChatScreen() {
   }, [id, meId, replyTo, post, pushLocal])
 
   const sendPhoto = useCallback(async (source: 'camera' | 'library') => {
-    let asset
-    try { asset = await pickGroupPhoto(source) } catch (e) { return Alert.alert('Photo', (e as Error).message) }
-    if (!asset) return
-    const png = asset.mimeType?.includes('png') || asset.uri.toLowerCase().endsWith('.png')
+    let assets
+    try { assets = await pickGroupPhotos(source) } catch (e) { return Alert.alert('Photo', (e as Error).message) }
+    if (!assets.length) return
+    // Le texte saisi devient la légende de la première photo.
     const caption = input.trim()
     setInput('')
-    sendMedia('image', asset.uri, png ? 'png' : 'jpg', png ? 'image/png' : 'image/jpeg', { content: caption })
+    assets.forEach((asset, i) => {
+      const png = asset.mimeType?.includes('png') || asset.uri.toLowerCase().endsWith('.png')
+      sendMedia('image', asset.uri, png ? 'png' : 'jpg', png ? 'image/png' : 'image/jpeg', { content: i === 0 ? caption : '' })
+    })
   }, [input, sendMedia])
 
   const sendAudio = useCallback((uri: string, durationMs: number) => {
@@ -279,12 +340,81 @@ export default function GroupChatScreen() {
     sendMedia('audio', uri, 'm4a', 'audio/mp4', { duration_ms: Math.round(durationMs) })
   }, [sendMedia])
 
-  function attach() {
-    Alert.alert('Envoyer une photo', undefined, [
-      { text: 'Prendre une photo', onPress: () => sendPhoto('camera') },
-      { text: 'Choisir dans la galerie', onPress: () => sendPhoto('library') },
+  // ── Réactions (appui long → barre d'emojis ; pastille touchée → même emoji) ──
+  const react = useCallback(async (m: Msg, emoji: string) => {
+    if (!meId || m.local || m.removed_reason || !withReactionsCol()) return
+    const before = m.reactions ?? {}
+    const next = { ...before }
+    if (next[meId] === emoji) delete next[meId]; else next[meId] = emoji
+    setMessages((prev) => prev.map((x) => (x.id === m.id ? { ...x, reactions: next } : x)))
+    const { data, error } = await supabase.rpc('react_to_group_message', { p_message: m.id, p_emoji: emoji })
+    setMessages((prev) => prev.map((x) => (x.id === m.id ? { ...x, reactions: error ? before : (data as Record<string, string>) ?? next } : x)))
+    if (error) Alert.alert('Réaction', 'Ta réaction n’a pas pu être envoyée. Réessaie.')
+  }, [meId])
+
+  function attach() { setAttachOpen(true) }
+
+  // ── Épingles (créateur), photo et description du groupe, fond d'écran ──
+  async function togglePin(m: Msg) {
+    const pin = !m.pinned_at
+    const before = m.pinned_at ?? null
+    setMessages((prev) => prev.map((x) => (x.id === m.id ? { ...x, pinned_at: pin ? new Date().toISOString() : null } : x)))
+    const { error } = await supabase.rpc('pin_group_message', { p_message: m.id, p_pin: pin })
+    if (error) {
+      setMessages((prev) => prev.map((x) => (x.id === m.id ? { ...x, pinned_at: before } : x)))
+      Alert.alert('Épingler', 'L’action n’a pas pu aboutir. Réessaie.')
+    } else if (pin) {
+      // Au-delà de 3 épingles, la plus ancienne saute (comme côté serveur).
+      setMessages((prev) => {
+        const keep = new Set(prev.filter((x) => x.pinned_at).sort((a, b) => (b.pinned_at ?? '').localeCompare(a.pinned_at ?? '')).slice(0, 3).map((x) => x.id))
+        return prev.map((x) => (x.pinned_at && !keep.has(x.id) ? { ...x, pinned_at: null } : x))
+      })
+      setPinIndex(0)
+    }
+  }
+
+  function jumpTo(messageId: string) {
+    const index = rows.findIndex((r) => r.type === 'msg' && r.msg.id === messageId)
+    if (index < 0) return
+    listRef.current?.scrollToIndex({ index, animated: true, viewPosition: 0.5 })
+    setFlashId(messageId)
+    setTimeout(() => setFlashId((cur) => (cur === messageId ? null : cur)), 1600)
+  }
+
+  async function pickGroupPhoto() {
+    setPhotoBusy(true)
+    try {
+      const r = await changeGroupPhoto(id)
+      if (r) { setGroupPhoto(r.uri); setGroup((g) => (g ? { ...g, photo_path: r.path } : g)) }
+    } catch (e) { Alert.alert('Photo du groupe', (e as Error).message) }
+    finally { setPhotoBusy(false) }
+  }
+  function groupPhotoMenu() {
+    if (!isOwner) return
+    if (!group?.photo_path) return pickGroupPhoto()
+    Alert.alert('Photo du groupe', undefined, [
+      { text: 'Changer la photo', onPress: pickGroupPhoto },
+      { text: 'Retirer la photo', style: 'destructive', onPress: async () => {
+        const msg = await updateGroup(id, { photo_path: null })
+        if (msg) return Alert.alert('Photo du groupe', msg)
+        setGroupPhoto(undefined); setGroup((g) => (g ? { ...g, photo_path: null } : g))
+      } },
       { text: 'Annuler', style: 'cancel' },
     ])
+  }
+  async function saveDescription() {
+    if (descDraft === null) return
+    const text = descDraft.trim()
+    const msg = await updateGroup(id, { description: text || null })
+    if (msg) return Alert.alert('Description', msg)
+    setGroup((g) => (g ? { ...g, description: text || null } : g))
+    setDescDraft(null)
+  }
+  async function chooseWallpaper(choice: WallpaperId) {
+    try {
+      const w = choice === 'photo' ? await setWallpaperPhoto(id) : await setWallpaper(id, choice)
+      if (w) setWall(w)
+    } catch (e) { Alert.alert('Fond d’écran', (e as Error).message) }
   }
 
   // ── Actions sur un message ────────────────────────────────────────────────
@@ -366,7 +496,7 @@ export default function GroupChatScreen() {
         <Ionicons name="chevron-back" size={28} color="#fff" />
       </TouchableOpacity>
       <TouchableOpacity style={styles.headerMain} onPress={() => isMember && setInfoOpen(true)} activeOpacity={0.8} accessibilityRole="button" accessibilityLabel="Infos du groupe">
-        <View style={styles.headerAvatar}><Text style={styles.headerAvatarText}>{initials(group?.name)}</Text></View>
+        <Avatar uri={groupPhoto} label={initials(group?.name)} size={40} background="rgba(255,255,255,0.22)" style={styles.headerAvatar} textStyle={styles.headerAvatarText} />
         <View style={{ flex: 1 }}>
           <Text style={styles.headerTitle} numberOfLines={1}>{group?.name ?? 'Groupe'}</Text>
           {isMember && <Text style={[styles.headerSub, typingNames.length > 0 && styles.headerTyping]} numberOfLines={1}>{subtitle}</Text>}
@@ -411,7 +541,34 @@ export default function GroupChatScreen() {
     <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
       {header}
 
+      {pinned.length > 0 && (() => {
+        const p = pinned[pinIndex % pinned.length]!
+        return (
+          <TouchableOpacity
+            style={styles.pinBar} activeOpacity={0.85}
+            onPress={() => { jumpTo(p.id); setPinIndex((i) => i + 1) }}
+            accessibilityLabel={`Message épinglé : ${messagePreview(p)}`}
+          >
+            <View style={styles.pinTicks}>
+              {pinned.map((x, i) => <View key={x.id} style={[styles.pinTick, i === pinIndex % pinned.length && styles.pinTickOn]} />)}
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.pinTitle}>Message épinglé{pinned.length > 1 ? ` ${(pinIndex % pinned.length) + 1}/${pinned.length}` : ''}</Text>
+              <Text style={styles.pinText} numberOfLines={1}>{messagePreview(p)}</Text>
+            </View>
+            <Ionicons name="pin" size={18} color={colors.primary} />
+          </TouchableOpacity>
+        )
+      })()}
+
       <View style={{ flex: 1 }}>
+        {wall?.id === 'photo'
+          ? <ChatWallpaper image={wall.uri} />
+          : <ChatWallpaper
+              background={WALLPAPERS[(wall?.id ?? 'cognix') as Exclude<WallpaperId, 'photo'>].background}
+              color={WALLPAPERS[(wall?.id ?? 'cognix') as Exclude<WallpaperId, 'photo'>].doodle ?? undefined}
+              doodle={WALLPAPERS[(wall?.id ?? 'cognix') as Exclude<WallpaperId, 'photo'>].doodle !== null}
+            />}
         <FlatList
           ref={listRef}
           data={rows}
@@ -421,6 +578,10 @@ export default function GroupChatScreen() {
           keyExtractor={(r) => (r.type === 'day' ? r.key : r.msg.id)}
           contentContainerStyle={styles.list}
           keyboardShouldPersistTaps="handled"
+          onScrollToIndexFailed={(info) => {
+            listRef.current?.scrollToOffset({ offset: info.averageItemLength * info.index, animated: true })
+            setTimeout(() => listRef.current?.scrollToIndex({ index: info.index, animated: true, viewPosition: 0.5 }), 300)
+          }}
           ListFooterComponent={messages.length === 0 ? (
             <View style={styles.emptyCard}>
               <Text style={styles.emptyEmoji}>👋</Text>
@@ -453,21 +614,24 @@ export default function GroupChatScreen() {
                 {status}
               </View>
             )
+            const chips = removed ? [] : reactionSummary(m.reactions, meId)
             return (
-              <View style={[styles.row, mine && styles.rowMine, item.last && { marginBottom: 6 }]}>
+              <View style={[styles.row, mine && styles.rowMine, item.last && { marginBottom: 6 }, chips.length > 0 && { marginBottom: 14 }]}>
                 {!mine && (
                   item.last
-                    ? <View style={[styles.avatar, { backgroundColor: colorFor(m.sender_id) }]}><Text style={styles.avatarText}>{initials(names[m.sender_id])}</Text></View>
+                    ? <Avatar uri={avatars[m.sender_id]} label={initials(names[m.sender_id])} size={30} background={colorFor(m.sender_id)} style={styles.avatar} textStyle={styles.avatarText} />
                     : <View style={styles.avatarSpace} />
                 )}
+                <View style={[styles.bubbleCol, mine && { alignItems: 'flex-end' }]}>
                 <Pressable
                   onLongPress={() => !m.local && setMenuFor(m)}
                   onPress={() => { if (m.local?.status === 'failed') m.local.retry?.() }}
                   delayLongPress={300}
                   style={({ pressed }) => [
-                    styles.bubble, mine ? styles.bubbleMine : styles.bubbleOther,
+                    styles.bubble, { maxWidth: '100%' }, mine ? styles.bubbleMine : styles.bubbleOther,
                     item.last && (mine ? styles.tailMine : styles.tailOther),
                     m.is_priority && !removed && styles.bubblePriority,
+                    flashId === m.id && styles.bubbleFlash,
                     isImage && styles.bubbleImage,
                     pressed && { opacity: 0.85 },
                   ]}
@@ -503,13 +667,27 @@ export default function GroupChatScreen() {
                         </TouchableOpacity>
                       )}
                       {m.kind === 'audio' && (
-                        <VoicePlayer uri={m.local?.uri ?? (m.media_path ? media[m.media_path] : undefined)} durationMs={m.duration_ms} tint={mine ? '#fff' : colorFor(m.sender_id)} />
+                        <VoicePlayer uri={m.local?.uri ?? (m.media_path ? media[m.media_path] : undefined)} durationMs={m.duration_ms} tint={mine ? '#fff' : colorFor(m.sender_id)} seed={m.id} />
                       )}
                       {!!m.content && <Text style={[styles.msgText, { color: fg }, isImage && styles.caption]}>{m.content}</Text>}
                     </>
                   )}
                   {!(isImage && !m.content) && meta}
                 </Pressable>
+                {chips.length > 0 && (
+                  <View style={[styles.chips, mine ? { right: 8 } : { left: 8 }]}>
+                    {chips.map((c) => (
+                      <TouchableOpacity
+                        key={c.emoji} onPress={() => react(m, c.emoji)} style={[styles.chip, c.mine && styles.chipMine]}
+                        accessibilityLabel={`${c.emoji} ${c.count}${c.mine ? ', ta réaction' : ''}`}
+                      >
+                        <Text style={styles.chipEmoji}>{c.emoji}</Text>
+                        {c.count > 1 && <Text style={styles.chipCount}>{c.count}</Text>}
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+                )}
+                </View>
               </View>
             )
           }}
@@ -592,9 +770,24 @@ export default function GroupChatScreen() {
         <Pressable style={styles.menuBackdrop} onPress={() => setMenuFor(null)}>
           {menuFor && (
             <View style={styles.menu}>
+              {!menuFor.removed_reason && withReactionsCol() && (
+                <View style={styles.reactBar}>
+                  {REACTIONS.map((e) => {
+                    const on = !!meId && menuFor.reactions?.[meId] === e
+                    return (
+                      <TouchableOpacity key={e} onPress={() => { const m = menuFor; setMenuFor(null); react(m, e) }} style={[styles.reactBtn, on && styles.reactBtnOn]} accessibilityLabel={`Réagir ${e}`}>
+                        <Text style={styles.reactEmoji}>{e}</Text>
+                      </TouchableOpacity>
+                    )
+                  })}
+                </View>
+              )}
               <Text style={styles.menuPreview} numberOfLines={2}>{messagePreview(menuFor)}</Text>
               {!menuFor.removed_reason && canWrite && (
                 <MenuItem icon="arrow-undo" label="Répondre" onPress={() => { setReplyTo(menuFor); setMenuFor(null) }} />
+              )}
+              {!menuFor.removed_reason && isOwner && hasCol('pinned_at') && (
+                <MenuItem icon={menuFor.pinned_at ? 'pin-outline' : 'pin'} label={menuFor.pinned_at ? 'Désépingler' : 'Épingler'} onPress={() => { const m = menuFor; setMenuFor(null); togglePin(m) }} />
               )}
               {!menuFor.removed_reason && (menuFor.sender_id === meId || isOwner) && (
                 <MenuItem icon="trash-outline" label="Supprimer pour tous" danger onPress={() => {
@@ -612,6 +805,48 @@ export default function GroupChatScreen() {
         </Pressable>
       </Modal>
 
+      {/* Pièces jointes, façon messagerie */}
+      <ActionSheet
+        visible={attachOpen} onClose={() => setAttachOpen(false)} layout="grid" title="Envoyer"
+        options={[
+          { key: 'library', label: 'Galerie', icon: 'images', color: '#7C3AED', onPress: () => sendPhoto('library') },
+          { key: 'camera', label: 'Appareil photo', icon: 'camera', color: '#E11D48', onPress: () => sendPhoto('camera') },
+          ...(VOICE_ENABLED ? [{ key: 'voice', label: 'Message vocal', icon: 'mic' as const, color: '#EA580C', onPress: () => setRecording(true) }] : []),
+          ...(isOwner && group ? [{ key: 'invite', label: 'Inviter', icon: 'person-add' as const, color: '#0F8F4F', onPress: () => shareGroupInvite(group.name, group.invite_code) }] : []),
+        ]}
+      />
+
+      {/* Description du groupe (créateur) */}
+      <Modal visible={descDraft !== null} transparent animationType="fade" onRequestClose={() => setDescDraft(null)}>
+        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.menuBackdrop}>
+          <View style={styles.descEditor}>
+            <Text style={styles.descEditorTitle}>Description du groupe</Text>
+            <TextInput
+              style={styles.descInput} value={descDraft ?? ''} onChangeText={setDescDraft} multiline maxLength={500} autoFocus
+              placeholder="Ex. : on révise la Physique du BAC C ensemble, exercices le mardi soir." placeholderTextColor={colors.textMuted}
+            />
+            <Text style={styles.descCount}>{(descDraft ?? '').length}/500</Text>
+            <View style={styles.descActions}>
+              <TouchableOpacity onPress={() => setDescDraft(null)} style={styles.descCancel}><Text style={styles.descCancelText}>Annuler</Text></TouchableOpacity>
+              <TouchableOpacity onPress={saveDescription} style={styles.descSave}><Text style={styles.descSaveText}>Enregistrer</Text></TouchableOpacity>
+            </View>
+          </View>
+        </KeyboardAvoidingView>
+      </Modal>
+
+      {/* Fond d'écran du groupe */}
+      <ActionSheet
+        visible={wallOpen} onClose={() => setWallOpen(false)} layout="grid" title="Fond d’écran"
+        message="Seulement sur ton téléphone, pour ce groupe."
+        options={[
+          ...(Object.keys(WALLPAPERS) as Exclude<WallpaperId, 'photo'>[]).map((k) => ({
+            key: k, label: WALLPAPERS[k].label + (wall?.id === k ? ' ✓' : ''), icon: (k === 'uni' ? 'square' : 'color-palette') as 'square' | 'color-palette',
+            color: WALLPAPERS[k].doodle ?? '#8A97AB', onPress: () => chooseWallpaper(k),
+          })),
+          { key: 'photo', label: 'Ma photo' + (wall?.id === 'photo' ? ' ✓' : ''), icon: 'image' as const, color: '#0E7490', onPress: () => chooseWallpaper('photo') },
+        ]}
+      />
+
       {/* Photo en plein écran */}
       <Modal visible={!!viewer} transparent animationType="fade" onRequestClose={() => setViewer(null)}>
         <Pressable style={styles.viewer} onPress={() => setViewer(null)}>
@@ -626,11 +861,53 @@ export default function GroupChatScreen() {
         <View style={styles.sheet}>
           <View style={styles.sheetHandle} />
           <View style={styles.sheetHead}>
-            <View style={styles.sheetAvatar}><Text style={styles.sheetAvatarText}>{initials(group?.name)}</Text></View>
+            <TouchableOpacity onPress={groupPhotoMenu} disabled={!isOwner || photoBusy} activeOpacity={0.85} accessibilityLabel={isOwner ? 'Changer la photo du groupe' : 'Photo du groupe'}>
+              <Avatar uri={groupPhoto} label={initials(group?.name)} size={84} background={colors.primary} textStyle={styles.sheetAvatarText} loading={photoBusy} />
+              {isOwner && <View style={styles.sheetCam}><Ionicons name="camera" size={15} color={colors.primary} /></View>}
+            </TouchableOpacity>
             <Text style={styles.sheetTitle}>{group?.name}</Text>
             <Text style={styles.sheetSub}>{group?.type === 'prive' ? 'Groupe entre amis' : 'Ouvert à la classe'} · {members.length} membre{members.length > 1 ? 's' : ''}</Text>
           </View>
-          <ScrollView style={{ maxHeight: 440 }} contentContainerStyle={{ paddingBottom: 12 }}>
+          <ScrollView style={{ maxHeight: 460 }} contentContainerStyle={{ paddingBottom: 12 }}>
+            {/* Description */}
+            {(!!group?.description || isOwner) && (
+              <TouchableOpacity style={styles.descCard} disabled={!isOwner} onPress={() => { setInfoOpen(false); setTimeout(() => setDescDraft(group?.description ?? ''), 350) }} activeOpacity={0.8}>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.descLabel}>Description</Text>
+                  <Text style={[styles.descText, !group?.description && { color: colors.textMuted, fontStyle: 'italic' }]}>
+                    {group?.description || 'Ajoute une description : le but du groupe, les règles, les horaires…'}
+                  </Text>
+                </View>
+                {isOwner && <Ionicons name="create-outline" size={20} color={colors.primary} />}
+              </TouchableOpacity>
+            )}
+
+            {/* Fond d'écran (réglage de ce téléphone) */}
+            <TouchableOpacity style={styles.infoRow} onPress={() => { setInfoOpen(false); setTimeout(() => setWallOpen(true), 350) }}>
+              <View style={[styles.infoIcon, { backgroundColor: '#EEE9FA' }]}><Ionicons name="color-palette" size={19} color="#6D28D9" /></View>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.infoTitle}>Fond d’écran</Text>
+                <Text style={styles.infoSub}>{wall?.id === 'photo' ? 'Ma photo' : WALLPAPERS[(wall?.id ?? 'cognix') as Exclude<WallpaperId, 'photo'>].label}</Text>
+              </View>
+              <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
+            </TouchableOpacity>
+
+            {/* Messages épinglés */}
+            {pinned.length > 0 && (
+              <>
+                <Text style={styles.sheetSection}>Épinglés</Text>
+                {pinned.map((p) => (
+                  <TouchableOpacity key={p.id} style={styles.infoRow} onPress={() => { setInfoOpen(false); setTimeout(() => jumpTo(p.id), 350) }}>
+                    <View style={[styles.infoIcon, { backgroundColor: colors.primaryTint }]}><Ionicons name="pin" size={18} color={colors.primary} /></View>
+                    <View style={{ flex: 1 }}>
+                      <Text style={styles.infoTitle} numberOfLines={1}>{p.sender_id === meId ? 'Toi' : names[p.sender_id] ?? 'Membre'}</Text>
+                      <Text style={styles.infoSub} numberOfLines={2}>{messagePreview(p)}</Text>
+                    </View>
+                  </TouchableOpacity>
+                ))}
+              </>
+            )}
+
             {isOwner && group && (
               <View style={styles.inviteCard}>
                 <View style={styles.inviteHead}>
@@ -650,7 +927,7 @@ export default function GroupChatScreen() {
             <Text style={styles.sheetSection}>{members.length} membre{members.length > 1 ? 's' : ''}</Text>
             {[...members].sort((a, b) => (a === group?.created_by ? -1 : b === group?.created_by ? 1 : 0)).map((uid) => (
               <View key={uid} style={styles.memberRow}>
-                <View style={[styles.memberAvatar, { backgroundColor: colorFor(uid) }]}><Text style={styles.memberAvatarText}>{initials(names[uid])}</Text></View>
+                <Avatar uri={avatars[uid]} label={initials(names[uid])} size={42} background={colorFor(uid)} textStyle={styles.memberAvatarText} />
                 <Text style={styles.memberName} numberOfLines={1}>{uid === meId ? 'Toi' : (names[uid] ?? 'Membre')}</Text>
                 {group?.created_by === uid && <Text style={styles.ownerTag}>Créateur</Text>}
               </View>
@@ -688,7 +965,7 @@ const styles = StyleSheet.create({
 
   list: { paddingHorizontal: 8, paddingTop: 8, paddingBottom: 8 },
   dayWrap: { alignItems: 'center', marginVertical: 12 },
-  day: { backgroundColor: 'rgba(255,255,255,0.92)', color: '#4A5B73', fontSize: 12, fontWeight: '800', paddingHorizontal: 12, paddingVertical: 5, borderRadius: 10, overflow: 'hidden', textTransform: 'capitalize' },
+  day: { backgroundColor: colors.card, color: colors.textMuted, fontSize: 12, fontWeight: '800', paddingHorizontal: 12, paddingVertical: 5, borderRadius: 10, overflow: 'hidden', textTransform: 'capitalize' },
   e2e: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'center', backgroundColor: '#FFF6D6', borderRadius: 10, paddingHorizontal: 12, paddingVertical: 6, marginVertical: 10, maxWidth: 320 },
   e2eText: { fontSize: 11.5, color: '#8A6D00', flexShrink: 1 },
 
@@ -697,9 +974,19 @@ const styles = StyleSheet.create({
   avatar: { width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center', marginBottom: 1 },
   avatarText: { color: '#fff', fontSize: 11.5, fontWeight: '900' },
   avatarSpace: { width: 30 },
+  bubbleCol: { maxWidth: '78%' },
+  chips: { position: 'absolute', bottom: -14, flexDirection: 'row', gap: 4 },
+  chip: { flexDirection: 'row', alignItems: 'center', gap: 3, backgroundColor: colors.card, borderRadius: 12, paddingHorizontal: 6, paddingVertical: 2, borderWidth: 1, borderColor: colors.cardBorder, shadowColor: '#0F1B2D', shadowOpacity: 0.08, shadowRadius: 2, shadowOffset: { width: 0, height: 1 }, elevation: 1 },
+  chipMine: { backgroundColor: colors.primaryTint, borderColor: '#B9D3F7' },
+  chipEmoji: { fontSize: 13 },
+  chipCount: { fontSize: 11.5, fontWeight: '800', color: colors.textMuted },
+  reactBar: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 10, paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: colors.divider },
+  reactBtn: { width: 42, height: 42, borderRadius: 21, alignItems: 'center', justifyContent: 'center' },
+  reactBtnOn: { backgroundColor: colors.primaryTint },
+  reactEmoji: { fontSize: 26 },
   bubble: { maxWidth: '78%', minWidth: 76, paddingHorizontal: 11, paddingTop: 7, paddingBottom: 5, borderRadius: 18, shadowColor: '#0F1B2D', shadowOpacity: 0.07, shadowRadius: 2, shadowOffset: { width: 0, height: 1 }, elevation: 1 },
   bubbleMine: { backgroundColor: MINE },
-  bubbleOther: { backgroundColor: '#fff' },
+  bubbleOther: { backgroundColor: colors.card },
   tailMine: { borderBottomRightRadius: 5 },
   tailOther: { borderBottomLeftRadius: 5 },
   bubbleImage: { padding: 3, paddingBottom: 3 },
@@ -710,7 +997,7 @@ const styles = StyleSheet.create({
   caption: { paddingHorizontal: 8, paddingTop: 6 },
   quote: { borderLeftWidth: 3.5, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 5, marginBottom: 5 },
   quoteMine: { backgroundColor: 'rgba(255,255,255,0.16)' },
-  quoteOther: { backgroundColor: '#F1F5FB' },
+  quoteOther: { backgroundColor: colors.surface },
   quoteName: { fontSize: 12.5, fontWeight: '800' },
   quoteText: { fontSize: 13, marginTop: 1 },
   removedRow: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 2 },
@@ -718,27 +1005,27 @@ const styles = StyleSheet.create({
   meta: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: 3, marginTop: 2 },
   metaOnImage: { backgroundColor: 'rgba(0,0,0,0.38)', borderRadius: 10, paddingHorizontal: 7, paddingVertical: 2, marginTop: 0 },
   time: { fontSize: 11 },
-  photo: { width: 240, height: 240, borderRadius: 15, backgroundColor: '#DCE6F5' },
+  photo: { width: 240, height: 240, borderRadius: 15, backgroundColor: colors.cardBorder },
   photoLoading: { alignItems: 'center', justifyContent: 'center' },
   photoSending: { ...StyleSheet.absoluteFillObject, borderRadius: 15, backgroundColor: 'rgba(15,27,45,0.35)', alignItems: 'center', justifyContent: 'center' },
   photoMetaWrap: { position: 'absolute', right: 8, bottom: 8 },
 
-  toBottom: { position: 'absolute', right: 14, bottom: 12, width: 42, height: 42, borderRadius: 21, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center', shadowColor: '#0F1B2D', shadowOpacity: 0.18, shadowRadius: 6, shadowOffset: { width: 0, height: 2 }, elevation: 4 },
+  toBottom: { position: 'absolute', right: 14, bottom: 12, width: 42, height: 42, borderRadius: 21, backgroundColor: colors.card, alignItems: 'center', justifyContent: 'center', shadowColor: '#0F1B2D', shadowOpacity: 0.18, shadowRadius: 6, shadowOffset: { width: 0, height: 2 }, elevation: 4 },
   toBottomBadge: { position: 'absolute', top: -6, right: -4, minWidth: 20, height: 20, borderRadius: 10, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 5 },
   toBottomBadgeText: { color: '#fff', fontSize: 11, fontWeight: '900' },
 
-  emptyCard: { alignSelf: 'center', alignItems: 'center', backgroundColor: '#fff', borderRadius: 18, padding: 18, marginVertical: 28, maxWidth: 300, shadowColor: '#0F1B2D', shadowOpacity: 0.06, shadowRadius: 6, elevation: 1 },
+  emptyCard: { alignSelf: 'center', alignItems: 'center', backgroundColor: colors.card, borderRadius: 18, padding: 18, marginVertical: 28, maxWidth: 300, shadowColor: '#0F1B2D', shadowOpacity: 0.06, shadowRadius: 6, elevation: 1 },
   emptyEmoji: { fontSize: 34 },
   emptyTitle: { fontSize: 15, fontWeight: '900', color: colors.text, textAlign: 'center', marginTop: 6 },
   emptyText: { fontSize: 13, color: colors.textMuted, textAlign: 'center', marginTop: 4, lineHeight: 18 },
 
   composer: { backgroundColor: BG, paddingHorizontal: 8, paddingTop: 6, paddingBottom: Platform.OS === 'ios' ? 26 : 10 },
-  replyBar: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#fff', borderRadius: 14, paddingRight: 12, paddingVertical: 8, marginBottom: 6, overflow: 'hidden' },
+  replyBar: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: colors.card, borderRadius: 14, paddingRight: 12, paddingVertical: 8, marginBottom: 6, overflow: 'hidden' },
   replyAccent: { width: 4, alignSelf: 'stretch', borderRadius: 2, marginLeft: 8 },
   replyText: { fontSize: 13, color: colors.textMuted, marginTop: 1 },
   priorityOn: { fontSize: 12, fontWeight: '800', color: '#8A5A00', paddingHorizontal: 8, paddingBottom: 6 },
   inputRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 6 },
-  pill: { flex: 1, flexDirection: 'row', alignItems: 'flex-end', backgroundColor: '#fff', borderRadius: 25, paddingHorizontal: 6, minHeight: 50, shadowColor: '#0F1B2D', shadowOpacity: 0.06, shadowRadius: 2, shadowOffset: { width: 0, height: 1 }, elevation: 1 },
+  pill: { flex: 1, flexDirection: 'row', alignItems: 'flex-end', backgroundColor: colors.card, borderRadius: 25, paddingHorizontal: 6, minHeight: 50, shadowColor: '#0F1B2D', shadowOpacity: 0.06, shadowRadius: 2, shadowOffset: { width: 0, height: 1 }, elevation: 1 },
   pillIcon: { height: 50, paddingHorizontal: 6, alignItems: 'center', justifyContent: 'center' },
   input: { flex: 1, fontSize: 16, color: colors.text, maxHeight: 130, paddingTop: Platform.OS === 'ios' ? 15 : 12, paddingBottom: Platform.OS === 'ios' ? 15 : 12, paddingHorizontal: 4 },
   sendBtn: { width: 50, height: 50, borderRadius: 25, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center', shadowColor: colors.primary, shadowOpacity: 0.35, shadowRadius: 6, shadowOffset: { width: 0, height: 2 }, elevation: 3 },
@@ -753,8 +1040,8 @@ const styles = StyleSheet.create({
   gateBtnText: { color: '#fff', fontWeight: '800', fontSize: 15 },
 
   menuBackdrop: { flex: 1, backgroundColor: 'rgba(15,27,45,0.45)', justifyContent: 'center', padding: 32 },
-  menu: { backgroundColor: '#fff', borderRadius: 18, paddingVertical: 6, overflow: 'hidden' },
-  menuPreview: { fontSize: 13, color: colors.textMuted, paddingHorizontal: 18, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: '#EEF2F8' },
+  menu: { backgroundColor: colors.card, borderRadius: 18, paddingVertical: 6, overflow: 'hidden' },
+  menuPreview: { fontSize: 13, color: colors.textMuted, paddingHorizontal: 18, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: colors.divider },
   menuItem: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 18, paddingVertical: 14 },
   menuLabel: { fontSize: 16, color: colors.text, fontWeight: '600' },
 
@@ -763,9 +1050,33 @@ const styles = StyleSheet.create({
   viewerClose: { position: 'absolute', top: 52, right: 20 },
 
   sheetBackdrop: { flex: 1, backgroundColor: 'rgba(15,27,45,0.45)' },
-  sheet: { backgroundColor: '#fff', borderTopLeftRadius: 26, borderTopRightRadius: 26, paddingHorizontal: 18, paddingBottom: 30 },
-  sheetHandle: { alignSelf: 'center', width: 40, height: 5, borderRadius: 3, backgroundColor: '#DCE6F5', marginTop: 10 },
+  sheet: { backgroundColor: colors.card, borderTopLeftRadius: 26, borderTopRightRadius: 26, paddingHorizontal: 18, paddingBottom: 30 },
+  sheetHandle: { alignSelf: 'center', width: 40, height: 5, borderRadius: 3, backgroundColor: colors.cardBorder, marginTop: 10 },
   sheetHead: { alignItems: 'center', paddingVertical: 16 },
+  sheetCam: { position: 'absolute', right: -2, bottom: -2, width: 30, height: 30, borderRadius: 15, backgroundColor: colors.card, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.cardBorder },
+  descCard: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, backgroundColor: colors.background, borderRadius: 16, padding: 14, marginBottom: 12 },
+  descLabel: { fontSize: 12, fontWeight: '900', color: colors.textMuted, textTransform: 'uppercase', letterSpacing: 0.4, marginBottom: 4 },
+  descText: { fontSize: 14.5, color: colors.text, lineHeight: 20 },
+  infoRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10 },
+  infoIcon: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
+  infoTitle: { fontSize: 15, fontWeight: '800', color: colors.text },
+  infoSub: { fontSize: 13, color: colors.textMuted, marginTop: 1 },
+  descEditor: { backgroundColor: colors.card, borderRadius: 20, padding: 18 },
+  descEditorTitle: { fontSize: 17, fontFamily: fonts.headingBlack, color: colors.text, marginBottom: 10 },
+  descInput: { minHeight: 110, maxHeight: 220, borderWidth: 1, borderColor: colors.cardBorder, borderRadius: 14, padding: 12, fontSize: 15, color: colors.text, textAlignVertical: 'top', backgroundColor: colors.background },
+  descCount: { alignSelf: 'flex-end', fontSize: 11.5, color: colors.textMuted, marginTop: 4 },
+  descActions: { flexDirection: 'row', justifyContent: 'flex-end', gap: 10, marginTop: 10 },
+  descCancel: { paddingHorizontal: 14, paddingVertical: 10 },
+  descCancelText: { fontSize: 15, fontWeight: '800', color: colors.textMuted },
+  descSave: { backgroundColor: colors.primary, borderRadius: 12, paddingHorizontal: 16, paddingVertical: 10 },
+  descSaveText: { fontSize: 15, fontWeight: '900', color: '#fff' },
+  pinBar: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: colors.card, paddingHorizontal: 12, paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: colors.cardBorder, zIndex: 1 },
+  pinTicks: { width: 3, alignSelf: 'stretch', gap: 2 },
+  pinTick: { flex: 1, borderRadius: 2, backgroundColor: colors.cardBorder },
+  pinTickOn: { backgroundColor: colors.primary },
+  pinTitle: { fontSize: 12.5, fontWeight: '900', color: colors.primary },
+  pinText: { fontSize: 13.5, color: colors.text, marginTop: 1 },
+  bubbleFlash: { borderWidth: 2, borderColor: '#F2B705' },
   sheetAvatar: { width: 76, height: 76, borderRadius: 38, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
   sheetAvatarText: { color: '#fff', fontSize: 26, fontWeight: '900' },
   sheetTitle: { fontSize: 20, fontFamily: fonts.headingBlack, color: colors.text, marginTop: 10, textAlign: 'center' },
@@ -784,6 +1095,6 @@ const styles = StyleSheet.create({
   memberAvatarText: { color: '#fff', fontWeight: '900', fontSize: 15 },
   memberName: { flex: 1, fontSize: 15.5, color: colors.text, fontWeight: '700' },
   ownerTag: { fontSize: 11, fontWeight: '800', color: colors.primary, backgroundColor: colors.primaryTint, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8, overflow: 'hidden' },
-  dangerRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 15, marginTop: 12, borderTopWidth: 1, borderTopColor: '#EEF2F8' },
+  dangerRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 15, marginTop: 12, borderTopWidth: 1, borderTopColor: colors.divider },
   dangerText: { fontSize: 15.5, fontWeight: '800', color: '#DC2626' },
 })

@@ -6,7 +6,7 @@ import { supabase } from './supabase'
 // accepte un ArrayBuffer/Uint8Array ; le passage par base64 évite les soucis
 // de Blob sous React Native).
 const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
-function base64ToBytes(b64: string): Uint8Array {
+export function base64ToBytes(b64: string): Uint8Array {
   const clean = b64.replace(/=+$/, '')
   const out = new Uint8Array((clean.length * 3) >> 2)
   let bits = 0, acc = 0, p = 0

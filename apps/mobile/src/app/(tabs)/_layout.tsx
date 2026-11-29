@@ -28,7 +28,7 @@ export default function TabsLayout() {
           tabBarActiveTintColor: colors.primary,
           tabBarInactiveTintColor: colors.textMuted,
           tabBarStyle: {
-            backgroundColor: '#fff',
+            backgroundColor: colors.card,
             borderTopColor: colors.cardBorder,
             borderTopWidth: 1,
             height: 66 + insets.bottom,

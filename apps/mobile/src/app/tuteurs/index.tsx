@@ -25,6 +25,8 @@ export default function TuteursScreen() {
   const router = useRouter()
   const [inProgress, setInProgress] = useState<number | null>(null)
   const [total, setTotal] = useState<number | null>(null)
+  // Corrections prêtes pas encore ouvertes (même chiffre que la pastille de l'accueil).
+  const [ready, setReady] = useState(0)
 
   useFocusEffect(
     useCallback(() => {
@@ -40,6 +42,7 @@ export default function TuteursScreen() {
           if (!active) return
           setTotal(rows.length)
           setInProgress(rows.filter((r) => IN_PROGRESS.has(r.status)).length)
+          setReady(Number(json.unseen) || 0)
         } catch {
           if (active) { setTotal(null); setInProgress(null) }
         }
@@ -78,10 +81,14 @@ export default function TuteursScreen() {
                 ? 'Suis l’avancement de tes corrections'
                 : total === 0
                   ? 'Aucune demande pour l’instant'
-                  : `${total} demande${total > 1 ? 's' : ''}${inProgress ? ` · ${inProgress} en cours` : ''}`}
+                  : ready > 0
+                    ? `${ready} correction${ready > 1 ? 's' : ''} prête${ready > 1 ? 's' : ''} : touche pour lire`
+                    : `${total} demande${total > 1 ? 's' : ''}${inProgress ? ` · ${inProgress} en cours` : ''}`}
             </Text>
           </View>
-          {inProgress ? <View style={styles.count}><Text style={styles.countText}>{inProgress}</Text></View> : null}
+          {ready > 0
+            ? <View style={[styles.count, { backgroundColor: '#E53935' }]}><Text style={styles.countText}>{ready}</Text></View>
+            : inProgress ? <View style={styles.count}><Text style={styles.countText}>{inProgress}</Text></View> : null}
           <Text style={styles.chevron}>›</Text>
         </TouchableOpacity>
 

@@ -2,6 +2,8 @@ import { NextRequest, NextResponse, after } from 'next/server'
 import { authenticate } from '@/lib/supabase/api'
 import { supabaseAdmin } from '@/lib/admin-guard'
 import { moderateAfterPublish } from '@/lib/groups/messages'
+import { groupPushBody } from '@/lib/groups/settings'
+import { sendPush } from '@/lib/push'
 import { rateLimit, tooMany } from '@/lib/rate-limit'
 import { z } from 'zod'
 import {
@@ -101,10 +103,26 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     return NextResponse.json({ error: { code: 'DB_ERROR', message: 'Une erreur est survenue, réessaie plus tard.' } }, { status: 500 })
   }
 
-  after(() => moderateAfterPublish({
-    messageId: msg.id, senderId: user.id, content, mediaPath: msg.media_path, mime,
-    allowLinks: group.created_by === user.id,
-  }).catch((err) => console.error('[group moderation]', err)))
+  after(async () => {
+    await moderateAfterPublish({
+      messageId: msg.id, senderId: user.id, content, mediaPath: msg.media_path, mime,
+      allowLinks: group.created_by === user.id,
+    }).catch((err) => console.error('[group moderation]', err))
+    // Notification aux autres membres, seulement si la modération a laissé passer le message.
+    const { data: after } = await supabaseAdmin.from('group_messages').select('removed_reason').eq('id', msg.id).maybeSingle()
+    if (after?.removed_reason) return
+    const [{ data: members }, { data: g }, { data: me }] = await Promise.all([
+      supabaseAdmin.from('group_members').select('user_id').eq('group_id', id),
+      supabaseAdmin.from('study_groups').select('name').eq('id', id).maybeSingle(),
+      supabaseAdmin.from('public_profiles').select('full_name').eq('id', user.id).maybeSingle(),
+    ])
+    const to = (members ?? []).map((m: { user_id: string }) => m.user_id).filter((u: string) => u !== user.id)
+    await sendPush(to, {
+      title: g?.name ?? 'Groupe',
+      body: groupPushBody(me?.full_name, body.kind, content),
+      data: { url: `/groupes/${id}`, kind: 'groups', group_id: id },
+    }, { throttleKey: `group:${id}`, throttleSec: 20 }).catch((err) => console.error('[group push]', err))
+  })
 
   return NextResponse.json({ data: msg }, { status: 201 })
 }
