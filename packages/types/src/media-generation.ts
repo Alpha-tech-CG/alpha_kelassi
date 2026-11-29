@@ -215,3 +215,13 @@ export function estimateNarrationSeconds(text: string): number {
 export function scriptTranscript(script: Pick<CourseVideoScript, 'title' | 'scenes'>): string {
   return [script.title, '', ...script.scenes.map((s) => `${s.title}\n${s.narration}`)].join('\n\n').trim()
 }
+
+/**
+ * La voix lit la narration telle quelle : pas de LaTeX, de Markdown ni de
+ * symboles mathématiques (« x au carré », pas « x^2 »). Règle partagée par le
+ * serveur (validation Zod), l'éditeur web et l'application mobile.
+ */
+const SPOKEN_FORBIDDEN = /[$\^{}_|<>]|\*\*|(^|\n)\s*#/
+export function isSpokenText(value: string): boolean {
+  return !SPOKEN_FORBIDDEN.test(value)
+}

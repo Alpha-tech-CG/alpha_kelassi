@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import {
-  MEDIA_STYLES, SCENE_ANIMATIONS, SCENE_VISUAL_TYPES, estimateNarrationSeconds,
+  MEDIA_STYLES, SCENE_ANIMATIONS, SCENE_VISUAL_TYPES, estimateNarrationSeconds, isSpokenText,
   type CourseVideoScript, type SceneVisualType,
 } from '@alpha-kelassi/types'
 
@@ -43,14 +43,8 @@ export const VISUAL_DATA_SCHEMAS = {
   recap: z.object({ points: z.array(text(140)).min(1).max(6) }),
 } satisfies Record<SceneVisualType, z.ZodTypeAny>
 
-/**
- * La voix lit la narration telle quelle : pas de LaTeX, de Markdown ni de
- * symboles mathématiques (« x au carré », pas « x^2 »).
- */
-const SPOKEN_FORBIDDEN = /[$\\^{}_|<>]|\*\*|(^|\n)\s*#/
-export function isSpokenText(value: string): boolean {
-  return !SPOKEN_FORBIDDEN.test(value)
-}
+/** Règle partagée (packages/types) : narration lisible par la voix. */
+export { isSpokenText }
 
 const KNOWN_ANIMATIONS = new Set<string>(SCENE_ANIMATIONS)
 

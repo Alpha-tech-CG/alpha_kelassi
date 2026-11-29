@@ -35,7 +35,7 @@ application mobile (Expo).
 ## Studio (vidéos et podcasts générés)
 
 Spécification : `docs/course-video-feature.md`. Installation : `docs/media-generation-setup.md`.
-Code : `apps/web/src/lib/media/` (script, voix `speech.ts`, étapes `pipeline.ts`, rendu `video.ts`), routes `api/generation/*`, `api/voices`, `api/webhooks/remotion`, page `(dashboard)/studio` ; composition Remotion `apps/video` ; contrat de rendu `packages/types/src/media-render.ts`. Après toute modification de `apps/video` ou de `media-render.ts` : redéployer le site Remotion (`lambda:deploy-site`).
+Code : `apps/web/src/lib/media/` (script, voix `speech.ts`, étapes `pipeline.ts`, rendu `video.ts`), routes `api/generation/*`, `api/voices`, `api/webhooks/remotion`, page `(dashboard)/studio` ; composition Remotion `apps/video` ; écrans mobiles `apps/mobile/src/app/studio/*` (`lib/studio.ts`) ; contrat de rendu `packages/types/src/media-render.ts`. Après toute modification de `apps/video` ou de `media-render.ts` : redéployer le site Remotion (`lambda:deploy-site`).
 
 Pipeline : cours → extraction (droits de l'élève) → script Gemini validé par Zod →
 relecture par l'élève → voix ElevenLabs → rendu Remotion Lambda → stockage S3.

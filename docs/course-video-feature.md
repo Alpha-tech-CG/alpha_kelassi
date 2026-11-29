@@ -158,7 +158,7 @@ Un podcast seul n'a donc besoin que d'ElevenLabs.
 1. **Fait** : migration 085, types partagés, extraction, script Gemini validé, API, machine à états, page Studio, éditeur de script, tests.
 2. **Codé** : ElevenLabs par scène (`with-timestamps`), podcast MP3, sous-titres VTT/SRT, transcription, résumé, script de vérification des voix (`scripts/media/sync-elevenlabs-voices.mjs`). À ouvrir avec une clé ElevenLabs.
 3. **Codé** : projet Remotion `apps/video` (composition `CourseExplainer`, 3 styles, 8 types de scène, KaTeX, sous-titres incrustés, formats 16:9 / 9:16 / 1:1), rendu Remotion Lambda, liens signés S3, webhook. Vérifié par des images rendues en local ; à ouvrir avec un compte AWS.
-4. **Mobile** : écran Studio dans l'application (mêmes routes, Bearer).
+4. **Codé** : Studio dans l'application mobile (`apps/mobile/src/app/studio/*`, carte sur l'accueil). Mêmes routes, jeton Bearer. Création depuis un chapitre ou un texte collé (pas de PDF : il faudrait un module natif de sélection de fichiers), extraits des voix, relecture du script (titre, narration, textes affichés, ordre, suppression ; formules et code sur le site), progression, lecteur vidéo (WebView, sous-titres incrustés), podcast (expo-audio, ±15 s), téléchargements et partage. Aucun nouveau module natif : arrive avec le build 1.0.21 (expo-audio) ou par OTA sur ce build.
 
 ## Hors périmètre MVP
 
