@@ -215,13 +215,27 @@ export const FREE_TIER = {
   maxFlashcards: 20,
 } as const
 
-export const USAGE_TYPES = ['ai_questions', 'tutor_corrections', 'priority_group_questions'] as const
+/**
+ * Crédits mensuels du Studio (vidéos animées et podcasts générés). Une
+ * génération en coûte plusieurs selon sa durée et ses formats : voir
+ * `mediaCreditCost` (media-generation.ts). Chaque crédit a un coût réel
+ * (voix ElevenLabs + rendu vidéo) : limites volontairement prudentes.
+ */
+export const MEDIA_CREDITS_MONTHLY: Record<SubscriptionPlan, number> = {
+  free: 2,
+  starter: 8,
+  pro: 20,
+  pro_max: 30,
+}
+
+export const USAGE_TYPES = ['ai_questions', 'tutor_corrections', 'priority_group_questions', 'media_credits'] as const
 export type UsageType = (typeof USAGE_TYPES)[number]
 
 export const USAGE_PERIOD: Record<UsageType, 'day' | 'month'> = {
   ai_questions: 'day',
   tutor_corrections: 'month',
   priority_group_questions: 'day',
+  media_credits: 'month',
 }
 
 /** Limite applicable (null = illimité). */
@@ -229,6 +243,7 @@ export function usageLimit(type: UsageType, plan: string | null | undefined): nu
   const p = normalizePlan(plan)
   if (type === 'ai_questions') return AI_DAILY_LIMITS[p]
   if (type === 'tutor_corrections') return TUTOR_CORRECTION_MONTHLY_LIMITS[p]
+  if (type === 'media_credits') return MEDIA_CREDITS_MONTHLY[p]
   return PRIORITY_GROUP_QUESTIONS_DAILY[p]
 }
 
@@ -486,6 +501,23 @@ export function quotaMessage(type: UsageType, plan: string | null | undefined, u
     return {
       summary: `Tu as utilisé ${used} ${plural(used, 'correction', 'corrections')} sur ${limit} ce mois-ci.`,
       detail: `Il te reste ${remaining} ${plural(remaining, 'correction incluse', 'corrections incluses')}.`,
+      reached: false,
+    }
+  }
+
+  if (type === 'media_credits') {
+    if (remaining === 0) {
+      return {
+        summary: 'Tes crédits Studio du mois sont épuisés.',
+        detail: upgrade
+          ? `Ils seront renouvelés le mois prochain. Passe à ${PLAN_META[upgrade].label} pour ${MEDIA_CREDITS_MONTHLY[upgrade]} crédits par mois.`
+          : 'Ils seront renouvelés le mois prochain.',
+        reached: true,
+      }
+    }
+    return {
+      summary: `Tu as utilisé ${used} ${plural(used, 'crédit', 'crédits')} Studio sur ${limit} ce mois-ci.`,
+      detail: `Il te reste ${remaining} ${plural(remaining, 'crédit', 'crédits')}.`,
       reached: false,
     }
   }

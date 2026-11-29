@@ -8,12 +8,13 @@
     "start": "next start",
     "lint": "eslint src",
     "type-check": "tsc --noEmit",
-    "test": "node --test \"test/*.test.ts\""
+    "test": "node --import ./test/register.mjs --test \"test/*.test.ts\""
   },
   "dependencies": {
     "@alpha-kelassi/types": "workspace:*",
     "@alpha-kelassi/ui": "workspace:*",
     "@google/genai": "^2.18.0",
+    "@remotion/lambda-client": "4.0.543",
     "@sentry/nextjs": "^8.55.2",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.118.0",

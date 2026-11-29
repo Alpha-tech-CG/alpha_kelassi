@@ -135,6 +135,17 @@ export default function HomeScreen() {
           ))}
         </View>
 
+        {/* Studio : vidéos et podcasts générés depuis un cours */}
+        <FadeIn delay={480}>
+          <TouchableOpacity style={styles.studio} activeOpacity={0.9} onPress={() => router.push('/studio' as any)}>
+            <View style={styles.studioIcon}><SolarIcon name="play" size={24} color="#fff" /></View>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.studioTitle}>Studio : ton cours en vidéo</Text>
+              <Text style={styles.studioSub}>Une vidéo animée ou un podcast, créé par Cognix IA à partir de ton chapitre.</Text>
+            </View>
+          </TouchableOpacity>
+        </FadeIn>
+
         {/* Tes Matières */}
         <View style={styles.sectionHead}>
           <Text style={styles.sectionTitle}>Tes Matières</Text>
@@ -204,6 +215,10 @@ const styles = StyleSheet.create({
   calArrow: { fontSize: 16, color: colors.primary, fontWeight: '900' },
   actions: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 18, marginBottom: 28 },
   action: { width: '30%' },
+  studio: { flexDirection: 'row', alignItems: 'center', gap: 14, backgroundColor: colors.primary, borderRadius: radius.lg, padding: 16, marginTop: 18, ...cardShadow },
+  studioIcon: { width: 46, height: 46, borderRadius: 14, backgroundColor: 'rgba(255,255,255,0.18)', alignItems: 'center', justifyContent: 'center' },
+  studioTitle: { color: '#fff', fontSize: 15, fontFamily: fonts.heading },
+  studioSub: { color: 'rgba(255,255,255,0.88)', fontSize: 12, fontFamily: fonts.regular, marginTop: 2, lineHeight: 17 },
   actionInner: { alignItems: 'center', gap: 6 },
   actionBox: { width: 56, height: 56, borderRadius: 18, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.cardBorder, ...cardShadow },
   actionLabel: { fontSize: 10, fontWeight: '900', color: colors.textMuted, textTransform: 'uppercase', textAlign: 'center' },
