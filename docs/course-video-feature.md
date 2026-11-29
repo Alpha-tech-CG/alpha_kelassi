@@ -160,6 +160,28 @@ Un podcast seul n'a donc besoin que d'ElevenLabs.
 3. **Codé** : projet Remotion `apps/video` (composition `CourseExplainer`, 3 styles, 8 types de scène, KaTeX, sous-titres incrustés, formats 16:9 / 9:16 / 1:1), rendu Remotion Lambda, liens signés S3, webhook. Vérifié par des images rendues en local ; à ouvrir avec un compte AWS.
 4. **Codé** : Studio dans l'application mobile (`apps/mobile/src/app/studio/*`, carte sur l'accueil). Mêmes routes, jeton Bearer. Création depuis un chapitre ou un texte collé (pas de PDF : il faudrait un module natif de sélection de fichiers), extraits des voix, relecture du script (titre, narration, textes affichés, ordre, suppression ; formules et code sur le site), progression, lecteur vidéo (WebView, sous-titres incrustés), podcast (expo-audio, ±15 s), téléchargements et partage. Aucun nouveau module natif : arrive avec le build 1.0.21 (expo-audio) ou par OTA sur ce build.
 
+## Refonte du 29/11 : podcast à deux voix, plus de relecture du script
+
+- L'élève choisit **soit une vidéo** (1 à 10 min, voix off ElevenLabs, rendu Remotion),
+  **soit un podcast** (5 à 20 min) : une discussion entre deux animateurs qui se tutoient
+  (A curieux, qui pose les questions de l'élève ; B qui explique), sur le modèle d'un épisode
+  de référence de type « Audio Overview » : accroche par une scène de la vie quotidienne,
+  ping-pong, chaque notion ressentie puis nommée, objection à mi-parcours, ouverture finale.
+  Le podcast explique le cours : pas d'exercices ni de consignes.
+- **Le script n'est plus montré** : script → réservation des crédits → voix (→ rendu) s'enchaînent.
+  « Régénérer » refait tout (nouvelle passe, nouveaux crédits) ; « Relancer » après un échec
+  refait la voix avec le même script.
+- Podcast : script en un appel jusqu'à 10 min ; au-delà, plan puis parties écrites en
+  parallèle (≈ 1 min au lieu de 6). Voix : Gemini TTS multi-locuteurs (`gemini-3.8-flash-tts`),
+  morceaux d'environ 3,5 min gardés en WAV dans le stockage (une reprise ne refait rien),
+  puis assemblage et MP3 64 kb/s (`@breezystack/lamejs`), transcription « Prénom : réplique » et résumé.
+- Duos (migration 086, table `media_voices`, `kind = 'duo'`) : « Léa & Sam » (Puck|Kore),
+  « Awa & Noé » (Charon|Aoede). Crédits : 5 min → 1, 10 → 2, 15 → 3, 20 → 4.
+- Ouverture : `MEDIA_PODCAST_ENABLED` = `admins` (essais en production) puis `true`.
+  La clé Gemini doit avoir la facturation activée : l'offre gratuite ne permet que
+  10 requêtes de voix par jour (un podcast de 20 min en demande environ 6).
+- Test local sans base ni stockage : `node --import ./test/register.mjs scripts/studio-podcast-test.ts --minutes 20 [--script-only]` (depuis `apps/web`).
+
 ## Hors périmètre MVP
 
 Avatar parlant, montage avancé, traduction automatique complète, collaboration, clonage de voix.

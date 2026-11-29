@@ -2,43 +2,28 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { ScrollView, View, Text, TouchableOpacity, StyleSheet, Alert, AppState } from 'react-native'
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
-import {
-  MEDIA_PROGRESS_STAGES, MEDIA_STYLE_META, isMediaJobActive, mediaStageIndex, type CourseVideoScript, type MediaStyle,
-} from '@alpha-kelassi/types'
+import { MEDIA_STYLE_META, isMediaJobActive, mediaStageIndexFor, mediaStagesFor, type MediaStyle } from '@alpha-kelassi/types'
 import { colors, radius, cardShadow, fonts } from '../../lib/theme'
 import { BackButton, BACK_BUTTON_WIDTH } from '../../components/BackButton'
 import { CognixLoader, LoaderDots } from '../../components/CognixLoader'
-import { StudioScriptEditor } from '../../components/StudioScriptEditor'
 import { StudioPlayer } from '../../components/StudioPlayer'
 import {
-  STATUS_LABEL, cancelGeneration, contentLabel, formatRemaining, getGeneration, retryGeneration, saveScript, type StudioJob,
+  STATUS_LABEL, cancelGeneration, contentLabel, formatRemaining, getGeneration, retryGeneration, type StudioJob,
 } from '../../lib/studio'
-import { sameScript } from '../../lib/studioScript'
 
 const POLL_MS = 3000
 
-/** Une génération : progression, relecture du script, puis lecture du résultat. */
+/**
+ * Une génération : progression, puis lecture du résultat. Le script n'est
+ * plus montré : tout s'enchaîne jusqu'au fichier final.
+ */
 export default function StudioJobScreen() {
   const { jobId } = useLocalSearchParams<{ jobId: string }>()
   const router = useRouter()
   const [job, setJob] = useState<StudioJob | null>(null)
-  const [draft, setDraft] = useState<CourseVideoScript | null>(null)
-  const [issues, setIssues] = useState<string[] | null>(null)
   const [error, setError] = useState<string | null>(null)
-  const [busy, setBusy] = useState<'save' | 'approve' | 'retry' | 'cancel' | null>(null)
+  const [busy, setBusy] = useState<'retry' | 'cancel' | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const draftRef = useRef<CourseVideoScript | null>(null)
-  draftRef.current = draft
-
-  /** Applique la vue du serveur ; le brouillon n'est remplacé que s'il n'a pas été modifié. */
-  const jobRef = useRef<StudioJob | null>(null)
-  const apply = useCallback((next: StudioJob, force = false) => {
-    const prev = jobRef.current
-    const untouched = !draftRef.current || !prev?.script || sameScript(draftRef.current, prev.script)
-    if (force || untouched || prev?.scriptVersion !== next.scriptVersion) setDraft(next.script)
-    jobRef.current = next
-    setJob(next)
-  }, [])
 
   const load = useCallback(async () => {
     if (timer.current) clearTimeout(timer.current)
@@ -46,14 +31,14 @@ export default function StudioJobScreen() {
     const res = await getGeneration(jobId)
     if (res.ok) {
       setError(null)
-      apply(res.data)
+      setJob(res.data)
       if (isMediaJobActive(res.data.status)) timer.current = setTimeout(load, POLL_MS)
     } else if (res.error.status === 0) {
       timer.current = setTimeout(load, POLL_MS * 3)   // réseau coupé : on réessaie sans effacer l'écran
     } else {
       setError(res.error.message)
     }
-  }, [jobId, apply])
+  }, [jobId])
 
   useEffect(() => {
     load()
@@ -62,38 +47,22 @@ export default function StudioJobScreen() {
     return () => { sub.remove(); if (timer.current) clearTimeout(timer.current) }
   }, [load])
 
-  async function submitScript(approve: boolean) {
-    if (!job || !draft) return
-    setBusy(approve ? 'approve' : 'save')
-    setIssues(null)
-    const res = await saveScript(job.id, draft, job.scriptVersion, approve)
-    setBusy(null)
-    if (res.ok) {
-      apply(res.data, true)
-      if (approve) load()
-      return
-    }
-    if (res.error.issues?.length) setIssues(res.error.issues)
-    if (res.error.code === 'SCRIPT_CONFLICT') {
-      Alert.alert('Script modifié ailleurs', res.error.message, [{ text: 'Recharger', onPress: async () => { const r = await getGeneration(job.id); if (r.ok) apply(r.data, true) } }])
-      return
-    }
-    // Voix ou vidéo pas encore ouvertes : le script, lui, est bien enregistré.
-    if (res.error.code === 'SPEECH_NOT_CONFIGURED' || res.error.code === 'VIDEO_NOT_CONFIGURED') {
-      const r = await getGeneration(job.id)
-      if (r.ok) apply(r.data, true)
-    }
-    Alert.alert(approve ? 'Génération impossible' : 'Enregistrement impossible', res.error.message)
-  }
-
   async function retry(from: 'script' | 'media') {
     if (!job) return
     setBusy('retry')
     const res = await retryGeneration(job.id, from)
     setBusy(null)
     if (!res.ok) { Alert.alert('Relance impossible', res.error.message); return }
-    apply(res.data, true)
+    setJob(res.data)
     load()
+  }
+
+  function confirmRegenerate() {
+    if (!job) return
+    Alert.alert('Tout recommencer ?', `Cognix IA réécrit et refait ${job.options.contentType === 'podcast' ? 'le podcast' : 'la vidéo'} depuis le début. Cela utilise de nouveaux crédits.`, [
+      { text: 'Non', style: 'cancel' },
+      { text: 'Recommencer', onPress: () => retry('script') },
+    ])
   }
 
   function confirmCancel() {
@@ -105,17 +74,10 @@ export default function StudioJobScreen() {
           setBusy('cancel')
           const res = await cancelGeneration(job.id)
           setBusy(null)
-          if (res.ok) apply(res.data, true)
+          if (res.ok) setJob(res.data)
           else Alert.alert('Oups', res.error.message)
         },
       },
-    ])
-  }
-
-  function confirmRewrite() {
-    Alert.alert('Réécrire le script ?', 'Cognix IA propose un nouveau script. Tes modifications seront perdues. C’est gratuit.', [
-      { text: 'Non', style: 'cancel' },
-      { text: 'Réécrire', onPress: () => retry('script') },
     ])
   }
 
@@ -128,24 +90,26 @@ export default function StudioJobScreen() {
     ) : <CognixLoader label="Chargement…" />
   }
 
+  const isPodcast = job.options.contentType === 'podcast'
+  const type = isPodcast ? 'podcast' : 'video'
   const active = isMediaJobActive(job.status)
-  const awaiting = job.status === 'awaiting_script_approval'
-  const dirty = Boolean(draft && job.script && !sameScript(draft, job.script))
-  const stage = mediaStageIndex(job.status)
+  const stages = mediaStagesFor(type)
+  const stage = mediaStageIndexFor(type, job.status, job.progress)
   const remaining = formatRemaining(job.estimatedTimeRemaining)
   const styleLabel = MEDIA_STYLE_META[job.options.style as MediaStyle]?.label ?? job.options.style
+  const title = job.script && 'title' in job.script ? job.script.title : job.source.title
 
   return (
     <View style={styles.container}>
-      <ScrollView contentContainerStyle={[styles.content, awaiting && { paddingBottom: 170 }]} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.header}>
           <BackButton label="Studio" onPress={() => router.replace('/studio' as any)} />
           <View style={{ width: BACK_BUTTON_WIDTH }} />
         </View>
 
-        <Text style={styles.title}>{job.script?.title ?? job.source.title}</Text>
+        <Text style={styles.title}>{title}</Text>
         <Text style={styles.meta}>
-          {contentLabel(job.options.contentType)} · {styleLabel} · {job.options.duration} min{job.options.formats.length ? ` · ${job.options.formats.join(', ')}` : ''}
+          {contentLabel(job.options.contentType)}{isPodcast ? '' : ` · ${styleLabel}`} · {job.options.duration} min{job.options.formats.length ? ` · ${job.options.formats.join(', ')}` : ''}
         </Text>
 
         {job.status !== 'canceled' && job.status !== 'completed' && (
@@ -156,7 +120,7 @@ export default function StudioJobScreen() {
             </View>
             <View style={styles.bar}><View style={[styles.barFill, { width: `${Math.max(3, job.progress)}%` }, job.status === 'failed' && { backgroundColor: colors.red }]} /></View>
             <View style={{ gap: 6, marginTop: 6 }}>
-              {MEDIA_PROGRESS_STAGES.map((s, i) => {
+              {stages.map((s, i) => {
                 const done = i < stage
                 const current = i === stage && job.status !== 'failed'
                 return (
@@ -170,12 +134,23 @@ export default function StudioJobScreen() {
                 )
               })}
             </View>
-            {active && remaining && <Text style={styles.hint}>Temps restant : {remaining}. Tu peux quitter l’écran, la création continue.</Text>}
+            {active && (
+              <Text style={styles.hint}>
+                {remaining ? `Temps restant : ${remaining}. ` : ''}Tu peux quitter l’écran : {isPodcast ? 'ton podcast' : 'ta vidéo'} t’attendra dans le Studio.
+              </Text>
+            )}
             {active && <View style={{ alignItems: 'center', marginTop: 6 }}><LoaderDots /></View>}
           </View>
         )}
 
         {error && <Text style={styles.errorText}>{error}</Text>}
+
+        {job.status === 'awaiting_script_approval' && (
+          // Ancien parcours (relecture du script) : on lance directement.
+          <TouchableOpacity style={styles.primary} onPress={() => retry('media')} disabled={busy !== null}>
+            <Text style={styles.primaryText}>Lancer la génération</Text>
+          </TouchableOpacity>
+        )}
 
         {job.status === 'failed' && (
           <View style={styles.failCard}>
@@ -187,8 +162,8 @@ export default function StudioJobScreen() {
                   <Text style={styles.primarySmallText}>Relancer</Text>
                 </TouchableOpacity>
               )}
-              <TouchableOpacity style={styles.secondary} onPress={confirmRewrite} disabled={busy !== null}>
-                <Text style={styles.secondaryText}>Réécrire le script</Text>
+              <TouchableOpacity style={styles.secondary} onPress={() => retry('script')} disabled={busy !== null}>
+                <Text style={styles.secondaryText}>Tout recommencer</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -196,42 +171,22 @@ export default function StudioJobScreen() {
 
         {job.status === 'canceled' && <Text style={styles.hint}>Cette génération a été annulée.</Text>}
 
-        {job.status === 'completed' && <StudioPlayer job={job} onRegenerate={() => retry('media')} />}
+        {job.status === 'completed' && <StudioPlayer job={job} onRegenerate={confirmRegenerate} />}
 
-        {awaiting && draft && (
-          <>
-            <Text style={styles.section}>Relis ton script</Text>
-            <Text style={styles.hint}>Corrige ce que tu veux, puis valide : la voix et la vidéo se créent ensuite.</Text>
-            <StudioScriptEditor script={draft} onChange={(fn) => setDraft((d) => (d ? fn(d) : d))} issues={issues} />
-            <TouchableOpacity style={styles.link} onPress={confirmRewrite} disabled={busy !== null}>
-              <Ionicons name="sparkles-outline" size={16} color={colors.primary} />
-              <Text style={styles.linkText}>Proposer un autre script</Text>
-            </TouchableOpacity>
-          </>
+        {job.status === 'completed' && job.script && 'summary' in job.script && (
+          <View style={styles.summary}>
+            <Text style={styles.summaryTitle}>Résumé</Text>
+            <Text style={styles.summaryText}>{job.script.summary}</Text>
+          </View>
         )}
 
-        {(active || awaiting) && (
+        {active && (
           <TouchableOpacity style={styles.link} onPress={confirmCancel} disabled={busy !== null}>
             <Ionicons name="close-circle-outline" size={16} color={colors.red} />
             <Text style={[styles.linkText, { color: colors.red }]}>Annuler la génération</Text>
           </TouchableOpacity>
         )}
       </ScrollView>
-
-      {awaiting && draft && (
-        <View style={styles.footer}>
-          {dirty && (
-            <TouchableOpacity style={styles.secondaryWide} onPress={() => submitScript(false)} disabled={busy !== null}>
-              {busy === 'save' ? <LoaderDots /> : <Text style={styles.secondaryText}>Enregistrer</Text>}
-            </TouchableOpacity>
-          )}
-          <TouchableOpacity style={styles.primary} onPress={() => submitScript(true)} disabled={busy !== null}>
-            {busy === 'approve' ? <LoaderDots color="#fff" /> : (
-              <Text style={styles.primaryText}>Valider et générer{job.credits.cost ? ` · ${job.credits.cost} crédit${job.credits.cost > 1 ? 's' : ''}` : ''}</Text>
-            )}
-          </TouchableOpacity>
-        </View>
-      )}
     </View>
   )
 }
@@ -256,15 +211,15 @@ const styles = StyleSheet.create({
   failCard: { backgroundColor: '#FDECEC', borderRadius: radius.lg, padding: 16, gap: 8 },
   failText: { fontSize: 14, fontFamily: fonts.body, color: colors.text },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 4 },
-  section: { fontSize: 17, fontFamily: fonts.heading, color: colors.text, marginTop: 6 },
+  summary: { backgroundColor: colors.card, borderRadius: radius.lg, padding: 16, borderWidth: 1, borderColor: colors.cardBorder, gap: 6 },
+  summaryTitle: { fontSize: 15, fontFamily: fonts.heading, color: colors.text },
+  summaryText: { fontSize: 13, fontFamily: fonts.regular, color: colors.textMuted, lineHeight: 19 },
   link: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'center', paddingVertical: 10 },
   linkText: { fontSize: 13, fontFamily: fonts.body, color: colors.primary },
-  footer: { position: 'absolute', left: 0, right: 0, bottom: 0, padding: 16, paddingBottom: 26, gap: 8, backgroundColor: colors.background, borderTopWidth: 1, borderTopColor: colors.cardBorder },
   primary: { backgroundColor: colors.primary, borderRadius: radius.lg, paddingVertical: 15, alignItems: 'center' },
   primaryText: { color: '#fff', fontSize: 15, fontFamily: fonts.body },
   primarySmall: { backgroundColor: colors.primary, borderRadius: radius.md, paddingVertical: 10, paddingHorizontal: 16 },
   primarySmallText: { color: '#fff', fontSize: 13, fontFamily: fonts.body },
   secondary: { backgroundColor: colors.card, borderRadius: radius.md, borderWidth: 1, borderColor: colors.cardBorder, paddingVertical: 10, paddingHorizontal: 16, alignItems: 'center' },
-  secondaryWide: { backgroundColor: colors.card, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.cardBorder, paddingVertical: 13, alignItems: 'center' },
   secondaryText: { color: colors.text, fontSize: 14, fontFamily: fonts.body },
 })

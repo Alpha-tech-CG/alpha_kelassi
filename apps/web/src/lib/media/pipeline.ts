@@ -1,5 +1,5 @@
 import {
-  MEDIA_PROGRESS_FLOOR, concatMp3, mp3DurationSeconds, scriptTranscript, toSrt, toVtt, wordsFromAlignment,
+  MEDIA_PROGRESS_FLOOR, concatMp3, isPodcastScript, mp3DurationSeconds, scriptTranscript, toSrt, toVtt, wordsFromAlignment,
   type CourseVideoScript,
 } from '@alpha-kelassi/types'
 import { supabaseAdmin } from '@/lib/admin-guard'
@@ -13,6 +13,7 @@ import {
   audioProgress, buildRenderProps, providerStateFor, renderProgress, summaryText, videoCues, type ProviderState,
 } from './render-props'
 import { launchRender, pollRender } from './video'
+import { runPodcastAudioStep } from './podcast-pipeline'
 
 /**
  * Étapes payantes du pipeline, après validation du script :
@@ -45,8 +46,31 @@ export function isVideoConfigured(): boolean {
     && process.env['MEDIA_VIDEO_ENABLED'] === 'true'
 }
 
+/** Podcast à deux voix seul (le Studio ne propose plus « vidéo + podcast »). */
+export function isPodcastJob(job: Pick<MediaJobRow, 'want_video' | 'want_podcast'>): boolean {
+  return job.want_podcast && !job.want_video
+}
+
+/**
+ * Ouverture des podcasts (Gemini) : MEDIA_PODCAST_ENABLED = « true » pour
+ * tous les élèves, « admins » pour les comptes administrateurs seulement
+ * (essais en production), sinon fermé.
+ */
+export function podcastAccess(): 'all' | 'admins' | 'none' {
+  if (!process.env['GEMINI_API_KEY']) return 'none'
+  const flag = process.env['MEDIA_PODCAST_ENABLED']
+  return flag === 'true' ? 'all' : flag === 'admins' ? 'admins' : 'none'
+}
+
 /** Ce que la demande exige pour pouvoir être lancée. */
-export function missingCapability(job: Pick<MediaJobRow, 'want_video' | 'want_podcast'>): 'SPEECH_NOT_CONFIGURED' | 'VIDEO_NOT_CONFIGURED' | null {
+export function missingCapability(
+  job: Pick<MediaJobRow, 'want_video' | 'want_podcast'>,
+  opts: { isAdmin?: boolean } = {},
+): 'SPEECH_NOT_CONFIGURED' | 'VIDEO_NOT_CONFIGURED' | 'PODCAST_NOT_CONFIGURED' | null {
+  if (isPodcastJob(job)) {
+    const access = podcastAccess()
+    return access === 'all' || (access === 'admins' && opts.isAdmin) ? null : 'PODCAST_NOT_CONFIGURED'
+  }
   if (!isSpeechConfigured()) return 'SPEECH_NOT_CONFIGURED'
   if (job.want_video && !isVideoConfigured()) return 'VIDEO_NOT_CONFIGURED'
   return null
@@ -60,12 +84,13 @@ export interface StepOutcome {
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 function requireScript(job: MediaJobRow): CourseVideoScript {
-  if (!job.script?.scenes?.length) throw new MediaError('INVALID_STATE', 'job sans script')
-  return job.script
+  const script = job.script
+  if (!script || isPodcastScript(script) || !script.scenes?.length) throw new MediaError('INVALID_STATE', 'job sans script vidéo')
+  return script
 }
 
 /** Remplace les fichiers d'un type pour cette passe (une reprise ne crée pas de doublon). */
-async function recordAsset(job: MediaJobRow, row: {
+export async function recordAsset(job: MediaJobRow, row: {
   kind: string; storage_key: string; mime_type: string; bytes: number | null
   duration_seconds?: number | null; format?: string | null; scene_id?: string | null; storage_provider: 'supabase' | 's3'
 }): Promise<void> {
@@ -87,7 +112,7 @@ async function providerVoiceId(voiceId: string): Promise<string> {
 }
 
 /** Enregistre l'avancement sans changer de statut ; null si le job a changé (annulé…). */
-async function saveProgress(job: MediaJobRow, state: ProviderState, progress: number): Promise<boolean> {
+export async function saveProgress(job: MediaJobRow, state: ProviderState, progress: number): Promise<boolean> {
   const { data } = await supabaseAdmin.from('media_generation_jobs')
     .update({ provider_state: state, progress, updated_at: new Date().toISOString() })
     .eq('id', job.id).eq('status', job.status).select('id').maybeSingle()
@@ -97,6 +122,7 @@ async function saveProgress(job: MediaJobRow, state: ProviderState, progress: nu
 /* ── Voix, podcast, sous-titres ───────────────────────────────────────────── */
 
 export async function runAudioStep(job: MediaJobRow): Promise<StepOutcome> {
+  if (isPodcastScript(job.script)) return runPodcastAudioStep(job)
   const script = requireScript(job)
   const state = providerStateFor(job)
   const total = script.scenes.length
@@ -149,7 +175,7 @@ export async function runAudioStep(job: MediaJobRow): Promise<StepOutcome> {
   return { patch: completedPatch(state) }
 }
 
-function completedPatch(state: ProviderState): Partial<MediaJobRow> {
+export function completedPatch(state: ProviderState): Partial<MediaJobRow> {
   return {
     provider_state: state as unknown as Record<string, unknown>,
     status: 'completed', current_step: 'upload', progress: 100,

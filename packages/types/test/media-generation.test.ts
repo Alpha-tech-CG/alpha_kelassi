@@ -8,6 +8,8 @@ import assert from 'node:assert/strict'
 import {
   mediaCreditCost, mediaStageIndex, estimateNarrationSeconds, countWords, scriptTranscript,
   isMediaJobActive, isMediaJobTerminal, MEDIA_PROGRESS_STAGES, MEDIA_STYLE_META, MEDIA_STYLES,
+  isValidDuration, mediaDurationsFor, isPodcastScript, podcastWords, estimatePodcastSeconds, podcastTranscript,
+  mediaStagesFor, mediaStageIndexFor, type PodcastScript,
 } from '../src/media-generation.ts'
 import { MEDIA_CREDITS_MONTHLY, USAGE_PERIOD, quotaMessage, usageLimit, nextPlanWithMore } from '../src/subscriptions.ts'
 
@@ -18,9 +20,12 @@ describe('mediaCreditCost', () => {
     assert.equal(mediaCreditCost({ durationMinutes: 5, wantVideo: true, wantPodcast: false, formats: ['16:9', '9:16'] }), 5)
     assert.equal(mediaCreditCost({ durationMinutes: 10, wantVideo: true, wantPodcast: true, formats: ['16:9', '9:16', '1:1'] }), 8)
   })
-  it('le podcast seul ne coûte que la narration', () => {
-    assert.equal(mediaCreditCost({ durationMinutes: 3, wantVideo: false, wantPodcast: true, formats: ['16:9'] }), 2)
-    assert.equal(mediaCreditCost({ durationMinutes: 10, wantVideo: false, wantPodcast: true, formats: [] }), 5)
+  it('podcast à deux voix : 1 crédit par tranche de 5 minutes, formats ignorés', () => {
+    assert.equal(mediaCreditCost({ durationMinutes: 5, wantVideo: false, wantPodcast: true, formats: ['16:9'] }), 1)
+    assert.equal(mediaCreditCost({ durationMinutes: 10, wantVideo: false, wantPodcast: true, formats: [] }), 2)
+    assert.equal(mediaCreditCost({ durationMinutes: 20, wantVideo: false, wantPodcast: true, formats: [] }), 4)
+    // 3 minutes n'est pas une durée de podcast.
+    assert.equal(mediaCreditCost({ durationMinutes: 3, wantVideo: false, wantPodcast: true, formats: [] }), 0)
   })
   it('ignore les formats en double ou inconnus', () => {
     assert.equal(mediaCreditCost({ durationMinutes: 1, wantVideo: true, wantPodcast: false, formats: ['16:9', '16:9', '4:3'] }), 2)
@@ -91,5 +96,47 @@ describe('crédits Studio (quotas)', () => {
     assert.equal(full.reached, true)
     assert.match(full.detail, /Passe à/)
     assert.equal(nextPlanWithMore('media_credits', 'pro_max'), null)
+  })
+})
+
+describe('podcast à deux voix', () => {
+  const script: PodcastScript = {
+    kind: 'podcast', title: 'La cinétique', language: 'fr', targetDurationSeconds: 300, summary: 'Résumé.',
+    hosts: { A: 'Sam', B: 'Léa' },
+    segments: [
+      { title: 'Accroche', turns: [{ speaker: 'A', text: 'T’as déjà vu le lait tourner en été ?' }, { speaker: 'B', text: 'Oh oui, en quelques heures.' }] },
+      { title: 'La vitesse', turns: [{ speaker: 'B', text: 'La chaleur accélère la réaction.' }] },
+    ],
+  }
+  it('durées : vidéo jusqu’à 10 min, podcast de 5 à 20 min', () => {
+    assert.equal(isValidDuration('video', 10), true)
+    assert.equal(isValidDuration('video', 20), false)
+    assert.equal(isValidDuration('podcast', 20), true)
+    assert.equal(isValidDuration('podcast', 1), false)
+    assert.deepEqual([...mediaDurationsFor('podcast')], [5, 10, 15, 20])
+  })
+  it('reconnaît un script de podcast', () => {
+    assert.equal(isPodcastScript(script), true)
+    assert.equal(isPodcastScript({ title: 'vidéo', scenes: [] }), false)
+    assert.equal(isPodcastScript(null), false)
+  })
+  it('compte les mots et estime la durée', () => {
+    assert.equal(podcastWords(script), 19)
+    assert.equal(estimatePodcastSeconds(script), Math.round(19 / 3))
+  })
+  it('transcription avec les prénoms des animateurs', () => {
+    const t = podcastTranscript(script)
+    assert.ok(t.startsWith('La cinétique'))
+    assert.ok(t.includes('Sam : T’as déjà vu'))
+    assert.ok(t.includes('Léa : La chaleur'))
+    assert.ok(t.includes('— La vitesse —'))
+  })
+  it('étapes d’un podcast : montage à la fin de l’audio', () => {
+    assert.equal(mediaStagesFor('podcast').length, 4)
+    assert.equal(mediaStageIndexFor('podcast', 'scripting'), 1)
+    assert.equal(mediaStageIndexFor('podcast', 'generating_audio', 50), 2)
+    assert.equal(mediaStageIndexFor('podcast', 'generating_audio', 95), 3)
+    assert.equal(mediaStageIndexFor('podcast', 'completed'), 4)
+    assert.equal(mediaStageIndexFor('video', 'rendering_video'), mediaStageIndex('rendering_video'))
   })
 })

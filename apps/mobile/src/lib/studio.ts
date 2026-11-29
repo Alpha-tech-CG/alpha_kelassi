@@ -1,4 +1,4 @@
-import type { CourseVideoScript, MediaJobStatus, MediaJobStep, MediaVoice } from '@alpha-kelassi/types'
+import type { MediaJobStatus, MediaJobStep, MediaScript, MediaVoice } from '@alpha-kelassi/types'
 import { api } from './billing'
 
 /**
@@ -34,7 +34,7 @@ export interface StudioJob {
     includeSubtitles: boolean
     language: string
   }
-  script: CourseVideoScript | null
+  script: MediaScript | null
   scriptVersion: number
   scriptEdited: boolean
   credits: { cost: number | null; status: 'none' | 'reserved' | 'refunded' }
@@ -94,7 +94,8 @@ export interface CreateInput {
   style: string
   voiceId: string
   duration: number
-  contentType: 'video' | 'podcast' | 'both'
+  /** Une vidéo expliquée OU un podcast à deux voix. */
+  contentType: 'video' | 'podcast'
   formats: string[]
   includeQuiz: boolean
   includeSubtitles: boolean
@@ -111,13 +112,6 @@ export function getGeneration(jobId: string) {
   return call<StudioJob>(`/api/generation/${jobId}`)
 }
 
-export function saveScript(jobId: string, script: CourseVideoScript, scriptVersion: number, approve: boolean) {
-  return call<StudioJob>(`/api/generation/${jobId}/script`, {
-    method: 'POST',
-    body: JSON.stringify({ script, scriptVersion, approve }),
-  })
-}
-
 export function retryGeneration(jobId: string, from: 'script' | 'media') {
   return call<StudioJob>(`/api/generation/${jobId}/retry`, { method: 'POST', body: JSON.stringify({ from }) })
 }
@@ -130,7 +124,7 @@ export const STATUS_LABEL: Record<MediaJobStatus, string> = {
   queued: 'En file d’attente',
   extracting: 'Analyse du cours',
   scripting: 'Écriture du script',
-  awaiting_script_approval: 'Script à relire',
+  awaiting_script_approval: 'Script prêt',
   generating_audio: 'Génération de la voix',
   rendering_video: 'Rendu de la vidéo',
   completed: 'Terminé',
@@ -139,7 +133,7 @@ export const STATUS_LABEL: Record<MediaJobStatus, string> = {
 }
 
 export function contentLabel(type: StudioJob['options']['contentType']): string {
-  return type === 'both' ? 'Vidéo + podcast' : type === 'video' ? 'Vidéo' : 'Podcast'
+  return type === 'both' ? 'Vidéo + podcast' : type === 'video' ? 'Vidéo' : 'Podcast à deux voix'
 }
 
 export function formatRemaining(seconds: number | null): string | null {

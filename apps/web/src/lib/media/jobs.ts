@@ -1,9 +1,10 @@
-import { MEDIA_PROGRESS_FLOOR, isMediaJobActive, type MediaStyle } from '@alpha-kelassi/types'
+import { MEDIA_PROGRESS_FLOOR, isMediaJobActive, type MediaScript, type MediaStyle } from '@alpha-kelassi/types'
 import { supabaseAdmin } from '@/lib/admin-guard'
+import { getEntitlements } from '@/lib/subscription/server'
 import type { MediaAssetRow, MediaJobRow } from './job-view'
-import { generateCourseScript } from './llm'
-import { runAudioStep, runRenderStep } from './pipeline'
-import { refundCredits } from './credits'
+import { generateCourseScript, generatePodcastScript } from './llm'
+import { isPodcastJob, missingCapability, runAudioStep, runRenderStep } from './pipeline'
+import { refundCredits, reserveCredits } from './credits'
 import { MediaError, logMedia, toMediaError } from './errors'
 
 /**
@@ -85,27 +86,36 @@ async function runStep(job: MediaJobRow): Promise<MediaJobRow | null> {
       return updateJob(job.id, { status: 'scripting', current_step: 'script', progress: MEDIA_PROGRESS_FLOOR.scripting }, [job.status])
 
     case 'scripting': {
-      const script = await generateCourseScript({
-        sourceTitle: job.source_title,
-        sourceText: job.source_text,
-        durationMinutes: job.duration_minutes,
-        style: job.style as MediaStyle,
-        language: job.language,
-        includeQuiz: job.include_quiz,
-      })
-      logMedia('script_ready', { jobId: job.id, scenes: script.scenes.length })
-      return updateJob(job.id, {
+      const script: MediaScript = isPodcastJob(job)
+        ? await generatePodcastScript({
+          sourceTitle: job.source_title,
+          sourceText: job.source_text,
+          durationMinutes: job.duration_minutes,
+          language: job.language,
+          hosts: await duoHosts(job.voice_id),
+        })
+        : await generateCourseScript({
+          sourceTitle: job.source_title,
+          sourceText: job.source_text,
+          durationMinutes: job.duration_minutes,
+          style: job.style as MediaStyle,
+          language: job.language,
+          includeQuiz: job.include_quiz,
+        })
+      logMedia('script_ready', { jobId: job.id, kind: isPodcastJob(job) ? 'podcast' : 'video' })
+      // Le script est enregistré d'abord : s'il manque des crédits, il n'est pas perdu.
+      const saved = await updateJob(job.id, {
         script,
         script_version: job.script_version + 1,
         script_edited: false,
-        status: 'awaiting_script_approval',
-        current_step: 'script',
         progress: MEDIA_PROGRESS_FLOOR.awaiting_script_approval,
-        step_attempts: 0,
         error_code: null,
         error_message: null,
-        locked_until: null,
       }, ['scripting'])
+      if (!saved) return null
+      // Plus de relecture par l'élève : on enchaîne sur la voix (et le rendu).
+      // Une génération déjà lancée une fois (« Régénérer ») ouvre une nouvelle passe, payée à part.
+      return startPaidSteps(saved, { newAttempt: Boolean(job.script_approved_at) })
     }
 
     case 'generating_audio': {
@@ -121,6 +131,48 @@ async function runStep(job: MediaJobRow): Promise<MediaJobRow | null> {
     default:
       return null
   }
+}
+
+/** Prénoms des animateurs d'un duo (media_voices.host_names) : [A, B]. */
+async function duoHosts(voiceId: string): Promise<{ A: string; B: string }> {
+  const { data } = await supabaseAdmin.from('media_voices').select('host_names').eq('id', voiceId).maybeSingle()
+  const names = (data?.host_names as string[] | null) ?? []
+  return { A: names[0] || 'Sam', B: names[1] || 'Léa' }
+}
+
+/**
+ * Lance les étapes payantes d'un job dont le script est prêt : vérifie que
+ * la voix (et le rendu) sont ouverts, réserve les crédits de la passe, puis
+ * passe à la génération de la voix. Erreur QUOTA_EXCEEDED / *_NOT_CONFIGURED
+ * sinon (le job échoue, rien n'est débité).
+ */
+export async function startPaidSteps(job: MediaJobRow, opts: { newAttempt?: boolean } = {}): Promise<MediaJobRow | null> {
+  const ent = await getEntitlements(job.user_id)
+  const missing = missingCapability(job, { isAdmin: ent.isAdmin })
+  if (missing) throw new MediaError(missing)
+  const attempt = opts.newAttempt ? job.attempt + 1 : job.attempt
+  const cost = job.credits_cost ?? 1
+  const reservation = await reserveCredits(ent, job.id, attempt, cost)
+  if (!reservation.allowed) throw new MediaError('QUOTA_EXCEEDED', `${reservation.used}/${reservation.limit}`)
+  const started = await updateJob(job.id, {
+    status: 'generating_audio',
+    current_step: 'audio',
+    progress: MEDIA_PROGRESS_FLOOR.generating_audio,
+    script_approved_at: new Date().toISOString(),
+    attempt,
+    credits_status: 'reserved',
+    credit_request_key: reservation.requestKey,
+    step_attempts: 0,
+    error_code: null,
+    error_message: null,
+    completed_at: null,
+  }, [job.status])
+  if (!started) {
+    if (!reservation.duplicate) await refundCredits(job.user_id, reservation.requestKey, cost)
+    throw new MediaError('JOB_BUSY')
+  }
+  logMedia('generation_started', { jobId: job.id, attempt, cost })
+  return started
 }
 
 /**

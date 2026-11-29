@@ -13,7 +13,7 @@ export function parseS3StorageKey(storageKey: string): { bucket: string; key: st
 
 /** Nom de fichier proposé au téléchargement. */
 export function downloadName(kind: string, format: string | null, title: string): string {
-  const base = title.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'cognix'
+  const base = title.normalize('NFD').replace(/\p{Mn}/gu, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'cognix'
   const ext: Record<string, string> = {
     video: `${format ? `-${format.replace(':', 'x')}` : ''}.mp4`,
     podcast: '-podcast.mp3',

@@ -13,7 +13,7 @@ export async function GET(req: Request) {
 
   const { data, error } = await supabase
     .from('media_voices' as never)
-    .select('id, label, gender, tone, description, languages, sample_url')
+    .select('id, kind, label, gender, tone, description, languages, sample_url')
     .eq('is_active', true)
     .order('order_index')
   if (error) {

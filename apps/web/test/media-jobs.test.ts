@@ -9,7 +9,7 @@ import { toJobView, estimateRemainingSeconds, isJobStalled, type MediaJobRow } f
 import { MediaError, toMediaError, mediaErrorBody, MEDIA_ERRORS } from '../src/lib/media/errors.ts'
 
 const CHAPTER = '0b6a2a52-6c5a-4d0e-9d55-0f3b3a2a9c11'
-const opts = { style: 'tableau_blanc', voiceId: 'prof-claire', duration: 3, contentType: 'both', formats: ['16:9'] }
+const opts = { style: 'tableau_blanc', voiceId: 'prof-claire', duration: 3, contentType: 'video', formats: ['16:9'] }
 
 describe('CreateGenerationSchema', () => {
   it('accepte un chapitre existant avec les options par défaut', () => {
@@ -35,8 +35,16 @@ describe('CreateGenerationSchema', () => {
   })
   it('exige un format pour une vidéo, pas pour un podcast seul', () => {
     assert.equal(CreateGenerationSchema.safeParse({ sourceType: 'chapter', courseSourceId: CHAPTER, ...opts, formats: [] }).success, false)
-    const podcast = CreateGenerationSchema.safeParse({ sourceType: 'chapter', courseSourceId: CHAPTER, ...opts, contentType: 'podcast', formats: [] })
+    const podcast = CreateGenerationSchema.safeParse({ sourceType: 'chapter', courseSourceId: CHAPTER, ...opts, contentType: 'podcast', voiceId: 'duo-lea-sam', duration: 10, formats: [] })
     assert.equal(podcast.success, true)
+  })
+  it('vidéo OU podcast, chacun avec ses durées', () => {
+    const base = { sourceType: 'chapter', courseSourceId: CHAPTER, ...opts }
+    assert.equal(CreateGenerationSchema.safeParse({ ...base, contentType: 'both' }).success, false)
+    assert.equal(CreateGenerationSchema.safeParse({ ...base, contentType: 'podcast', duration: 20, formats: [] }).success, true)
+    assert.equal(CreateGenerationSchema.safeParse({ ...base, contentType: 'podcast', duration: 3, formats: [] }).success, false)
+    assert.equal(CreateGenerationSchema.safeParse({ ...base, contentType: 'video', duration: 20 }).success, false)
+    assert.equal(CreateGenerationSchema.safeParse({ ...base, contentType: 'video', duration: 10 }).success, true)
   })
   it('formats retenus : dédoublonnés, vides pour un podcast', () => {
     assert.deepEqual(effectiveFormats({ contentType: 'video', formats: ['16:9', '16:9', '9:16'] }), ['16:9', '9:16'])

@@ -3,7 +3,7 @@ import { MEDIA_PROGRESS_FLOOR, isMediaJobActive } from '@alpha-kelassi/types'
 import { authenticate } from '@/lib/supabase/api'
 import { rateLimit, tooMany } from '@/lib/rate-limit'
 import { RetrySchema, firstIssue } from '@/lib/media/requests'
-import { advanceJob, loadUserJob, updateJob } from '@/lib/media/jobs'
+import { advanceJob, loadUserJob, startPaidSteps, updateJob } from '@/lib/media/jobs'
 import { isStudioEnabled } from '@/lib/media/credits'
 import { toJobView } from '@/lib/media/job-view'
 import { MediaError, logMedia, mediaErrorBody, toMediaError } from '@/lib/media/errors'
@@ -14,13 +14,11 @@ export const maxDuration = 300
  * POST /api/generation/:jobId/retry — relance une génération.
  *
  * Corps : { from: 'script' | 'media' }
- *  - `script` : Cognix IA réécrit le script (gratuit, limité à 10 par heure).
- *    Possible quand le script attend validation, après un échec ou une fois
- *    la vidéo terminée (« Régénérer »). L'élève relira le nouveau script.
- *  - `media`  : relance la voix et le rendu avec le script actuel. Ça passe
- *    par une nouvelle validation (POST …/script avec approve: true), qui
- *    réserve les crédits de cette nouvelle passe : ici on remet seulement le
- *    job en attente de validation.
+ *  - `script` : tout refaire (« Régénérer ») : nouveau script, puis voix et
+ *    rendu, sans relecture. Limité à 10 par heure ; la nouvelle passe est
+ *    payée à part (crédits réservés quand le script est prêt).
+ *  - `media`  : refaire la voix et le rendu avec le même script (« Relancer »
+ *    après un échec). Réserve tout de suite les crédits de la nouvelle passe.
  */
 export async function POST(req: Request, { params }: { params: Promise<{ jobId: string }> }) {
   const { user } = await authenticate(req)
@@ -57,16 +55,10 @@ export async function POST(req: Request, { params }: { params: Promise<{ jobId: 
 
     // from === 'media'
     if (!job.script) throw new MediaError('INVALID_STATE', 'aucun script à relancer')
-    if (job.status === 'awaiting_script_approval') return NextResponse.json({ data: toJobView(job) })
-    const next = await updateJob(job.id, {
-      status: 'awaiting_script_approval',
-      current_step: 'script',
-      progress: MEDIA_PROGRESS_FLOOR.awaiting_script_approval,
-      error_code: null,
-      error_message: null,
-    }, [job.status])
+    const next = await startPaidSteps(job, { newAttempt: Boolean(job.script_approved_at) })
     if (!next) throw new MediaError('JOB_BUSY')
     logMedia('job_retry', { jobId: job.id, from: 'media' })
+    after(() => advanceJob(job.id))
     return NextResponse.json({ data: toJobView(next) })
   } catch (raw) {
     const err = toMediaError(raw)

@@ -7,6 +7,7 @@ import { getEntitlements, readUsage } from '@/lib/subscription/server'
 import { CreateGenerationSchema, effectiveFormats, firstIssue } from '@/lib/media/requests'
 import { extractChapter, extractLesson, extractPastedText, extractPdf, type ExtractedSource } from '@/lib/media/extract'
 import { advanceJob } from '@/lib/media/jobs'
+import { missingCapability } from '@/lib/media/pipeline'
 import { isStudioEnabled } from '@/lib/media/credits'
 import { isLlmConfigured } from '@/lib/media/llm'
 import { toJobView, type MediaJobRow } from '@/lib/media/job-view'
@@ -59,8 +60,23 @@ export async function POST(req: Request) {
 
     if (!MEDIA_STYLE_META[body.style].available) throw new MediaError('STYLE_UNAVAILABLE')
     const { data: voice } = await supabaseAdmin.from('media_voices')
-      .select('id, languages').eq('id', body.voiceId).eq('is_active', true).maybeSingle()
-    if (!voice) throw new MediaError('VOICE_UNAVAILABLE')
+      .select('id, languages, kind').eq('id', body.voiceId).eq('is_active', true).maybeSingle()
+    // Un podcast se fait avec un duo d'animateurs, une vidéo avec une voix off.
+    if (!voice || (voice.kind === 'duo') !== (body.contentType === 'podcast')) throw new MediaError('VOICE_UNAVAILABLE')
+
+    const wantVideo = body.contentType === 'video'
+    const wantPodcast = body.contentType === 'podcast'
+    const formats = effectiveFormats(body)
+    const creditsCost = mediaCreditCost({ durationMinutes: body.duration, wantVideo, wantPodcast, formats })
+    if (!creditsCost) throw new MediaError('DURATION_INVALID')
+
+    // Vérifié AVANT d'écrire le script : rien ne sert de le faire si la voix
+    // n'est pas ouverte ou si l'élève n'a plus assez de crédits.
+    const ent = await getEntitlements(user.id)
+    const missing = missingCapability({ want_video: wantVideo, want_podcast: wantPodcast }, { isAdmin: ent.isAdmin })
+    if (missing) throw new MediaError(missing)
+    const usage = await readUsage(ent, 'media_credits').catch(() => null)
+    if (usage && usage.remaining !== null && usage.remaining < creditsCost) throw new MediaError('QUOTA_EXCEEDED', `${usage.remaining} < ${creditsCost}`)
 
     // ── Extraction du texte ────────────────────────────────────────────────
     let source: ExtractedSource
@@ -73,11 +89,6 @@ export async function POST(req: Request) {
       const title = body.title || file.name.replace(/\.pdf$/i, '')
       source = await extractPdf(title, Buffer.from(await file.arrayBuffer()))
     }
-
-    const formats = effectiveFormats(body)
-    const wantVideo = body.contentType !== 'podcast'
-    const wantPodcast = body.contentType !== 'video'
-    const creditsCost = mediaCreditCost({ durationMinutes: body.duration, wantVideo, wantPodcast, formats })
 
     const { data: job, error } = await supabaseAdmin.from('media_generation_jobs').insert({
       user_id: user.id,
@@ -145,6 +156,11 @@ export async function GET(req: Request) {
         message: usage.message,
       },
       studioEnabled: isStudioEnabled(),
+      // Ce que cet élève peut lancer maintenant (les écrans grisent le reste).
+      available: {
+        podcast: isStudioEnabled() && !missingCapability({ want_video: false, want_podcast: true }, { isAdmin: ent.isAdmin }),
+        video: isStudioEnabled() && !missingCapability({ want_video: true, want_podcast: false }, { isAdmin: ent.isAdmin }),
+      },
     },
   })
 }

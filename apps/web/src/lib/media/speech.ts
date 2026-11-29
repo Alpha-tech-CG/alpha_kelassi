@@ -38,6 +38,13 @@ export function modelAcceptsLanguageCode(modelId: string): boolean {
   return /(v2_5|flash|turbo|v3)/.test(modelId)
 }
 
+/**
+ * Réglages de la voix off, choisis à l'écoute le 29/11/2026 (essais Inès et
+ * Hugo) : stabilité plus basse et un peu de « style » pour une intonation
+ * fluide, moins monotone ; débit normal.
+ */
+export const VOICE_SETTINGS = { stability: 0.38, similarity_boost: 0.8, style: 0.35, use_speaker_boost: true, speed: 1.0 } as const
+
 export function buildSpeechBody(req: SpeechRequest, modelId = speechModelId()): Record<string, unknown> {
   return {
     text: req.text,
@@ -45,7 +52,7 @@ export function buildSpeechBody(req: SpeechRequest, modelId = speechModelId()): 
     ...(modelAcceptsLanguageCode(modelId) ? { language_code: req.language } : {}),
     ...(req.previousText ? { previous_text: req.previousText.slice(-1000) } : {}),
     ...(req.nextText ? { next_text: req.nextText.slice(0, 1000) } : {}),
-    voice_settings: { stability: 0.5, similarity_boost: 0.75, style: 0.2, use_speaker_boost: true },
+    voice_settings: VOICE_SETTINGS,
   }
 }
 

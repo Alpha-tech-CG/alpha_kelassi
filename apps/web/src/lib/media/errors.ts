@@ -27,6 +27,9 @@ export const MEDIA_ERRORS = {
   JOB_BUSY:             { status: 409, retryable: true,  message: 'Cette génération est déjà en cours de traitement.' },
   INVALID_STATE:        { status: 409, retryable: false, message: 'Cette action n’est pas possible à cette étape.' },
   QUOTA_UNAVAILABLE:    { status: 503, retryable: true,  message: 'Impossible de vérifier tes crédits pour le moment. Réessaie dans un instant.' },
+  QUOTA_EXCEEDED:       { status: 402, retryable: false, message: 'Tu n’as plus assez de crédits Studio ce mois-ci. Choisis une durée plus courte ou attends le mois prochain.' },
+  PODCAST_NOT_CONFIGURED: { status: 503, retryable: false, message: 'Les podcasts ne sont pas encore ouverts. Réessaie bientôt.' },
+  DURATION_INVALID:     { status: 422, retryable: false, message: 'Cette durée n’est pas proposée : vidéo de 1 à 10 minutes, podcast de 5 à 20 minutes.' },
   INTERNAL:             { status: 500, retryable: true,  message: 'Une erreur inattendue est survenue. Réessaie dans un instant.' },
 } as const satisfies Record<string, { status: number; retryable: boolean; message: string }>
 

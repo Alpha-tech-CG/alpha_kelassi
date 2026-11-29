@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { MEDIA_DURATIONS, MEDIA_FORMATS, MEDIA_LIMITS, MEDIA_STYLES, type MediaDuration } from '@alpha-kelassi/types'
+import { MEDIA_DURATIONS, MEDIA_FORMATS, MEDIA_LIMITS, MEDIA_STYLES, isValidDuration, type MediaDuration } from '@alpha-kelassi/types'
 
 /**
  * Corps des requêtes du Studio (validés par Zod avant toute action).
@@ -14,9 +14,10 @@ const options = {
   voiceId: z.string().trim().regex(/^[a-z0-9-]{2,40}$/),
   duration: z.custom<MediaDuration>(
     (v) => typeof v === 'number' && (MEDIA_DURATIONS as readonly number[]).includes(v),
-    { message: 'durée invalide (1, 3, 5 ou 10 minutes)' },
+    { message: 'durée invalide (vidéo : 1, 3, 5 ou 10 min ; podcast : 5, 10, 15 ou 20 min)' },
   ),
-  contentType: z.enum(['video', 'podcast', 'both']),
+  /** Une vidéo expliquée OU un podcast à deux voix (plus de « les deux »). */
+  contentType: z.enum(['video', 'podcast'], { errorMap: () => ({ message: 'choisis une vidéo ou un podcast' }) }),
   formats: z.array(z.enum(MEDIA_FORMATS)).max(3).default(['16:9']),
   includeQuiz: z.boolean().default(false),
   includeSubtitles: z.boolean().default(true),
@@ -40,8 +41,11 @@ export const CreateGenerationSchema = z.discriminatedUnion('sourceType', [
     ...options,
   }),
 ]).superRefine((body, ctx) => {
-  if (body.contentType !== 'podcast' && body.formats.length === 0) {
+  if (body.contentType === 'video' && body.formats.length === 0) {
     ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['formats'], message: 'choisis au moins un format vidéo' })
+  }
+  if (!isValidDuration(body.contentType, body.duration)) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['duration'], message: body.contentType === 'podcast' ? 'podcast : 5, 10, 15 ou 20 minutes' : 'vidéo : 1, 3, 5 ou 10 minutes' })
   }
 })
 
@@ -62,7 +66,7 @@ export const ScriptUpdateSchema = z.object({
 })
 
 export const RetrySchema = z.object({
-  /** script = réécrire le script (gratuit) ; media = relancer voix + rendu avec le script actuel. */
+  /** script = tout refaire (nouveau script, puis voix et rendu) ; media = refaire voix + rendu avec le même script. */
   from: z.enum(['script', 'media']),
 })
 

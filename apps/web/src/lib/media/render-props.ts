@@ -33,6 +33,8 @@ export interface ProviderState {
   speechCharacters: number
   audioFinalized?: boolean
   renders: Record<string, RenderState>
+  /** Podcast : morceaux de discussion déjà synthétisés (WAV en stockage). */
+  podcast?: { chunks: Record<string, { path: string; seconds: number }>; total: number; audioTokens: number }
 }
 
 export function providerStateFor(job: { attempt: number; provider_state: Record<string, unknown> | null }): ProviderState {
@@ -44,6 +46,7 @@ export function providerStateFor(job: { attempt: number; provider_state: Record<
     speechCharacters: raw.speechCharacters ?? 0,
     audioFinalized: raw.audioFinalized ?? false,
     renders: raw.renders ?? {},
+    ...(raw.podcast ? { podcast: raw.podcast } : {}),
   }
 }
 

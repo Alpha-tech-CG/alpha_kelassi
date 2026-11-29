@@ -2,11 +2,11 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { BookOpen, ClipboardPaste, FileUp, Pause, Play, Sparkles, Loader2 } from 'lucide-react'
+import { BookOpen, ClipboardPaste, FileUp, Pause, Play, Sparkles, Loader2, Mic, Clapperboard } from 'lucide-react'
 import {
-  MEDIA_DURATIONS, MEDIA_FORMATS, MEDIA_FORMAT_META, MEDIA_LIMITS, MEDIA_STYLES, MEDIA_STYLE_META,
-  MEDIA_VOICE_TONE_LABELS, mediaCreditCost,
-  type MediaDuration, type MediaFormat, type MediaStyle, type MediaVoice,
+  MEDIA_FORMATS, MEDIA_FORMAT_META, MEDIA_LIMITS, MEDIA_STYLES, MEDIA_STYLE_META,
+  MEDIA_VOICE_TONE_LABELS, mediaCreditCost, mediaDurationsFor,
+  type MediaContentType, type MediaDuration, type MediaFormat, type MediaStyle, type MediaVoice,
 } from '@alpha-kelassi/types'
 import { StylePreview } from './style-preview'
 
@@ -83,10 +83,11 @@ export function StudioCreateForm({ chapters }: { chapters: ChapterOption[] }) {
   const [playing, setPlaying] = useState<string | null>(null)
   const audioRef = useRef<HTMLAudioElement | null>(null)
 
-  const [duration, setDuration] = useState<MediaDuration>(3)
+  const [kind, setKind] = useState<MediaContentType>('podcast')
+  const [duration, setDuration] = useState<MediaDuration>(10)
   const [formats, setFormats] = useState<MediaFormat[]>(['16:9'])
-  const [wantVideo, setWantVideo] = useState(true)
-  const [wantPodcast, setWantPodcast] = useState(true)
+  const wantVideo = kind === 'video'
+  const wantPodcast = kind === 'podcast'
   const [includeQuiz, setIncludeQuiz] = useState(true)
   const [includeSubtitles, setIncludeSubtitles] = useState(true)
 
@@ -97,14 +98,26 @@ export function StudioCreateForm({ chapters }: { chapters: ChapterOption[] }) {
     fetch('/api/voices', { credentials: 'include' })
       .then((r) => r.json())
       .then((j: { data?: MediaVoice[] }) => {
-        const list = j.data ?? []
-        setVoices(list)
-        if (list[0]) setVoiceId((v) => v || list[0]!.id)
+        setVoices(j.data ?? [])
       })
       .catch(() => setVoices([]))
   }, [])
 
   const subjectChapters = chapters.filter((c) => c.subjectId === subjectId)
+  // Podcast : un duo d'animateurs ; vidéo : une voix off.
+  const kindVoices = (voices ?? []).filter((v) => (v.kind ?? 'narrator') === (kind === 'podcast' ? 'duo' : 'narrator'))
+  const durations = mediaDurationsFor(kind) as readonly MediaDuration[]
+
+  function chooseKind(next: MediaContentType) {
+    setKind(next)
+    const list = mediaDurationsFor(next) as readonly MediaDuration[]
+    if (!list.includes(duration)) setDuration(next === 'podcast' ? 10 : 3)
+    setVoiceId('')
+  }
+
+  useEffect(() => {
+    if (!voiceId && kindVoices[0]) setVoiceId(kindVoices[0].id)
+  }, [voiceId, kindVoices])
   const cost = mediaCreditCost({ durationMinutes: duration, wantVideo, wantPodcast, formats })
 
   function toggleFormat(f: MediaFormat) {
@@ -129,14 +142,13 @@ export function StudioCreateForm({ chapters }: { chapters: ChapterOption[] }) {
     (tab === 'chapter' && chapterId) ||
     (tab === 'text' && title.trim() && text.trim().length >= MEDIA_LIMITS.sourceMinChars && rights) ||
     (tab === 'pdf' && file && rights)
-  const outputReady = (wantVideo && formats.length > 0) || (!wantVideo && wantPodcast)
+  const outputReady = wantPodcast || formats.length > 0
   const canSubmit = Boolean(sourceReady && outputReady && voiceId && !submitting)
 
   async function submit() {
     setError(null)
     setSubmitting(true)
-    const contentType = wantVideo && wantPodcast ? 'both' : wantVideo ? 'video' : 'podcast'
-    const options = { style, voiceId, duration, contentType, formats: wantVideo ? formats : [], includeQuiz, includeSubtitles, language: 'fr' }
+    const options = { style, voiceId, duration, contentType: kind, formats: wantVideo ? formats : [], includeQuiz: wantVideo && includeQuiz, includeSubtitles: wantVideo && includeSubtitles, language: 'fr' }
     try {
       let res: Response
       if (tab === 'pdf' && file) {
@@ -170,8 +182,27 @@ export function StudioCreateForm({ chapters }: { chapters: ChapterOption[] }) {
 
   return (
     <div className="space-y-8 rounded-2xl border bg-white p-4 sm:p-6">
-      {/* 1. Le cours */}
-      <Section title="1. Le cours" hint="Choisis un chapitre de ta classe, ou utilise ton propre cours.">
+      {/* 1. Ce que l'élève veut créer */}
+      <Section title="1. Que veux-tu créer ?">
+        <div className="grid gap-3 sm:grid-cols-2">
+          {([
+            { key: 'podcast', Icon: Mic, label: 'Un podcast', hint: 'Deux animateurs discutent et t’expliquent le cours, avec des exemples concrets. 5 à 20 minutes, à écouter partout.' },
+            { key: 'video', Icon: Clapperboard, label: 'Une vidéo', hint: 'Le cours expliqué en animation avec une voix off. 1 à 10 minutes.' },
+          ] as const).map(({ key, Icon, label, hint }) => (
+            <button key={key} type="button" onClick={() => chooseKind(key)} aria-pressed={kind === key}
+              className={`flex items-start gap-3 rounded-2xl border-2 p-4 text-left transition ${kind === key ? 'border-blue-600 bg-blue-50' : 'border-gray-200 bg-white hover:border-gray-300'}`}>
+              <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${kind === key ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-600'}`}><Icon className="h-5 w-5" aria-hidden /></span>
+              <span>
+                <span className="block text-sm font-bold text-gray-900">{label}</span>
+                <span className="block text-xs text-gray-500">{hint}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+      </Section>
+
+      {/* 2. Le cours */}
+      <Section title="2. Le cours" hint="Choisis un chapitre de ta classe, ou utilise ton propre cours.">
         <div className="flex flex-wrap gap-2" role="tablist">
           {TABS.map(({ key, label, Icon }) => (
             <Chip key={key} active={tab === key} onClick={() => setTab(key)} disabled={key === 'chapter' && chapters.length === 0}>
@@ -229,8 +260,9 @@ export function StudioCreateForm({ chapters }: { chapters: ChapterOption[] }) {
         )}
       </Section>
 
-      {/* 2. Le style */}
-      <Section title="2. Le style visuel">
+      {/* Style visuel (vidéo seulement) */}
+      {wantVideo && (
+      <Section title="3. Le style visuel">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {MEDIA_STYLES.map((s) => {
             const meta = MEDIA_STYLE_META[s]
@@ -254,19 +286,20 @@ export function StudioCreateForm({ chapters }: { chapters: ChapterOption[] }) {
           })}
         </div>
       </Section>
+      )}
 
-      {/* 3. La voix */}
-      <Section title="3. La voix">
+      {/* La voix (ou les animateurs) */}
+      <Section title={wantVideo ? '4. La voix' : '3. Les animateurs'} hint={wantPodcast ? 'Le premier pose les questions que tu te poses, le second explique.' : undefined}>
         {voices === null ? (
           <p className="text-sm text-gray-400">Chargement des voix…</p>
-        ) : voices.length === 0 ? (
+        ) : kindVoices.length === 0 ? (
           <p className="text-sm text-red-600">Les voix ne sont pas disponibles pour le moment.</p>
         ) : (
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {voices.map((v) => (
+            {kindVoices.map((v) => (
               <div key={v.id} className={`flex items-center gap-3 rounded-xl border-2 p-3 ${voiceId === v.id ? 'border-blue-600 bg-blue-50' : 'border-gray-200 bg-white'}`}>
                 <button type="button" onClick={() => setVoiceId(v.id)} aria-pressed={voiceId === v.id} className="flex-1 text-left">
-                  <p className="text-sm font-bold text-gray-900">{v.label} <span className="font-normal text-gray-500">· {v.gender === 'female' ? 'féminine' : 'masculine'}</span></p>
+                  <p className="text-sm font-bold text-gray-900">{v.label} {v.kind !== 'duo' && <span className="font-normal text-gray-500">· {v.gender === 'female' ? 'féminine' : 'masculine'}</span>}</p>
                   <p className="text-xs text-gray-500">{MEDIA_VOICE_TONE_LABELS[v.tone]} — {v.description}</p>
                 </button>
                 <button
@@ -285,10 +318,10 @@ export function StudioCreateForm({ chapters }: { chapters: ChapterOption[] }) {
         )}
       </Section>
 
-      {/* 4. Durée et format */}
-      <Section title="4. Durée et format">
+      {/* Durée et format */}
+      <Section title={wantVideo ? '5. Durée et format' : '4. Durée'}>
         <div className="flex flex-wrap gap-2">
-          {MEDIA_DURATIONS.map((d) => (
+          {durations.map((d) => (
             <Chip key={d} active={duration === d} onClick={() => setDuration(d)}>{d} min</Chip>
           ))}
         </div>
@@ -304,22 +337,20 @@ export function StudioCreateForm({ chapters }: { chapters: ChapterOption[] }) {
         )}
       </Section>
 
-      {/* 5. Ce que tu veux recevoir */}
-      <Section title="5. Ce que tu veux recevoir">
-        <div className="grid gap-2 sm:grid-cols-2">
-          <Toggle checked={wantVideo} onChange={setWantVideo} label="Vidéo animée" hint="MP4 avec narration et animations" />
-          <Toggle checked={wantPodcast} onChange={setWantPodcast} label="Podcast" hint="MP3 à écouter partout, même écran éteint" />
-          <Toggle checked={includeQuiz} onChange={setIncludeQuiz} label="Quiz de révision" hint="Quelques questions à la fin" />
-          <Toggle checked={includeSubtitles} onChange={setIncludeSubtitles} label="Sous-titres" hint="Affichés dans la vidéo et téléchargeables" />
-        </div>
-        {!wantVideo && !wantPodcast && <p className="text-sm text-red-600">Choisis au moins la vidéo ou le podcast.</p>}
-        {wantVideo && formats.length === 0 && <p className="text-sm text-red-600">Choisis au moins un format vidéo.</p>}
-      </Section>
+      {wantVideo && (
+        <Section title="6. Options">
+          <div className="grid gap-2 sm:grid-cols-2">
+            <Toggle checked={includeQuiz} onChange={setIncludeQuiz} label="Quiz de révision" hint="Quelques questions à la fin" />
+            <Toggle checked={includeSubtitles} onChange={setIncludeSubtitles} label="Sous-titres" hint="Affichés dans la vidéo et téléchargeables" />
+          </div>
+          {formats.length === 0 && <p className="text-sm text-red-600">Choisis au moins un format vidéo.</p>}
+        </Section>
+      )}
 
       <div className="flex flex-col gap-3 border-t pt-5 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-gray-600">
-          Coût : <strong>{cost} {cost > 1 ? 'crédits' : 'crédit'}</strong>, débités seulement quand tu valides le script.
-          Rendus automatiquement si la génération échoue.
+          Coût : <strong>{cost} {cost > 1 ? 'crédits' : 'crédit'}</strong>, rendus automatiquement si la génération échoue.
+          Tout se fait tout seul : tu peux fermer la page.
         </p>
         <button
           type="button"
@@ -328,7 +359,7 @@ export function StudioCreateForm({ chapters }: { chapters: ChapterOption[] }) {
           className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-bold text-white transition hover:bg-blue-700 disabled:bg-gray-300"
         >
           {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
-          {submitting ? 'Analyse du cours…' : 'Générer le script'}
+          {submitting ? 'Analyse du cours…' : wantPodcast ? 'Créer le podcast' : 'Créer la vidéo'}
         </button>
       </div>
       {error && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</p>}

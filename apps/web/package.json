@@ -13,6 +13,7 @@
   "dependencies": {
     "@alpha-kelassi/types": "workspace:*",
     "@alpha-kelassi/ui": "workspace:*",
+    "@breezystack/lamejs": "1.2.7",
     "@google/genai": "^2.18.0",
     "@remotion/lambda-client": "4.0.543",
     "@sentry/nextjs": "^8.55.2",

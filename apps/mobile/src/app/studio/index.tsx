@@ -53,7 +53,7 @@ export default function StudioScreen() {
               <View style={styles.hero}>
                 <Ionicons name="film-outline" size={28} color="#fff" />
                 <Text style={styles.heroTitle}>Transforme un cours en vidéo ou en podcast</Text>
-                <Text style={styles.heroSub}>Choisis un chapitre, un style et une voix : Cognix IA écrit le script, tu le relis, puis la vidéo se crée toute seule.</Text>
+                <Text style={styles.heroSub}>Choisis un chapitre : Cognix IA en fait un podcast où deux animateurs t’expliquent le cours, ou une vidéo animée. Tout se crée tout seul.</Text>
               </View>
               {credits && (
                 <View style={styles.credits}>
@@ -84,7 +84,7 @@ export default function StudioScreen() {
                 <View style={{ flex: 1 }}>
                   <Text style={styles.cardTitle} numberOfLines={2}>{item.source.title}</Text>
                   <Text style={styles.cardMeta}>
-                    {contentLabel(item.options.contentType)} · {MEDIA_STYLE_META[item.options.style as MediaStyle]?.label ?? item.options.style} · {item.options.duration} min
+                    {contentLabel(item.options.contentType)}{item.options.contentType === 'podcast' ? '' : ` · ${MEDIA_STYLE_META[item.options.style as MediaStyle]?.label ?? item.options.style}`} · {item.options.duration} min
                   </Text>
                   <Text style={[styles.status, { color: tone }]}>{STATUS_LABEL[item.status]}{active ? ` · ${item.progress} %` : ''}</Text>
                 </View>

@@ -28,8 +28,23 @@ export const MEDIA_STYLE_META: Record<MediaStyle, MediaStyleMeta> = {
   corporate:        { label: 'Corporate',         description: 'Présentation professionnelle, style diapositives.', available: false },
 }
 
-export const MEDIA_DURATIONS = [1, 3, 5, 10] as const
+/** Durées proposées : vidéo jusqu'à 10 min, podcast jusqu'à 20 min. */
+export const MEDIA_VIDEO_DURATIONS = [1, 3, 5, 10] as const
+export const MEDIA_PODCAST_DURATIONS = [5, 10, 15, 20] as const
+export const MEDIA_DURATIONS = [1, 3, 5, 10, 15, 20] as const
 export type MediaDuration = (typeof MEDIA_DURATIONS)[number]
+
+/** L'élève crée SOIT une vidéo expliquée, SOIT un podcast à deux voix. */
+export const MEDIA_CONTENT_TYPES = ['video', 'podcast'] as const
+export type MediaContentType = (typeof MEDIA_CONTENT_TYPES)[number]
+
+export function mediaDurationsFor(type: MediaContentType): readonly number[] {
+  return type === 'podcast' ? MEDIA_PODCAST_DURATIONS : MEDIA_VIDEO_DURATIONS
+}
+
+export function isValidDuration(type: MediaContentType, minutes: number): boolean {
+  return mediaDurationsFor(type).includes(minutes)
+}
 
 export const MEDIA_FORMATS = ['16:9', '9:16', '1:1'] as const
 export type MediaFormat = (typeof MEDIA_FORMATS)[number]
@@ -55,8 +70,10 @@ export const MEDIA_VOICE_TONE_LABELS: Record<MediaVoiceTone, string> = {
 
 export interface MediaVoice {
   id: string
+  /** narrator = voix off d'une vidéo ; duo = les deux animateurs d'un podcast. */
+  kind: 'narrator' | 'duo'
   label: string
-  gender: 'female' | 'male'
+  gender: 'female' | 'male' | 'mixed'
   tone: MediaVoiceTone
   description: string
   languages: string[]
@@ -96,7 +113,7 @@ export function isMediaJobTerminal(status: string): boolean {
   return (MEDIA_TERMINAL_STATUSES as readonly string[]).includes(status)
 }
 
-/** Les 5 étapes affichées dans la barre de progression. */
+/** Les 5 étapes affichées dans la barre de progression (vidéo). */
 export const MEDIA_PROGRESS_STAGES = [
   { key: 'analyse',   label: 'Analyse du cours',       statuses: ['queued', 'extracting'] },
   { key: 'script',    label: 'Création du script',     statuses: ['scripting', 'awaiting_script_approval'] },
@@ -115,6 +132,28 @@ export function mediaStageIndex(status: MediaJobStatus): number {
   return i === -1 ? 0 : i
 }
 
+/** Étapes d'un podcast : pas d'animation ni de rendu vidéo, un montage audio. */
+export const MEDIA_PODCAST_STAGES = [
+  { key: 'analyse', label: 'Analyse du cours',           statuses: ['queued', 'extracting'] },
+  { key: 'script',  label: 'Écriture de la discussion',  statuses: ['scripting', 'awaiting_script_approval'] },
+  { key: 'voix',    label: 'Enregistrement des voix',    statuses: ['generating_audio'] },
+  { key: 'montage', label: 'Montage du podcast',         statuses: [] },
+] as const satisfies readonly { key: string; label: string; statuses: readonly MediaJobStatus[] }[]
+
+export function mediaStagesFor(type: MediaContentType): readonly { key: string; label: string; statuses: readonly MediaJobStatus[] }[] {
+  return type === 'podcast' ? MEDIA_PODCAST_STAGES : MEDIA_PROGRESS_STAGES
+}
+
+/** Index de l'étape affichée pour un type de contenu (longueur = tout est terminé). */
+export function mediaStageIndexFor(type: MediaContentType, status: MediaJobStatus, progress = 0): number {
+  if (type !== 'podcast') return mediaStageIndex(status)
+  if (status === 'completed') return MEDIA_PODCAST_STAGES.length
+  // Le montage (assemblage + MP3) est la fin de l'étape audio : au-delà de 90 %.
+  if (status === 'generating_audio' && progress >= 90) return 3
+  const i = MEDIA_PODCAST_STAGES.findIndex((s) => (s.statuses as readonly string[]).includes(status))
+  return i === -1 ? 0 : i
+}
+
 /** Progression minimale affichée en entrant dans un statut (0-100). */
 export const MEDIA_PROGRESS_FLOOR: Record<MediaJobStatus, number> = {
   queued: 0,
@@ -130,8 +169,10 @@ export const MEDIA_PROGRESS_FLOOR: Record<MediaJobStatus, number> = {
 
 /* ── Crédits ──────────────────────────────────────────────────────────────── */
 
-/** Crédits de la narration selon la durée (c'est elle qui coûte le plus : la voix). */
-export const MEDIA_NARRATION_CREDITS: Record<MediaDuration, number> = { 1: 1, 3: 2, 5: 3, 10: 5 }
+/** Crédits de la narration d'une vidéo selon la durée (voix ElevenLabs). */
+export const MEDIA_NARRATION_CREDITS: Partial<Record<MediaDuration, number>> = { 1: 1, 3: 2, 5: 3, 10: 5 }
+/** Crédits d'un podcast à deux voix (Gemini) selon la durée. */
+export const MEDIA_PODCAST_CREDITS: Partial<Record<MediaDuration, number>> = { 5: 1, 10: 2, 15: 3, 20: 4 }
 
 export interface MediaCostInput {
   durationMinutes: number
@@ -141,12 +182,14 @@ export interface MediaCostInput {
 }
 
 /**
- * Coût d'une génération, en crédits : la narration (selon la durée), plus un
- * crédit par format vidéo rendu. Le podcast réutilise la narration : il ne
- * coûte rien de plus. Renvoie 0 pour une demande vide ou invalide.
+ * Coût d'une génération, en crédits. Podcast : selon la durée (5 → 1 … 20 → 4).
+ * Vidéo : la narration (selon la durée) plus un crédit par format rendu.
+ * (Les anciennes demandes « vidéo + podcast » gardent l'ancienne règle.)
+ * Renvoie 0 pour une demande vide ou invalide.
  */
 export function mediaCreditCost(input: MediaCostInput): number {
   if (!input.wantVideo && !input.wantPodcast) return 0
+  if (input.wantPodcast && !input.wantVideo) return MEDIA_PODCAST_CREDITS[input.durationMinutes as MediaDuration] ?? 0
   const narration = MEDIA_NARRATION_CREDITS[input.durationMinutes as MediaDuration]
   if (!narration) return 0
   const formats = input.wantVideo
@@ -224,4 +267,63 @@ export function scriptTranscript(script: Pick<CourseVideoScript, 'title' | 'scen
 const SPOKEN_FORBIDDEN = /[$\^{}_|<>]|\*\*|(^|\n)\s*#/
 export function isSpokenText(value: string): boolean {
   return !SPOKEN_FORBIDDEN.test(value)
+}
+
+/* ── Contrat du script de podcast (discussion à deux voix) ───────────────── */
+
+/**
+ * Podcast façon « discussion entre deux animateurs » : A, curieux, pose les
+ * questions de l'élève et reformule ; B explique et nomme les notions. Le
+ * texte est lu tel quel par la synthèse vocale (Gemini, deux voix).
+ */
+export type PodcastSpeaker = 'A' | 'B'
+
+export type PodcastTurn = {
+  speaker: PodcastSpeaker
+  /** Réplique parlée : en toutes lettres, sans LaTeX ni Markdown. */
+  text: string
+}
+
+export type PodcastSegment = {
+  title: string
+  turns: PodcastTurn[]
+}
+
+export type PodcastScript = {
+  kind: 'podcast'
+  title: string
+  language: string
+  targetDurationSeconds: number
+  summary: string
+  disclaimer?: string
+  /** Prénoms des animateurs, prononcés dans la discussion. */
+  hosts: { A: string; B: string }
+  segments: PodcastSegment[]
+}
+
+export type MediaScript = CourseVideoScript | PodcastScript
+
+export function isPodcastScript(script: unknown): script is PodcastScript {
+  return Boolean(script && typeof script === 'object' && (script as { kind?: unknown }).kind === 'podcast')
+}
+
+/** Débit mesuré des voix Gemini en discussion (29/11/2026 : 758 mots en 4,2 min ≈ 180 mots par minute). */
+export const DIALOGUE_WORDS_PER_SECOND = 3.0
+
+export function podcastWords(script: Pick<PodcastScript, 'segments'>): number {
+  return script.segments.reduce((n, seg) => n + seg.turns.reduce((m, t) => m + countWords(t.text), 0), 0)
+}
+
+export function estimatePodcastSeconds(script: Pick<PodcastScript, 'segments'>): number {
+  return Math.round(podcastWords(script) / DIALOGUE_WORDS_PER_SECOND)
+}
+
+/** Transcription du podcast : « Prénom : réplique », par partie. */
+export function podcastTranscript(script: Pick<PodcastScript, 'title' | 'hosts' | 'segments'>): string {
+  const parts = [script.title, '']
+  for (const seg of script.segments) {
+    parts.push(`— ${seg.title} —`, '')
+    for (const t of seg.turns) parts.push(`${script.hosts[t.speaker]} : ${t.text}`, '')
+  }
+  return parts.join('\n').trim()
 }

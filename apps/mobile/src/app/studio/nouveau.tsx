@@ -4,8 +4,8 @@ import { useRouter } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
 import { useAudioPlayer, useAudioPlayerStatus, setAudioModeAsync } from 'expo-audio'
 import {
-  MEDIA_DURATIONS, MEDIA_FORMATS, MEDIA_FORMAT_META, MEDIA_LIMITS, MEDIA_STYLES, MEDIA_STYLE_META, MEDIA_VOICE_TONE_LABELS,
-  mediaCreditCost, type MediaDuration, type MediaFormat, type MediaStyle, type MediaVoice,
+  MEDIA_FORMATS, MEDIA_FORMAT_META, MEDIA_LIMITS, MEDIA_STYLES, MEDIA_STYLE_META, MEDIA_VOICE_TONE_LABELS,
+  mediaCreditCost, mediaDurationsFor, type MediaContentType, type MediaDuration, type MediaFormat, type MediaStyle, type MediaVoice,
 } from '@alpha-kelassi/types'
 import { supabase } from '../../lib/supabase'
 import { useLevel } from '../../hooks/useLevel'
@@ -62,10 +62,11 @@ export default function NouveauStudio() {
   const [style, setStyle] = useState<MediaStyle>('tableau_blanc')
   const [voices, setVoices] = useState<MediaVoice[] | null>(null)
   const [voiceId, setVoiceId] = useState('')
-  const [duration, setDuration] = useState<MediaDuration>(3)
+  const [kind, setKind] = useState<MediaContentType>('podcast')
+  const [duration, setDuration] = useState<MediaDuration>(10)
   const [formats, setFormats] = useState<MediaFormat[]>(['9:16'])
-  const [wantVideo, setWantVideo] = useState(true)
-  const [wantPodcast, setWantPodcast] = useState(true)
+  const wantVideo = kind === 'video'
+  const wantPodcast = kind === 'podcast'
   const [includeQuiz, setIncludeQuiz] = useState(true)
   const [includeSubtitles, setIncludeSubtitles] = useState(true)
   const [submitting, setSubmitting] = useState(false)
@@ -75,11 +76,7 @@ export default function NouveauStudio() {
   const [previewing, setPreviewing] = useState<string | null>(null)
 
   useEffect(() => {
-    listVoices().then((res) => {
-      const list = res.ok ? res.data : []
-      setVoices(list)
-      if (list[0]) setVoiceId((v) => v || list[0]!.id)
-    })
+    listVoices().then((res) => setVoices(res.ok ? res.data : []))
   }, [])
 
   useEffect(() => {
@@ -118,6 +115,21 @@ export default function NouveauStudio() {
     setPreviewing(v.id)
   }
 
+  // Podcast : un duo d'animateurs ; vidéo : une voix off.
+  const kindVoices = useMemo(
+    () => (voices ?? []).filter((v) => (v.kind ?? 'narrator') === (kind === 'podcast' ? 'duo' : 'narrator')),
+    [voices, kind],
+  )
+  useEffect(() => {
+    if (!kindVoices.some((v) => v.id === voiceId)) setVoiceId(kindVoices[0]?.id ?? '')
+  }, [kindVoices, voiceId])
+  const durations = mediaDurationsFor(kind) as readonly MediaDuration[]
+
+  function chooseKind(next: MediaContentType) {
+    setKind(next)
+    if (!(mediaDurationsFor(next) as readonly number[]).includes(duration)) setDuration(next === 'podcast' ? 10 : 3)
+  }
+
   const cost = mediaCreditCost({ durationMinutes: duration, wantVideo, wantPodcast, formats })
   const sourceReady = source === 'chapter'
     ? Boolean(chapterId)
@@ -135,9 +147,10 @@ export default function NouveauStudio() {
         ? { sourceType: 'chapter' as const, courseSourceId: chapterId! }
         : { sourceType: 'text' as const, title: title.trim(), text, rightsConfirmed: true }),
       style, voiceId, duration,
-      contentType: wantVideo && wantPodcast ? 'both' : wantVideo ? 'video' : 'podcast',
+      contentType: kind,
       formats: wantVideo ? formats : [],
-      includeQuiz, includeSubtitles,
+      includeQuiz: wantVideo && includeQuiz,
+      includeSubtitles: wantVideo && includeSubtitles,
     })
     setSubmitting(false)
     if (!res.ok) { Alert.alert('Création impossible', res.error.message); return }
@@ -156,8 +169,25 @@ export default function NouveauStudio() {
           <View style={{ width: BACK_BUTTON_WIDTH }} />
         </View>
 
-        {/* 1. Le cours */}
-        <Text style={styles.label}>1 · Le cours</Text>
+        {/* 1. Vidéo ou podcast */}
+        <Text style={styles.label}>1 · Que veux-tu créer ?</Text>
+        <View style={{ gap: 8 }}>
+          {([
+            { key: 'podcast', icon: 'mic-outline', label: 'Un podcast', hint: 'Deux animateurs discutent et t’expliquent le cours, avec des exemples concrets. 5 à 20 min.' },
+            { key: 'video', icon: 'film-outline', label: 'Une vidéo', hint: 'Le cours expliqué en animation avec une voix off. 1 à 10 min.' },
+          ] as const).map((o) => (
+            <TouchableOpacity key={o.key} style={[styles.voice, kind === o.key && styles.voiceOn]} onPress={() => chooseKind(o.key)} accessibilityState={{ selected: kind === o.key }}>
+              <Ionicons name={o.icon} size={24} color={kind === o.key ? colors.primary : colors.textMuted} />
+              <View style={{ flex: 1 }}>
+                <Text style={styles.voiceName}>{o.label}</Text>
+                <Text style={styles.hint}>{o.hint}</Text>
+              </View>
+            </TouchableOpacity>
+          ))}
+        </View>
+
+        {/* 2. Le cours */}
+        <Text style={styles.label}>2 · Le cours</Text>
         <View style={styles.chips}>
           <Chip on={source === 'chapter'} label="Un chapitre" onPress={() => setSource('chapter')} disabled={!subjects.length} />
           <Chip on={source === 'text'} label="Coller mon cours" onPress={() => setSource('text')} />
@@ -191,9 +221,9 @@ export default function NouveauStudio() {
           </View>
         )}
 
-        {/* 2. Le style */}
-        <Text style={styles.label}>2 · Le style</Text>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10 }}>
+        {/* Le style (vidéo) */}
+        {wantVideo && <Text style={styles.label}>3 · Le style</Text>}
+        {wantVideo && <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10 }}>
           {MEDIA_STYLES.map((s) => {
             const meta = MEDIA_STYLE_META[s]
             const sw = STYLE_SWATCH[s]
@@ -210,19 +240,20 @@ export default function NouveauStudio() {
               </TouchableOpacity>
             )
           })}
-        </ScrollView>
+        </ScrollView>}
 
-        {/* 3. La voix */}
-        <Text style={styles.label}>3 · La voix</Text>
-        {voices.length === 0 && <Text style={styles.hint}>Les voix ne sont pas disponibles pour le moment.</Text>}
+        {/* La voix, ou les deux animateurs */}
+        <Text style={styles.label}>{wantVideo ? '4 · La voix' : '3 · Les animateurs'}</Text>
+        {wantPodcast && <Text style={styles.hint}>Le premier pose les questions que tu te poses, le second explique.</Text>}
+        {kindVoices.length === 0 && <Text style={styles.hint}>Les voix ne sont pas disponibles pour le moment.</Text>}
         <View style={{ gap: 8 }}>
-          {voices.map((v) => {
+          {kindVoices.map((v) => {
             const on = voiceId === v.id
             return (
               <TouchableOpacity key={v.id} style={[styles.voice, on && styles.voiceOn]} onPress={() => setVoiceId(v.id)}>
-                <Ionicons name={v.gender === 'female' ? 'woman-outline' : 'man-outline'} size={22} color={on ? colors.primary : colors.textMuted} />
+                <Ionicons name={v.kind === 'duo' ? 'people-outline' : v.gender === 'female' ? 'woman-outline' : 'man-outline'} size={22} color={on ? colors.primary : colors.textMuted} />
                 <View style={{ flex: 1 }}>
-                  <Text style={styles.voiceName}>{v.label} · {MEDIA_VOICE_TONE_LABELS[v.tone] ?? v.tone}</Text>
+                  <Text style={styles.voiceName}>{v.label}{v.kind === 'duo' ? '' : ` · ${MEDIA_VOICE_TONE_LABELS[v.tone] ?? v.tone}`}</Text>
                   <Text style={styles.hint} numberOfLines={1}>{v.description}</Text>
                 </View>
                 <TouchableOpacity disabled={!v.sample_url} onPress={() => preview(v)} style={[styles.listen, !v.sample_url && { opacity: 0.35 }]} accessibilityLabel={previewing === v.id ? `Arrêter l’extrait de ${v.label}` : `Écouter ${v.label}`}>
@@ -233,12 +264,11 @@ export default function NouveauStudio() {
           })}
         </View>
 
-        {/* 4. Durée et formats */}
-        <Text style={styles.label}>4 · Durée et formats</Text>
+        {/* Durée et formats */}
+        <Text style={styles.label}>{wantVideo ? '5 · Durée et formats' : '4 · Durée'}</Text>
         <View style={styles.chips}>
-          {MEDIA_DURATIONS.map((d) => <Chip key={d} on={duration === d} label={`${d} min`} onPress={() => setDuration(d)} />)}
+          {durations.map((d) => <Chip key={d} on={duration === d} label={`${d} min`} onPress={() => setDuration(d)} />)}
         </View>
-        <Row label="Vidéo animée" value={wantVideo} onChange={(v) => { setWantVideo(v); if (!v) setWantPodcast(true) }} />
         {wantVideo && (
           <View style={styles.chips}>
             {MEDIA_FORMATS.map((f) => (
@@ -247,19 +277,18 @@ export default function NouveauStudio() {
             ))}
           </View>
         )}
-        <Row label="Podcast (MP3)" hint="À écouter partout, même écran éteint." value={wantPodcast} onChange={(v) => { setWantPodcast(v); if (!v) setWantVideo(true) }} />
-        <Row label="Quiz de révision" hint="Une question à la fin de la vidéo." value={includeQuiz} onChange={setIncludeQuiz} />
-        <Row label="Sous-titres" value={includeSubtitles} onChange={setIncludeSubtitles} />
+        {wantVideo && <Row label="Quiz de révision" hint="Une question à la fin de la vidéo." value={includeQuiz} onChange={setIncludeQuiz} />}
+        {wantVideo && <Row label="Sous-titres" value={includeSubtitles} onChange={setIncludeSubtitles} />}
 
         <View style={styles.summary}>
           <Text style={styles.summaryText}>{source === 'chapter' && chapterTitle ? `« ${chapterTitle} »` : 'Ton cours'} · {duration} min</Text>
           <Text style={styles.summaryCost}>{cost} crédit{cost > 1 ? 's' : ''}</Text>
-          <Text style={styles.hint}>Débités seulement quand tu valides le script, rendus si la génération échoue.</Text>
+          <Text style={styles.hint}>Rendus si la génération échoue. Tout se fait tout seul : tu peux quitter l’écran.</Text>
         </View>
       </ScrollView>
 
       <TouchableOpacity style={[styles.cta, !canSubmit && { opacity: 0.45 }]} disabled={!canSubmit} onPress={submit} activeOpacity={0.9}>
-        {submitting ? <LoaderDots color="#fff" /> : <Text style={styles.ctaText}>Écrire le script</Text>}
+        {submitting ? <LoaderDots color="#fff" /> : <Text style={styles.ctaText}>{wantPodcast ? 'Créer le podcast' : 'Créer la vidéo'}</Text>}
       </TouchableOpacity>
     </View>
   )

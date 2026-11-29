@@ -1,5 +1,5 @@
 import {
-  MEDIA_PROGRESS_FLOOR, isMediaJobActive, type CourseVideoScript, type MediaJobStatus, type MediaJobStep,
+  MEDIA_PROGRESS_FLOOR, isMediaJobActive, type MediaScript, type MediaJobStatus, type MediaJobStep,
 } from '@alpha-kelassi/types'
 
 /**
@@ -26,7 +26,7 @@ export interface MediaJobRow {
   status: MediaJobStatus
   current_step: MediaJobStep | null
   progress: number
-  script: CourseVideoScript | null
+  script: MediaScript | null
   script_version: number
   script_edited: boolean
   script_approved_at: string | null
@@ -64,8 +64,24 @@ export interface MediaAssetRow {
  * script ≈ 25 s, voix ≈ 4 s par minute de vidéo, rendu ≈ 40 s + 30 s par
  * minute et par format.
  */
-export function estimateRemainingSeconds(job: Pick<MediaJobRow, 'status' | 'duration_minutes' | 'formats' | 'want_video' | 'progress'>): number | null {
+export function estimateRemainingSeconds(job: Pick<MediaJobRow, 'status' | 'duration_minutes' | 'formats' | 'want_video' | 'progress'> & { want_podcast?: boolean }): number | null {
   const minutes = job.duration_minutes
+  if (job.want_podcast && !job.want_video) {
+    // Podcast (mesuré le 29/11) : script ≈ 45 s à 2 min, voix ≈ 12 s par minute, montage ≈ 30 s.
+    const voices = minutes * 12
+    switch (job.status) {
+      case 'queued':
+      case 'extracting':
+      case 'scripting':
+        return 45 + minutes * 4 + voices + 30
+      case 'generating_audio': {
+        const done = Math.min(1, Math.max(0, (job.progress - MEDIA_PROGRESS_FLOOR.generating_audio) / 53))
+        return Math.max(10, Math.round(voices * (1 - done)) + 30)
+      }
+      default:
+        return null
+    }
+  }
   const formats = job.want_video ? Math.max(1, job.formats.length) : 0
   const audio = 10 + minutes * 4
   const render = job.want_video ? 40 + minutes * 30 * formats : 20 + minutes * 3
@@ -110,7 +126,7 @@ export interface MediaJobView {
     includeSubtitles: boolean
     language: string
   }
-  script: CourseVideoScript | null
+  script: MediaScript | null
   scriptVersion: number
   scriptEdited: boolean
   credits: { cost: number | null; status: MediaJobRow['credits_status'] }

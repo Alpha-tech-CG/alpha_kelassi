@@ -1,5 +1,5 @@
 import { Check, Loader2 } from 'lucide-react'
-import { MEDIA_PROGRESS_STAGES, mediaStageIndex, type MediaJobStatus } from '@alpha-kelassi/types'
+import { mediaStageIndexFor, mediaStagesFor, type MediaContentType, type MediaJobStatus } from '@alpha-kelassi/types'
 
 function formatRemaining(seconds: number | null): string | null {
   if (seconds === null) return null
@@ -8,13 +8,15 @@ function formatRemaining(seconds: number | null): string | null {
   return `environ ${m} minute${m > 1 ? 's' : ''}`
 }
 
-/** Barre de progression en 5 étapes, lisible sans la couleur (icônes + texte). */
-export function GenerationProgress({ status, progress, estimatedTimeRemaining }: {
+/** Barre de progression par étapes (5 pour une vidéo, 4 pour un podcast), lisible sans la couleur. */
+export function GenerationProgress({ status, progress, estimatedTimeRemaining, contentType }: {
   status: MediaJobStatus
   progress: number
   estimatedTimeRemaining: number | null
+  contentType: MediaContentType
 }) {
-  const current = mediaStageIndex(status)
+  const stages = mediaStagesFor(contentType)
+  const current = mediaStageIndexFor(contentType, status, progress)
   const waiting = status === 'awaiting_script_approval'
   const remaining = formatRemaining(estimatedTimeRemaining)
 
@@ -23,8 +25,8 @@ export function GenerationProgress({ status, progress, estimatedTimeRemaining }:
       <div className="h-2 overflow-hidden rounded-full bg-gray-100" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-label="Avancement de la génération">
         <div className="h-full rounded-full bg-blue-600 transition-all duration-700" style={{ width: `${Math.max(3, progress)}%` }} />
       </div>
-      <ol className="grid gap-2 sm:grid-cols-5">
-        {MEDIA_PROGRESS_STAGES.map((stage, i) => {
+      <ol className={`grid gap-2 ${stages.length === 4 ? 'sm:grid-cols-4' : 'sm:grid-cols-5'}`}>
+        {stages.map((stage, i) => {
           const done = i < current || status === 'completed'
           const active = i === current && status !== 'completed'
           return (
