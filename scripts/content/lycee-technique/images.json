@@ -647,5 +647,20 @@
   "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/trigo-cercle.jpg?v=1",
   "caption": "Le cercle trigonométrique : angles remarquables en degrés et en radians, avec leurs cosinus et sinus",
   "credit": "<small>Image : Jim.belk — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Unit_circle_angles_color.svg)</small>"
+ },
+ "al-sous-espaces": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/al-sous-espaces.jpg?v=1",
+  "caption": "Dans l’espace, les droites et les plans passant par l’origine sont des sous-espaces vectoriels ; deux plans se coupent selon une droite vectorielle",
+  "credit": "<small>Image : Alksentrs at en.wikipedia — CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Linear_subspaces_with_shading.svg)</small>"
+ },
+ "al-noyau-image": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/al-noyau-image.jpg?v=1",
+  "caption": "Pour f(x ; y) = (−3x + 3y ; x − y), le noyau est la droite dirigée par (1 ; 1) et l’image la droite dirigée par (−3 ; 1)",
+  "credit": "<small>Image : GruenerBogen — CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kernel_and_image_of_map_f_in_real_plane.svg)</small>"
+ },
+ "al-produit": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/al-produit.jpg?v=1",
+  "caption": "Produit de deux matrices : le coefficient de la ligne i et de la colonne j s’obtient en combinant la ligne i de la première matrice avec la colonne j de la seconde",
+  "credit": "<small>Image : Lakeworks — CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Matrix_multiplication_diagram_2.svg)</small>"
  }
 }

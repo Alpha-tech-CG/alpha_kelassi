@@ -62,6 +62,11 @@ export const SOURCES = {
   'cplx-conjugue': { file: 'File:Complex conjugate picture.svg', caption: 'Un nombre complexe z et son conjugué : leurs images sont symétriques par rapport à l’axe réel' },
   'cplx-euler': { file: "File:Euler's formula.svg", author: 'Gunther, adapté par Wereon', caption: 'Sur le cercle de rayon 1, le point d’argument φ a pour affixe e^(iφ) = cos φ + i sin φ' },
   'cplx-racines': { file: 'File:3rd roots of unity on the complex plane.svg', caption: 'Les trois racines cubiques de 1 : sur un même cercle, elles forment un triangle équilatéral' },
+  // ---------- Mathématiques générales : algèbre linéaire ----------
+  'al-sous-espaces': { file: 'File:Linear subspaces with shading.svg', caption: 'Dans l’espace, les droites et les plans passant par l’origine sont des sous-espaces vectoriels ; deux plans se coupent selon une droite vectorielle' },
+  'al-noyau-image': { file: 'File:Kernel and image of map f in real plane.svg', caption: 'Pour f(x ; y) = (−3x + 3y ; x − y), le noyau est la droite dirigée par (1 ; 1) et l’image la droite dirigée par (−3 ; 1)' },
+  'al-produit': { file: 'File:Matrix multiplication diagram 2.svg', caption: 'Produit de deux matrices : le coefficient de la ligne i et de la colonne j s’obtient en combinant la ligne i de la première matrice avec la colonne j de la seconde' },
+
   'trigo-cercle': { file: 'File:Unit circle angles color.svg', caption: 'Le cercle trigonométrique : angles remarquables en degrés et en radians, avec leurs cosinus et sinus' },
 
   'philo-g2-6': { planche: ['hobbes', 'rousseau', 'montesquieu', 'weber'], caption: 'Penseurs cités dans ce chapitre : Hobbes, Rousseau, Montesquieu, Weber' },
