@@ -3,7 +3,7 @@ import { ScrollView, View, Text, TouchableOpacity, StyleSheet, Alert, Switch, Sh
 import { useRouter } from 'expo-router'
 import { supabase } from '../../lib/supabase'
 import { useLevel } from '../../hooks/useLevel'
-import { colors, radius, cardShadow, LEVEL_LABEL } from '../../lib/theme'
+import { colors, radius, cardShadow, LEVEL_LABEL, themePreference, setThemePreference, type ThemePreference } from '../../lib/theme'
 import { syncAllForOffline, type SyncProgress } from '../../lib/offlineSync'
 import { useBilling } from '../../hooks/useBilling'
 import { CognixLoader, LoaderDots } from '../../components/CognixLoader'
@@ -13,6 +13,11 @@ import { Ionicons } from '@expo/vector-icons'
 import { useMyPhotos } from '../../lib/profilePhotos'
 import { Avatar, CoverHeader } from '../../components/ProfilePhotos'
 import { ActionSheet } from '../../components/ActionSheet'
+import { registerPush, unregisterPush } from '../../lib/pushNotifications'
+import { ensurePermission, getReminderSettings, saveReminderSettings, syncRemindersFromServer } from '../../lib/reminders'
+import { syncTimetableReminders } from '../../lib/timetable'
+
+const THEME_LABEL: Record<ThemePreference, string> = { light: 'Clair', dark: 'Sombre', system: 'Automatique (comme le téléphone)' }
 
 export default function ProfilScreen() {
   const router = useRouter()
@@ -23,7 +28,10 @@ export default function ProfilScreen() {
   const [xp, setXp] = useState(0)
   const [streak, setStreak] = useState(0)
   const [badges, setBadges] = useState(0)
-  const [notif, setNotif] = useState(false)
+  // Notifications push (migr 088) : null tant que la base n'a pas les colonnes.
+  const [push, setPush] = useState<{ groups: boolean; corrections: boolean } | null>(null)
+  const [reminders, setReminders] = useState(true)
+  const [themeOpen, setThemeOpen] = useState(false)
   const [loading, setLoading] = useState(true)
   const [syncing, setSyncing] = useState(false)
   const [syncProgress, setSyncProgress] = useState<SyncProgress | null>(null)
@@ -36,16 +44,21 @@ export default function ProfilScreen() {
       const { data: { user } } = await supabase.auth.getUser()
       if (!user) { setLoading(false); return }
       const [{ data: me }, { data: prog }, { count: badgeCount }] = await Promise.all([
-        supabase.from('users').select('full_name, xp, whatsapp_opt_in').eq('id', user.id).single(),
+        supabase.from('users').select('full_name, xp').eq('id', user.id).single(),
         supabase.from('user_progress').select('streak_days').eq('user_id', user.id),
         supabase.from('user_badges').select('badge_code', { count: 'exact', head: true }).eq('user_id', user.id),
       ])
       setName((me as { full_name?: string })?.full_name?.split(' ')[0] ?? 'Élève')
       setXp((me as { xp?: number })?.xp ?? 0)
-      setNotif(!!(me as { whatsapp_opt_in?: boolean })?.whatsapp_opt_in)
       setStreak(Math.max(0, ...((prog ?? []) as { streak_days: number }[]).map((p) => p.streak_days)))
       setBadges(badgeCount ?? 0)
       setLoading(false)
+      supabase.from('users').select('push_groups, push_corrections').eq('id', user.id).maybeSingle()
+        .then(({ data, error }) => {
+          const row = data as { push_groups?: boolean; push_corrections?: boolean } | null
+          if (!error && row) setPush({ groups: row.push_groups !== false, corrections: row.push_corrections !== false })
+        }, () => null)
+      getReminderSettings().then((r) => setReminders(r.enabled)).catch(() => null)
     }
     load()
   }, [])
@@ -57,24 +70,36 @@ export default function ProfilScreen() {
     ])
   }
 
-  async function toggleNotif(value: boolean) {
-    if (value && me && !can('whatsapp_reminders')) {
-      showOffers('Rappels WhatsApp', 'Les rappels WhatsApp sont inclus dès la formule Starter (4 000 FCFA / mois).', 'starter')
-      return
+  function openSettings(title: string) {
+    Alert.alert(title, 'Autorise les notifications de Cognix dans les réglages du téléphone.', [
+      { text: 'Ouvrir les réglages', onPress: () => { Linking.openSettings().catch(() => null) } },
+      { text: 'Plus tard', style: 'cancel' },
+    ])
+  }
+
+  async function togglePush(kind: 'groups' | 'corrections', value: boolean) {
+    if (!push) return
+    if (value) {
+      const r = await registerPush(true)
+      if (r === 'denied') return openSettings('Notifications')
     }
-    setNotif(value)
+    const before = push
+    setPush({ ...push, [kind]: value })
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) return
-    const { error } = await supabase.from('users').update({ whatsapp_opt_in: value }).eq('id', user.id)
-    if (error) {
-      setNotif(!value)   // l'interrupteur reflète l'état réel
-      if (error.message.includes('PLAN_REQUIRED')) {
-        showOffers('Rappels WhatsApp', 'Les rappels WhatsApp sont inclus dès la formule Starter (4 000 FCFA / mois).', 'starter')
-      } else {
-        Alert.alert('Erreur', 'Le réglage n’a pas pu être enregistré. Réessaie.')
-      }
-    }
+    const { error } = await supabase.from('users').update(kind === 'groups' ? { push_groups: value } : { push_corrections: value }).eq('id', user.id)
+    if (error) { setPush(before); Alert.alert('Erreur', 'Le réglage n’a pas pu être enregistré. Réessaie.') }
   }
+
+  async function toggleReminders(value: boolean) {
+    if (value && !(await ensurePermission())) return openSettings('Rappels')
+    setReminders(value)
+    const current = await getReminderSettings()
+    await saveReminderSettings({ enabled: value, hour: current.hour })
+    syncRemindersFromServer()
+    syncTimetableReminders()
+  }
+
   async function downloadForOffline() {
     if (syncing) return
     if (me && !can('offline_downloads')) {
@@ -106,7 +131,7 @@ export default function ProfilScreen() {
   function signOut() {
     Alert.alert('Déconnexion', 'Voulez-vous vous déconnecter ?', [
       { text: 'Annuler', style: 'cancel' },
-      { text: 'Déconnecter', style: 'destructive', onPress: async () => { await supabase.auth.signOut(); router.replace('/(auth)/login') } },
+      { text: 'Déconnecter', style: 'destructive', onPress: async () => { await unregisterPush(); await supabase.auth.signOut(); router.replace('/(auth)/login') } },
     ])
   }
 
@@ -174,6 +199,15 @@ export default function ProfilScreen() {
         {!!me && <View style={styles.pill}><Text style={styles.pillText}>Formule {me.is_admin ? 'admin · accès complet' : me.plan_label}</Text></View>}
       </CoverHeader>
       <ActionSheet {...photoSheet} />
+      <ActionSheet
+        visible={themeOpen} onClose={() => setThemeOpen(false)} title="Apparence"
+        message="L’appli redémarre pour appliquer le thème."
+        options={(['light', 'dark', 'system'] as ThemePreference[]).map((p) => ({
+          key: p, label: THEME_LABEL[p] + (p === themePreference ? '  ✓' : ''),
+          icon: p === 'light' ? 'sunny' as const : p === 'dark' ? 'moon' as const : 'phone-portrait-outline' as const,
+          onPress: () => { if (p !== themePreference) setThemePreference(p).catch(() => Alert.alert('Apparence', 'Le thème n’a pas pu être changé.')) },
+        }))}
+      />
 
       <View style={styles.body}>
         {/* Stats */}
@@ -190,15 +224,36 @@ export default function ProfilScreen() {
           ))}
         </View>
 
+        <Text style={styles.sectionTitle}>Notifications et rappels</Text>
+        <View style={styles.settingsCard}>
+          {push ? (
+            <>
+              <SwitchRow title="Messages des groupes" sub="Une notification quand on t’écrit dans un groupe" value={push.groups} onChange={(v) => togglePush('groups', v)} />
+              <View style={styles.divider} />
+              <SwitchRow title="Corrections prêtes" sub="Quand un tuteur a corrigé ton exercice" value={push.corrections} onChange={(v) => togglePush('corrections', v)} />
+              <View style={styles.divider} />
+            </>
+          ) : null}
+          <SwitchRow title="Rappels de révision et de cours" sub="Planning et emploi du temps, sur ton téléphone" value={reminders} onChange={toggleReminders} />
+          <View style={styles.divider} />
+          <TouchableOpacity style={styles.settingRow} onPress={() => router.push('/emploi-du-temps' as never)} accessibilityRole="button">
+            <View style={{ flex: 1 }}>
+              <Text style={styles.settingTitle}>Mon emploi du temps</Text>
+              <Text style={styles.settingSub}>Cours à l’école et révisions à la maison</Text>
+            </View>
+            <Text style={styles.chevron}>›</Text>
+          </TouchableOpacity>
+        </View>
+
         <Text style={styles.sectionTitle}>Paramètres & Abonnement</Text>
         <View style={styles.settingsCard}>
-          <View style={styles.settingRow}>
+          <TouchableOpacity style={styles.settingRow} onPress={() => setThemeOpen(true)} accessibilityRole="button">
             <View style={{ flex: 1 }}>
-              <Text style={styles.settingTitle}>Notifications</Text>
-              <Text style={styles.settingSub}>Rappels de révision WhatsApp{me && !can('whatsapp_reminders') ? ' · dès Starter' : ''}</Text>
+              <Text style={styles.settingTitle}>Apparence</Text>
+              <Text style={styles.settingSub}>{THEME_LABEL[themePreference]}</Text>
             </View>
-            <Switch value={notif} onValueChange={toggleNotif} trackColor={{ true: colors.primary, false: '#CBD5C7' }} thumbColor="#fff" />
-          </View>
+            <Text style={styles.chevron}>›</Text>
+          </TouchableOpacity>
           <View style={styles.divider} />
           {/* Classe affichée seulement : la changer permettait de tricher (classements, sujets
               d'une autre série). Verrouillée aussi côté serveur (migration 081). */}
@@ -238,6 +293,14 @@ export default function ProfilScreen() {
             <View style={{ flex: 1 }}>
               <Text style={styles.settingTitle}>Mon analyse</Text>
               <Text style={styles.settingSub}>Erreurs, progression et recommandations{me && !can('ai_error_analysis') ? ' · dès Pro' : ''}</Text>
+            </View>
+            <Text style={styles.chevron}>›</Text>
+          </TouchableOpacity>
+          <View style={styles.divider} />
+          <TouchableOpacity style={styles.settingRow} onPress={() => router.push('/classements' as any)} accessibilityRole="button">
+            <View style={{ flex: 1 }}>
+              <Text style={styles.settingTitle}>Classement</Text>
+              <Text style={styles.settingSub}>Ta place dans ta classe et au niveau national</Text>
             </View>
             <Text style={styles.chevron}>›</Text>
           </TouchableOpacity>
@@ -283,13 +346,25 @@ export default function ProfilScreen() {
   )
 }
 
+function SwitchRow({ title, sub, value, onChange }: { title: string; sub: string; value: boolean; onChange: (v: boolean) => void }) {
+  return (
+    <View style={styles.settingRow}>
+      <View style={{ flex: 1 }}>
+        <Text style={styles.settingTitle}>{title}</Text>
+        <Text style={styles.settingSub}>{sub}</Text>
+      </View>
+      <Switch value={value} onValueChange={onChange} trackColor={{ true: colors.primary, false: colors.outlineVariant }} thumbColor="#fff" accessibilityLabel={title} />
+    </View>
+  )
+}
+
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background },
   header: { backgroundColor: colors.primary, paddingTop: 56, paddingBottom: 60, alignItems: 'center', borderBottomLeftRadius: 44, borderBottomRightRadius: 44 },
   avatarWrap: { marginBottom: 14 },
   avatar: { borderWidth: 4, borderColor: '#fff' },
   avatarText: { fontSize: 42, color: '#fff', fontWeight: '900' },
-  avatarCam: { position: 'absolute', right: -4, bottom: -4, width: 34, height: 34, borderRadius: 17, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center', ...cardShadow },
+  avatarCam: { position: 'absolute', right: -4, bottom: -4, width: 34, height: 34, borderRadius: 17, backgroundColor: colors.card, alignItems: 'center', justifyContent: 'center', ...cardShadow },
   coverBtn: { position: 'absolute', top: 48, right: 16, flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: 'rgba(10,15,28,0.35)', paddingHorizontal: 12, paddingVertical: 7, borderRadius: radius.full, zIndex: 2 },
   coverBtnText: { color: '#fff', fontSize: 12, fontWeight: '800' },
   crown: { position: 'absolute', bottom: -6, right: -6, width: 38, height: 38, borderRadius: 14, backgroundColor: colors.yellow, borderWidth: 4, borderColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
@@ -298,11 +373,11 @@ const styles = StyleSheet.create({
   pillText: { color: '#fff', fontSize: 11, fontWeight: '900', letterSpacing: 0.5, textTransform: 'uppercase' },
   body: { paddingHorizontal: 20, marginTop: -34 },
   stats: { flexDirection: 'row', gap: 12 },
-  stat: { flex: 1, backgroundColor: '#fff', borderRadius: 26, padding: 16, alignItems: 'center', borderWidth: 1, borderColor: colors.cardBorder, ...cardShadow },
+  stat: { flex: 1, backgroundColor: colors.card, borderRadius: 26, padding: 16, alignItems: 'center', borderWidth: 1, borderColor: colors.cardBorder, ...cardShadow },
   statV: { fontSize: 18, fontWeight: '900', color: colors.text, marginTop: 4 },
   statL: { fontSize: 8, fontWeight: '900', color: colors.textMuted, textTransform: 'uppercase', letterSpacing: 0.5, marginTop: 2 },
   sectionTitle: { fontSize: 18, fontWeight: '900', color: colors.text, marginTop: 30, marginBottom: 14 },
-  settingsCard: { backgroundColor: '#fff', borderRadius: 28, borderWidth: 1, borderColor: colors.cardBorder, overflow: 'hidden' },
+  settingsCard: { backgroundColor: colors.card, borderRadius: 28, borderWidth: 1, borderColor: colors.cardBorder, overflow: 'hidden' },
   settingRow: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 16 },
   settingIcon: { width: 42, height: 42, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   settingTitle: { fontSize: 15, fontWeight: '800', color: colors.text },
@@ -311,6 +386,6 @@ const styles = StyleSheet.create({
   chevron: { fontSize: 24, color: colors.outlineVariant },
   shareBtn: { backgroundColor: colors.primary, borderRadius: 20, paddingVertical: 16, alignItems: 'center', marginTop: 18, ...cardShadow },
   shareText: { color: '#fff', fontSize: 15, fontWeight: '900' },
-  logoutBtn: { borderRadius: 20, paddingVertical: 15, alignItems: 'center', borderWidth: 1, borderColor: colors.cardBorder, backgroundColor: '#fff', marginTop: 12 },
+  logoutBtn: { borderRadius: 20, paddingVertical: 15, alignItems: 'center', borderWidth: 1, borderColor: colors.cardBorder, backgroundColor: colors.card, marginTop: 12 },
   logoutText: { color: colors.red, fontWeight: '900', fontSize: 15 },
 })

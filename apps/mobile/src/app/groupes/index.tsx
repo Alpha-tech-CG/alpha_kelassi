@@ -6,7 +6,8 @@ import { supabase } from '../../lib/supabase'
 import { colors, fonts } from '../../lib/theme'
 import { BackButton } from '../../components/BackButton'
 import { CognixLoader } from '../../components/CognixLoader'
-import { shareGroupInvite, colorFor, initials, listTime, messagePreview } from '../../lib/groups'
+import { shareGroupInvite, colorFor, initials, listTime, messagePreview, signGroupMedia } from '../../lib/groups'
+import { Avatar } from '../../components/ProfilePhotos'
 
 // Liste des discussions façon messagerie (dernier message, heure, non lus).
 // Les groupes sont créés par les élèves (migr 082) : « Entre amis » (sur
@@ -16,6 +17,8 @@ interface Conv {
   id: string; name: string; type: string; created_by: string; member_count: number
   last_kind: string | null; last_content: string | null; last_removed: string | null
   last_sender_id: string | null; last_sender_name: string | null; last_at: string; unread: number
+  /** Photo du groupe (migr 088). */
+  photo_path?: string | null
 }
 interface OpenGroup { id: string; name: string }
 
@@ -42,6 +45,7 @@ export default function GroupesScreen() {
   const [name, setName] = useState('')
   const [isPrivate, setIsPrivate] = useState(true)
   const [code, setCode] = useState('')
+  const [photos, setPhotos] = useState<Record<string, string>>({})
 
   const load = useCallback(async () => {
     const { data: { user } } = await supabase.auth.getUser()
@@ -53,6 +57,8 @@ export default function GroupesScreen() {
     ])
     const list = ((overview ?? []) as Conv[]).map((c) => ({ ...c, unread: Number(c.unread) || 0, member_count: Number(c.member_count) || 0 }))
     setConvs(list)
+    const paths = list.map((c) => c.photo_path).filter((p): p is string => !!p)
+    if (paths.length) signGroupMedia(paths).then(setPhotos).catch(() => null)
     const level = (me as { study_level_pref?: string | null } | null)?.study_level_pref
     if (level) {
       const joined = new Set(list.map((g) => g.id))
@@ -137,8 +143,8 @@ export default function GroupesScreen() {
           <View style={styles.listCard}>
             {convs.map((c, i) => (
               <TouchableOpacity key={c.id} style={[styles.conv, i > 0 && styles.convBorder]} onPress={() => router.push(`/groupes/${c.id}`)} activeOpacity={0.7}>
-                <View style={[styles.avatar, { backgroundColor: colorFor(c.id) }]}>
-                  <Text style={styles.avatarText}>{initials(c.name)}</Text>
+                <View>
+                  <Avatar uri={c.photo_path ? photos[c.photo_path] : undefined} label={initials(c.name)} size={52} background={colorFor(c.id)} textStyle={styles.avatarText} />
                   {c.type === 'prive' && <View style={styles.lock}><Ionicons name="lock-closed" size={9} color="#fff" /></View>}
                 </View>
                 <View style={{ flex: 1, minWidth: 0 }}>
@@ -235,13 +241,13 @@ const styles = StyleSheet.create({
   title: { fontSize: 30, fontFamily: fonts.headingBlack, color: colors.text },
   intro: { fontSize: 14, color: colors.textMuted, marginTop: 4, marginBottom: 16, lineHeight: 19 },
   actions: { flexDirection: 'row', gap: 10, marginBottom: 18 },
-  action: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: '#fff', borderRadius: 16, paddingVertical: 14, borderWidth: 1, borderColor: colors.cardBorder },
+  action: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: colors.card, borderRadius: 16, paddingVertical: 14, borderWidth: 1, borderColor: colors.cardBorder },
   actionPrimary: { backgroundColor: colors.primary, borderColor: colors.primary, shadowColor: colors.primary, shadowOpacity: 0.3, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 3 },
   actionText: { fontSize: 14.5, fontWeight: '800', color: colors.primary },
 
-  listCard: { backgroundColor: '#fff', borderRadius: 20, overflow: 'hidden', borderWidth: 1, borderColor: colors.cardBorder },
+  listCard: { backgroundColor: colors.card, borderRadius: 20, overflow: 'hidden', borderWidth: 1, borderColor: colors.cardBorder },
   conv: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 12 },
-  convBorder: { borderTopWidth: 1, borderTopColor: '#EEF2F8' },
+  convBorder: { borderTopWidth: 1, borderTopColor: colors.divider },
   avatar: { width: 52, height: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center' },
   avatarText: { color: '#fff', fontSize: 17, fontWeight: '900' },
   lock: { position: 'absolute', right: -1, bottom: -1, width: 18, height: 18, borderRadius: 9, backgroundColor: '#0F1B2D', alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: '#fff' },
@@ -253,7 +259,7 @@ const styles = StyleSheet.create({
   badge: { minWidth: 22, height: 22, borderRadius: 11, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6, marginTop: 3 },
   badgeText: { color: '#fff', fontSize: 12, fontWeight: '900' },
 
-  emptyBox: { alignItems: 'center', backgroundColor: '#fff', borderRadius: 20, padding: 26, borderWidth: 1, borderColor: colors.cardBorder },
+  emptyBox: { alignItems: 'center', backgroundColor: colors.card, borderRadius: 20, padding: 26, borderWidth: 1, borderColor: colors.cardBorder },
   emptyIcon: { width: 72, height: 72, borderRadius: 36, backgroundColor: colors.primaryTint, alignItems: 'center', justifyContent: 'center' },
   emptyTitle: { fontSize: 16, fontWeight: '900', color: colors.text, marginTop: 12 },
   emptyText: { fontSize: 13.5, color: colors.textMuted, textAlign: 'center', marginTop: 4, lineHeight: 19 },
@@ -263,8 +269,8 @@ const styles = StyleSheet.create({
   joinText: { color: colors.primary, fontWeight: '800', fontSize: 13 },
 
   backdrop: { flex: 1, backgroundColor: 'rgba(15,27,45,0.45)' },
-  sheet: { backgroundColor: '#fff', borderTopLeftRadius: 26, borderTopRightRadius: 26, padding: 20, paddingBottom: 34 },
-  handle: { alignSelf: 'center', width: 40, height: 5, borderRadius: 3, backgroundColor: '#DCE6F5', marginBottom: 14 },
+  sheet: { backgroundColor: colors.card, borderTopLeftRadius: 26, borderTopRightRadius: 26, padding: 20, paddingBottom: 34 },
+  handle: { alignSelf: 'center', width: 40, height: 5, borderRadius: 3, backgroundColor: colors.cardBorder, marginBottom: 14 },
   sheetTitle: { fontSize: 21, fontFamily: fonts.headingBlack, color: colors.text, marginBottom: 14 },
   label: { fontSize: 12.5, fontWeight: '800', color: colors.textMuted, marginBottom: 6 },
   input: { backgroundColor: colors.background, borderWidth: 1, borderColor: colors.cardBorder, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12, fontSize: 15.5, color: colors.text, marginBottom: 14 },

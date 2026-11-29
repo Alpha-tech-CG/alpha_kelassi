@@ -1190,6 +1190,7 @@ export type Database = {
           priority: number
           request_key: string | null
           created_at: string
+          student_seen_at: string | null   // migr 088
         }
         Insert: {
           id?: string
@@ -1209,6 +1210,7 @@ export type Database = {
           priority?: number
           request_key?: string | null
           created_at?: string
+          student_seen_at?: string | null
         }
         Update: {
           id?: string
@@ -1228,6 +1230,7 @@ export type Database = {
           priority?: number
           request_key?: string | null
           created_at?: string
+          student_seen_at?: string | null
         }
         Relationships: []
       }

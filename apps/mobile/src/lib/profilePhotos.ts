@@ -105,12 +105,17 @@ async function pickImage(kind: PhotoKind, source: 'camera' | 'library') {
   return res.assets[0]
 }
 
-async function shrink(uri: string, kind: PhotoKind, width: number | undefined) {
+/** Réduit une image à `maxWidth` px de large au plus, en JPEG (données mobiles). */
+export async function shrinkImage(uri: string, maxWidth: number, width?: number) {
   const ctx = ImageManipulator.manipulate(uri)
-  if (!width || width > WIDTH[kind]) ctx.resize({ width: WIDTH[kind] })
+  if (!width || width > maxWidth) ctx.resize({ width: maxWidth })
   const ref = await ctx.renderAsync()
   const out = await ref.saveAsync({ compress: 0.78, format: SaveFormat.JPEG })
   return out.uri
+}
+
+function shrink(uri: string, kind: PhotoKind, width: number | undefined) {
+  return shrinkImage(uri, WIDTH[kind], width)
 }
 
 async function uploadAndSave(kind: PhotoKind, source: 'camera' | 'library'): Promise<MyPhotos | null> {

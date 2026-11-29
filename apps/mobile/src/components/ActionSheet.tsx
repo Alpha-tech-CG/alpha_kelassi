@@ -68,8 +68,8 @@ export function ActionSheet({
 
 const styles = StyleSheet.create({
   backdrop: { flex: 1, backgroundColor: 'rgba(15,27,45,0.45)' },
-  sheet: { backgroundColor: '#fff', borderTopLeftRadius: 26, borderTopRightRadius: 26, paddingHorizontal: 18, paddingBottom: Platform.OS === 'ios' ? 34 : 18 },
-  handle: { alignSelf: 'center', width: 40, height: 5, borderRadius: 3, backgroundColor: '#DCE6F5', marginTop: 10, marginBottom: 8 },
+  sheet: { backgroundColor: colors.card, borderTopLeftRadius: 26, borderTopRightRadius: 26, paddingHorizontal: 18, paddingBottom: Platform.OS === 'ios' ? 34 : 18 },
+  handle: { alignSelf: 'center', width: 40, height: 5, borderRadius: 3, backgroundColor: colors.cardBorder, marginTop: 10, marginBottom: 8 },
   title: { fontSize: 18, fontFamily: fonts.headingBlack, color: colors.text, textAlign: 'center', marginTop: 4 },
   message: { fontSize: 13, color: colors.textMuted, textAlign: 'center', marginTop: 4, lineHeight: 18, paddingHorizontal: 10 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'flex-start', paddingVertical: 14, rowGap: 18 },
@@ -80,6 +80,6 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 11 },
   rowIcon: { width: 42, height: 42, borderRadius: 21, alignItems: 'center', justifyContent: 'center' },
   rowLabel: { fontSize: 16, fontWeight: '700', color: colors.text },
-  cancel: { alignItems: 'center', paddingVertical: 14, borderTopWidth: 1, borderTopColor: '#EEF2F8', marginTop: 4 },
+  cancel: { alignItems: 'center', paddingVertical: 14, borderTopWidth: 1, borderTopColor: colors.divider, marginTop: 4 },
   cancelText: { fontSize: 15.5, fontWeight: '800', color: colors.textMuted },
 })

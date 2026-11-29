@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { authenticate } from '@/lib/supabase/api'
-import { signedUrl } from '@/lib/tutor'
+import { admin, signedUrl } from '@/lib/tutor'
 
 /** GET /api/corrections/:id — statut détaillé + correction si livrée (élève). */
 export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {
@@ -16,6 +16,13 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
     return NextResponse.json({ error: { code: 'DB_ERROR', message: 'Une erreur est survenue, réessaie plus tard.' } }, { status: 500 })
   }
   if (!mission) return NextResponse.json({ error: { code: 'NOT_FOUND' } }, { status: 404 })
+
+  // Correction prête ouverte par l'élève : la pastille du bouton Tuteur disparaît (migr 088).
+  if (mission.status === 'delivered' || mission.status === 'failed') {
+    await admin().from('correction_missions').update({ student_seen_at: new Date().toISOString() })
+      .eq('id', id).eq('student_id', user.id).is('student_seen_at', null)
+      .then(() => null, () => null)
+  }
 
   let solution_url: string | null = null
   if (mission.status === 'delivered') {

@@ -17,4 +17,6 @@ module.exports = {
   cancelScheduledNotificationAsync: async () => {},
   getAllScheduledNotificationsAsync: async () => [],
   useLastNotificationResponse: () => undefined,
+  getExpoPushTokenAsync: async () => { throw new Error('Pas de notifications push dans l’aperçu web') },
+  addNotificationReceivedListener: () => ({ remove() {} }),
 }

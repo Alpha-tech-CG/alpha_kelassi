@@ -12,16 +12,17 @@ import { AnnouncementBanner } from '../../components/AnnouncementBanner'
 import { useBilling } from '../../hooks/useBilling'
 import { useMyPhotos } from '../../lib/profilePhotos'
 import { Avatar, CoverHeader } from '../../components/ProfilePhotos'
+import { useBadges, badgeLabel, type Badges } from '../../lib/badges'
 
 interface SubjectVM { id: string; name: string; icon: string | null; progress: number }
 
-const ACTIONS = [
-  { label: 'Tuteur',     icon: 'chat',     route: '/tuteurs' },
-  { label: 'Correction', icon: 'notebook', route: '/correction' },
-  { label: 'Groupe',     icon: 'group',    route: '/groupes' },
-  { label: 'Classement', icon: 'crown',    route: '/classements' },
-  { label: 'Prépa',      icon: 'document', route: '/(tabs)/examens' },
-  { label: 'Cards',      icon: 'card',     route: '/flashcards' },
+// 30/11 : Correction passe dans Tuteur, Classement dans le Profil, Cards dans le Studio ;
+// Emploi du temps arrive. Pastilles : corrections prêtes (Tuteur), messages non lus (Groupe).
+const ACTIONS: { label: string; icon: string; route: string; badge?: keyof Badges }[] = [
+  { label: 'Tuteur',          icon: 'chat',     route: '/tuteurs', badge: 'corrections' },
+  { label: 'Groupe',          icon: 'group',    route: '/groupes', badge: 'groups' },
+  { label: 'Emploi du temps', icon: 'calendar', route: '/emploi-du-temps' },
+  { label: 'Prépa',           icon: 'document', route: '/(tabs)/examens' },
 ]
 
 export default function HomeScreen() {
@@ -31,6 +32,7 @@ export default function HomeScreen() {
   const { me, loading: billingLoading } = useBilling()
   // Photo de profil et de couverture choisies dans l'onglet Profil.
   const { photos } = useMyPhotos()
+  const badges = useBadges()
   const [name, setName] = useState('')
   const [xp, setXp] = useState(0)
   const [streak, setStreak] = useState(0)
@@ -129,14 +131,23 @@ export default function HomeScreen() {
 
         {/* Raccourcis */}
         <View style={styles.actions}>
-          {ACTIONS.map((a, i) => (
-            <FadeIn key={a.label} delay={140 + i * 50} style={styles.action}>
-              <TouchableOpacity style={styles.actionInner} onPress={() => router.push(a.route as any)}>
-                <View style={styles.actionBox}><SolarIcon name={a.icon} size={26} color={colors.primary} /></View>
-                <Text style={styles.actionLabel}>{a.label}</Text>
-              </TouchableOpacity>
-            </FadeIn>
-          ))}
+          {ACTIONS.map((a, i) => {
+            const n = a.badge ? badges[a.badge] : 0
+            return (
+              <FadeIn key={a.label} delay={140 + i * 50} style={styles.action}>
+                <TouchableOpacity
+                  style={styles.actionInner} onPress={() => router.push(a.route as any)}
+                  accessibilityLabel={n ? `${a.label}, ${n} nouveau${n > 1 ? 'x' : ''}` : a.label}
+                >
+                  <View style={styles.actionBox}>
+                    <SolarIcon name={a.icon} size={26} color={colors.primary} />
+                    {n > 0 && <View style={styles.badge}><Text style={styles.badgeText}>{badgeLabel(n)}</Text></View>}
+                  </View>
+                  <Text style={styles.actionLabel} numberOfLines={2}>{a.label}</Text>
+                </TouchableOpacity>
+              </FadeIn>
+            )
+          })}
         </View>
 
         {/* Studio : vidéos et podcasts générés depuis un cours */}
@@ -204,7 +215,7 @@ const styles = StyleSheet.create({
   chip: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: '#ffffff2e', paddingHorizontal: 9, paddingVertical: 4, borderRadius: radius.full },
   chipText: { color: '#fff', fontSize: 11, fontWeight: '700' },
   bell: { width: 46, height: 46, borderRadius: 16, backgroundColor: '#ffffff2e', alignItems: 'center', justifyContent: 'center' },
-  progCard: { backgroundColor: '#fff', borderRadius: 26, padding: 20, marginTop: 22, ...cardShadow },
+  progCard: { backgroundColor: colors.card, borderRadius: 26, padding: 20, marginTop: 22, ...cardShadow },
   progTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 },
   progTitle: { color: colors.text, fontSize: 13, fontWeight: '900', letterSpacing: 0.3 },
   progCount: { color: colors.primary, fontSize: 13, fontWeight: '900' },
@@ -218,13 +229,15 @@ const styles = StyleSheet.create({
   calHint: { fontSize: 12, color: colors.textMuted, marginTop: 2, fontWeight: '600' },
   calArrow: { fontSize: 16, color: colors.primary, fontWeight: '900' },
   actions: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 18, marginBottom: 28 },
-  action: { width: '30%' },
+  action: { width: '24%' },
+  badge: { position: 'absolute', top: -7, right: -7, minWidth: 22, height: 22, borderRadius: 11, paddingHorizontal: 5, backgroundColor: '#E53935', alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: colors.background },
+  badgeText: { color: '#fff', fontSize: 11, fontWeight: '900' },
   studio: { flexDirection: 'row', alignItems: 'center', gap: 14, backgroundColor: colors.primary, borderRadius: radius.lg, padding: 16, marginTop: 18, ...cardShadow },
   studioIcon: { width: 46, height: 46, borderRadius: 14, backgroundColor: 'rgba(255,255,255,0.18)', alignItems: 'center', justifyContent: 'center' },
   studioTitle: { color: '#fff', fontSize: 15, fontFamily: fonts.heading },
   studioSub: { color: 'rgba(255,255,255,0.88)', fontSize: 12, fontFamily: fonts.regular, marginTop: 2, lineHeight: 17 },
   actionInner: { alignItems: 'center', gap: 6 },
-  actionBox: { width: 56, height: 56, borderRadius: 18, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.cardBorder, ...cardShadow },
+  actionBox: { width: 56, height: 56, borderRadius: 18, backgroundColor: colors.card, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.cardBorder, ...cardShadow },
   actionLabel: { fontSize: 10, fontWeight: '900', color: colors.textMuted, textTransform: 'uppercase', textAlign: 'center' },
   sectionHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 },
   sectionTitle: { fontSize: 20, fontFamily: fonts.headingBlack, color: colors.text },
@@ -232,7 +245,7 @@ const styles = StyleSheet.create({
   empty: { color: colors.textMuted, fontSize: 14, paddingVertical: 20, textAlign: 'center' },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 14 },
   subjectCell: { width: '46%', flexGrow: 1 },
-  subjectCard: { backgroundColor: '#fff', borderRadius: 26, padding: 18, borderWidth: 1, borderColor: colors.cardBorder, ...cardShadow },
+  subjectCard: { backgroundColor: colors.card, borderRadius: 26, padding: 18, borderWidth: 1, borderColor: colors.cardBorder, ...cardShadow },
   subjectImg: { width: '100%', height: 84, borderRadius: 16, marginBottom: 14, backgroundColor: colors.primaryTint },
   subjectName: { fontSize: 15, fontWeight: '900', color: colors.text, marginBottom: 8 },
   subjectProgRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },

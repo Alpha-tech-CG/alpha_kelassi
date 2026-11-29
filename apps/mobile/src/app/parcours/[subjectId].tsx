@@ -113,7 +113,7 @@ export default function ParcoursSubjectScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background },
-  header: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: '#fff', paddingTop: 48, paddingBottom: 14, paddingHorizontal: 16, borderBottomWidth: 1, borderBottomColor: colors.cardBorder },
+  header: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: colors.card, paddingTop: 48, paddingBottom: 14, paddingHorizontal: 16, borderBottomWidth: 1, borderBottomColor: colors.cardBorder },
   hbtn: { width: 40, height: 40, borderRadius: 12, backgroundColor: colors.primaryTint, alignItems: 'center', justifyContent: 'center' },
   hbtnText: { fontSize: 20, color: colors.text, fontWeight: '800' },
   htitle: { flex: 1, textAlign: 'center', fontSize: 18, fontWeight: '900', color: colors.text },
@@ -131,7 +131,7 @@ const styles = StyleSheet.create({
   badge: { backgroundColor: colors.primaryTint, paddingHorizontal: 10, paddingVertical: 5, borderRadius: 10 },
   badgeText: { fontSize: 10, fontWeight: '900', color: colors.textMuted, textTransform: 'uppercase', letterSpacing: 0.5 },
   empty: { color: colors.textMuted, textAlign: 'center', paddingVertical: 24 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 14, backgroundColor: '#fff', borderRadius: 24, padding: 16, borderWidth: 1, borderColor: colors.cardBorder, marginBottom: 12, ...cardShadow },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 14, backgroundColor: colors.card, borderRadius: 24, padding: 16, borderWidth: 1, borderColor: colors.cardBorder, marginBottom: 12, ...cardShadow },
   rowActive: { borderWidth: 2, borderColor: colors.primary },
   rowTitle: { fontSize: 15, fontWeight: '900', color: colors.text },
   rowStatus: { fontSize: 11, fontWeight: '800', color: colors.textMuted, marginTop: 3, textTransform: 'uppercase', letterSpacing: 0.3 },

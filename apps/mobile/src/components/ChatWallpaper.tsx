@@ -1,19 +1,31 @@
 import { memo } from 'react'
-import { StyleSheet, View } from 'react-native'
+import { Image, StyleSheet, View } from 'react-native'
 import Svg, { Defs, Pattern, Rect, Path, Circle, Ellipse, G, Text as SvgText } from 'react-native-svg'
 
 /**
  * Fond du chat de groupe : petits dessins d'école répétés (livre, crayon,
  * étoile, atome, ampoule, formules), très pâles, façon fond de messagerie.
+ * `doodle` null : fond uni. `image` : photo choisie par l'élève, assombrie.
  */
-export const ChatWallpaper = memo(function ChatWallpaper({ color = '#1E74E8', background = '#E8EEF7' }: { color?: string; background?: string }) {
+export const ChatWallpaper = memo(function ChatWallpaper({
+  color = '#1E74E8', background = '#E8EEF7', image, doodle = true,
+}: { color?: string; background?: string; image?: string; doodle?: boolean }) {
+  if (image) {
+    return (
+      <View style={[StyleSheet.absoluteFill, { backgroundColor: background }]} pointerEvents="none">
+        <Image source={{ uri: image }} style={StyleSheet.absoluteFill} resizeMode="cover" />
+        <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(10,15,28,0.18)' }]} />
+      </View>
+    )
+  }
+  if (!doodle) return <View style={[StyleSheet.absoluteFill, { backgroundColor: background }]} pointerEvents="none" />
   const s = { stroke: color, strokeWidth: 1.6, fill: 'none', strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
   return (
     <View style={[StyleSheet.absoluteFill, { backgroundColor: background }]} pointerEvents="none">
       <Svg width="100%" height="100%">
         <Defs>
           <Pattern id="doodles" patternUnits="userSpaceOnUse" width="168" height="168">
-            <G opacity={0.09}>
+            <G opacity={0.1}>
               {/* livre ouvert */}
               <Path {...s} d="M14 30 q12 -6 24 0 v22 q-12 -6 -24 0 z M38 30 q12 -6 24 0 v22 q-12 -6 -24 0 z" />
               {/* crayon */}

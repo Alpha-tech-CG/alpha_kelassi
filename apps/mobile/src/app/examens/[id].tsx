@@ -4,6 +4,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router'
 import Pdf from 'react-native-pdf'
 import { supabase } from '../../lib/supabase'
 import { CognixLoader } from '../../components/CognixLoader'
+import { colors } from '../../lib/theme'
 
 interface Doc { id: string; title: string; level: string; year: number | null; session: string | null; is_premium: boolean; pdf_url: string; subjects: { name: string } | null }
 
@@ -80,22 +81,22 @@ export default function ExamenDetailScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#fff' },
-  docHeader: { padding: 16, borderBottomWidth: 1, borderBottomColor: '#EFF6EB' },
-  docTitle: { fontSize: 17, fontWeight: '700', color: '#171D17', marginBottom: 6 },
+  container: { flex: 1, backgroundColor: colors.card },
+  docHeader: { padding: 16, borderBottomWidth: 1, borderBottomColor: colors.divider },
+  docTitle: { fontSize: 17, fontWeight: '700', color: colors.text, marginBottom: 6 },
   docMeta: { flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap', marginBottom: 4 },
   levelBadge: { fontSize: 11, backgroundColor: '#F0ECFA', color: '#1E74E8', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 10, fontWeight: '600' },
-  metaText: { fontSize: 13, color: '#3E4A3E' },
+  metaText: { fontSize: 13, color: colors.textMuted },
   sessionBadge: { fontSize: 11, backgroundColor: '#EFF6EB', color: '#1E74E8', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 10 },
   rattrapageBadge: { backgroundColor: '#FFF7CC', color: '#1E74E8' },
-  subject: { fontSize: 12, color: '#3E4A3E' },
+  subject: { fontSize: 12, color: colors.textMuted },
   pdf: { flex: 1 },
   noPdf: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  noPdfText: { fontSize: 14, color: '#3E4A3E' },
+  noPdfText: { fontSize: 14, color: colors.textMuted },
   blocked: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 32 },
   blockedIcon: { fontSize: 56, marginBottom: 16 },
-  blockedTitle: { fontSize: 20, fontWeight: '700', color: '#171D17', marginBottom: 8 },
-  blockedSub: { fontSize: 14, color: '#3E4A3E', textAlign: 'center', marginBottom: 24 },
+  blockedTitle: { fontSize: 20, fontWeight: '700', color: colors.text, marginBottom: 8 },
+  blockedSub: { fontSize: 14, color: colors.textMuted, textAlign: 'center', marginBottom: 24 },
   upgradeBtn: { backgroundColor: '#1E74E8', borderRadius: 14, paddingVertical: 14, paddingHorizontal: 28 },
   upgradeBtnText: { color: '#fff', fontWeight: '700', fontSize: 15 },
 })

@@ -10,6 +10,7 @@ import { planErrorOf, type LockedInfo } from '../../lib/billing'
 import { BackButton } from '../../components/BackButton'
 import { CognixLoader } from '../../components/CognixLoader'
 import { track } from '../../lib/analytics'
+import { colors } from '../../lib/theme'
 
 /**
  * Un énoncé de QCM est du texte simple dans l'immense majorité des cas, et le
@@ -155,7 +156,7 @@ export default function QuizTakeScreen() {
           </View>
         ) : (
           <TouchableOpacity onPress={() => router.push('/abonnement?plan=pro' as any)} accessibilityRole="button">
-            <Text style={{ textAlign: 'center', color: '#3E4A3E', marginBottom: 12 }}>Résultats détaillés (rythme, évolution, conseils) avec la formule Pro →</Text>
+            <Text style={{ textAlign: 'center', color: colors.textMuted, marginBottom: 12 }}>Résultats détaillés (rythme, évolution, conseils) avec la formule Pro →</Text>
           </TouchableOpacity>
         )}
 
@@ -270,44 +271,44 @@ export default function QuizTakeScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F4F8FE' },
+  container: { flex: 1, backgroundColor: colors.background },
   content: { padding: 20, paddingTop: 60 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   topBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, paddingTop: 60, marginBottom: 10 },
-  counter: { fontSize: 13, color: '#3E4A3E' },
-  timer: { fontSize: 15, fontWeight: '700', color: '#171D17' },
+  counter: { fontSize: 13, color: colors.textMuted },
+  timer: { fontSize: 15, fontWeight: '700', color: colors.text },
   timerLow: { color: '#E12822' },
   progressBar: { height: 4, backgroundColor: '#E3EADF', marginHorizontal: 20, borderRadius: 2, overflow: 'hidden', marginBottom: 16 },
   progressFill: { height: '100%', backgroundColor: '#1E74E8' },
   qContent: { padding: 20 },
-  prompt: { fontSize: 18, fontWeight: '700', color: '#171D17', marginBottom: 20, lineHeight: 26 },
+  prompt: { fontSize: 18, fontWeight: '700', color: colors.text, marginBottom: 20, lineHeight: 26 },
   // Énoncé riche (tableau / schéma) : LessonContent apporte sa propre typographie.
   promptRich: { marginBottom: 20 },
-  option: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#fff', borderWidth: 1, borderColor: '#E3EADF', borderRadius: 14, padding: 14, marginBottom: 10 },
+  option: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.card, borderWidth: 1, borderColor: colors.divider, borderRadius: 14, padding: 14, marginBottom: 10 },
   optionSelected: { borderColor: '#1E74E8', backgroundColor: '#EFF6EB' },
-  optionLetter: { width: 26, height: 26, borderRadius: 13, borderWidth: 1, borderColor: '#E3EADF', textAlign: 'center', lineHeight: 26, fontWeight: '700', fontSize: 12, color: '#3E4A3E', marginRight: 12 },
+  optionLetter: { width: 26, height: 26, borderRadius: 13, borderWidth: 1, borderColor: colors.divider, textAlign: 'center', lineHeight: 26, fontWeight: '700', fontSize: 12, color: colors.textMuted, marginRight: 12 },
   optionLetterSelected: { borderColor: '#1E74E8', color: '#1E74E8' },
-  optionText: { flex: 1, fontSize: 15, color: '#171D17' },
+  optionText: { flex: 1, fontSize: 15, color: colors.text },
   optionTextSelected: { color: '#1e3a8a', fontWeight: '500' },
-  navBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 20, borderTopWidth: 1, borderTopColor: '#EFF6EB' },
+  navBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 20, borderTopWidth: 1, borderTopColor: colors.divider },
   navPrev: { paddingVertical: 10 },
-  navPrevText: { color: '#3E4A3E', fontSize: 14 },
+  navPrevText: { color: colors.textMuted, fontSize: 14 },
   navNext: { backgroundColor: '#171D17', borderRadius: 12, paddingVertical: 12, paddingHorizontal: 24 },
   navNextText: { color: '#fff', fontWeight: '700', fontSize: 14 },
   finishBtn: { backgroundColor: '#1E74E8', borderRadius: 12, paddingVertical: 12, paddingHorizontal: 28 },
   finishText: { color: '#fff', fontWeight: '700', fontSize: 14 },
-  resultCard: { backgroundColor: '#fff', borderRadius: 20, padding: 28, alignItems: 'center', marginBottom: 20, borderWidth: 1, borderColor: '#EFF6EB' },
+  resultCard: { backgroundColor: colors.card, borderRadius: 20, padding: 28, alignItems: 'center', marginBottom: 20, borderWidth: 1, borderColor: colors.divider },
   resultEmoji: { fontSize: 48, marginBottom: 8 },
-  resultScore: { fontSize: 34, fontWeight: '800', color: '#171D17' },
-  resultPct: { fontSize: 14, color: '#3E4A3E', marginTop: 4 },
+  resultScore: { fontSize: 34, fontWeight: '800', color: colors.text },
+  resultPct: { fontSize: 14, color: colors.textMuted, marginTop: 4 },
   penalty: { fontSize: 12, fontWeight: '700', color: '#E12822', marginTop: 8, textAlign: 'center' },
   xp: { fontSize: 14, fontWeight: '700', color: '#1E74E8', marginTop: 8 },
-  reviewCard: { backgroundColor: '#fff', borderRadius: 14, padding: 16, marginBottom: 10, borderWidth: 1, borderColor: '#EFF6EB' },
-  reviewPrompt: { fontSize: 14, fontWeight: '600', color: '#171D17', marginBottom: 10 },
-  reviewOpt: { fontSize: 13, color: '#3E4A3E', paddingVertical: 6, paddingHorizontal: 10, borderRadius: 8, marginBottom: 4 },
+  reviewCard: { backgroundColor: colors.card, borderRadius: 14, padding: 16, marginBottom: 10, borderWidth: 1, borderColor: colors.divider },
+  reviewPrompt: { fontSize: 14, fontWeight: '600', color: colors.text, marginBottom: 10 },
+  reviewOpt: { fontSize: 13, color: colors.textMuted, paddingVertical: 6, paddingHorizontal: 10, borderRadius: 8, marginBottom: 4 },
   reviewRight: { backgroundColor: '#EFF6EB', color: '#1E74E8', fontWeight: '600' },
   reviewWrong: { backgroundColor: '#FCE9E8', color: '#E12822' },
-  explanation: { fontSize: 13, color: '#3E4A3E', fontStyle: 'italic', marginTop: 6 },
+  explanation: { fontSize: 13, color: colors.textMuted, fontStyle: 'italic', marginTop: 6 },
   explanationRich: { marginTop: 6 },
   primaryBtn: { backgroundColor: '#1E74E8', borderRadius: 14, paddingVertical: 16, alignItems: 'center', marginTop: 8 },
   primaryBtnText: { color: '#fff', fontWeight: '700', fontSize: 15 },

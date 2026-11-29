@@ -21,18 +21,21 @@ export async function GET(req: Request) {
   const { user, supabase } = await authenticate(req)
   if (!user) return NextResponse.json({ error: { code: 'UNAUTHORIZED' } }, { status: 401 })
 
-  const [{ data, error }, ent] = await Promise.all([
-    supabase.from('correction_missions')
-      .select('id, subject_id, status, reward_fcfa, due_at, delivered_at, created_at, subjects(name)')
-      .eq('student_id', user.id).order('created_at', { ascending: false }).limit(50),
-    getEntitlements(user.id),
-  ])
+  const COLS = 'id, subject_id, status, reward_fcfa, due_at, delivered_at, created_at, subjects(name)'
+  const list = (cols: string) => supabase.from('correction_missions')
+    .select(cols).eq('student_id', user.id).order('created_at', { ascending: false }).limit(50)
+  const [first, ent] = await Promise.all([list(`${COLS}, student_seen_at`), getEntitlements(user.id)])
+  // student_seen_at (migr 088) : sans la colonne, on relit sans elle plutôt que d'échouer.
+  const { data, error } = first.error?.code === '42703' ? await list(COLS) : first
   if (error) {
     console.error('[/api/corrections]', error)
     return NextResponse.json({ error: { code: 'DB_ERROR', message: 'Une erreur est survenue, réessaie plus tard.' } }, { status: 500 })
   }
+  const rows = (data ?? []) as unknown as { status: string; student_seen_at?: string | null }[]
+  // Corrections prêtes que l'élève n'a pas encore ouvertes : pastille du bouton Tuteur.
+  const unseen = rows.filter((r) => (r.status === 'delivered' || r.status === 'failed') && 'student_seen_at' in r && !r.student_seen_at).length
   const usage = await readUsage(ent, 'tutor_corrections').catch(() => null)
-  return NextResponse.json({ data: data ?? [], quota: usage && { plan: ent.plan, ...usage } })
+  return NextResponse.json({ data: rows, unseen, quota: usage && { plan: ent.plan, ...usage } })
 }
 
 /**

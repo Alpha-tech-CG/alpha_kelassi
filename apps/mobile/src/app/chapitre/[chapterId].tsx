@@ -674,7 +674,7 @@ const styles = StyleSheet.create({
   readerBack: { paddingVertical: 8, paddingHorizontal: 4 },
   readerCard: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: colors.card,
     borderRadius: radius.xl,
     borderWidth: 1,
     borderColor: colors.cardBorder,

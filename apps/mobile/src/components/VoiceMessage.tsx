@@ -147,7 +147,7 @@ const styles = StyleSheet.create({
   dur: { fontSize: 11, color: colors.textMuted },
   rate: { paddingHorizontal: 7, paddingVertical: 1, borderRadius: 8 },
   rateText: { fontSize: 11, fontWeight: '900' },
-  recBar: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: '#fff', borderRadius: 26, paddingLeft: 16, paddingRight: 4, paddingVertical: 4 },
+  recBar: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: colors.card, borderRadius: 26, paddingLeft: 16, paddingRight: 4, paddingVertical: 4 },
   recMid: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8 },
   recDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: '#DC2626' },
   recTime: { fontSize: 16, fontWeight: '800', color: colors.text, fontVariant: ['tabular-nums'] },
