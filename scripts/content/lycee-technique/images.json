@@ -622,5 +622,30 @@
   "caption": "Tableau du polycopié d’origine",
   "credit": "",
   "bare": true
+ },
+ "cplx-modarg": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/cplx-modarg.jpg?v=1",
+  "caption": "Le point M d’affixe z = a + ib : son module r = OM et son argument φ, angle entre l’axe réel et OM",
+  "credit": "<small>Image : Kan8eDie — CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Complex_number_illustration_modarg.svg)</small>"
+ },
+ "cplx-conjugue": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/cplx-conjugue.jpg?v=1",
+  "caption": "Un nombre complexe z et son conjugué : leurs images sont symétriques par rapport à l’axe réel",
+  "credit": "<small>Image : Oleg Alexandrov — CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Complex_conjugate_picture.svg)</small>"
+ },
+ "cplx-euler": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/cplx-euler.jpg?v=1",
+  "caption": "Sur le cercle de rayon 1, le point d’argument φ a pour affixe e^(iφ) = cos φ + i sin φ",
+  "credit": "<small>Image : Gunther, adapté par Wereon — CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Euler%27s_formula.svg)</small>"
+ },
+ "cplx-racines": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/cplx-racines.jpg?v=1",
+  "caption": "Les trois racines cubiques de 1 : sur un même cercle, elles forment un triangle équilatéral",
+  "credit": "<small>Image : 最終編集 — CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:3rd_roots_of_unity_on_the_complex_plane.svg)</small>"
+ },
+ "trigo-cercle": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/lycee-technique/trigo-cercle.jpg?v=1",
+  "caption": "Le cercle trigonométrique : angles remarquables en degrés et en radians, avec leurs cosinus et sinus",
+  "credit": "<small>Image : Jim.belk — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Unit_circle_angles_color.svg)</small>"
  }
 }

@@ -19,7 +19,10 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = join(__dirname, '..', '..', '..')
 const require = createRequire(import.meta.url)
 // sharp n'est installé que dans le checkout principal (pnpm) : on le cherche aux deux endroits
-const sharpPath = [join(ROOT, 'node_modules', '.pnpm', 'sharp@0.34.5', 'node_modules', 'sharp'), 'D:/alpha-kelassi-new/node_modules/.pnpm/sharp@0.34.5/node_modules/sharp'].find(existsSync)
+const sharpPath = [join(ROOT, 'node_modules', '.pnpm'), 'D:/alpha-kelassi-new/node_modules/.pnpm']
+  .filter(existsSync)
+  .flatMap((d) => readdirSync(d).filter((n) => n.startsWith('sharp@')).map((n) => join(d, n, 'node_modules', 'sharp')))
+  .find(existsSync)
 const sharp = require(sharpPath)
 const env = Object.fromEntries(readFileSync(join(ROOT, 'apps', 'web', '.env.local'), 'utf-8').split(/\r?\n/).filter((l) => l.includes('=') && !l.startsWith('#')).map((l) => { const i = l.indexOf('='); return [l.slice(0, i).trim(), l.slice(i + 1).trim()] }))
 const URL = env.NEXT_PUBLIC_SUPABASE_URL, KEY = env.SUPABASE_SERVICE_ROLE_KEY
@@ -55,7 +58,7 @@ async function meta(title) {
 
 const outFile = join(__dirname, 'images.json')
 const out = existsSync(outFile) ? JSON.parse(readFileSync(outFile, 'utf8')) : {}
-const authorOf = (info) => (/^(auteur inconnu|(unknown author)+|anonymous|anonyme)$/i.test(info.author.replace(/\s+/g, ' ').replace(/(Unknown author)\s*\1/i, '$1')) ? 'auteur inconnu' : info.author)
+const authorOf = (info) => ((info = { ...info, author: info.author.replace(/[\u200B-\u200D\uFEFF]/g, '') }), /^(auteur inconnu|(unknown author)+|anonymous|anonyme)$/i.test(info.author.replace(/\s+/g, ' ').replace(/(Unknown author)\s*\1/i, '$1')) ? 'auteur inconnu' : info.author)
 
 /** Fichier Commons en cache (cache/<clé>.bin + .json), téléchargé poliment s'il manque. */
 async function getFile(key, file) {
@@ -111,7 +114,7 @@ for (const [key, s] of Object.entries(SOURCES)) {
   else {
     const { buf, info } = await getFile(key, s.file)
     img = await sharp(buf, { density: 150 }).resize({ width: 960, height: 900, fit: 'inside', withoutEnlargement: true }).flatten({ background: '#ffffff' }).jpeg({ quality: 82 }).toBuffer()
-    credit = `<small>Image : ${authorOf(info)} — ${info.license}, via [Wikimedia Commons](${info.page})</small>`
+    credit = `<small>Image : ${s.author ?? authorOf(info)} — ${info.license}, via [Wikimedia Commons](${info.page})</small>`
   }
   const path = `lycee-technique/${key}.${ext}`
   writeFileSync(join(cache, `${key}.preview.${ext}`), img)

@@ -57,6 +57,13 @@ export const SOURCES = {
   'philo-g2-3': { planche: ['descartes', 'locke', 'hume', 'kant'], caption: 'Penseurs cités dans ce chapitre : Descartes (rationalisme), Locke et Hume (empirisme), Kant (criticisme)' },
   'philo-g2-4': { planche: ['aristote', 'marx', 'heidegger'], caption: 'Penseurs cités dans ce chapitre : Aristote, Marx, Heidegger' },
   'philo-g2-5': { planche: ['hegel', 'marx'], caption: "Deux visions du sens de l'histoire : Hegel (l'Esprit) et Marx (la lutte des classes)" },
+  // ---------- Mathématiques générales : nombres complexes ----------
+  'cplx-modarg': { file: 'File:Complex number illustration modarg.svg', caption: 'Le point M d’affixe z = a + ib : son module r = OM et son argument φ, angle entre l’axe réel et OM' },
+  'cplx-conjugue': { file: 'File:Complex conjugate picture.svg', caption: 'Un nombre complexe z et son conjugué : leurs images sont symétriques par rapport à l’axe réel' },
+  'cplx-euler': { file: "File:Euler's formula.svg", author: 'Gunther, adapté par Wereon', caption: 'Sur le cercle de rayon 1, le point d’argument φ a pour affixe e^(iφ) = cos φ + i sin φ' },
+  'cplx-racines': { file: 'File:3rd roots of unity on the complex plane.svg', caption: 'Les trois racines cubiques de 1 : sur un même cercle, elles forment un triangle équilatéral' },
+  'trigo-cercle': { file: 'File:Unit circle angles color.svg', caption: 'Le cercle trigonométrique : angles remarquables en degrés et en radians, avec leurs cosinus et sinus' },
+
   'philo-g2-6': { planche: ['hobbes', 'rousseau', 'montesquieu', 'weber'], caption: 'Penseurs cités dans ce chapitre : Hobbes, Rousseau, Montesquieu, Weber' },
 }
 
