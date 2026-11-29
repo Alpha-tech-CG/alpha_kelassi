@@ -3,6 +3,7 @@ import * as ImagePicker from 'expo-image-picker'
 import * as FileSystem from 'expo-file-system/legacy'
 import { supabase } from './supabase'
 import { API_URL } from './config'
+export { REACTIONS, reactionSummary, isMissingColumn } from './messaging'
 
 /** Lien d'invitation web : ouvre l'appli et inscrit l'élève (page /rejoindre/[code]). */
 export function inviteLink(code: string) {
@@ -32,15 +33,19 @@ function base64ToBytes(b64: string): Uint8Array {
   return out
 }
 
-export async function pickGroupPhoto(source: 'camera' | 'library') {
+/** Une photo (appareil) ou jusqu'à 10 photos d'un coup (galerie), comme dans les messageries. */
+export async function pickGroupPhotos(source: 'camera' | 'library') {
   const picker = source === 'camera'
     ? { req: ImagePicker.requestCameraPermissionsAsync, launch: ImagePicker.launchCameraAsync }
     : { req: ImagePicker.requestMediaLibraryPermissionsAsync, launch: ImagePicker.launchImageLibraryAsync }
   const perm = await picker.req()
   if (!perm.granted) throw new Error('Autorisation refusée. Active l’accès dans les réglages du téléphone.')
-  const res = await picker.launch({ mediaTypes: ['images'], quality: 0.6, allowsEditing: false })
-  if (res.canceled || !res.assets?.[0]) return null
-  return res.assets[0]
+  const res = await picker.launch({
+    mediaTypes: ['images'], quality: 0.6, allowsEditing: false,
+    ...(source === 'library' ? { allowsMultipleSelection: true, selectionLimit: 10, orderedSelection: true } : {}),
+  })
+  if (res.canceled || !res.assets?.length) return []
+  return res.assets.slice(0, 10)
 }
 
 /** Téléverse un fichier local dans le dossier du groupe ; renvoie le chemin de stockage. */

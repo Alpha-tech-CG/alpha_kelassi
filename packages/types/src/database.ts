@@ -15,6 +15,8 @@ export type Database = {
           phone: string | null
           full_name: string | null
           avatar_url: string | null
+          avatar_path: string | null   // migr 087 (bucket privé profile-media)
+          cover_path: string | null
           role: 'student' | 'admin' | 'tutor' | 'teacher' | 'parent'
           plan: 'free' | 'premium'
           xp: number
@@ -34,6 +36,8 @@ export type Database = {
           phone?: string | null
           full_name?: string | null
           avatar_url?: string | null
+          avatar_path?: string | null
+          cover_path?: string | null
           role?: 'student' | 'admin' | 'tutor' | 'teacher' | 'parent'
           plan?: 'free' | 'premium'
           xp?: number
@@ -53,6 +57,8 @@ export type Database = {
           phone?: string | null
           full_name?: string | null
           avatar_url?: string | null
+          avatar_path?: string | null
+          cover_path?: string | null
           role?: 'student' | 'admin' | 'tutor' | 'teacher' | 'parent'
           plan?: 'free' | 'premium'
           xp?: number

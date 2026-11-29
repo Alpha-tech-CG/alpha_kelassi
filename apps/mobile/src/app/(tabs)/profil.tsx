@@ -9,6 +9,10 @@ import { useBilling } from '../../hooks/useBilling'
 import { CognixLoader, LoaderDots } from '../../components/CognixLoader'
 import { api } from '../../lib/billing'
 import { API_URL } from '../../lib/config'
+import { Ionicons } from '@expo/vector-icons'
+import { useMyPhotos } from '../../lib/profilePhotos'
+import { Avatar, CoverHeader } from '../../components/ProfilePhotos'
+import { ActionSheet } from '../../components/ActionSheet'
 
 export default function ProfilScreen() {
   const router = useRouter()
@@ -24,6 +28,8 @@ export default function ProfilScreen() {
   const [syncing, setSyncing] = useState(false)
   const [syncProgress, setSyncProgress] = useState<SyncProgress | null>(null)
   const [deleting, setDeleting] = useState(false)
+  // Photo de profil + photo de couverture (migr 087), partagées avec l'accueil.
+  const { photos, busy: photoBusy, changePhoto, sheet: photoSheet } = useMyPhotos()
 
   useEffect(() => {
     async function load() {
@@ -147,15 +153,27 @@ export default function ProfilScreen() {
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={{ paddingBottom: 40 }} showsVerticalScrollIndicator={false}>
-      {/* Header vert */}
-      <View style={styles.header}>
-        <View style={styles.avatarWrap}>
-          <View style={styles.avatar}><Text style={styles.avatarText}>{name[0]?.toUpperCase()}</Text></View>
-        </View>
+      {/* En-tête : photo de couverture de l'élève (bleu Cognix par défaut) */}
+      <CoverHeader uri={photos?.coverUrl} style={styles.header} loading={photoBusy === 'cover'}>
+        <TouchableOpacity
+          style={styles.coverBtn} onPress={() => changePhoto('cover')} disabled={!!photoBusy}
+          accessibilityRole="button" accessibilityLabel="Changer la photo de couverture"
+        >
+          <Ionicons name="camera" size={15} color="#fff" />
+          <Text style={styles.coverBtnText}>Couverture</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.avatarWrap} onPress={() => changePhoto('avatar')} disabled={!!photoBusy} activeOpacity={0.85}
+          accessibilityRole="button" accessibilityLabel="Changer la photo de profil"
+        >
+          <Avatar uri={photos?.avatarUrl} label={name[0]?.toUpperCase() ?? '?'} size={100} radius={34} style={styles.avatar} textStyle={styles.avatarText} loading={photoBusy === 'avatar'} />
+          <View style={styles.avatarCam}><Ionicons name="camera" size={16} color={colors.primary} /></View>
+        </TouchableOpacity>
         <Text style={styles.name}>{name}</Text>
         <View style={styles.pill}><Text style={styles.pillText}>Élève {level ? `· ${LEVEL_LABEL[level]}` : ''} · Niveau {niveau}</Text></View>
         {!!me && <View style={styles.pill}><Text style={styles.pillText}>Formule {me.is_admin ? 'admin · accès complet' : me.plan_label}</Text></View>}
-      </View>
+      </CoverHeader>
+      <ActionSheet {...photoSheet} />
 
       <View style={styles.body}>
         {/* Stats */}
@@ -269,8 +287,11 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background },
   header: { backgroundColor: colors.primary, paddingTop: 56, paddingBottom: 60, alignItems: 'center', borderBottomLeftRadius: 44, borderBottomRightRadius: 44 },
   avatarWrap: { marginBottom: 14 },
-  avatar: { width: 100, height: 100, borderRadius: 34, backgroundColor: '#ffffff33', borderWidth: 4, borderColor: '#fff', alignItems: 'center', justifyContent: 'center' },
+  avatar: { borderWidth: 4, borderColor: '#fff' },
   avatarText: { fontSize: 42, color: '#fff', fontWeight: '900' },
+  avatarCam: { position: 'absolute', right: -4, bottom: -4, width: 34, height: 34, borderRadius: 17, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center', ...cardShadow },
+  coverBtn: { position: 'absolute', top: 48, right: 16, flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: 'rgba(10,15,28,0.35)', paddingHorizontal: 12, paddingVertical: 7, borderRadius: radius.full, zIndex: 2 },
+  coverBtnText: { color: '#fff', fontSize: 12, fontWeight: '800' },
   crown: { position: 'absolute', bottom: -6, right: -6, width: 38, height: 38, borderRadius: 14, backgroundColor: colors.yellow, borderWidth: 4, borderColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
   name: { fontSize: 24, fontWeight: '900', color: '#fff' },
   pill: { flexDirection: 'row', backgroundColor: '#ffffff2e', paddingHorizontal: 16, paddingVertical: 7, borderRadius: radius.full, marginTop: 10 },

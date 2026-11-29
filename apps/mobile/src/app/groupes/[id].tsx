@@ -13,13 +13,18 @@ import { newRequestKey, planErrorOf } from '../../lib/billing'
 import { useBilling } from '../../hooks/useBilling'
 import { CognixLoader } from '../../components/CognixLoader'
 import {
-  pickGroupPhoto, shareGroupInvite, signGroupMedia, uploadGroupMedia, inviteLink,
-  colorFor, initials, hhmm, dayLabel, messagePreview,
+  pickGroupPhotos, shareGroupInvite, signGroupMedia, uploadGroupMedia, inviteLink,
+  colorFor, initials, hhmm, dayLabel, messagePreview, REACTIONS, reactionSummary, isMissingColumn,
 } from '../../lib/groups'
 import { VOICE_ENABLED, VoicePlayer, VoiceRecorder } from '../../components/VoiceMessage'
+import { ActionSheet } from '../../components/ActionSheet'
+import { ChatWallpaper } from '../../components/ChatWallpaper'
+import { Avatar } from '../../components/ProfilePhotos'
+import { signProfilePhotos } from '../../lib/profilePhotos'
 
 // Chat de groupe façon messagerie : envoi immédiat (modération IA après, côté
-// serveur), réponses, photos, messages vocaux (1.0.21), « … écrit », non lus,
+// serveur), réponses, photos (plusieurs d'un coup), messages vocaux (1.0.21),
+// réactions emoji, photos de profil des membres, « … écrit », non lus,
 // suppression pour tous, invitation par lien réservée au créateur.
 
 interface GroupInfo { name: string; type: string; invite_code: string; created_by: string }
@@ -27,12 +32,23 @@ interface Msg {
   id: string; sender_id: string; content: string; created_at: string
   is_priority?: boolean; kind?: 'text' | 'image' | 'audio'; media_path?: string | null
   duration_ms?: number | null; removed_reason?: string | null; reply_to_id?: string | null
+  /** { "<user_id>": "👍" } (migr 087). */
+  reactions?: Record<string, string> | null
   /** Messages locaux pas encore confirmés par le serveur. */
   local?: { status: 'sending' | 'failed'; uri?: string; retry?: () => void }
 }
 type Row = { type: 'msg'; msg: Msg; first: boolean; last: boolean } | { type: 'day'; key: string; label: string }
 
-const COLS = 'id, sender_id, content, created_at, is_priority, kind, media_path, duration_ms, removed_reason, reply_to_id'
+const BASE_COLS = 'id, sender_id, content, created_at, is_priority, kind, media_path, duration_ms, removed_reason, reply_to_id'
+// Réactions : colonne de la migration 087 ; sans elle (base pas à jour), on relit sans.
+let withReactions = true
+async function fetchMessages(groupId: string, limit: number) {
+  const run = () => supabase.from('group_messages').select(withReactions ? `${BASE_COLS}, reactions` : BASE_COLS)
+    .eq('group_id', groupId).order('created_at', { ascending: false }).limit(limit)
+  let res = await run()
+  if (withReactions && isMissingColumn(res.error)) { withReactions = false; res = await run() }
+  return (res.data ?? []) as unknown as Msg[]
+}
 const BG = '#E8EEF7'
 const MINE = colors.primary
 
@@ -49,6 +65,8 @@ export default function GroupChatScreen() {
   const [members, setMembers] = useState<string[]>([])
   const [messages, setMessages] = useState<Msg[]>([])
   const [names, setNames] = useState<Record<string, string>>({})
+  const [avatars, setAvatars] = useState<Record<string, string>>({})
+  const [attachOpen, setAttachOpen] = useState(false)
   const [media, setMedia] = useState<Record<string, string>>({})
   const [meId, setMeId] = useState<string | null>(null)
   const [input, setInput] = useState('')
@@ -79,10 +97,17 @@ export default function GroupChatScreen() {
     const ids = (rows ?? []).map((m: any) => m.user_id as string)
     setMembers(ids)
     if (!ids.length) return
-    const { data: profs } = await supabase.from('public_profiles').select('id, full_name').in('id', ids)
+    // Photo de profil des membres (migr 087) ; sans la colonne, les noms seuls.
+    let res = await supabase.from('public_profiles').select('id, full_name, avatar_path').in('id', ids)
+    if (isMissingColumn(res.error)) res = await supabase.from('public_profiles').select('id, full_name').in('id', ids) as typeof res
+    const profs = (res.data ?? []) as { id: string; full_name: string | null; avatar_path?: string | null }[]
     const map: Record<string, string> = {}
-    for (const p of (profs ?? []) as { id: string; full_name: string | null }[]) map[p.id] = p.full_name ?? 'Membre'
+    for (const p of profs) map[p.id] = p.full_name ?? 'Membre'
     setNames(map)
+    const urls = await signProfilePhotos(profs.map((p) => p.avatar_path)).catch(() => ({} as Record<string, string>))
+    const pics: Record<string, string> = {}
+    for (const p of profs) if (p.avatar_path && urls[p.avatar_path]) pics[p.id] = urls[p.avatar_path]!
+    setAvatars(pics)
   }, [id])
 
   const addMessages = useCallback((incoming: Msg[]) => {
@@ -111,9 +136,8 @@ export default function GroupChatScreen() {
     setGroup((g as GroupInfo | null) ?? null)
     setIsMember(!!mem)
     if (mem) {
-      const { data: msgs } = await supabase.from('group_messages').select(COLS).eq('group_id', id)
-        .order('created_at', { ascending: false }).limit(150)
-      setMessages(((msgs ?? []) as Msg[]).reverse())
+      const msgs = await fetchMessages(id, 150)
+      setMessages(msgs.reverse())
       await loadMembers()
       markRead()
     }
@@ -171,9 +195,7 @@ export default function GroupChatScreen() {
   useEffect(() => {
     if (!isMember) return
     const t = setInterval(async () => {
-      const { data } = await supabase.from('group_messages').select(COLS).eq('group_id', id)
-        .order('created_at', { ascending: false }).limit(30)
-      addMessages((data ?? []) as Msg[])
+      addMessages(await fetchMessages(id, 30))
     }, 5000)
     return () => clearInterval(t)
   }, [id, isMember, addMessages])
@@ -244,7 +266,7 @@ export default function GroupChatScreen() {
 
   const sendMedia = useCallback((kind: 'image' | 'audio', uri: string, ext: string, mime: string, extra: { content?: string; duration_ms?: number }) => {
     if (!meId) return
-    const tempId = `tmp-${Date.now()}`
+    const tempId = `tmp-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`
     const reply = replyTo?.id
     const run = async () => {
       setMessages((prev) => prev.map((m) => m.id === tempId ? { ...m, local: { status: 'sending', uri, retry: run } } : m))
@@ -265,13 +287,16 @@ export default function GroupChatScreen() {
   }, [id, meId, replyTo, post, pushLocal])
 
   const sendPhoto = useCallback(async (source: 'camera' | 'library') => {
-    let asset
-    try { asset = await pickGroupPhoto(source) } catch (e) { return Alert.alert('Photo', (e as Error).message) }
-    if (!asset) return
-    const png = asset.mimeType?.includes('png') || asset.uri.toLowerCase().endsWith('.png')
+    let assets
+    try { assets = await pickGroupPhotos(source) } catch (e) { return Alert.alert('Photo', (e as Error).message) }
+    if (!assets.length) return
+    // Le texte saisi devient la légende de la première photo.
     const caption = input.trim()
     setInput('')
-    sendMedia('image', asset.uri, png ? 'png' : 'jpg', png ? 'image/png' : 'image/jpeg', { content: caption })
+    assets.forEach((asset, i) => {
+      const png = asset.mimeType?.includes('png') || asset.uri.toLowerCase().endsWith('.png')
+      sendMedia('image', asset.uri, png ? 'png' : 'jpg', png ? 'image/png' : 'image/jpeg', { content: i === 0 ? caption : '' })
+    })
   }, [input, sendMedia])
 
   const sendAudio = useCallback((uri: string, durationMs: number) => {
@@ -279,13 +304,19 @@ export default function GroupChatScreen() {
     sendMedia('audio', uri, 'm4a', 'audio/mp4', { duration_ms: Math.round(durationMs) })
   }, [sendMedia])
 
-  function attach() {
-    Alert.alert('Envoyer une photo', undefined, [
-      { text: 'Prendre une photo', onPress: () => sendPhoto('camera') },
-      { text: 'Choisir dans la galerie', onPress: () => sendPhoto('library') },
-      { text: 'Annuler', style: 'cancel' },
-    ])
-  }
+  // ── Réactions (appui long → barre d'emojis ; pastille touchée → même emoji) ──
+  const react = useCallback(async (m: Msg, emoji: string) => {
+    if (!meId || m.local || m.removed_reason || !withReactions) return
+    const before = m.reactions ?? {}
+    const next = { ...before }
+    if (next[meId] === emoji) delete next[meId]; else next[meId] = emoji
+    setMessages((prev) => prev.map((x) => (x.id === m.id ? { ...x, reactions: next } : x)))
+    const { data, error } = await supabase.rpc('react_to_group_message', { p_message: m.id, p_emoji: emoji })
+    setMessages((prev) => prev.map((x) => (x.id === m.id ? { ...x, reactions: error ? before : (data as Record<string, string>) ?? next } : x)))
+    if (error) Alert.alert('Réaction', 'Ta réaction n’a pas pu être envoyée. Réessaie.')
+  }, [meId])
+
+  function attach() { setAttachOpen(true) }
 
   // ── Actions sur un message ────────────────────────────────────────────────
   async function removeForAll(m: Msg) {
@@ -412,6 +443,7 @@ export default function GroupChatScreen() {
       {header}
 
       <View style={{ flex: 1 }}>
+        <ChatWallpaper background={BG} />
         <FlatList
           ref={listRef}
           data={rows}
@@ -453,19 +485,21 @@ export default function GroupChatScreen() {
                 {status}
               </View>
             )
+            const chips = removed ? [] : reactionSummary(m.reactions, meId)
             return (
-              <View style={[styles.row, mine && styles.rowMine, item.last && { marginBottom: 6 }]}>
+              <View style={[styles.row, mine && styles.rowMine, item.last && { marginBottom: 6 }, chips.length > 0 && { marginBottom: 14 }]}>
                 {!mine && (
                   item.last
-                    ? <View style={[styles.avatar, { backgroundColor: colorFor(m.sender_id) }]}><Text style={styles.avatarText}>{initials(names[m.sender_id])}</Text></View>
+                    ? <Avatar uri={avatars[m.sender_id]} label={initials(names[m.sender_id])} size={30} background={colorFor(m.sender_id)} style={styles.avatar} textStyle={styles.avatarText} />
                     : <View style={styles.avatarSpace} />
                 )}
+                <View style={[styles.bubbleCol, mine && { alignItems: 'flex-end' }]}>
                 <Pressable
                   onLongPress={() => !m.local && setMenuFor(m)}
                   onPress={() => { if (m.local?.status === 'failed') m.local.retry?.() }}
                   delayLongPress={300}
                   style={({ pressed }) => [
-                    styles.bubble, mine ? styles.bubbleMine : styles.bubbleOther,
+                    styles.bubble, { maxWidth: '100%' }, mine ? styles.bubbleMine : styles.bubbleOther,
                     item.last && (mine ? styles.tailMine : styles.tailOther),
                     m.is_priority && !removed && styles.bubblePriority,
                     isImage && styles.bubbleImage,
@@ -503,13 +537,27 @@ export default function GroupChatScreen() {
                         </TouchableOpacity>
                       )}
                       {m.kind === 'audio' && (
-                        <VoicePlayer uri={m.local?.uri ?? (m.media_path ? media[m.media_path] : undefined)} durationMs={m.duration_ms} tint={mine ? '#fff' : colorFor(m.sender_id)} />
+                        <VoicePlayer uri={m.local?.uri ?? (m.media_path ? media[m.media_path] : undefined)} durationMs={m.duration_ms} tint={mine ? '#fff' : colorFor(m.sender_id)} seed={m.id} />
                       )}
                       {!!m.content && <Text style={[styles.msgText, { color: fg }, isImage && styles.caption]}>{m.content}</Text>}
                     </>
                   )}
                   {!(isImage && !m.content) && meta}
                 </Pressable>
+                {chips.length > 0 && (
+                  <View style={[styles.chips, mine ? { right: 8 } : { left: 8 }]}>
+                    {chips.map((c) => (
+                      <TouchableOpacity
+                        key={c.emoji} onPress={() => react(m, c.emoji)} style={[styles.chip, c.mine && styles.chipMine]}
+                        accessibilityLabel={`${c.emoji} ${c.count}${c.mine ? ', ta réaction' : ''}`}
+                      >
+                        <Text style={styles.chipEmoji}>{c.emoji}</Text>
+                        {c.count > 1 && <Text style={styles.chipCount}>{c.count}</Text>}
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+                )}
+                </View>
               </View>
             )
           }}
@@ -592,6 +640,18 @@ export default function GroupChatScreen() {
         <Pressable style={styles.menuBackdrop} onPress={() => setMenuFor(null)}>
           {menuFor && (
             <View style={styles.menu}>
+              {!menuFor.removed_reason && withReactions && (
+                <View style={styles.reactBar}>
+                  {REACTIONS.map((e) => {
+                    const on = !!meId && menuFor.reactions?.[meId] === e
+                    return (
+                      <TouchableOpacity key={e} onPress={() => { const m = menuFor; setMenuFor(null); react(m, e) }} style={[styles.reactBtn, on && styles.reactBtnOn]} accessibilityLabel={`Réagir ${e}`}>
+                        <Text style={styles.reactEmoji}>{e}</Text>
+                      </TouchableOpacity>
+                    )
+                  })}
+                </View>
+              )}
               <Text style={styles.menuPreview} numberOfLines={2}>{messagePreview(menuFor)}</Text>
               {!menuFor.removed_reason && canWrite && (
                 <MenuItem icon="arrow-undo" label="Répondre" onPress={() => { setReplyTo(menuFor); setMenuFor(null) }} />
@@ -611,6 +671,17 @@ export default function GroupChatScreen() {
           )}
         </Pressable>
       </Modal>
+
+      {/* Pièces jointes, façon messagerie */}
+      <ActionSheet
+        visible={attachOpen} onClose={() => setAttachOpen(false)} layout="grid" title="Envoyer"
+        options={[
+          { key: 'library', label: 'Galerie', icon: 'images', color: '#7C3AED', onPress: () => sendPhoto('library') },
+          { key: 'camera', label: 'Appareil photo', icon: 'camera', color: '#E11D48', onPress: () => sendPhoto('camera') },
+          ...(VOICE_ENABLED ? [{ key: 'voice', label: 'Message vocal', icon: 'mic' as const, color: '#EA580C', onPress: () => setRecording(true) }] : []),
+          ...(isOwner && group ? [{ key: 'invite', label: 'Inviter', icon: 'person-add' as const, color: '#0F8F4F', onPress: () => shareGroupInvite(group.name, group.invite_code) }] : []),
+        ]}
+      />
 
       {/* Photo en plein écran */}
       <Modal visible={!!viewer} transparent animationType="fade" onRequestClose={() => setViewer(null)}>
@@ -650,7 +721,7 @@ export default function GroupChatScreen() {
             <Text style={styles.sheetSection}>{members.length} membre{members.length > 1 ? 's' : ''}</Text>
             {[...members].sort((a, b) => (a === group?.created_by ? -1 : b === group?.created_by ? 1 : 0)).map((uid) => (
               <View key={uid} style={styles.memberRow}>
-                <View style={[styles.memberAvatar, { backgroundColor: colorFor(uid) }]}><Text style={styles.memberAvatarText}>{initials(names[uid])}</Text></View>
+                <Avatar uri={avatars[uid]} label={initials(names[uid])} size={42} background={colorFor(uid)} textStyle={styles.memberAvatarText} />
                 <Text style={styles.memberName} numberOfLines={1}>{uid === meId ? 'Toi' : (names[uid] ?? 'Membre')}</Text>
                 {group?.created_by === uid && <Text style={styles.ownerTag}>Créateur</Text>}
               </View>
@@ -697,6 +768,16 @@ const styles = StyleSheet.create({
   avatar: { width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center', marginBottom: 1 },
   avatarText: { color: '#fff', fontSize: 11.5, fontWeight: '900' },
   avatarSpace: { width: 30 },
+  bubbleCol: { maxWidth: '78%' },
+  chips: { position: 'absolute', bottom: -14, flexDirection: 'row', gap: 4 },
+  chip: { flexDirection: 'row', alignItems: 'center', gap: 3, backgroundColor: '#fff', borderRadius: 12, paddingHorizontal: 6, paddingVertical: 2, borderWidth: 1, borderColor: '#E3EAF4', shadowColor: '#0F1B2D', shadowOpacity: 0.08, shadowRadius: 2, shadowOffset: { width: 0, height: 1 }, elevation: 1 },
+  chipMine: { backgroundColor: colors.primaryTint, borderColor: '#B9D3F7' },
+  chipEmoji: { fontSize: 13 },
+  chipCount: { fontSize: 11.5, fontWeight: '800', color: colors.textMuted },
+  reactBar: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 10, paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: '#EEF2F8' },
+  reactBtn: { width: 42, height: 42, borderRadius: 21, alignItems: 'center', justifyContent: 'center' },
+  reactBtnOn: { backgroundColor: colors.primaryTint },
+  reactEmoji: { fontSize: 26 },
   bubble: { maxWidth: '78%', minWidth: 76, paddingHorizontal: 11, paddingTop: 7, paddingBottom: 5, borderRadius: 18, shadowColor: '#0F1B2D', shadowOpacity: 0.07, shadowRadius: 2, shadowOffset: { width: 0, height: 1 }, elevation: 1 },
   bubbleMine: { backgroundColor: MINE },
   bubbleOther: { backgroundColor: '#fff' },

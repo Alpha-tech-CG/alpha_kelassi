@@ -10,6 +10,8 @@ import { FadeIn } from '../../components/FadeIn'
 import { CognixLoader } from '../../components/CognixLoader'
 import { AnnouncementBanner } from '../../components/AnnouncementBanner'
 import { useBilling } from '../../hooks/useBilling'
+import { useMyPhotos } from '../../lib/profilePhotos'
+import { Avatar, CoverHeader } from '../../components/ProfilePhotos'
 
 interface SubjectVM { id: string; name: string; icon: string | null; progress: number }
 
@@ -27,6 +29,8 @@ export default function HomeScreen() {
   const { level, track, ready } = useLevel()
   // Formule de l'élève : choisit les annonces qui le visent (gratuit / abonné).
   const { me, loading: billingLoading } = useBilling()
+  // Photo de profil et de couverture choisies dans l'onglet Profil.
+  const { photos } = useMyPhotos()
   const [name, setName] = useState('')
   const [xp, setXp] = useState(0)
   const [streak, setStreak] = useState(0)
@@ -87,12 +91,12 @@ export default function HomeScreen() {
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={{ paddingBottom: 40 }} showsVerticalScrollIndicator={false}>
-      {/* Header vert arrondi */}
-      <View style={styles.header}>
+      {/* En-tête arrondi : photo de couverture de l'élève, bleu par défaut */}
+      <CoverHeader uri={photos?.coverUrl} style={styles.header}>
         <View style={styles.headerRow}>
           <View style={styles.headerLeft}>
-            <TouchableOpacity style={styles.avatar} onPress={() => router.push('/(tabs)/profil')}>
-              <Text style={styles.avatarText}>{name[0]?.toUpperCase() ?? '?'}</Text>
+            <TouchableOpacity style={styles.avatar} onPress={() => router.push('/(tabs)/profil')} accessibilityLabel="Mon profil">
+              <Avatar uri={photos?.avatarUrl} label={name[0]?.toUpperCase() ?? '?'} size={50} radius={16} background="transparent" textStyle={styles.avatarText} />
               <View style={styles.avatarBadge}><Text style={styles.avatarBadgeText}>{lvl}</Text></View>
             </TouchableOpacity>
             <View style={{ flex: 1 }}>
@@ -117,7 +121,7 @@ export default function HomeScreen() {
           <Text style={styles.progHint}>Continue : {overall}% de ton parcours complété !</Text>
         </View>
         </FadeIn>
-      </View>
+      </CoverHeader>
 
       <View style={styles.body}>
         {/* Annonce de la console admin */}
