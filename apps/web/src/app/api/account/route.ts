@@ -28,5 +28,14 @@ export async function DELETE(req: Request) {
     return NextResponse.json({ error: { code: 'DB_ERROR', message: 'Une erreur est survenue, réessaie plus tard.' } }, { status: 500 })
   }
 
+  // Photos de profil et de couverture (migr 087) : les fichiers ne suivent pas la cascade.
+  try {
+    const bucket = getAdmin().storage.from('profile-media')
+    const { data: files } = await bucket.list(user.id, { limit: 100 })
+    if (files?.length) await bucket.remove(files.map((f) => `${user.id}/${f.name}`))
+  } catch (err) {
+    console.error('[/api/account] photos de profil non effacées', err)
+  }
+
   return NextResponse.json({ data: { deleted: true } })
 }

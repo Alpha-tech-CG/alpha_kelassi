@@ -17,7 +17,10 @@ import { startAppLockTracking, shouldRequireUnlock, clearAppLock } from '../lib/
 import { trackAppOpen } from '../lib/analytics'
 import { UpdateGate } from '../components/UpdateGate'
 import { syncRemindersFromServer, clearReminders, Notifications } from '../lib/reminders'
+import { syncTimetableReminders, clearTimetableReminders } from '../lib/timetable'
+import { registerPushOnLogin } from '../lib/pushNotifications'
 import type { Session } from '@supabase/supabase-js'
+import { colors, isDark } from '../lib/theme'
 
 // Police par défaut de toute l'app = Nunito (design final). Les titres passent
 // en Poppins via `fonts.heading` dans les styles.
@@ -140,18 +143,22 @@ export default function RootLayout() {
   const userId = session?.user.id ?? null
   useEffect(() => {
     if (!ready) return
-    if (!userId) { clearReminders(); return }
+    if (!userId) { clearReminders(); clearTimetableReminders(); return }
     syncRemindersFromServer()
+    syncTimetableReminders()
+    // Notifications push (messages de groupe, corrections prêtes) : autorisation demandée une fois.
+    registerPushOnLogin()
     let sub: { remove: () => void } | null = null
     try {
       sub = AppState.addEventListener('change', (state) => {
-        if (state === 'active') syncRemindersFromServer()
+        if (state === 'active') { syncRemindersFromServer(); syncTimetableReminders() }
       })
     } catch { /* no-op */ }
     return () => { try { sub?.remove() } catch { /* no-op */ } }
   }, [ready, userId])
 
-  // Toucher un rappel ouvre le planning (y compris quand l'appli était fermée).
+  // Toucher une notification ouvre l'écran concerné (planning, emploi du temps,
+  // groupe, correction), y compris quand l'appli était fermée.
   const lastResponse = Notifications.useLastNotificationResponse()
   const handledResponse = useRef<string | null>(null)
   useEffect(() => {
@@ -160,7 +167,7 @@ export default function RootLayout() {
     if (handledResponse.current === id) return
     handledResponse.current = id
     const url = (lastResponse.notification.request.content.data as { url?: string } | null)?.url
-    if (url === '/planning') router.push('/planning' as any)
+    if (url && /^\/(planning|emploi-du-temps|groupes|correction)(\/[\w-]+)?$/.test(url)) router.push(url as any)
   }, [lastResponse, navState?.key, session, router])
 
   function handleUnlock() {
@@ -207,7 +214,7 @@ export default function RootLayout() {
             headerShown: false,
             animation: 'slide_from_right',
             animationDuration: 280,
-            contentStyle: route.name === '(tabs)' ? undefined : { paddingBottom: insets.bottom, backgroundColor: '#fff' },
+            contentStyle: route.name === '(tabs)' ? undefined : { paddingBottom: insets.bottom, backgroundColor: colors.card },
           })}
         >
           <Stack.Screen name="(auth)" options={{ animation: 'fade' }} />
@@ -218,7 +225,7 @@ export default function RootLayout() {
           <Stack.Screen name="flashcards/index" options={{ headerShown: false }} />
           <Stack.Screen name="onboarding" options={{ headerShown: false, gestureEnabled: false, animation: 'fade' }} />
         </Stack>
-        <StatusBar style={splashDone ? 'dark' : 'light'} backgroundColor={splashDone ? '#F4F8FE' : SPLASH_BG} />
+        <StatusBar style={splashDone && !isDark ? 'dark' : 'light'} backgroundColor={splashDone ? colors.background : SPLASH_BG} />
         {/* Verrouillage biométrique/PIN : overlay plein écran par-dessus la
             navigation existante, affiché seulement quand un déverrouillage est
             requis (retour au premier plan après > 5 min en arrière-plan). */}

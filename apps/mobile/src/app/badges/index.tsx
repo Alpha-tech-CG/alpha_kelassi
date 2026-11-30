@@ -74,10 +74,10 @@ const styles = StyleSheet.create({
   counterLabel: { fontSize: 13, color: '#E7F0FD', fontWeight: '700', marginTop: 2 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   badge: { width: '47%', flexGrow: 1, backgroundColor: colors.card, borderRadius: radius.lg, padding: 16, alignItems: 'center', borderWidth: 1, borderColor: colors.cardBorder, ...cardShadow },
-  badgeLocked: { backgroundColor: '#F1F4F9', borderColor: '#E3E9F2' },
+  badgeLocked: { backgroundColor: colors.surface, borderColor: colors.cardBorder },
   badgeIcon: { fontSize: 40, marginBottom: 8 },
   iconLocked: { opacity: 0.5 },
   badgeLabel: { fontSize: 14, fontWeight: '800', color: colors.text, textAlign: 'center' },
   badgeDesc: { fontSize: 11, color: colors.textMuted, textAlign: 'center', marginTop: 4, lineHeight: 15 },
-  textLocked: { color: '#9AA6B5' },
+  textLocked: { color: colors.textMuted },
 })

@@ -1,11 +1,12 @@
-import { useEffect, useRef, useState } from 'react'
-import { View, Text, TouchableOpacity, StyleSheet, ActivityIndicator, Alert } from 'react-native'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { View, Text, TouchableOpacity, StyleSheet, ActivityIndicator, Alert, Pressable } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
 import {
   useAudioPlayer, useAudioPlayerStatus, useAudioRecorder, useAudioRecorderState,
   RecordingPresets, requestRecordingPermissionsAsync, setAudioModeAsync,
 } from 'expo-audio'
 import { colors } from '../lib/theme'
+import { waveform } from '../lib/messaging'
 
 /** 1.0.21+ : module audio natif présent (la 1.0.20 reçoit une version sans micro). */
 export const VOICE_ENABLED = true
@@ -15,15 +16,21 @@ export function fmtDuration(ms: number) {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 }
 
-/** Bulle audio : lecture / pause, barre de progression, durée. */
-export function VoicePlayer({ uri, durationMs, tint }: { uri: string | undefined; durationMs?: number | null; tint: string }) {
+const RATES = [1, 1.5, 2] as const
+
+/** Bulle audio : lecture / pause, onde sonore (touchée = avance à cet endroit), durée, vitesse. */
+export function VoicePlayer({ uri, durationMs, tint, seed }: { uri: string | undefined; durationMs?: number | null; tint: string; seed?: string }) {
   const player = useAudioPlayer(uri ? { uri } : null)
   const status = useAudioPlayerStatus(player)
+  const [rate, setRate] = useState<(typeof RATES)[number]>(1)
+  const [width, setWidth] = useState(0)
+  const bars = useMemo(() => waveform(seed ?? `${durationMs ?? 0}`), [seed, durationMs])
   const total = (status.duration || (durationMs ?? 0) / 1000) || 0
   const progress = total > 0 ? Math.min(1, status.currentTime / total) : 0
   // Sur ma bulle bleue, la teinte est blanche : icône bleue, piste et durée claires.
   const onDark = tint.toLowerCase() === '#fff' || tint.toLowerCase() === '#ffffff'
   const iconColor = onDark ? colors.primary : '#fff'
+  const idle = onDark ? 'rgba(255,255,255,0.4)' : 'rgba(15,27,45,0.18)'
 
   useEffect(() => {
     if (status.didJustFinish) { player.pause(); player.seekTo(0).catch(() => null) }
@@ -33,9 +40,22 @@ export function VoicePlayer({ uri, durationMs, tint }: { uri: string | undefined
     if (!uri) return
     if (status.playing) return player.pause()
     await setAudioModeAsync({ playsInSilentMode: true, allowsRecording: false }).catch(() => null)
+    player.setPlaybackRate(rate)
     player.play()
   }
 
+  function cycleRate() {
+    const next = RATES[(RATES.indexOf(rate) + 1) % RATES.length]!
+    setRate(next)
+    player.setPlaybackRate(next)
+  }
+
+  function seek(x: number) {
+    if (!uri || !total || !width) return
+    player.seekTo(Math.max(0, Math.min(1, x / width)) * total).catch(() => null)
+  }
+
+  const played = Math.round(progress * bars.length)
   return (
     <View style={styles.player}>
       <TouchableOpacity onPress={toggle} style={[styles.playBtn, { backgroundColor: tint }]} accessibilityLabel={status.playing ? 'Pause' : 'Écouter'}>
@@ -43,10 +63,23 @@ export function VoicePlayer({ uri, durationMs, tint }: { uri: string | undefined
           : <Ionicons name={status.playing ? 'pause' : 'play'} size={20} color={iconColor} style={!status.playing && { marginLeft: 2 }} />}
       </TouchableOpacity>
       <View style={{ flex: 1 }}>
-        <View style={[styles.track, onDark && { backgroundColor: 'rgba(255,255,255,0.35)' }]}><View style={[styles.trackFill, { width: `${progress * 100}%`, backgroundColor: tint }]} /></View>
-        <Text style={[styles.dur, onDark && { color: 'rgba(255,255,255,0.85)' }]}>{fmtDuration((status.playing || status.currentTime > 0 ? status.currentTime : total) * 1000)}</Text>
+        <Pressable
+          style={styles.wave} onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
+          onPress={(e) => seek(e.nativeEvent.locationX)} accessibilityLabel="Avancer dans le message vocal"
+        >
+          {bars.map((h, i) => (
+            <View key={i} style={[styles.bar, { height: h, backgroundColor: i < played ? tint : idle }]} />
+          ))}
+        </Pressable>
+        <View style={styles.metaRow}>
+          <Text style={[styles.dur, onDark && { color: 'rgba(255,255,255,0.85)' }]}>{fmtDuration((status.playing || status.currentTime > 0 ? status.currentTime : total) * 1000)}</Text>
+          {(status.playing || rate !== 1) && (
+            <TouchableOpacity onPress={cycleRate} hitSlop={8} style={[styles.rate, { backgroundColor: onDark ? 'rgba(255,255,255,0.25)' : 'rgba(15,27,45,0.08)' }]} accessibilityLabel="Vitesse de lecture">
+              <Text style={[styles.rateText, { color: onDark ? '#fff' : colors.text }]}>{String(rate).replace('.', ',')}×</Text>
+            </TouchableOpacity>
+          )}
+        </View>
       </View>
-      <Ionicons name="mic" size={18} color={tint} />
     </View>
   )
 }
@@ -106,12 +139,15 @@ export function VoiceRecorder({ onCancel, onDone }: { onCancel: () => void; onDo
 }
 
 const styles = StyleSheet.create({
-  player: { flexDirection: 'row', alignItems: 'center', gap: 10, width: 230, paddingVertical: 4 },
-  playBtn: { width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center' },
-  track: { height: 4, borderRadius: 2, backgroundColor: 'rgba(15,27,45,0.15)', overflow: 'hidden' },
-  trackFill: { height: 4, borderRadius: 2 },
-  dur: { fontSize: 11, color: colors.textMuted, marginTop: 4 },
-  recBar: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: '#fff', borderRadius: 26, paddingLeft: 16, paddingRight: 4, paddingVertical: 4 },
+  player: { flexDirection: 'row', alignItems: 'center', gap: 10, width: 240, paddingVertical: 4 },
+  playBtn: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
+  wave: { height: 26, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  bar: { width: 3, borderRadius: 1.5 },
+  metaRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 2 },
+  dur: { fontSize: 11, color: colors.textMuted },
+  rate: { paddingHorizontal: 7, paddingVertical: 1, borderRadius: 8 },
+  rateText: { fontSize: 11, fontWeight: '900' },
+  recBar: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: colors.card, borderRadius: 26, paddingLeft: 16, paddingRight: 4, paddingVertical: 4 },
   recMid: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8 },
   recDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: '#DC2626' },
   recTime: { fontSize: 16, fontWeight: '800', color: colors.text, fontVariant: ['tabular-nums'] },

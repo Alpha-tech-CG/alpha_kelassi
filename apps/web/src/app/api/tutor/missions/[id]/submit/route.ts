@@ -5,6 +5,16 @@ import { authenticate } from '@/lib/supabase/api'
 import { admin, aiVerifySolution, aiGenerateSolution, creditTutor, recomputeTutorScore, rewardForAttempt, MAX_ATTEMPTS } from '@/lib/tutor'
 import { rateLimit, tooMany } from '@/lib/rate-limit'
 import { assertTrustedOrigin } from '@/lib/origin-check'
+import { sendPush } from '@/lib/push'
+
+/** Prévient l'élève que sa correction est prête (pastille + notification, migr 088). */
+function notifyStudent(studentId: string, missionId: string) {
+  after(() => sendPush([studentId], {
+    title: 'Ta correction est prête',
+    body: 'Un tuteur a corrigé ton exercice. Touche pour la voir.',
+    data: { url: `/correction/${missionId}`, kind: 'corrections', mission_id: missionId },
+  }).catch((e) => console.error('[push correction]', e)))
+}
 
 export const maxDuration = 60
 
@@ -57,6 +67,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     await recomputeTutorScore(user.id)
     // Pro Max : analyse approfondie de la copie, après la réponse au tuteur.
     after(() => runDeepCopyAnalysis(id).catch((e) => console.error('[deep-copy]', e)))
+    notifyStudent(mission.student_id, id)
     return NextResponse.json({ data: { status: 'delivered', reward_fcfa: reward } }, { status: 201 })
   }
 
@@ -73,5 +84,6 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     status: 'delivered', delivered_at: new Date().toISOString(), attempts: attempt, reward_fcfa: 0, ai_verdict: solutionText,
   }).eq('id', id)
   after(() => runDeepCopyAnalysis(id).catch((e) => console.error('[deep-copy]', e)))
+  notifyStudent(mission.student_id, id)
   return NextResponse.json({ data: { status: 'delivered_ai', ai_feedback: verdict.feedback } }, { status: 201 })
 }

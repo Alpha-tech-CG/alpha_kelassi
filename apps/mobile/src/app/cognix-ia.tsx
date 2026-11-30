@@ -3,6 +3,7 @@ import {
   View, Text, TextInput, TouchableOpacity, FlatList, Image, Animated,
   StyleSheet, KeyboardAvoidingView, Platform, } from 'react-native'
 import { fetch as expoFetch } from 'expo/fetch'
+import { Ionicons } from '@expo/vector-icons'
 import { useRouter } from 'expo-router'
 import { supabase } from '../lib/supabase'
 import { API_URL } from '../lib/config'
@@ -11,6 +12,7 @@ import { colors, fonts, radius, cardShadow } from '../lib/theme'
 import { SolarIcon } from '../icons/solar'
 import { LoaderDots } from '../components/CognixLoader'
 import { latexToText } from '../lib/latexText'
+import { VoiceTutor } from '../components/VoiceTutor'
 
 /**
  * Réponse du tuteur en texte simple, sans le balisage Markdown/LaTeX brut (« ## », « ** »,
@@ -26,7 +28,6 @@ function cleanAnswer(text: string): string {
 
 interface Message { id: string; role: 'user' | 'assistant'; content: string; streaming?: boolean }
 
-/** Cognix IA : le tuteur en discussion (ouvert depuis le Studio). */
 export default function TuteurScreen() {
   const router = useRouter()
   const [messages, setMessages] = useState<Message[]>([])
@@ -36,6 +37,12 @@ export default function TuteurScreen() {
   const [quotaRemaining, setQuotaRemaining] = useState<number | null>(null)
   const [quotaText, setQuotaText] = useState<string | null>(null)
   const [quotaReached, setQuotaReached] = useState(false)
+  // Conversation vocale (micro → réponse lue à voix haute), échanges recopiés dans le fil.
+  const [voiceOpen, setVoiceOpen] = useState(false)
+  const addVoiceExchange = useCallback((question: string, answer: string) => {
+    const id = Math.random().toString(36)
+    setMessages((prev) => [...prev, { id: `${id}-q`, role: 'user', content: `🎤 ${question}` }, { id: `${id}-a`, role: 'assistant', content: answer }])
+  }, [])
   const listRef = useRef<FlatList>(null)
 
   useEffect(() => {
@@ -294,6 +301,11 @@ export default function TuteurScreen() {
             returnKeyType="send"
             onSubmitEditing={sendMessage}
           />
+          {!input.trim() && !loading ? (
+            <TouchableOpacity style={styles.sendBtn} onPress={() => setVoiceOpen(true)} accessibilityRole="button" accessibilityLabel="Parler à Cognix à voix haute">
+              <Ionicons name="mic" size={22} color="#fff" />
+            </TouchableOpacity>
+          ) : (
           <TouchableOpacity
             style={[styles.sendBtn, (!input.trim() || loading) && styles.sendBtnDisabled]}
             onPress={sendMessage}
@@ -303,8 +315,17 @@ export default function TuteurScreen() {
           >
             {loading ? <LoaderDots color={"#fff"} size={6} /> : <SolarIcon name="send" size={20} color="#fff" />}
           </TouchableOpacity>
+          )}
         </View>
       </View>
+
+      <VoiceTutor
+        visible={voiceOpen}
+        onClose={() => setVoiceOpen(false)}
+        sessionId={sessionId}
+        onSession={setSessionId}
+        onExchange={addVoiceExchange}
+      />
     </KeyboardAvoidingView>
   )
 }
@@ -344,7 +365,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: colors.primary,
     paddingTop: 52, paddingHorizontal: 20, paddingBottom: 22, borderBottomLeftRadius: 32, borderBottomRightRadius: 32,
   },
-  avatarRing: { width: 54, height: 54, borderRadius: 27, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' },
+  avatarRing: { width: 54, height: 54, borderRadius: 27, backgroundColor: colors.card, alignItems: 'center', justifyContent: 'center' },
   avatarImg: { width: 50, height: 50, borderRadius: 25 },
   onlineDot: { position: 'absolute', right: 1, bottom: 2, width: 13, height: 13, borderRadius: 7, backgroundColor: '#22C55E', borderWidth: 2, borderColor: '#fff' },
   headerTitle: { fontSize: 20, fontFamily: fonts.headingBlack, color: '#fff' },
@@ -379,7 +400,7 @@ const styles = StyleSheet.create({
   suggestionText: { fontSize: 13, color: colors.text, lineHeight: 18 },
   msgRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 8 },
   msgRowUser: { justifyContent: 'flex-end' },
-  msgAvatar: { width: 30, height: 30, borderRadius: 15, backgroundColor: '#fff', borderWidth: 1, borderColor: colors.cardBorder },
+  msgAvatar: { width: 30, height: 30, borderRadius: 15, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.cardBorder },
   bubble: { maxWidth: '82%', paddingHorizontal: 15, paddingVertical: 11, borderRadius: 20 },
   bubbleUser: { backgroundColor: colors.primary, borderBottomRightRadius: 6 },
   bubbleAssistant: { backgroundColor: colors.card, borderWidth: 1, borderColor: colors.cardBorder, borderBottomLeftRadius: 6, ...cardShadow },

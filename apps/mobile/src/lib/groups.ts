@@ -3,6 +3,9 @@ import * as ImagePicker from 'expo-image-picker'
 import * as FileSystem from 'expo-file-system/legacy'
 import { supabase } from './supabase'
 import { API_URL } from './config'
+import { api } from './billing'
+import { shrinkImage } from './profilePhotos'
+export { REACTIONS, reactionSummary, isMissingColumn } from './messaging'
 
 /** Lien d'invitation web : ouvre l'appli et inscrit l'élève (page /rejoindre/[code]). */
 export function inviteLink(code: string) {
@@ -32,15 +35,19 @@ function base64ToBytes(b64: string): Uint8Array {
   return out
 }
 
-export async function pickGroupPhoto(source: 'camera' | 'library') {
+/** Une photo (appareil) ou jusqu'à 10 photos d'un coup (galerie), comme dans les messageries. */
+export async function pickGroupPhotos(source: 'camera' | 'library') {
   const picker = source === 'camera'
     ? { req: ImagePicker.requestCameraPermissionsAsync, launch: ImagePicker.launchCameraAsync }
     : { req: ImagePicker.requestMediaLibraryPermissionsAsync, launch: ImagePicker.launchImageLibraryAsync }
   const perm = await picker.req()
   if (!perm.granted) throw new Error('Autorisation refusée. Active l’accès dans les réglages du téléphone.')
-  const res = await picker.launch({ mediaTypes: ['images'], quality: 0.6, allowsEditing: false })
-  if (res.canceled || !res.assets?.[0]) return null
-  return res.assets[0]
+  const res = await picker.launch({
+    mediaTypes: ['images'], quality: 0.6, allowsEditing: false,
+    ...(source === 'library' ? { allowsMultipleSelection: true, selectionLimit: 10, orderedSelection: true } : {}),
+  })
+  if (res.canceled || !res.assets?.length) return []
+  return res.assets.slice(0, 10)
 }
 
 /** Téléverse un fichier local dans le dossier du groupe ; renvoie le chemin de stockage. */
@@ -52,6 +59,32 @@ export async function uploadGroupMedia(groupId: string, localUri: string, ext: s
   const { error } = await supabase.storage.from('group-media').upload(path, base64ToBytes(base64), { contentType, upsert: false })
   if (error) throw new Error('Envoi du fichier impossible. Vérifie ta connexion.')
   return path
+}
+
+// ── Réglages du groupe (créateur) : photo et description (migr 088) ─────────
+
+/** PATCH /api/groups/:id ; renvoie le message d'erreur à afficher, ou null. */
+export async function updateGroup(groupId: string, patch: { description?: string | null; photo_path?: string | null }) {
+  const res = await api(`/api/groups/${groupId}`, { method: 'PATCH', body: JSON.stringify(patch) })
+  return res.ok ? null : (res.json.error?.message as string | undefined) ?? 'La modification n’a pas pu être enregistrée. Réessaie.'
+}
+
+/** Choisit, recadre, réduit et enregistre la photo du groupe. Renvoie le fichier local (affichage immédiat). */
+export async function changeGroupPhoto(groupId: string): Promise<{ path: string; uri: string } | null> {
+  const perm = await ImagePicker.requestMediaLibraryPermissionsAsync()
+  if (!perm.granted) throw new Error('Autorise l’accès aux photos dans les réglages du téléphone.')
+  const res = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 1, allowsEditing: true, aspect: [1, 1] })
+  if (res.canceled || !res.assets?.[0]) return null
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) throw new Error('Ta session a expiré. Reconnecte-toi.')
+  const uri = await shrinkImage(res.assets[0].uri, 512, res.assets[0].width)
+  const base64 = await FileSystem.readAsStringAsync(uri, { encoding: FileSystem.EncodingType.Base64 })
+  const path = `${groupId}/${user.id}/group-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}.jpg`
+  const { error } = await supabase.storage.from('group-media').upload(path, base64ToBytes(base64), { contentType: 'image/jpeg', upsert: false })
+  if (error) throw new Error('Envoi de la photo impossible. Vérifie ta connexion.')
+  const msg = await updateGroup(groupId, { photo_path: path })
+  if (msg) throw new Error(msg)
+  return { path, uri }
 }
 
 /** URLs signées (1 h) pour afficher les médias, par lot. */

@@ -255,7 +255,7 @@ const styles = StyleSheet.create({
   primaryText: { color: colors.onPrimary, fontWeight: '900', fontSize: 15 },
   timer: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: colors.navy, marginHorizontal: 16, borderRadius: radius.lg, paddingHorizontal: 14, paddingVertical: 10 },
   timerText: { color: '#fff', fontSize: 22, fontWeight: '900', fontVariant: ['tabular-nums'] },
-  timerBtn: { backgroundColor: '#fff', borderRadius: radius.md, paddingHorizontal: 14, paddingVertical: 8 },
+  timerBtn: { backgroundColor: colors.card, borderRadius: radius.md, paddingHorizontal: 14, paddingVertical: 8 },
   timerBtnText: { color: colors.text, fontWeight: '900' },
   solutionLabel: { fontSize: 12, fontWeight: '900', color: colors.primary, letterSpacing: 1, marginBottom: 8 },
   error: { backgroundColor: '#FDE2E1', color: colors.red, padding: 12, borderRadius: radius.md, marginBottom: 12, fontWeight: '700' },

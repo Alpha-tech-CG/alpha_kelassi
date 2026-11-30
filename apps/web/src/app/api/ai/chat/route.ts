@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { authenticate } from '@/lib/supabase/api'
 import { createClient as createAdminClient } from '@supabase/supabase-js'
 import type { Database } from '@alpha-kelassi/types'
-import { GoogleGenAI } from '@google/genai'
+import { GoogleGenAI, type GenerateContentResponse } from '@google/genai'
 import { GEMINI_CHAT_MODELS } from '@/lib/ai/model'
 import { z } from 'zod'
 import { createHash } from 'crypto'
@@ -14,8 +14,18 @@ import {
 } from '@/lib/subscription/server'
 import { rateLimit, tooMany } from '@/lib/rate-limit'
 import { detectInjectionAttempt } from '@/lib/ai/prompt-guard'
+import { openFirstResponsiveStream, VoiceTranscriptSplitter, VOICE_PROMPT, type FirstChunkStream } from '@/lib/ai/chat-stream'
 
 export const maxDuration = 60
+
+/**
+ * Délai accordé à un modèle pour envoyer son premier mot avant de basculer sur
+ * le suivant (le dernier modèle de la liste n'a pas de délai).
+ */
+const FIRST_TOKEN_TIMEOUT_MS = Number(process.env['AI_CHAT_FIRST_TOKEN_TIMEOUT_MS'] ?? 8000)
+
+/** Formats audio lus par Gemini (l'appli envoie de l'AAC sur Android, du WAV sur iPhone). */
+const AUDIO_MIME = ['audio/aac', 'audio/wav', 'audio/x-wav', 'audio/mp4', 'audio/mpeg', 'audio/mp3', 'audio/ogg', 'audio/webm', 'audio/flac'] as const
 
 // ── Clients lazy (jamais instanciés au build time) ──────────────────────────
 
@@ -39,14 +49,19 @@ function getAdmin() {
 // ── Validation ───────────────────────────────────────────────────────────────
 
 const chatSchema = z.object({
-  question:    z.string().min(1).max(2000),
+  question:    z.string().max(2000).optional().default(''),
   session_id:  z.string().uuid().nullish().transform((v) => v ?? undefined),
   document_id: z.string().uuid().nullish().transform((v) => v ?? undefined),
   image: z.object({
     data:     z.string().min(1),   // base64
     mimeType: z.string().min(1),   // 'image/jpeg' etc.
   }).optional(),
-})
+  /** Mode vocal : question enregistrée au micro (≤ 60 s), réponse courte à lire à voix haute. */
+  audio: z.object({
+    data:     z.string().min(1).max(3_000_000),   // base64 (≈ 2,2 Mo d'audio)
+    mimeType: z.enum(AUDIO_MIME),
+  }).optional(),
+}).refine((b) => b.question.trim().length > 0 || !!b.audio, { message: 'Question vide' })
 
 // ── Prompt système ───────────────────────────────────────────────────────────
 
@@ -105,6 +120,12 @@ function sanitize(text: string): string {
 }
 
 // ── Handler principal ────────────────────────────────────────────────────────
+//
+// Vitesse (29/11) : les élèves trouvaient Cognix trop lent. Les lectures en base
+// indépendantes partent désormais en parallèle, la recherche documentaire (RAG)
+// n'est faite que pour une question sur un document (la table document_chunks
+// est vide et le modèle d'embedding renvoyait 404 : un aller-retour perdu à
+// chaque question), et un modèle qui ne dit rien en 8 s cède la place au suivant.
 
 export async function POST(req: NextRequest) {
   // Vérifie la clé Gemini avant tout
@@ -120,28 +141,26 @@ export async function POST(req: NextRequest) {
   if (!user) return NextResponse.json({ error: 'Non authentifié' }, { status: 401 })
 
   // Rate limit court terme (anti-burst) — vérifié AVANT le quota journalier
-  // pour économiser l'appel Gemini si l'utilisateur spam le endpoint.
-  const withinBurstLimit = await rateLimit(`ai-chat:${user.id}`, 5, 60)
+  // pour économiser l'appel Gemini si l'utilisateur spam le endpoint. 10/min :
+  // une conversation vocale enchaîne des échanges courts.
+  const [withinBurstLimit, parsed] = await Promise.all([
+    rateLimit(`ai-chat:${user.id}`, 10, 60),
+    req.json().then((json) => chatSchema.safeParse(json), () => null),
+  ])
   if (!withinBurstLimit) return tooMany()
-
-  // Validation du body
-  let body: z.infer<typeof chatSchema>
-  try {
-    body = chatSchema.parse(await req.json())
-  } catch {
-    return NextResponse.json({ error: 'Corps invalide' }, { status: 400 })
-  }
+  if (!parsed?.success) return NextResponse.json({ error: 'Corps invalide' }, { status: 400 })
+  const body = parsed.data
+  const isVoice = !!body.audio
 
   const question = sanitize(body.question)
 
   // Détection basique de tentative de prompt injection (override du system
   // prompt). On reste bienveillant : ce sont des élèves, pas des attaquants
   // professionnels — objectif = filtrer les tentatives évidentes, pas
-  // bloquer agressivement des questions légitimes. Placée AVANT
-  // checkAndIncrementQuota (qui incrémente inconditionnellement, cf.
-  // lib/ai/quota.ts) pour ne pas consommer le quota journalier de l'élève
-  // sur une requête qui de toute façon n'appellera jamais Gemini.
-  if (detectInjectionAttempt(question)) {
+  // bloquer agressivement des questions légitimes. Placée AVANT le quota pour
+  // ne pas consommer le quota journalier de l'élève sur une requête qui de
+  // toute façon n'appellera jamais Gemini.
+  if (question && detectInjectionAttempt(question)) {
     return NextResponse.json({
       error: {
         code: 'INJECTION_BLOCKED',
@@ -153,15 +172,16 @@ export async function POST(req: NextRequest) {
   // Session fournie : elle doit appartenir à l'élève (lue avec SON client, donc
   // sous RLS). Les messages sont ensuite écrits avec la clé service : sans ce
   // contrôle, un UUID de session d'autrui suffirait à écrire dans son historique.
-  // Placé avant le quota pour ne pas le consommer sur une requête refusée.
-  if (body.session_id) {
-    const { data: own } = await supabase.from('chat_sessions')
-      .select('id').eq('id', body.session_id).eq('user_id', user.id).maybeSingle()
-    if (!own) return NextResponse.json({ error: { code: 'NOT_FOUND', message: 'Conversation introuvable.' } }, { status: 404 })
-  }
+  // Lue en même temps que la formule effective (serveur).
+  const [own, ent] = await Promise.all([
+    body.session_id
+      ? supabase.from('chat_sessions').select('id').eq('id', body.session_id).eq('user_id', user.id).maybeSingle()
+      : Promise.resolve({ data: { id: null } }),
+    getEntitlements(user.id),
+  ])
+  if (!own.data) return NextResponse.json({ error: { code: 'NOT_FOUND', message: 'Conversation introuvable.' } }, { status: 404 })
 
-  // Formule effective (serveur) — l'analyse d'une photo d'énoncé est une fonction Pro.
-  const ent = await getEntitlements(user.id)
+  // L'analyse d'une photo d'énoncé est une fonction Pro.
   if (body.image && !ent.can('ai_document_analysis')) return planRequired('ai_document_analysis')
 
   // Quota quotidien : consommé AVANT l'appel Gemini, rendu si la requête échoue.
@@ -191,22 +211,44 @@ export async function POST(req: NextRequest) {
     refund = () => refundLegacyQuota(user.id)
   }
 
-  // Session : crée ou récupère
-  let sessionId = body.session_id
-  if (!sessionId) {
-    const { data: session } = await supabase
-      .from('chat_sessions')
-      .insert({ user_id: user.id, document_id: body.document_id ?? null })
-      .select('id')
-      .single()
-    sessionId = session!.id
-  }
-
   // Cache Redis (clé incluant le plan — une réponse construite avec du
   // contenu premium ne doit jamais être servie depuis le cache à un élève
-  // gratuit posant la même question)
+  // gratuit posant la même question). Pas de cache pour une photo ni un audio.
+  const cacheable = !body.image && !isVoice && !body.document_id
   const cacheKey = `cache:chat:${ent.level >= 1 ? 'paid' : 'free'}:${createHash('sha256').update(question.toLowerCase()).digest('hex')}`
-  const cached = await redis.get<string>(cacheKey)
+
+  // Tout ce qui ne dépend que de la question part en même temps.
+  const [sessionRes, cached, history, docRes, chunks] = await Promise.all([
+    body.session_id
+      ? Promise.resolve({ data: { id: body.session_id } })
+      : supabase.from('chat_sessions').insert({ user_id: user.id, document_id: body.document_id ?? null }).select('id').single(),
+    cacheable ? redis.get<string>(cacheKey) : Promise.resolve(null),
+    // Historique des 5 derniers tours (une nouvelle conversation n'en a pas).
+    body.session_id
+      ? supabase.from('chat_messages').select('role, content').eq('session_id', body.session_id)
+          .order('created_at', { ascending: false }).limit(10).then((r) => r.data ?? [])
+      : Promise.resolve([] as { role: string; content: string }[]),
+    // Titre du document (si fourni) pour ancrer Kelassi dans ce document précis
+    body.document_id
+      ? getAdmin().from('documents').select('title').eq('id', body.document_id).single()
+      : Promise.resolve({ data: null }),
+    // Recherche vectorielle RAG : seulement pour une question sur un document.
+    body.document_id && question
+      ? searchRelevantChunks(question, {
+          matchCount:    8,
+          minSimilarity: 0.72,
+          documentId:    body.document_id,
+          isPremium:     ent.level >= 1,
+        })
+      : Promise.resolve([]),
+  ])
+  const sessionId = sessionRes.data?.id
+  if (!sessionId) {
+    await refund()
+    return NextResponse.json({ error: { code: 'DB_ERROR', message: 'Une erreur est survenue, réessaie.' } }, { status: 500 })
+  }
+  const documentTitle = (docRes.data as { title?: string } | null)?.title ?? null
+
   if (cached) {
     saveChatMessages(getAdmin(), sessionId, question, cached).catch(() => {})
     // Même format SSE que la réponse en direct : renvoyer le texte brut laissait la bulle
@@ -232,34 +274,7 @@ export async function POST(req: NextRequest) {
     })
   }
 
-  // Titre du document (si fourni) pour ancrer Kelassi dans ce document précis
-  let documentTitle: string | null = null
-  if (body.document_id) {
-    const { data: doc } = await getAdmin()
-      .from('documents')
-      .select('title')
-      .eq('id', body.document_id)
-      .single()
-    documentTitle = doc?.title ?? null
-  }
-
-  // Recherche vectorielle RAG — seuil abaissé à 0.45 quand un document est ciblé
-  const chunks = await searchRelevantChunks(question, {
-    matchCount:    8,
-    minSimilarity: 0.72,
-    documentId:    body.document_id,
-    isPremium:     ent.level >= 1,
-  })
-
-  // Historique des 5 derniers tours
-  const { data: history } = await supabase
-    .from('chat_messages')
-    .select('role, content')
-    .eq('session_id', sessionId)
-    .order('created_at', { ascending: false })
-    .limit(10)
-
-  const historyText = (history ?? [])
+  const historyText = [...history]
     .reverse()
     .map((m) => `${m.role === 'user' ? 'Élève' : 'Kelassi'}: ${m.content}`)
     .join('\n')
@@ -277,38 +292,41 @@ export async function POST(req: NextRequest) {
     documentTitle ? `DOCUMENT EN COURS D'ÉTUDE : "${documentTitle}"` : null,
     `CONTEXTE EXTRAIT DU DOCUMENT :\n${contextText}`,
     historyText ? `HISTORIQUE RÉCENT :\n${historyText}` : null,
-    `QUESTION DE L'ÉLÈVE :\n${question}`,
+    isVoice
+      ? `QUESTION DE L'ÉLÈVE : dans l'enregistrement audio joint.${question ? `\nTexte qui l'accompagne : ${question}` : ''}`
+      : `QUESTION DE L'ÉLÈVE :\n${question}`,
   ].filter(Boolean).join('\n\n===\n\n')
 
-  // Construction des parts : texte + image optionnelle
+  // Construction des parts : texte + image / audio optionnels
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const parts: any[] = [{ text: userPrompt }]
   if (body.image) {
     parts.push({ inlineData: { mimeType: body.image.mimeType, data: body.image.data } })
   }
+  if (body.audio) {
+    parts.push({ inlineData: { mimeType: body.audio.mimeType === 'audio/x-wav' ? 'audio/wav' : body.audio.mimeType, data: body.audio.data } })
+  }
 
-  // thinkingBudget:0 — désactive le mode "réflexion" de Gemini Flash (réponses rapides)
-  // Modèle saturé (503) ou retiré (404) : on bascule sur le suivant avant d'abandonner.
-  let stream: Awaited<ReturnType<GoogleGenAI['models']['generateContentStream']>> | null = null
-  let lastErr: unknown = null
-  for (const model of GEMINI_CHAT_MODELS) {
-    try {
-      stream = await getGenai().models.generateContentStream({
+  // thinkingBudget:0 — désactive le mode "réflexion" de Gemini Flash (réponses rapides).
+  // Modèle saturé (503), retiré (404) ou muet trop longtemps : on bascule sur le suivant.
+  let opened: FirstChunkStream<GenerateContentResponse>
+  try {
+    opened = await openFirstResponsiveStream<GenerateContentResponse>(
+      GEMINI_CHAT_MODELS,
+      (model, signal) => getGenai().models.generateContentStream({
         model,
-        config:   {
-          systemInstruction: SYSTEM_PROMPT,
+        config: {
+          systemInstruction: isVoice ? `${SYSTEM_PROMPT}\n\n${VOICE_PROMPT}` : SYSTEM_PROMPT,
           thinkingConfig:    { thinkingBudget: 0 },
+          abortSignal:       signal,
+          ...(isVoice ? { maxOutputTokens: 600 } : {}),
         },
         contents: [{ role: 'user', parts }],
-      })
-      break
-    } catch (err) {
-      lastErr = err
-      console.warn(`[chat] ${model} indisponible, modèle suivant:`, err instanceof Error ? err.message.slice(0, 200) : err)
-    }
-  }
-  if (!stream) {
-    const err = lastErr
+      }),
+      FIRST_TOKEN_TIMEOUT_MS,
+      (model, err) => console.warn(`[chat] ${model} indisponible ou trop lent, modèle suivant:`, err instanceof Error ? err.message.slice(0, 200) : err),
+    )
+  } catch (err) {
     // Une requête qui n'aboutit pas ne consomme pas de quota.
     await refund()
     console.error('[chat] Gemini indisponible:', err instanceof Error ? err.message : err)
@@ -318,10 +336,28 @@ export async function POST(req: NextRequest) {
   }
 
   let fullResponse = ''
+  const splitter = isVoice ? new VoiceTranscriptSplitter() : null
 
   const readable = new ReadableStream({
     async start(controller) {
       const enc = new TextEncoder()
+      let transcriptSent = false
+      const sendTranscript = () => {
+        if (!splitter || transcriptSent || splitter.transcript === null) return
+        transcriptSent = true
+        controller.enqueue(enc.encode(`data: ${JSON.stringify({ transcript: splitter.transcript })}\n\n`))
+      }
+      const sendText = (text: string) => {
+        if (!text) return
+        fullResponse += text
+        controller.enqueue(enc.encode(`data: ${JSON.stringify({ text })}\n\n`))
+      }
+      const emit = (raw: string | undefined) => {
+        if (!raw) return
+        const text = splitter ? splitter.push(raw) : raw
+        sendTranscript()
+        sendText(text)
+      }
 
       try {
         // Métadonnées en premier
@@ -334,21 +370,26 @@ export async function POST(req: NextRequest) {
           })}\n\n`
         ))
 
-        for await (const chunk of stream) {
-          const text = chunk.text
-          if (text) {
-            fullResponse += text
-            controller.enqueue(enc.encode(`data: ${JSON.stringify({ text })}\n\n`))
-          }
+        if (opened.first) emit(opened.first.text)
+        while (true) {
+          const step = await opened.rest.next()
+          if (step.done) break
+          emit(step.value.text)
+        }
+        if (splitter) {
+          const tail = splitter.flush()
+          sendTranscript()
+          sendText(tail)
         }
 
         controller.enqueue(enc.encode('event: done\ndata: {}\n\n'))
         controller.close()
 
         // Sauvegarde asynchrone via admin client (le client cookié peut expirer dans le callback)
+        const asked = isVoice ? (splitter?.transcript || question || 'Question vocale') : question
         Promise.all([
-          saveChatMessages(getAdmin(), sessionId!, question, fullResponse),
-          redis.set(cacheKey, fullResponse, { ex: 86400 }),
+          saveChatMessages(getAdmin(), sessionId, asked, fullResponse),
+          cacheable ? redis.set(cacheKey, fullResponse, { ex: 86400 }) : Promise.resolve(null),
         ]).catch(console.error)
       } catch (err) {
         const message = err instanceof Error ? err.message : 'Erreur Gemini inconnue'
