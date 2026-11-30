@@ -193,6 +193,25 @@ Un podcast seul n'a donc besoin que d'ElevenLabs.
   L'écran affiche une fourchette de crédits (`mediaCreditRange`), le serveur calcule le coût exact.
 - Mobile : onglet « Studio » (tuiles Podcast, Vidéo, Flashcards, Cognix IA) ; le tuteur est en `/cognix-ia`.
 
+## 30/11 : bibliothèque partagée et cache de Cognix IA (migration 089)
+
+- **Produire une fois, livrer à tous.** Clé de bibliothèque (`lib/media/library-key.ts`) : type,
+  chapitre, partie, voix (+ style, formats, quiz, sous-titres pour une vidéo), langue, empreinte du
+  texte du cours et `MEDIA_LIBRARY_VERSION` (packages/types). Si l'entrée existe : la demande de
+  l'élève est terminée tout de suite, 0 crédit, fichiers de `library/…`. Si la même production est
+  en cours : la demande attend son résultat (`library_meta.followJobId`). Sinon elle produit, puis
+  le résultat est copié dans `library/…` et rangé (`publishToLibrary`).
+- **Changer de style** (ou de façon d'écrire) : augmenter `MEDIA_LIBRARY_VERSION[type]` ; un cours
+  modifié change d'empreinte et sera produit à nouveau. Sinon, plus aucune production.
+- **Préproduction** : `lib/media/library-fill.ts`, lancée par `/api/cron/media-generations`
+  (podcasts de chaque chapitre et de chacune de ses parties, duo par défaut), limitée par
+  `MEDIA_LIBRARY_DAILY_LIMIT`, au nom de `MEDIA_LIBRARY_OWNER_ID`, jamais débitée.
+  Pilotage depuis le PC : `node scripts/media/library-fill.mjs`. Vidéos : quand leur rendu sera ouvert.
+- **Cognix IA** : table `ai_answer_cache`, première question d'une conversation seulement (sans
+  photo, audio ni document), clé classe + question normalisée (`lib/ai/answer-cache.ts`). Resservie
+  sans Gemini et sans décompter le quota. L'ancien cache Redis (24 h, servi même au milieu d'une
+  conversation) est supprimé.
+
 ## Hors périmètre MVP
 
 Avatar parlant, montage avancé, traduction automatique complète, collaboration, clonage de voix.

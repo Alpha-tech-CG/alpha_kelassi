@@ -39,18 +39,27 @@ export async function extractChapter(supabase: AnyClient, chapterId: string, par
     .in('type', TEXT_LESSON_TYPES)
     .order('order_index')
   if (error) throw new MediaError('SOURCE_NOT_FOUND', error.message)
-  const c = chapter as { title: string }
-  const rows = (lessons ?? []) as { id: string; title: string; type: string; content: string | null }[]
+  return chapterSource((chapter as { title: string }).title, (lessons ?? []) as ChapterLesson[], part)
+}
+
+/**
+ * Texte d'un chapitre (ou d'une partie) à partir de ses leçons. Partagé par
+ * la création d'une demande et la préproduction de la bibliothèque : le même
+ * découpage donne le même texte, donc la même clé de bibliothèque.
+ */
+export function chapterSource(chapterTitle: string, lessons: ChapterLesson[], part?: string | null): ExtractedSource & { isPart: boolean } {
   if (part) {
     // Partie précise : seulement ce que l'élève n'a pas compris.
-    const found = extractChapterPart(rows, part)
+    const found = extractChapterPart(lessons, part)
     if (!found) throw new MediaError('SOURCE_NOT_FOUND', `partie ${part}`)
-    return { ...finish(`${c.title.trim()} — ${found.title}`, found.text), isPart: true }
+    return { ...finish(`${chapterTitle.trim()} — ${found.title}`, found.text), isPart: true }
   }
   // Chapitre entier : le cours, sans les exercices ni leurs corrigés.
-  const course = rows.map((r) => ({ ...r, content: stripExerciseSections(r.content ?? '') }))
-  return { ...finish(c.title, assembleChapterText(c.title, course)), isPart: false }
+  const course = lessons.map((r) => ({ ...r, content: stripExerciseSections(r.content ?? '') }))
+  return { ...finish(chapterTitle, assembleChapterText(chapterTitle, course)), isPart: false }
 }
+
+export const COURSE_LESSON_TYPES = TEXT_LESSON_TYPES
 
 /** Parties qu'on peut choisir dans un chapitre (leçons et intertitres), avec les droits de l'élève. */
 export async function chapterParts(supabase: AnyClient, chapterId: string): Promise<{ title: string; parts: ChapterPart[] }> {

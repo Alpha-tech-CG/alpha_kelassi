@@ -5,6 +5,7 @@ import type { MediaAssetRow, MediaJobRow } from './job-view'
 import { generateCourseScript, generatePodcastScript } from './llm'
 import { isPodcastJob, missingCapability, runAudioStep, runRenderStep } from './pipeline'
 import { refundCredits, reserveCredits } from './credits'
+import { completeFromLibrary, findLibraryEntry, publishToLibrary } from './library'
 import { MediaError, logMedia, toMediaError } from './errors'
 
 /**
@@ -81,9 +82,28 @@ async function claimJob(jobId: string): Promise<MediaJobRow | null> {
 async function runStep(job: MediaJobRow): Promise<MediaJobRow | null> {
   switch (job.status) {
     case 'queued':
-    case 'extracting':
+    case 'extracting': {
+      // Un autre élève produit déjà exactement la même chose : on attend son
+      // résultat (gratuit) au lieu de le payer une seconde fois.
+      const follow = job.library_meta?.followJobId
+      if (follow && job.cache_key) {
+        const entry = await findLibraryEntry(job.cache_key)
+        if (entry) return completeFromLibrary(job, entry)
+        const leader = await loadJob(follow)
+        if (leader && isMediaJobActive(leader.status)) {
+          // Toujours en cours : on rend la main, la prochaine lecture du statut revient voir.
+          await updateJob(job.id, { locked_until: null, progress: Math.max(job.progress, Math.min(90, leader.progress)) }, [job.status])
+          return null
+        }
+        // Production abandonnée ou échouée : cette demande produit elle-même.
+        logMedia('library_follow_fallback', { jobId: job.id, leader: follow, leaderStatus: leader?.status ?? null })
+      }
       // Le texte est extrait à la création (droits de l'élève) : on passe au script.
-      return updateJob(job.id, { status: 'scripting', current_step: 'script', progress: MEDIA_PROGRESS_FLOOR.scripting }, [job.status])
+      return updateJob(job.id, {
+        status: 'scripting', current_step: 'script', progress: MEDIA_PROGRESS_FLOOR.scripting,
+        ...(follow ? { library_meta: { ...job.library_meta, followJobId: undefined } } : {}),
+      }, [job.status])
+    }
 
     case 'scripting': {
       const script: MediaScript = isPodcastJob(job)
@@ -147,10 +167,20 @@ async function duoHosts(voiceId: string): Promise<{ A: string; B: string }> {
  * sinon (le job échoue, rien n'est débité).
  */
 export async function startPaidSteps(job: MediaJobRow, opts: { newAttempt?: boolean } = {}): Promise<MediaJobRow | null> {
+  const attempt = opts.newAttempt ? job.attempt + 1 : job.attempt
+  if (job.origin === 'library') {
+    // Production pour la bibliothèque : aucun élève n'est débité.
+    const missingForLibrary = missingCapability(job, { isAdmin: true })
+    if (missingForLibrary) throw new MediaError(missingForLibrary)
+    return updateJob(job.id, {
+      status: 'generating_audio', current_step: 'audio', progress: MEDIA_PROGRESS_FLOOR.generating_audio,
+      script_approved_at: new Date().toISOString(), attempt, credits_status: 'none',
+      step_attempts: 0, error_code: null, error_message: null, completed_at: null,
+    }, [job.status])
+  }
   const ent = await getEntitlements(job.user_id)
   const missing = missingCapability(job, { isAdmin: ent.isAdmin })
   if (missing) throw new MediaError(missing)
-  const attempt = opts.newAttempt ? job.attempt + 1 : job.attempt
   const cost = job.credits_cost ?? 1
   const reservation = await reserveCredits(ent, job.id, attempt, cost)
   if (!reservation.allowed) throw new MediaError('QUOTA_EXCEEDED', `${reservation.used}/${reservation.limit}`)
@@ -225,6 +255,10 @@ export async function advanceJob(jobId: string): Promise<void> {
       const next = await runStep(job)
       if (!next) return
       job = next
+      // Production terminée : rangée dans la bibliothèque pour les prochains élèves.
+      if (job.status === 'completed' && job.cache_key && !job.library_id) {
+        await publishToLibrary(job).catch((err) => logMedia('library_publish_failed', { jobId: job?.id, error: err instanceof Error ? err.message : String(err) }))
+      }
     } catch (raw) {
       const err = toMediaError(raw)
       if (err.retryable && job.step_attempts + 1 < MAX_STEP_ATTEMPTS) {

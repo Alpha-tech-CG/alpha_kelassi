@@ -1,5 +1,5 @@
 import { NextResponse, after } from 'next/server'
-import { MEDIA_LIMITS, MEDIA_PROGRESS_FLOOR, MEDIA_STYLE_META, autoDurationMinutes, mediaCreditCost } from '@alpha-kelassi/types'
+import { MEDIA_LIBRARY_VERSION, MEDIA_LIMITS, MEDIA_PROGRESS_FLOOR, MEDIA_STYLE_META, autoDurationMinutes, mediaCreditCost } from '@alpha-kelassi/types'
 import { authenticate } from '@/lib/supabase/api'
 import { supabaseAdmin } from '@/lib/admin-guard'
 import { rateLimit, tooMany } from '@/lib/rate-limit'
@@ -7,10 +7,12 @@ import { getEntitlements, readUsage } from '@/lib/subscription/server'
 import { CreateGenerationSchema, effectiveFormats, firstIssue } from '@/lib/media/requests'
 import { extractChapter, extractLesson, extractPastedText, extractPdf, type ExtractedSource } from '@/lib/media/extract'
 import { advanceJob } from '@/lib/media/jobs'
+import { completeFromLibrary, findActiveProducer, findLibraryEntry } from '@/lib/media/library'
+import { libraryCacheKey, sourceHash } from '@/lib/media/library-key'
 import { missingCapability } from '@/lib/media/pipeline'
 import { isStudioEnabled } from '@/lib/media/credits'
 import { isLlmConfigured } from '@/lib/media/llm'
-import { toJobView, type MediaJobRow } from '@/lib/media/job-view'
+import { toJobView, type LibraryMeta, type MediaJobRow } from '@/lib/media/job-view'
 import { MediaError, logMedia, mediaErrorBody, toMediaError } from '@/lib/media/errors'
 
 export const maxDuration = 300
@@ -68,12 +70,6 @@ export async function POST(req: Request) {
     const wantPodcast = body.contentType === 'podcast'
     const formats = effectiveFormats(body)
 
-    // Vérifié AVANT d'écrire le script : rien ne sert de le faire si la voix
-    // n'est pas ouverte ou si l'élève n'a plus assez de crédits.
-    const ent = await getEntitlements(user.id)
-    const missing = missingCapability({ want_video: wantVideo, want_podcast: wantPodcast }, { isAdmin: ent.isAdmin })
-    if (missing) throw new MediaError(missing)
-
     // ── Extraction du texte (chapitre entier, ou la partie choisie) ────────
     let source: ExtractedSource
     let isPart = false
@@ -94,12 +90,8 @@ export async function POST(req: Request) {
 
     // Durée : celle demandée (anciens écrans), sinon choisie d'après la longueur du texte.
     const duration = body.duration ?? autoDurationMinutes(body.contentType, source.text.length, isPart)
-    const creditsCost = mediaCreditCost({ durationMinutes: duration, wantVideo, wantPodcast, formats })
-    if (!creditsCost) throw new MediaError('DURATION_INVALID')
-    const usage = await readUsage(ent, 'media_credits').catch(() => null)
-    if (usage && usage.remaining !== null && usage.remaining < creditsCost) throw new MediaError('QUOTA_EXCEEDED', `${usage.remaining} < ${creditsCost}`)
 
-    const { data: job, error } = await supabaseAdmin.from('media_generation_jobs').insert({
+    const baseRow = {
       user_id: user.id,
       source_type: body.sourceType,
       source_id: body.sourceType === 'chapter' || body.sourceType === 'lesson' ? body.courseSourceId : null,
@@ -115,15 +107,60 @@ export async function POST(req: Request) {
       want_podcast: wantPodcast,
       include_quiz: body.includeQuiz,
       include_subtitles: body.includeSubtitles,
-      status: 'scripting',
+    }
+
+    // ── Bibliothèque partagée : un cours du programme déjà produit est livré tel quel ──
+    let cacheKey: string | null = null
+    let libraryMeta: LibraryMeta = {}
+    if (body.sourceType === 'chapter') {
+      const partKey = body.part ?? null
+      cacheKey = libraryCacheKey({
+        contentType: body.contentType, chapterId: body.courseSourceId, partKey, voiceId: body.voiceId,
+        style: body.style, formats, includeQuiz: body.includeQuiz, includeSubtitles: body.includeSubtitles,
+        language: body.language, sourceText: source.text,
+      })
+      libraryMeta = { partKey, sourceHash: sourceHash(source.text), libraryVersion: MEDIA_LIBRARY_VERSION[body.contentType] }
+      const entry = await findLibraryEntry(cacheKey)
+      if (entry) {
+        // Déjà produit : prêt tout de suite, 0 crédit, aucun appel à l'IA.
+        const { data: row, error: insertError } = await supabaseAdmin.from('media_generation_jobs').insert({
+          ...baseRow, cache_key: cacheKey, library_meta: libraryMeta,
+          status: 'queued', current_step: 'upload', progress: 95, credits_cost: 0,
+        }).select('*').single()
+        if (insertError || !row) throw new MediaError('INTERNAL', insertError?.message ?? 'insertion impossible')
+        const done = await completeFromLibrary(row as MediaJobRow, entry)
+        logMedia('job_created', { jobId: (row as { id: string }).id, userId: user.id, fromLibrary: true, contentType: body.contentType })
+        return NextResponse.json({
+          data: { jobId: (row as { id: string }).id, status: done?.status ?? 'completed', creditsCost: 0, duration: entry.duration_minutes, clipped: source.clipped, fromLibrary: true },
+        }, { status: 201 })
+      }
+    }
+
+    // Vérifié AVANT d'écrire le script : rien ne sert de le faire si la voix
+    // n'est pas ouverte ou si l'élève n'a plus assez de crédits.
+    const ent = await getEntitlements(user.id)
+    const missing = missingCapability({ want_video: wantVideo, want_podcast: wantPodcast }, { isAdmin: ent.isAdmin })
+    if (missing) throw new MediaError(missing)
+    const creditsCost = mediaCreditCost({ durationMinutes: duration, wantVideo, wantPodcast, formats })
+    if (!creditsCost) throw new MediaError('DURATION_INVALID')
+    const usage = await readUsage(ent, 'media_credits').catch(() => null)
+    if (usage && usage.remaining !== null && usage.remaining < creditsCost) throw new MediaError('QUOTA_EXCEEDED', `${usage.remaining} < ${creditsCost}`)
+
+    // Même production déjà en cours (un autre élève, à l'instant) : on attend son résultat.
+    const producer = cacheKey ? await findActiveProducer(cacheKey) : null
+    const { data: job, error } = await supabaseAdmin.from('media_generation_jobs').insert({
+      ...baseRow,
+      cache_key: cacheKey,
+      library_meta: producer ? { ...libraryMeta, followJobId: producer } : libraryMeta,
+      status: producer ? 'queued' : 'scripting',
       current_step: 'script',
-      progress: MEDIA_PROGRESS_FLOOR.scripting,
+      progress: producer ? MEDIA_PROGRESS_FLOOR.extracting : MEDIA_PROGRESS_FLOOR.scripting,
       credits_cost: creditsCost,
     }).select('id, status').single()
     if (error || !job) throw new MediaError('INTERNAL', error?.message ?? 'insertion impossible')
 
     const jobId = (job as { id: string }).id
-    logMedia('job_created', { jobId, userId: user.id, sourceType: body.sourceType, part: body.sourceType === 'chapter' ? body.part ?? null : null, duration, contentType: body.contentType, chars: source.text.length })
+    logMedia('job_created', { jobId, userId: user.id, follows: producer, sourceType: body.sourceType, part: body.sourceType === 'chapter' ? body.part ?? null : null, duration, contentType: body.contentType, chars: source.text.length })
     after(() => advanceJob(jobId))
 
     return NextResponse.json({
@@ -150,7 +187,7 @@ export async function GET(req: Request) {
   const ent = await getEntitlements(user.id)
   const [{ data }, usage] = await Promise.all([
     supabaseAdmin.from('media_generation_jobs')
-      .select('*').eq('user_id', user.id).order('created_at', { ascending: false }).limit(30),
+      .select('*').eq('user_id', user.id).neq('origin', 'library').order('created_at', { ascending: false }).limit(30),
     readUsage(ent, 'media_credits').catch(() => null),
   ])
 

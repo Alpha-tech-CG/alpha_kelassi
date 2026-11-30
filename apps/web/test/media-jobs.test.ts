@@ -65,7 +65,7 @@ function job(over: Partial<MediaJobRow> = {}): MediaJobRow {
     want_video: true, want_podcast: true, include_quiz: false, include_subtitles: true,
     status: 'scripting', current_step: 'script', progress: 10, script: null, script_version: 0, script_edited: false,
     script_approved_at: null, credits_cost: 3, credits_status: 'none', credit_request_key: null, attempt: 1, step_attempts: 0,
-    error_code: null, error_message: null, provider_state: {}, locked_until: null,
+    error_code: null, error_message: null, provider_state: {}, locked_until: null, origin: 'student', cache_key: null, library_id: null, library_meta: {},
     created_at: '2026-11-29T10:00:00Z', updated_at: '2026-11-29T10:00:00Z', completed_at: null, canceled_at: null,
     ...over,
   }

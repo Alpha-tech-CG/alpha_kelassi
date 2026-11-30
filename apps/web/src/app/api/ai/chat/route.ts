@@ -5,12 +5,11 @@ import type { Database } from '@alpha-kelassi/types'
 import { GoogleGenAI, type GenerateContentResponse } from '@google/genai'
 import { GEMINI_CHAT_MODELS } from '@/lib/ai/model'
 import { z } from 'zod'
-import { createHash } from 'crypto'
-import { redis } from '@/lib/redis'
+import { answerCacheKey, isCacheableQuestion, isStorableAnswer } from '@/lib/ai/answer-cache'
 import { searchRelevantChunks } from '@/lib/ai/vector-search'
 import { checkAndIncrementQuota, refundLegacyQuota } from '@/lib/ai/quota'
 import {
-  consumeUsage, getEntitlements, planRequired, quotaExceeded, refundUsage, requestKeyOf, UsageUnavailableError,
+  consumeUsage, getEntitlements, planRequired, quotaExceeded, readUsage, refundUsage, requestKeyOf, UsageUnavailableError,
 } from '@/lib/subscription/server'
 import { rateLimit, tooMany } from '@/lib/rate-limit'
 import { detectInjectionAttempt } from '@/lib/ai/prompt-guard'
@@ -184,6 +183,46 @@ export async function POST(req: NextRequest) {
   // L'analyse d'une photo d'énoncé est une fonction Pro.
   if (body.image && !ent.can('ai_document_analysis')) return planRequired('ai_document_analysis')
 
+  // ── Cache durable (table ai_answer_cache) ────────────────────────────────
+  // Seulement pour la PREMIÈRE question d'une conversation, sans photo, audio
+  // ni document : plus loin, la réponse dépend de ce qui précède. Clé = classe
+  // + question normalisée. Une réponse déjà donnée est resservie sans appel à
+  // Gemini et sans décompter le quota de l'élève (elle ne coûte rien).
+  const firstQuestion = !body.session_id && !body.image && !isVoice && !body.document_id && isCacheableQuestion(question)
+  let answerKey: string | null = null
+  let level: string | null = null
+  if (firstQuestion) {
+    const { data: profile } = await supabase.from('users').select('study_level_pref').eq('id', user.id).maybeSingle()
+    level = (profile as { study_level_pref?: string | null } | null)?.study_level_pref ?? null
+    answerKey = answerCacheKey(level, question)
+    const { data: hit } = await getAdmin().from('ai_answer_cache' as never).select('id, answer, hits').eq('question_key', answerKey).maybeSingle()
+    const cachedAnswer = (hit as { id: string; answer: string; hits: number } | null)
+    if (cachedAnswer) {
+      const { data: session } = await supabase.from('chat_sessions').insert({ user_id: user.id, document_id: null }).select('id').single()
+      if (session?.id) {
+        const usage = await readUsage(ent, 'ai_questions').catch(() => null)
+        const q = usage
+          ? { used: usage.used, limit: (usage.limit ?? 0) + usage.bonus, remaining: usage.remaining ?? 0, summary: usage.message.summary, detail: usage.message.detail }
+          : { used: 0, limit: 0, remaining: 0 }
+        Promise.all([
+          saveChatMessages(getAdmin(), session.id, question, cachedAnswer.answer),
+          getAdmin().from('ai_answer_cache' as never).update({ hits: cachedAnswer.hits + 1, last_used_at: new Date().toISOString() } as never).eq('id', cachedAnswer.id),
+        ]).catch(() => {})
+        // Même format SSE que la réponse en direct (web et mobile lisent « data: {"text": …} »).
+        const sse =
+          `event: meta\ndata: ${JSON.stringify({ session_id: session.id, quota_remaining: q.remaining, quota: q, sources_count: 0 })}\n\n` +
+          `data: ${JSON.stringify({ text: cachedAnswer.answer })}\n\n` +
+          'event: done\ndata: {}\n\n'
+        return new Response(sse, {
+          headers: {
+            'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache',
+            'X-Session-Id': session.id, 'X-Quota-Remaining': String(q.remaining), 'X-Cache': 'HIT',
+          },
+        })
+      }
+    }
+  }
+
   // Quota quotidien : consommé AVANT l'appel Gemini, rendu si la requête échoue.
   // La clé d'idempotence (en-tête Idempotency-Key) évite qu'une nouvelle
   // tentative après une coupure réseau compte deux fois.
@@ -211,18 +250,11 @@ export async function POST(req: NextRequest) {
     refund = () => refundLegacyQuota(user.id)
   }
 
-  // Cache Redis (clé incluant le plan — une réponse construite avec du
-  // contenu premium ne doit jamais être servie depuis le cache à un élève
-  // gratuit posant la même question). Pas de cache pour une photo ni un audio.
-  const cacheable = !body.image && !isVoice && !body.document_id
-  const cacheKey = `cache:chat:${ent.level >= 1 ? 'paid' : 'free'}:${createHash('sha256').update(question.toLowerCase()).digest('hex')}`
-
   // Tout ce qui ne dépend que de la question part en même temps.
-  const [sessionRes, cached, history, docRes, chunks] = await Promise.all([
+  const [sessionRes, history, docRes, chunks] = await Promise.all([
     body.session_id
       ? Promise.resolve({ data: { id: body.session_id } })
       : supabase.from('chat_sessions').insert({ user_id: user.id, document_id: body.document_id ?? null }).select('id').single(),
-    cacheable ? redis.get<string>(cacheKey) : Promise.resolve(null),
     // Historique des 5 derniers tours (une nouvelle conversation n'en a pas).
     body.session_id
       ? supabase.from('chat_messages').select('role, content').eq('session_id', body.session_id)
@@ -248,31 +280,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: { code: 'DB_ERROR', message: 'Une erreur est survenue, réessaie.' } }, { status: 500 })
   }
   const documentTitle = (docRes.data as { title?: string } | null)?.title ?? null
-
-  if (cached) {
-    saveChatMessages(getAdmin(), sessionId, question, cached).catch(() => {})
-    // Même format SSE que la réponse en direct : renvoyer le texte brut laissait la bulle
-    // vide (web et mobile ne lisent que les lignes « data: {"text": …} »), pour toute
-    // question déjà posée par un autre élève (constaté le 28/11).
-    const sse =
-      `event: meta\ndata: ${JSON.stringify({
-        session_id:      sessionId,
-        quota_remaining: quota.remaining,
-        quota:           { used: quota.used, limit: quota.limit, remaining: quota.remaining, summary: quota.summary, detail: quota.detail },
-        sources_count:   0,
-      })}\n\n` +
-      `data: ${JSON.stringify({ text: cached })}\n\n` +
-      'event: done\ndata: {}\n\n'
-    return new Response(sse, {
-      headers: {
-        'Content-Type':      'text/event-stream',
-        'Cache-Control':     'no-cache',
-        'X-Session-Id':      sessionId,
-        'X-Quota-Remaining': String(quota.remaining),
-        'X-Cache':           'HIT',
-      },
-    })
-  }
 
   const historyText = [...history]
     .reverse()
@@ -389,7 +396,13 @@ export async function POST(req: NextRequest) {
         const asked = isVoice ? (splitter?.transcript || question || 'Question vocale') : question
         Promise.all([
           saveChatMessages(getAdmin(), sessionId, asked, fullResponse),
-          cacheable ? redis.set(cacheKey, fullResponse, { ex: 86400 }) : Promise.resolve(null),
+          // Première question d'une conversation : gardée pour les prochains élèves de la même classe.
+          answerKey && isStorableAnswer(fullResponse)
+            ? getAdmin().from('ai_answer_cache' as never).upsert(
+                { question_key: answerKey, level: level ?? 'tous', question, answer: fullResponse } as never,
+                { onConflict: 'question_key', ignoreDuplicates: true },
+              )
+            : Promise.resolve(null),
         ]).catch(console.error)
       } catch (err) {
         const message = err instanceof Error ? err.message : 'Erreur Gemini inconnue'

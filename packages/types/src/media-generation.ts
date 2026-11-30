@@ -352,3 +352,12 @@ export function mediaCreditRange(type: MediaContentType, isPart: boolean, format
   const cost = (d: number) => mediaCreditCost({ durationMinutes: d, wantVideo: type === 'video', wantPodcast: type === 'podcast', formats: type === 'video' ? Array.from({ length: Math.max(1, formats) }, (_, i) => MEDIA_FORMATS[i] ?? '16:9') : [] })
   return [cost(durations[0]!), cost(durations[1]!)]
 }
+
+/* ── Bibliothèque partagée ────────────────────────────────────────────────── */
+
+/**
+ * Version de la bibliothèque par type de contenu. L'augmenter (nouveau style
+ * de vidéo, nouvelle façon d'écrire les podcasts…) fait produire de nouveaux
+ * fichiers ; tant qu'elle ne change pas, ce qui existe est simplement livré.
+ */
+export const MEDIA_LIBRARY_VERSION: Record<MediaContentType, number> = { podcast: 1, video: 1 }

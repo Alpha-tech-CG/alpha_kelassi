@@ -39,10 +39,23 @@ export interface MediaJobRow {
   error_message: string | null
   provider_state: Record<string, unknown>
   locked_until: string | null
+  /** student = demande d'un élève ; library = production pour la bibliothèque partagée. */
+  origin: 'student' | 'library'
+  cache_key: string | null
+  library_id: string | null
+  library_meta: LibraryMeta
   created_at: string
   updated_at: string
   completed_at: string | null
   canceled_at: string | null
+}
+
+export interface LibraryMeta {
+  partKey?: string | null
+  sourceHash?: string
+  libraryVersion?: number
+  /** Demande en attente d'une production identique déjà lancée. */
+  followJobId?: string
 }
 
 export interface MediaAssetRow {

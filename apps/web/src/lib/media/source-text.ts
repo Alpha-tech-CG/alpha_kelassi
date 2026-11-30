@@ -32,7 +32,7 @@ export function clipSourceText(text: string, maxChars: number): { text: string; 
   return { text: text.slice(0, cut > maxChars * 0.8 ? cut : maxChars).trim(), clipped: true }
 }
 
-export interface LessonPart { title: string; type: string; content: string | null }
+export interface LessonPart { title: string; type?: string; content: string | null }
 
 /** Assemble les leçons d'un chapitre en un seul texte, dans l'ordre du programme. */
 export function assembleChapterText(chapterTitle: string, lessons: LessonPart[]): string {
