@@ -1,5 +1,5 @@
 import { NextResponse, after } from 'next/server'
-import { MEDIA_LIMITS, MEDIA_PROGRESS_FLOOR, MEDIA_STYLE_META, mediaCreditCost } from '@alpha-kelassi/types'
+import { MEDIA_LIMITS, MEDIA_PROGRESS_FLOOR, MEDIA_STYLE_META, autoDurationMinutes, mediaCreditCost } from '@alpha-kelassi/types'
 import { authenticate } from '@/lib/supabase/api'
 import { supabaseAdmin } from '@/lib/admin-guard'
 import { rateLimit, tooMany } from '@/lib/rate-limit'
@@ -67,28 +67,37 @@ export async function POST(req: Request) {
     const wantVideo = body.contentType === 'video'
     const wantPodcast = body.contentType === 'podcast'
     const formats = effectiveFormats(body)
-    const creditsCost = mediaCreditCost({ durationMinutes: body.duration, wantVideo, wantPodcast, formats })
-    if (!creditsCost) throw new MediaError('DURATION_INVALID')
 
     // Vérifié AVANT d'écrire le script : rien ne sert de le faire si la voix
     // n'est pas ouverte ou si l'élève n'a plus assez de crédits.
     const ent = await getEntitlements(user.id)
     const missing = missingCapability({ want_video: wantVideo, want_podcast: wantPodcast }, { isAdmin: ent.isAdmin })
     if (missing) throw new MediaError(missing)
-    const usage = await readUsage(ent, 'media_credits').catch(() => null)
-    if (usage && usage.remaining !== null && usage.remaining < creditsCost) throw new MediaError('QUOTA_EXCEEDED', `${usage.remaining} < ${creditsCost}`)
 
-    // ── Extraction du texte ────────────────────────────────────────────────
+    // ── Extraction du texte (chapitre entier, ou la partie choisie) ────────
     let source: ExtractedSource
-    if (body.sourceType === 'chapter') source = await extractChapter(supabase, body.courseSourceId)
-    else if (body.sourceType === 'lesson') source = await extractLesson(supabase, body.courseSourceId)
-    else if (body.sourceType === 'text') source = extractPastedText(body.title, body.text)
+    let isPart = false
+    if (body.sourceType === 'chapter') {
+      const chapter = await extractChapter(supabase, body.courseSourceId, body.part)
+      source = chapter
+      isPart = chapter.isPart
+    } else if (body.sourceType === 'lesson') {
+      source = await extractLesson(supabase, body.courseSourceId)
+      isPart = true
+    } else if (body.sourceType === 'text') source = extractPastedText(body.title, body.text)
     else {
       if (!file) throw new MediaError('PDF_INVALID', 'fichier absent')
       if (file.size > MEDIA_LIMITS.pdfMaxBytes) throw new MediaError('PDF_TOO_LARGE')
       const title = body.title || file.name.replace(/\.pdf$/i, '')
       source = await extractPdf(title, Buffer.from(await file.arrayBuffer()))
     }
+
+    // Durée : celle demandée (anciens écrans), sinon choisie d'après la longueur du texte.
+    const duration = body.duration ?? autoDurationMinutes(body.contentType, source.text.length, isPart)
+    const creditsCost = mediaCreditCost({ durationMinutes: duration, wantVideo, wantPodcast, formats })
+    if (!creditsCost) throw new MediaError('DURATION_INVALID')
+    const usage = await readUsage(ent, 'media_credits').catch(() => null)
+    if (usage && usage.remaining !== null && usage.remaining < creditsCost) throw new MediaError('QUOTA_EXCEEDED', `${usage.remaining} < ${creditsCost}`)
 
     const { data: job, error } = await supabaseAdmin.from('media_generation_jobs').insert({
       user_id: user.id,
@@ -100,7 +109,7 @@ export async function POST(req: Request) {
       language: body.language,
       style: body.style,
       voice_id: body.voiceId,
-      duration_minutes: body.duration,
+      duration_minutes: duration,
       formats,
       want_video: wantVideo,
       want_podcast: wantPodcast,
@@ -114,11 +123,11 @@ export async function POST(req: Request) {
     if (error || !job) throw new MediaError('INTERNAL', error?.message ?? 'insertion impossible')
 
     const jobId = (job as { id: string }).id
-    logMedia('job_created', { jobId, userId: user.id, sourceType: body.sourceType, duration: body.duration, contentType: body.contentType, chars: source.text.length })
+    logMedia('job_created', { jobId, userId: user.id, sourceType: body.sourceType, part: body.sourceType === 'chapter' ? body.part ?? null : null, duration, contentType: body.contentType, chars: source.text.length })
     after(() => advanceJob(jobId))
 
     return NextResponse.json({
-      data: { jobId, status: (job as { status: string }).status, creditsCost, clipped: source.clipped },
+      data: { jobId, status: (job as { status: string }).status, creditsCost, duration, clipped: source.clipped },
     }, { status: 201 })
   } catch (raw) {
     if (raw instanceof SyntaxError) {

@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { PART_KEY } from './chapter-parts'
 import { MEDIA_DURATIONS, MEDIA_FORMATS, MEDIA_LIMITS, MEDIA_STYLES, isValidDuration, type MediaDuration } from '@alpha-kelassi/types'
 
 /**
@@ -12,10 +13,11 @@ const uuid = z.string().uuid()
 const options = {
   style: z.enum(MEDIA_STYLES),
   voiceId: z.string().trim().regex(/^[a-z0-9-]{2,40}$/),
+  /** Facultative : sans durée, le serveur la choisit d'après la longueur du cours. */
   duration: z.custom<MediaDuration>(
     (v) => typeof v === 'number' && (MEDIA_DURATIONS as readonly number[]).includes(v),
     { message: 'durée invalide (vidéo : 1, 3, 5 ou 10 min ; podcast : 5, 10, 15 ou 20 min)' },
-  ),
+  ).optional(),
   /** Une vidéo expliquée OU un podcast à deux voix (plus de « les deux »). */
   contentType: z.enum(['video', 'podcast'], { errorMap: () => ({ message: 'choisis une vidéo ou un podcast' }) }),
   formats: z.array(z.enum(MEDIA_FORMATS)).max(3).default(['16:9']),
@@ -25,7 +27,13 @@ const options = {
 }
 
 export const CreateGenerationSchema = z.discriminatedUnion('sourceType', [
-  z.object({ sourceType: z.literal('chapter'), courseSourceId: uuid, ...options }),
+  z.object({
+    sourceType: z.literal('chapter'),
+    courseSourceId: uuid,
+    /** Partie précise du chapitre (leçon ou intertitre), voir lib/media/chapter-parts.ts. */
+    part: z.string().regex(PART_KEY, 'partie invalide').optional(),
+    ...options,
+  }),
   z.object({ sourceType: z.literal('lesson'), courseSourceId: uuid, ...options }),
   z.object({
     sourceType: z.literal('text'),
@@ -44,7 +52,7 @@ export const CreateGenerationSchema = z.discriminatedUnion('sourceType', [
   if (body.contentType === 'video' && body.formats.length === 0) {
     ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['formats'], message: 'choisis au moins un format vidéo' })
   }
-  if (!isValidDuration(body.contentType, body.duration)) {
+  if (body.duration !== undefined && !isValidDuration(body.contentType, body.duration)) {
     ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['duration'], message: body.contentType === 'podcast' ? 'podcast : 5, 10, 15 ou 20 minutes' : 'vidéo : 1, 3, 5 ou 10 minutes' })
   }
 })

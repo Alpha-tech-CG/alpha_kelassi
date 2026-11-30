@@ -182,6 +182,17 @@ Un podcast seul n'a donc besoin que d'ElevenLabs.
   10 requêtes de voix par jour (un podcast de 20 min en demande environ 6).
 - Test local sans base ni stockage : `node --import ./test/register.mjs scripts/studio-podcast-test.ts --minutes 20 [--script-only]` (depuis `apps/web`).
 
+## 30/11 : sélecteurs et durée automatique
+
+- Choix du cours par de vrais sélecteurs : matière → chapitre → partie (facultatif). Les parties
+  sont les leçons du chapitre (s'il y en a plusieurs) et leurs intertitres `##` / `###` d'au moins
+  300 caractères ; les sections d'exercices et de corrigés ne sont jamais proposées ni envoyées.
+  Route : `GET /api/generation/parts?chapterId=` ; création : `part` (clé `<leçon>` ou `<leçon>:<n>`).
+- Plus de durée à choisir : `autoDurationMinutes(type, caractères, partie?)` (packages/types).
+  Podcast : partie 5 ou 10 min, chapitre 10, 15 ou 20 min. Vidéo : partie 3 ou 5 min, chapitre 5 ou 10 min.
+  L'écran affiche une fourchette de crédits (`mediaCreditRange`), le serveur calcule le coût exact.
+- Mobile : onglet « Studio » (tuiles Podcast, Vidéo, Flashcards, Cognix IA) ; le tuteur est en `/cognix-ia`.
+
 ## Hors périmètre MVP
 
 Avatar parlant, montage avancé, traduction automatique complète, collaboration, clonage de voix.

@@ -88,12 +88,15 @@ export function listVoices() {
 export interface CreateInput {
   sourceType: 'chapter' | 'text'
   courseSourceId?: string
+  /** Partie précise du chapitre (clé renvoyée par listChapterParts). */
+  part?: string
   title?: string
   text?: string
   rightsConfirmed?: boolean
   style: string
   voiceId: string
-  duration: number
+  /** Facultative : sans durée, le serveur la choisit d'après le texte. */
+  duration?: number
   /** Une vidéo expliquée OU un podcast à deux voix. */
   contentType: 'video' | 'podcast'
   formats: string[]
@@ -101,8 +104,21 @@ export interface CreateInput {
   includeSubtitles: boolean
 }
 
+export interface ChapterPartOption {
+  key: string
+  title: string
+  /** 1 = leçon, 2 = intertitre, 3 = sous-intertitre. */
+  level: 1 | 2 | 3
+  chars: number
+}
+
+/** Parties d'un chapitre qu'on peut cibler (les exercices sont écartés). */
+export function listChapterParts(chapterId: string) {
+  return call<{ title: string; parts: ChapterPartOption[] }>(`/api/generation/parts?chapterId=${encodeURIComponent(chapterId)}`)
+}
+
 export function createGeneration(input: CreateInput) {
-  return call<{ jobId: string; status: MediaJobStatus; creditsCost: number; clipped: boolean }>('/api/generation', {
+  return call<{ jobId: string; status: MediaJobStatus; creditsCost: number; duration: number; clipped: boolean }>('/api/generation', {
     method: 'POST',
     body: JSON.stringify({ ...input, language: 'fr' }),
   })

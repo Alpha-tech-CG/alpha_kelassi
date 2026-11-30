@@ -2,6 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { MEDIA_LIMITS } from '@alpha-kelassi/types'
 import { assembleChapterText, cleanSourceText, clipSourceText } from './source-text'
 import { MediaError } from './errors'
+import { extractChapterPart, listChapterParts, stripExerciseSections, type ChapterLesson, type ChapterPart } from './chapter-parts'
 
 /**
  * Extraction du texte d'un cours. Elle a lieu à la création de la demande,
@@ -28,18 +29,40 @@ function finish(title: string, raw: string): ExtractedSource {
 // on lit à travers un client non typé, la RLS reste celle de l'élève.
 type AnyClient = SupabaseClient
 
-export async function extractChapter(supabase: AnyClient, chapterId: string): Promise<ExtractedSource> {
+export async function extractChapter(supabase: AnyClient, chapterId: string, part?: string): Promise<ExtractedSource & { isPart: boolean }> {
   const { data: chapter } = await supabase.from('chapters').select('id, title').eq('id', chapterId).maybeSingle()
   if (!chapter) throw new MediaError('SOURCE_NOT_FOUND')
   const { data: lessons, error } = await supabase
     .from('lessons')
-    .select('title, type, content, order_index')
+    .select('id, title, type, content, order_index')
     .eq('chapter_id', chapterId)
     .in('type', TEXT_LESSON_TYPES)
     .order('order_index')
   if (error) throw new MediaError('SOURCE_NOT_FOUND', error.message)
   const c = chapter as { title: string }
-  return finish(c.title, assembleChapterText(c.title, (lessons ?? []) as { title: string; type: string; content: string | null }[]))
+  const rows = (lessons ?? []) as { id: string; title: string; type: string; content: string | null }[]
+  if (part) {
+    // Partie précise : seulement ce que l'élève n'a pas compris.
+    const found = extractChapterPart(rows, part)
+    if (!found) throw new MediaError('SOURCE_NOT_FOUND', `partie ${part}`)
+    return { ...finish(`${c.title.trim()} — ${found.title}`, found.text), isPart: true }
+  }
+  // Chapitre entier : le cours, sans les exercices ni leurs corrigés.
+  const course = rows.map((r) => ({ ...r, content: stripExerciseSections(r.content ?? '') }))
+  return { ...finish(c.title, assembleChapterText(c.title, course)), isPart: false }
+}
+
+/** Parties qu'on peut choisir dans un chapitre (leçons et intertitres), avec les droits de l'élève. */
+export async function chapterParts(supabase: AnyClient, chapterId: string): Promise<{ title: string; parts: ChapterPart[] }> {
+  const { data: chapter } = await supabase.from('chapters').select('id, title').eq('id', chapterId).maybeSingle()
+  if (!chapter) throw new MediaError('SOURCE_NOT_FOUND')
+  const { data: lessons } = await supabase
+    .from('lessons')
+    .select('id, title, content, order_index')
+    .eq('chapter_id', chapterId)
+    .in('type', TEXT_LESSON_TYPES)
+    .order('order_index')
+  return { title: (chapter as { title: string }).title, parts: listChapterParts((lessons ?? []) as ChapterLesson[]) }
 }
 
 export async function extractLesson(supabase: AnyClient, lessonId: string): Promise<ExtractedSource> {

@@ -37,12 +37,14 @@ application mobile (Expo).
 Spécification : `docs/course-video-feature.md`. Installation : `docs/media-generation-setup.md`.
 Code : `apps/web/src/lib/media/` (script, voix `speech.ts`, étapes `pipeline.ts`, rendu `video.ts`), routes `api/generation/*`, `api/voices`, `api/webhooks/remotion`, page `(dashboard)/studio` ; composition Remotion `apps/video` ; écrans mobiles `apps/mobile/src/app/studio/*` (`lib/studio.ts`) ; contrat de rendu `packages/types/src/media-render.ts`. Après toute modification de `apps/video` ou de `media-render.ts` : redéployer le site Remotion (`lambda:deploy-site`).
 
-Pipeline : cours → extraction (droits de l'élève) → script Gemini validé par Zod →
-relecture par l'élève → voix ElevenLabs → rendu Remotion Lambda → stockage S3.
-Statuts : `queued`, `extracting`, `scripting`, `awaiting_script_approval`,
+Parcours : l'élève choisit un podcast (2 animateurs, Gemini TTS) ou une vidéo (voix off ElevenLabs,
+rendu Remotion Lambda), puis matière → chapitre → partie facultative (`lib/media/chapter-parts.ts`,
+exercices écartés). Pas de durée à choisir (`autoDurationMinutes`), pas de relecture du script :
+extraction (droits de l'élève) → script Gemini validé par Zod → crédits réservés → voix → (rendu) → stockage.
+Statuts : `queued`, `extracting`, `scripting`, `awaiting_script_approval` (anciens jobs),
 `generating_audio`, `rendering_video`, `completed`, `failed`, `canceled`.
-Toute génération est asynchrone et traçable par `jobId` ; les crédits sont
-réservés à la validation du script et rendus en cas d'échec.
+Toute génération est asynchrone et traçable par `jobId` ; les crédits sont rendus en cas d'échec.
+Ouverture : `MEDIA_PODCAST_ENABLED` (`admins` | `true`), `MEDIA_SPEECH_ENABLED` / `MEDIA_VIDEO_ENABLED` pour la vidéo.
 
 ## Sécurité
 

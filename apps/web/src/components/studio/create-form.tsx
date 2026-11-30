@@ -5,8 +5,8 @@ import { useRouter } from 'next/navigation'
 import { BookOpen, ClipboardPaste, FileUp, Pause, Play, Sparkles, Loader2, Mic, Clapperboard } from 'lucide-react'
 import {
   MEDIA_FORMATS, MEDIA_FORMAT_META, MEDIA_LIMITS, MEDIA_STYLES, MEDIA_STYLE_META,
-  MEDIA_VOICE_TONE_LABELS, mediaCreditCost, mediaDurationsFor,
-  type MediaContentType, type MediaDuration, type MediaFormat, type MediaStyle, type MediaVoice,
+  MEDIA_VOICE_TONE_LABELS, mediaCreditRange,
+  type MediaContentType, type MediaFormat, type MediaStyle, type MediaVoice,
 } from '@alpha-kelassi/types'
 import { StylePreview } from './style-preview'
 
@@ -72,6 +72,9 @@ export function StudioCreateForm({ chapters }: { chapters: ChapterOption[] }) {
   const [tab, setTab] = useState<SourceTab>(chapters.length ? 'chapter' : 'text')
   const [subjectId, setSubjectId] = useState(subjects[0]?.id ?? '')
   const [chapterId, setChapterId] = useState('')
+  // Partie du chapitre (intertitre) : pour cibler ce que l'élève ne comprend pas.
+  const [parts, setParts] = useState<{ key: string; title: string; level: number }[] | null>(null)
+  const [partKey, setPartKey] = useState('')
   const [title, setTitle] = useState('')
   const [text, setText] = useState('')
   const [file, setFile] = useState<File | null>(null)
@@ -84,7 +87,6 @@ export function StudioCreateForm({ chapters }: { chapters: ChapterOption[] }) {
   const audioRef = useRef<HTMLAudioElement | null>(null)
 
   const [kind, setKind] = useState<MediaContentType>('podcast')
-  const [duration, setDuration] = useState<MediaDuration>(10)
   const [formats, setFormats] = useState<MediaFormat[]>(['16:9'])
   const wantVideo = kind === 'video'
   const wantPodcast = kind === 'podcast'
@@ -106,19 +108,29 @@ export function StudioCreateForm({ chapters }: { chapters: ChapterOption[] }) {
   const subjectChapters = chapters.filter((c) => c.subjectId === subjectId)
   // Podcast : un duo d'animateurs ; vidéo : une voix off.
   const kindVoices = (voices ?? []).filter((v) => (v.kind ?? 'narrator') === (kind === 'podcast' ? 'duo' : 'narrator'))
-  const durations = mediaDurationsFor(kind) as readonly MediaDuration[]
 
   function chooseKind(next: MediaContentType) {
     setKind(next)
-    const list = mediaDurationsFor(next) as readonly MediaDuration[]
-    if (!list.includes(duration)) setDuration(next === 'podcast' ? 10 : 3)
     setVoiceId('')
   }
 
   useEffect(() => {
     if (!voiceId && kindVoices[0]) setVoiceId(kindVoices[0].id)
   }, [voiceId, kindVoices])
-  const cost = mediaCreditCost({ durationMinutes: duration, wantVideo, wantPodcast, formats })
+  // La durée est choisie par le serveur d'après la longueur de ce qui est sélectionné.
+  const [minCost, maxCost] = mediaCreditRange(kind, Boolean(partKey) || tab !== 'chapter', Math.max(1, formats.length))
+
+  useEffect(() => {
+    setPartKey('')
+    setParts(null)
+    if (!chapterId) return
+    let alive = true
+    fetch(`/api/generation/parts?chapterId=${encodeURIComponent(chapterId)}`, { credentials: 'include' })
+      .then((r) => r.json())
+      .then((j: { data?: { parts: { key: string; title: string; level: number }[] } }) => { if (alive) setParts(j.data?.parts ?? []) })
+      .catch(() => { if (alive) setParts([]) })
+    return () => { alive = false }
+  }, [chapterId])
 
   function toggleFormat(f: MediaFormat) {
     setFormats((cur) => (cur.includes(f) ? cur.filter((x) => x !== f) : [...cur, f]))
@@ -148,7 +160,7 @@ export function StudioCreateForm({ chapters }: { chapters: ChapterOption[] }) {
   async function submit() {
     setError(null)
     setSubmitting(true)
-    const options = { style, voiceId, duration, contentType: kind, formats: wantVideo ? formats : [], includeQuiz: wantVideo && includeQuiz, includeSubtitles: wantVideo && includeSubtitles, language: 'fr' }
+    const options = { style, voiceId, contentType: kind, formats: wantVideo ? formats : [], includeQuiz: wantVideo && includeQuiz, includeSubtitles: wantVideo && includeSubtitles, language: 'fr' }
     try {
       let res: Response
       if (tab === 'pdf' && file) {
@@ -158,7 +170,7 @@ export function StudioCreateForm({ chapters }: { chapters: ChapterOption[] }) {
         res = await fetch('/api/generation', { method: 'POST', body: form, credentials: 'include' })
       } else {
         const body = tab === 'chapter'
-          ? { sourceType: 'chapter', courseSourceId: chapterId, ...options }
+          ? { sourceType: 'chapter', courseSourceId: chapterId, ...(partKey ? { part: partKey } : {}), ...options }
           : { sourceType: 'text', title: title.trim(), text, rightsConfirmed: true, ...options }
         res = await fetch('/api/generation', {
           method: 'POST',
@@ -226,6 +238,15 @@ export function StudioCreateForm({ chapters }: { chapters: ChapterOption[] }) {
                 {subjectChapters.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}
               </select>
             </label>
+            {chapterId && (
+              <label className="block text-sm sm:col-span-2">
+                <span className="mb-1 block font-medium text-gray-700">Partie <span className="text-gray-400">(facultatif : la partie que tu ne comprends pas)</span></span>
+                <select value={partKey} onChange={(e) => setPartKey(e.target.value)} disabled={parts === null} className="w-full rounded-xl border px-3 py-2 disabled:opacity-60">
+                  <option value="">{parts === null ? 'Chargement des parties…' : 'Tout le chapitre'}</option>
+                  {(parts ?? []).map((p) => <option key={p.key} value={p.key}>{'\u00A0\u00A0'.repeat(Math.max(0, p.level - 1))}{p.title}</option>)}
+                </select>
+              </label>
+            )}
           </div>
         )}
 
@@ -318,13 +339,9 @@ export function StudioCreateForm({ chapters }: { chapters: ChapterOption[] }) {
         )}
       </Section>
 
-      {/* Durée et format */}
-      <Section title={wantVideo ? '5. Durée et format' : '4. Durée'}>
-        <div className="flex flex-wrap gap-2">
-          {durations.map((d) => (
-            <Chip key={d} active={duration === d} onClick={() => setDuration(d)}>{d} min</Chip>
-          ))}
-        </div>
+      {/* Formats (vidéo) : la durée est choisie automatiquement */}
+      {wantVideo && (
+      <Section title="5. Formats">
         {wantVideo && (
           <div className="flex flex-wrap gap-2">
             {MEDIA_FORMATS.map((f) => (
@@ -336,6 +353,7 @@ export function StudioCreateForm({ chapters }: { chapters: ChapterOption[] }) {
           </div>
         )}
       </Section>
+      )}
 
       {wantVideo && (
         <Section title="6. Options">
@@ -349,7 +367,7 @@ export function StudioCreateForm({ chapters }: { chapters: ChapterOption[] }) {
 
       <div className="flex flex-col gap-3 border-t pt-5 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-gray-600">
-          Coût : <strong>{cost} {cost > 1 ? 'crédits' : 'crédit'}</strong>, rendus automatiquement si la génération échoue.
+          Coût : <strong>{minCost === maxCost ? minCost : `${minCost} à ${maxCost}`} {maxCost > 1 ? 'crédits' : 'crédit'}</strong> selon la longueur de ce que tu as choisi (la durée s’adapte toute seule), rendus si la génération échoue.
           Tout se fait tout seul : tu peux fermer la page.
         </p>
         <button

@@ -140,3 +140,21 @@ describe('podcast à deux voix', () => {
     assert.equal(mediaStageIndexFor('video', 'rendering_video'), mediaStageIndex('rendering_video'))
   })
 })
+
+describe('durée automatique', () => {
+  it('une partie donne un contenu court, un chapitre long un contenu plus long', async () => {
+    const { autoDurationMinutes, mediaCreditRange } = await import('../src/media-generation.ts')
+    assert.equal(autoDurationMinutes('podcast', 1500, true), 5)
+    assert.equal(autoDurationMinutes('podcast', 4000, true), 10)
+    assert.equal(autoDurationMinutes('podcast', 4000, false), 10)
+    assert.equal(autoDurationMinutes('podcast', 23000, false), 20)
+    assert.equal(autoDurationMinutes('video', 1500, true), 3)
+    assert.equal(autoDurationMinutes('video', 23000, false), 10)
+    for (const [t, chars, part] of [['podcast', 100, true], ['podcast', 99999, false], ['video', 100, true], ['video', 99999, false]] as const) {
+      assert.ok(isValidDuration(t, autoDurationMinutes(t, chars, part)))
+    }
+    assert.deepEqual(mediaCreditRange('podcast', false), [2, 4])
+    assert.deepEqual(mediaCreditRange('podcast', true), [1, 2])
+    assert.deepEqual(mediaCreditRange('video', true), [3, 4])
+  })
+})

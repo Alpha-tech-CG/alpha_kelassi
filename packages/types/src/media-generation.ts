@@ -327,3 +327,28 @@ export function podcastTranscript(script: Pick<PodcastScript, 'title' | 'hosts' 
   }
   return parts.join('\n').trim()
 }
+
+/* ── Durée automatique (l'élève ne la choisit plus) ───────────────────────── */
+
+/**
+ * Durée décidée par le serveur d'après la longueur du texte choisi (en
+ * caractères, après nettoyage) et selon qu'il s'agit d'une partie de chapitre
+ * ou du chapitre entier. Une partie donne un contenu court et ciblé.
+ */
+export function autoDurationMinutes(type: MediaContentType, chars: number, isPart: boolean): MediaDuration {
+  if (type === 'podcast') {
+    if (isPart) return chars < 2500 ? 5 : 10
+    return chars < 6000 ? 10 : chars < 15000 ? 15 : 20
+  }
+  if (isPart) return chars < 2500 ? 3 : 5
+  return chars < 6000 ? 5 : 10
+}
+
+/** Fourchette de crédits affichée avant la création (la durée exacte dépend du texte). */
+export function mediaCreditRange(type: MediaContentType, isPart: boolean, formats = 1): [number, number] {
+  const durations = type === 'podcast'
+    ? (isPart ? [5, 10] : [10, 20])
+    : (isPart ? [3, 5] : [5, 10])
+  const cost = (d: number) => mediaCreditCost({ durationMinutes: d, wantVideo: type === 'video', wantPodcast: type === 'podcast', formats: type === 'video' ? Array.from({ length: Math.max(1, formats) }, (_, i) => MEDIA_FORMATS[i] ?? '16:9') : [] })
+  return [cost(durations[0]!), cost(durations[1]!)]
+}
