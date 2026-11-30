@@ -159,3 +159,36 @@ describe('podcast long (plan + parties en parallèle)', () => {
     assert.deepEqual(script.hosts, hosts)
   })
 })
+
+describe('limites de Google (429)', () => {
+  const ok = () => new Response(JSON.stringify({ candidates: [{ content: { parts: [{ inlineData: { mimeType: 'audio/L16;rate=24000', data: Buffer.alloc(48000, 1).toString('base64') } }] } }] }), { status: 200 })
+  const perMinute = () => new Response(JSON.stringify({ error: { code: 429, details: [{ violations: [{ quotaId: 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier' }] }, { retryDelay: '7s' }] } }), { status: 429 })
+  const perDay = () => new Response(JSON.stringify({ error: { code: 429, details: [{ violations: [{ quotaId: 'GenerateRequestsPerDayPerProjectPerModel-FreeTier' }] }, { retryDelay: '37506s' }] } }), { status: 429 })
+
+  it('lit le délai et le type de limite', async () => {
+    const { parseRateLimit } = await import('../src/lib/media/gemini-tts.ts')
+    assert.deepEqual(parseRateLimit(await perMinute().text()), { daily: false, retryAfterSeconds: 7 })
+    assert.equal(parseRateLimit(await perDay().text()).daily, true)
+  })
+  it('limite par minute : attend le délai indiqué puis réessaie', async () => {
+    const { synthesizeDialogue } = await import('../src/lib/media/gemini-tts.ts')
+    process.env['GEMINI_API_KEY'] = 'test'
+    const answers = [perMinute(), ok()]
+    const waits: number[] = []
+    const pcm = await synthesizeDialogue([{ speaker: 'A', text: 'Oui' }], { A: 'Puck', B: 'Kore' }, (async () => answers.shift()!) as unknown as typeof fetch, async (ms) => { waits.push(ms) })
+    assert.deepEqual(waits, [8000])
+    assert.equal(pcm.sampleRate, 24000)
+    delete process.env['GEMINI_API_KEY']
+  })
+  it('limite par jour : échec net, sans attendre', async () => {
+    const { synthesizeDialogue } = await import('../src/lib/media/gemini-tts.ts')
+    process.env['GEMINI_API_KEY'] = 'test'
+    const waits: number[] = []
+    await assert.rejects(
+      synthesizeDialogue([{ speaker: 'A', text: 'Oui' }], { A: 'Puck', B: 'Kore' }, (async () => perDay()) as unknown as typeof fetch, async (ms) => { waits.push(ms) }),
+      /SPEECH_QUOTA_DAY/,
+    )
+    assert.deepEqual(waits, [])
+    delete process.env['GEMINI_API_KEY']
+  })
+})

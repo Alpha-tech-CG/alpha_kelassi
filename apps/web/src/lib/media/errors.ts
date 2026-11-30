@@ -19,6 +19,7 @@ export const MEDIA_ERRORS = {
   SCRIPT_INVALID:       { status: 422, retryable: false, message: 'Le script contient des erreurs. Corrige les points signalés.' },
   SCRIPT_NOT_EDITABLE:  { status: 409, retryable: false, message: 'Le script ne peut plus être modifié : la génération a commencé.' },
   SPEECH_NOT_CONFIGURED:{ status: 503, retryable: false, message: 'La génération de la voix n’est pas encore ouverte. Ton script est enregistré.' },
+  SPEECH_QUOTA_DAY:     { status: 503, retryable: false, message: 'Le Studio a atteint sa limite de voix pour aujourd’hui. Tes crédits ont été rendus ; réessaie demain.' },
   SPEECH_FAILED:        { status: 502, retryable: true,  message: 'La voix n’a pas pu être générée. Tes crédits ont été rendus ; tu peux relancer.' },
   VIDEO_NOT_CONFIGURED: { status: 503, retryable: false, message: 'Le rendu vidéo n’est pas encore ouvert. Ton script est enregistré.' },
   RENDER_FAILED:        { status: 502, retryable: true,  message: 'Le rendu de la vidéo a échoué. Tes crédits ont été rendus ; tu peux relancer.' },
