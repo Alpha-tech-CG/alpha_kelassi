@@ -102,6 +102,13 @@ export default function TuteurScreen() {
             m.id === asstMsgId ? { ...m, content: m.content + payload.text } : m
           ))
         }
+        // Réponse coupée par le serveur (limite du jour, coupure) : son message plutôt qu'une bulle vide.
+        if (typeof payload.error === 'string') {
+          const note = payload.error
+          setMessages((prev) => prev.map((m) =>
+            m.id === asstMsgId ? { ...m, content: m.content ? `${m.content}\n\n${note}` : note } : m
+          ))
+        }
       } catch {}
     }
 

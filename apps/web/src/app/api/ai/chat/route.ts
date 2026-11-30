@@ -14,6 +14,28 @@ import {
 import { rateLimit, tooMany } from '@/lib/rate-limit'
 import { detectInjectionAttempt } from '@/lib/ai/prompt-guard'
 import { openFirstResponsiveStream, VoiceTranscriptSplitter, VOICE_PROMPT, type FirstChunkStream } from '@/lib/ai/chat-stream'
+import { AI_DAILY_LIMIT_CODE, AI_DAILY_LIMIT_MESSAGE, allDailyLimited, budgetReached, parseTokenBudget, tokenCounterKey } from '@/lib/ai/daily-budget'
+import { QuotaMemory, dailyQuotaOf } from '@/lib/media/rate-limit'
+import { dayPeriodKey } from '@alpha-kelassi/types'
+import { redis } from '@/lib/redis'
+
+/** Modèles refusés par Google pour la journée (mémoire par instance du serveur). */
+const chatQuota = new QuotaMemory()
+/** Plafond facultatif de jetons par jour pour Cognix IA (tous élèves), voir .env.example. */
+const TOKEN_BUDGET = parseTokenBudget(process.env['AI_DAILY_TOKEN_BUDGET'])
+
+function dailyLimitResponse() {
+  return NextResponse.json({ error: { code: AI_DAILY_LIMIT_CODE, message: AI_DAILY_LIMIT_MESSAGE } }, { status: 429 })
+}
+
+/** Ajoute les jetons d'une réponse au compteur du jour (gardé 3 jours). */
+function countTokens(tokens: number) {
+  const key = tokenCounterKey(dayPeriodKey())
+  Promise.resolve()
+    .then(() => redis.incrby(key, tokens))
+    .then(() => redis.expire(key, 3 * 86400))
+    .catch(() => null)
+}
 
 export const maxDuration = 60
 
@@ -314,12 +336,22 @@ export async function POST(req: NextRequest) {
     parts.push({ inlineData: { mimeType: body.audio.mimeType === 'audio/x-wav' ? 'audio/wav' : body.audio.mimeType, data: body.audio.data } })
   }
 
+  // Limite du jour : modèles déjà refusés par Google aujourd'hui, ou budget de
+  // jetons atteint → message clair, question rendue (le cache, lui, reste servi).
+  const models = chatQuota.available(GEMINI_CHAT_MODELS)
+  const tokensUsed = TOKEN_BUDGET === null ? 0 : await redis.get<number>(tokenCounterKey(dayPeriodKey())).catch(() => 0)
+  if (!models.length || budgetReached(tokensUsed, TOKEN_BUDGET)) {
+    await refund()
+    return dailyLimitResponse()
+  }
+
   // thinkingBudget:0 — désactive le mode "réflexion" de Gemini Flash (réponses rapides).
   // Modèle saturé (503), retiré (404) ou muet trop longtemps : on bascule sur le suivant.
+  const modelErrors: unknown[] = []
   let opened: FirstChunkStream<GenerateContentResponse>
   try {
     opened = await openFirstResponsiveStream<GenerateContentResponse>(
-      GEMINI_CHAT_MODELS,
+      models,
       (model, signal) => getGenai().models.generateContentStream({
         model,
         config: {
@@ -331,11 +363,17 @@ export async function POST(req: NextRequest) {
         contents: [{ role: 'user', parts }],
       }),
       FIRST_TOKEN_TIMEOUT_MS,
-      (model, err) => console.warn(`[chat] ${model} indisponible ou trop lent, modèle suivant:`, err instanceof Error ? err.message.slice(0, 200) : err),
+      (model, err) => {
+        modelErrors.push(err)
+        const daily = dailyQuotaOf(err)
+        if (daily) chatQuota.markExhausted(model, daily.retryAfterSeconds)
+        console.warn(`[chat] ${model} indisponible ou trop lent, modèle suivant:`, err instanceof Error ? err.message.slice(0, 200) : err)
+      },
     )
   } catch (err) {
     // Une requête qui n'aboutit pas ne consomme pas de quota.
     await refund()
+    if (allDailyLimited(modelErrors)) return dailyLimitResponse()
     console.error('[chat] Gemini indisponible:', err instanceof Error ? err.message : err)
     return NextResponse.json({
       error: { code: 'AI_UNAVAILABLE', message: 'Cognix IA ne répond pas pour le moment. Ta question n’a pas été décomptée, réessaie.' },
@@ -377,12 +415,16 @@ export async function POST(req: NextRequest) {
           })}\n\n`
         ))
 
+        // Jetons consommés (le dernier morceau porte le total) : compteur du jour.
+        let tokens = opened.first?.usageMetadata?.totalTokenCount ?? 0
         if (opened.first) emit(opened.first.text)
         while (true) {
           const step = await opened.rest.next()
           if (step.done) break
+          tokens = step.value.usageMetadata?.totalTokenCount ?? tokens
           emit(step.value.text)
         }
+        if (tokens > 0) countTokens(tokens)
         if (splitter) {
           const tail = splitter.flush()
           sendTranscript()
@@ -405,10 +447,12 @@ export async function POST(req: NextRequest) {
             : Promise.resolve(null),
         ]).catch(console.error)
       } catch (err) {
-        const message = err instanceof Error ? err.message : 'Erreur Gemini inconnue'
-        console.error('[chat/stream] error:', message)
+        const detail = err instanceof Error ? err.message : 'Erreur Gemini inconnue'
+        console.error('[chat/stream] error:', detail)
         // Réponse interrompue avant tout contenu : la question n'est pas décomptée.
         if (!fullResponse) await refund().catch(() => {})
+        // Jamais de détail technique pour l'élève.
+        const message = dailyQuotaOf(err) ? AI_DAILY_LIMIT_MESSAGE : 'La réponse de Cognix IA a été coupée. Réessaie dans un instant.'
         try {
           controller.enqueue(enc.encode(`data: ${JSON.stringify({ error: message })}\n\n`))
           controller.close()

@@ -207,6 +207,8 @@ export function VoiceTutor({
           t.buffer = rest
           ready.forEach((s) => say(t, s))
         }
+        // Réponse coupée par le serveur (limite du jour…) : on l'affiche au lieu de rester muet.
+        if (typeof payload.error === 'string' && !t.answer.trim()) { t.cancelled = true; setPhase('idle'); setHint(payload.error) }
       }
 
       const reader = res.body?.getReader?.()
