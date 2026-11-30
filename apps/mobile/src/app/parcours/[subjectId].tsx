@@ -8,6 +8,7 @@ import { ImageTile } from '../../components/ImageTile'
 import { FadeIn } from '../../components/FadeIn'
 import { BackButton, BACK_BUTTON_WIDTH } from '../../components/BackButton'
 import { CognixLoader } from '../../components/CognixLoader'
+import { markSubjectOpened } from '../../lib/recentSubjects'
 
 interface ChapterVM { id: string; title: string; description: string | null; pct: number; total: number; done: number }
 
@@ -17,6 +18,8 @@ async function safe<T>(p: PromiseLike<{ data: T[] | null }>): Promise<T[]> {
 
 export default function ParcoursSubjectScreen() {
   const { subjectId } = useLocalSearchParams<{ subjectId: string }>()
+  // Accueil : les deux dernières matières ouvertes.
+  useEffect(() => { markSubjectOpened(subjectId) }, [subjectId])
   const router = useRouter()
   const [name, setName] = useState('Matière')
   const [chapters, setChapters] = useState<ChapterVM[]>([])

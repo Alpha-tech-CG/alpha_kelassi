@@ -19,6 +19,7 @@ import { UpdateGate } from '../components/UpdateGate'
 import { syncRemindersFromServer, clearReminders, Notifications } from '../lib/reminders'
 import { syncTimetableReminders, clearTimetableReminders } from '../lib/timetable'
 import { registerPushOnLogin } from '../lib/pushNotifications'
+import { clearRecentSubjects } from '../lib/recentSubjects'
 import type { Session } from '@supabase/supabase-js'
 import { colors, isDark } from '../lib/theme'
 
@@ -143,7 +144,7 @@ export default function RootLayout() {
   const userId = session?.user.id ?? null
   useEffect(() => {
     if (!ready) return
-    if (!userId) { clearReminders(); clearTimetableReminders(); return }
+    if (!userId) { clearReminders(); clearTimetableReminders(); clearRecentSubjects(); return }
     syncRemindersFromServer()
     syncTimetableReminders()
     // Notifications push (messages de groupe, corrections prêtes) : autorisation demandée une fois.

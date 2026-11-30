@@ -5,11 +5,14 @@ import { supabase } from '../../lib/supabase'
 import { colors, radius, cardShadow, subjectAccent } from '../../lib/theme'
 import { BackButton } from '../../components/BackButton'
 import { CognixLoader } from '../../components/CognixLoader'
+import { markSubjectOpened } from '../../lib/recentSubjects'
 
 interface Course { id: string; title: string; subtitle: string | null; is_premium: boolean }
 
 export default function MatiereDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>()
+  // Accueil : les deux dernières matières ouvertes.
+  useEffect(() => { markSubjectOpened(id) }, [id])
   const router = useRouter()
   const [name, setName] = useState('')
   const [lessons, setLessons] = useState<Course[]>([])
