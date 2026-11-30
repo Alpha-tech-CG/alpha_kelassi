@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import {
-  AI_DAILY_LIMITS, PLAN_META, SUBSCRIPTION_PLANS, TUTOR_CORRECTION_MONTHLY_LIMITS, formatFcfa, normalizePlan,
+  AI_DAILY_LIMITS, LEVEL_META, PLAN_META, SUBSCRIPTION_PLANS, TUTOR_CORRECTION_MONTHLY_LIMITS, formatFcfa, normalizePlan,
   type SubscriptionPlan,
 } from '@alpha-kelassi/types'
 import { adminFetch } from '@/lib/admin-fetch'
@@ -14,6 +14,7 @@ interface AdminUser {
   expires_at: string | null; source: string | null; suspended: boolean; scheduled: number; plan_review: string | null
   usage: { ai_today: number; ai_bonus: number; corrections_month: number; corrections_bonus: number }
   account: AccountState; onboarding_completed: boolean; signup_incomplete: boolean
+  study_level: string | null; track_type: string | null
 }
 
 interface AccountState { banned: boolean; banned_until: string | null; email_confirmed: boolean; last_sign_in_at: string | null }
@@ -40,6 +41,7 @@ const FILTER_LABEL: Partial<Record<Filter, string>> = {
 const ACCOUNT_ACTION_LABEL: Record<string, string> = {
   create: 'Compte créé par la console', ban: 'Bannissement', unban: 'Débannissement',
   confirm_email: 'E-mail confirmé à la main', reset_password: 'Mot de passe provisoire',
+  change_class: 'Classe changée',
 }
 
 export function AdminUsersClient() {
@@ -256,6 +258,7 @@ function ManageDialog({ user, onClose, onChanged }: { user: AdminUser; onClose: 
         </div>
 
         <AccountPanel user={user} onChanged={onChanged} />
+        <ClassPanel user={user} onChanged={onChanged} />
 
         <h3 className="mt-6 font-bold text-gray-900">Abonnement et rôle</h3>
         <form onSubmit={submit} className="mt-2 grid gap-3 sm:grid-cols-2 rounded-xl bg-gray-50 p-4">
@@ -377,6 +380,63 @@ function ManageDialog({ user, onClose, onChanged }: { user: AdminUser; onClose: 
         )}
       </div>
     </div>
+  )
+}
+
+/**
+ * Classe de l'élève. Après l'inscription, l'élève ne peut plus la changer (la base
+ * le refuse) : c'est ici que l'équipe la corrige. Motif obligatoire, journalisé.
+ */
+function ClassPanel({ user, onChanged }: { user: AdminUser; onChanged: () => Promise<void> }) {
+  const [level, setLevel] = useState(user.study_level ?? '')
+  const [reason, setReason] = useState('')
+  const [saving, setSaving] = useState(false)
+  const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null)
+  const current = user.study_level && user.study_level in LEVEL_META
+    ? LEVEL_META[user.study_level as keyof typeof LEVEL_META].label
+    : 'aucune'
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault()
+    setSaving(true); setMessage(null)
+    try {
+      const res = await adminFetch(`/api/admin/users/${user.id}/class`, {
+        method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ study_level: level, reason }),
+      })
+      if (!res.ok) { setMessage({ ok: false, text: res.error ?? 'Échec du changement de classe.' }); return }
+      setMessage({ ok: true, text: 'Classe changée et journalisée.' })
+      setReason('')
+      await onChanged()
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  return (
+    <>
+      <h3 className="mt-6 font-bold text-gray-900">Classe</h3>
+      <form onSubmit={submit} className="mt-2 grid gap-3 sm:grid-cols-2 rounded-xl bg-gray-50 p-4">
+        <p className="sm:col-span-2 text-sm text-gray-600">
+          Classe actuelle : <strong>{current}</strong>. L’élève ne voit que le contenu de sa classe et ne peut pas la changer lui-même.
+        </p>
+        <label className="text-sm font-semibold text-gray-700">Nouvelle classe
+          <select required value={level} onChange={(e) => setLevel(e.target.value)} className="mt-1 w-full border rounded-lg px-3 py-2 bg-white">
+            <option value="" disabled>Choisir…</option>
+            <LevelOptions />
+          </select>
+        </label>
+        <label className="text-sm font-semibold text-gray-700">Raison (obligatoire, journalisée)
+          <input required minLength={5} value={reason} onChange={(e) => setReason(e.target.value)} className="mt-1 w-full border rounded-lg px-3 py-2" placeholder="Ex. : erreur de classe à l’inscription" />
+        </label>
+        <div className="sm:col-span-2 flex flex-col sm:flex-row sm:items-center gap-3">
+          <button type="submit" disabled={saving || !level || level === user.study_level || reason.trim().length < 5} className="px-5 py-2.5 bg-gray-900 text-white rounded-xl text-sm font-bold hover:bg-gray-700 disabled:opacity-50">
+            {saving ? 'Enregistrement…' : 'Changer la classe'}
+          </button>
+          {message && <p role="status" className={`text-sm ${message.ok ? 'text-emerald-700' : 'text-red-700'}`}>{message.text}</p>}
+        </div>
+      </form>
+    </>
   )
 }
 

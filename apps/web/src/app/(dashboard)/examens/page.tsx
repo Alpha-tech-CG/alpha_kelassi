@@ -38,16 +38,19 @@ export default async function PrepaPage({ searchParams }: { searchParams: Promis
   if (!user) redirect('/login?next=/examens')
 
   const [{ data: profile }, ent] = await Promise.all([
-    supabase.from('users').select('study_level_pref, track_type').eq('id', user.id).maybeSingle(),
+    supabase.from('users').select('study_level_pref, track_type, role').eq('id', user.id).maybeSingle(),
     getEntitlements(user.id),
   ])
-  const prof = profile as { study_level_pref?: string | null; track_type?: string | null } | null
-  // `?level=` permet de consulter une autre classe (admins, élèves sans profil).
-  const level = isStudyLevel(sp.level) ? sp.level : (prof?.study_level_pref ?? null)
-  const track = isStudyLevel(sp.level) ? null : (prof?.track_type ?? null)
+  const prof = profile as { study_level_pref?: string | null; track_type?: string | null; role?: string | null } | null
+  // `?level=` permet à l'équipe (admin, enseignant, tuteur) de consulter une autre
+  // classe. Un élève reste sur la sienne (la base le refuse aussi, migration 090).
+  const canBrowse = !!prof?.role && prof.role !== 'student' && prof.role !== 'parent'
+  const levelParam = canBrowse && isStudyLevel(sp.level) ? sp.level : null
+  const level = levelParam ?? (prof?.study_level_pref ?? null)
+  const track = levelParam ? null : (prof?.track_type ?? null)
   const allowed = new Set<string>(allowedExamModes(ent.plan))
   const rayon: PrepaRayon | null = isRayon(sp.rayon) ? sp.rayon : null
-  const lvlQuery = isStudyLevel(sp.level) ? `&level=${sp.level}` : ''
+  const lvlQuery = levelParam ? `&level=${levelParam}` : ''
 
   /* ── Étape 1 : le rayon ────────────────────────────────────────────────── */
   if (!rayon) {
@@ -59,7 +62,12 @@ export default async function PrepaPage({ searchParams }: { searchParams: Promis
           <p className="text-gray-500 mt-1 text-sm">Choisis comment tu veux t&apos;entraîner pour le {examName(level)}, puis ta matière.</p>
         </div>
 
-        {!level && <LevelPicker current={null} />}
+        {canBrowse && <LevelPicker current={level} />}
+        {!canBrowse && !level && (
+          <p className="bg-white rounded-2xl border border-gray-100 p-4 mb-6 text-sm text-gray-600">
+            Termine ton inscription pour retrouver les sujets de ta classe.
+          </p>
+        )}
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
           {RAYONS.map((r) => {
