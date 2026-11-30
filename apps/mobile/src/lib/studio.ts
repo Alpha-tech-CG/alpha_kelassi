@@ -78,7 +78,7 @@ async function call<T>(path: string, init?: RequestInit): Promise<Result<T>> {
 }
 
 export function listGenerations() {
-  return call<{ jobs: StudioJob[]; credits: StudioCredits | null; studioEnabled: boolean }>('/api/generation')
+  return call<{ jobs: StudioJob[]; credits: StudioCredits | null; studioEnabled: boolean; available?: { podcast: boolean; video: boolean } }>('/api/generation')
 }
 
 export function listVoices() {

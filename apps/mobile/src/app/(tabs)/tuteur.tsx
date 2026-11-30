@@ -1,393 +1,149 @@
-import { useEffect, useRef, useState, useCallback } from 'react'
-import {
-  View, Text, TextInput, TouchableOpacity, FlatList, Image, Animated,
-  StyleSheet, KeyboardAvoidingView, Platform, } from 'react-native'
-import { fetch as expoFetch } from 'expo/fetch'
-import { useRouter } from 'expo-router'
-import { supabase } from '../../lib/supabase'
-import { API_URL } from '../../lib/config'
-import { newRequestKey, planErrorOf } from '../../lib/billing'
-import { colors, fonts, radius, cardShadow } from '../../lib/theme'
-import { SolarIcon } from '../../icons/solar'
-import { LoaderDots } from '../../components/CognixLoader'
-import { latexToText } from '../../lib/latexText'
+import { useCallback, useState } from 'react'
+import { ScrollView, View, Text, TouchableOpacity, StyleSheet, RefreshControl } from 'react-native'
+import { useFocusEffect, useRouter } from 'expo-router'
+import { Ionicons } from '@expo/vector-icons'
+import { isMediaJobActive } from '@alpha-kelassi/types'
+import { colors, radius, cardShadow, fonts } from '../../lib/theme'
+import { FadeIn } from '../../components/FadeIn'
+import { STATUS_LABEL, contentLabel, listGenerations, type StudioCredits, type StudioJob } from '../../lib/studio'
 
 /**
- * Réponse du tuteur en texte simple, sans le balisage Markdown/LaTeX brut (« ## », « ** »,
- * « $e^{x}$ »). Texte seul, volontairement : le rendu riche via LessonContent laissait les
- * bulles vides sur Android (28/11).
+ * Onglet « Studio » : tout ce que Cognix IA crée pour l'élève, en tuiles
+ * (podcast à deux voix, vidéo, flashcards) et le tuteur Cognix IA, puis les
+ * dernières créations. (Le fichier garde son nom pour ne pas casser les liens.)
  */
-function cleanAnswer(text: string): string {
-  return latexToText(text)
-    .replace(/^#{1,6}\s*/gm, '')
-    .replace(/\*\*(.+?)\*\*/g, '$1')
-    .replace(/^\s*[-*]\s+/gm, '• ')
+
+type Tile = {
+  key: string
+  label: string
+  hint: string
+  icon: keyof typeof Ionicons.glyphMap
+  tint: string
+  route: string
+  /** Clé de disponibilité renvoyée par le serveur (podcast / vidéo). */
+  gate?: 'podcast' | 'video'
 }
 
-interface Message { id: string; role: 'user' | 'assistant'; content: string; streaming?: boolean }
+const TILES: Tile[] = [
+  { key: 'podcast', label: 'Podcast', hint: 'Deux animateurs t’expliquent le cours', icon: 'mic-outline', tint: '#7C5CFF', route: '/studio/nouveau?type=podcast', gate: 'podcast' },
+  { key: 'video', label: 'Vidéo', hint: 'Le cours expliqué en animation', icon: 'film-outline', tint: '#10A37F', route: '/studio/nouveau?type=video', gate: 'video' },
+  { key: 'flashcards', label: 'Flashcards', hint: 'Mémorise l’essentiel', icon: 'albums-outline', tint: '#E3A400', route: '/flashcards' },
+  { key: 'cognix', label: 'Cognix IA', hint: 'Pose toutes tes questions', icon: 'chatbubbles-outline', tint: colors.primary, route: '/cognix-ia' },
+]
 
-export default function TuteurScreen() {
+export default function StudioHub() {
   const router = useRouter()
-  const [messages, setMessages] = useState<Message[]>([])
-  const [sessionId, setSessionId] = useState<string | null>(null)
-  const [input, setInput] = useState('')
-  const [loading, setLoading] = useState(false)
-  const [quotaRemaining, setQuotaRemaining] = useState<number | null>(null)
-  const [quotaText, setQuotaText] = useState<string | null>(null)
-  const [quotaReached, setQuotaReached] = useState(false)
-  const listRef = useRef<FlatList>(null)
+  const [jobs, setJobs] = useState<StudioJob[]>([])
+  const [credits, setCredits] = useState<StudioCredits | null>(null)
+  const [available, setAvailable] = useState<{ podcast: boolean; video: boolean } | null>(null)
+  const [refreshing, setRefreshing] = useState(false)
 
-  useEffect(() => {
-    if (messages.length > 0) {
-      setTimeout(() => listRef.current?.scrollToEnd({ animated: true }), 100)
+  const load = useCallback(async () => {
+    const res = await listGenerations()
+    if (res.ok) {
+      setJobs(res.data.jobs.slice(0, 4))
+      setCredits(res.data.credits)
+      setAvailable(res.data.available ?? { podcast: res.data.studioEnabled, video: res.data.studioEnabled })
     }
-  }, [messages])
+    setRefreshing(false)
+  }, [])
 
-  const sendMessage = useCallback(async () => {
-    if (!input.trim() || loading) return
-    const question = input.trim()
-    setInput('')
-    setLoading(true)
-
-    const userMsgId = Math.random().toString(36)
-    const asstMsgId = Math.random().toString(36)
-    setMessages((prev) => [
-      ...prev,
-      { id: userMsgId, role: 'user', content: question },
-      { id: asstMsgId, role: 'assistant', content: '', streaming: true },
-    ])
-
-    // Rafraîchit la session pour éviter d'envoyer un token expiré
-    let token: string | undefined
-    try {
-      const { data } = await supabase.auth.getSession()
-      token = data.session?.access_token
-      if (!token) {
-        const { data: refreshed } = await supabase.auth.refreshSession()
-        token = refreshed.session?.access_token
-      }
-    } catch {}
-    if (!token) {
-      setMessages((prev) => prev.map((m) =>
-        m.id === asstMsgId ? { ...m, content: 'Session expirée. Reconnecte-toi.', streaming: false } : m
-      ))
-      setLoading(false)
-      return
-    }
-
-    let received = 0 // nb de caractères reçus (pour préserver le texte partiel)
-    // Même clé pour la tentative et la nouvelle tentative : jamais décomptée deux fois.
-    const requestKey = newRequestKey()
-
-    // Applique une ligne SSE « data: {...} » au message en cours
-    const applyLine = (line: string) => {
-      if (!line.startsWith('data: ') || line.includes('"{}"}')) return
-      try {
-        const payload = JSON.parse(line.slice(6))
-        if (payload.quota?.summary) {
-          setQuotaText(`${payload.quota.summary} ${payload.quota.detail ?? ''}`.trim())
-          setQuotaReached(false)
-        }
-        if (payload.text) {
-          received += payload.text.length
-          setMessages((prev) => prev.map((m) =>
-            m.id === asstMsgId ? { ...m, content: m.content + payload.text } : m
-          ))
-        }
-      } catch {}
-    }
-
-    // Une tentative complète : renvoie 'ok' | 'http' (erreur métier affichée) | throw (réseau)
-    const runOnce = async (): Promise<'ok' | 'http'> => {
-      const controller = new AbortController()
-      const timer = setTimeout(() => controller.abort(), 45000)
-      try {
-        const res = await expoFetch(`${API_URL}/api/ai/chat`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}`, 'Idempotency-Key': requestKey },
-          body: JSON.stringify({ question, session_id: sessionId }),
-          signal: controller.signal,
-        })
-
-        if (!res.ok) {
-          const err = await res.json().catch(() => ({}))
-          const planErr = planErrorOf(err)
-          if (planErr?.code === 'QUOTA_EXCEEDED') {
-            setQuotaRemaining(0)
-            setQuotaReached(true)
-            setQuotaText(planErr.message)
-            setInput(question) // la question n'est pas perdue
-          }
-          setMessages((prev) => prev.map((m) =>
-            m.id === asstMsgId ? { ...m, content: `${err.error?.message ?? 'Erreur'}`, streaming: false } : m
-          ))
-          return 'http'
-        }
-
-        const newSessionId = res.headers.get('X-Session-Id')
-        const remaining = res.headers.get('X-Quota-Remaining')
-        if (newSessionId && !sessionId) setSessionId(newSessionId)
-        if (remaining) setQuotaRemaining(parseInt(remaining, 10))
-
-        const reader = res.body?.getReader?.()
-        if (reader) {
-          const decoder = new TextDecoder()
-          let buffer = ''
-          while (true) {
-            const { done, value } = await reader.read()
-            if (done) break
-            buffer += decoder.decode(value, { stream: true })
-            const lines = buffer.split('\n')
-            buffer = lines.pop() ?? ''
-            for (const line of lines) applyLine(line)
-          }
-          if (buffer) applyLine(buffer)
-        } else {
-          const full = await res.text()
-          for (const line of full.split('\n')) applyLine(line)
-        }
-        return 'ok'
-      } finally {
-        clearTimeout(timer)
-      }
-    }
-
-    try {
-      await runOnce()
-      setMessages((prev) => prev.map((m) =>
-        m.id === asstMsgId ? { ...m, streaming: false } : m
-      ))
-    } catch {
-      if (received > 0) {
-        // La connexion a lâché en cours de route : on garde le texte déjà reçu
-        setMessages((prev) => prev.map((m) =>
-          m.id === asstMsgId ? { ...m, streaming: false } : m
-        ))
-      } else {
-        // Rien reçu : on réessaie une fois avant d'abandonner
-        try {
-          await runOnce()
-          setMessages((prev) => prev.map((m) =>
-            m.id === asstMsgId ? { ...m, streaming: false } : m
-          ))
-        } catch {
-          setMessages((prev) => prev.map((m) =>
-            m.id === asstMsgId
-              ? { ...m, content: received > 0 ? m.content : 'Connexion instable. Réessaie dans un instant.', streaming: false }
-              : m
-          ))
-        }
-      }
-    } finally {
-      setLoading(false)
-    }
-  }, [input, loading, sessionId])
-
-  const SUGGESTIONS = [
-    { subject: 'SVT', text: 'Explique la photosynthèse simplement' },
-    { subject: 'Maths', text: 'Résous x² − 5x + 6 = 0 étape par étape' },
-    { subject: 'Histoire', text: 'Raconte l’indépendance du Congo' },
-    { subject: 'Français', text: 'Comment réussir un commentaire de texte ?' },
-  ]
+  useFocusEffect(useCallback(() => { load() }, [load]))
 
   return (
-    <KeyboardAvoidingView
+    <ScrollView
       style={styles.container}
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}
+      contentContainerStyle={styles.content}
+      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); load() }} tintColor={colors.primary} />}
     >
-      {/* En-tête bleu arrondi, comme l'accueil */}
       <View style={styles.header}>
-        <View style={styles.avatarRing}>
-          <Image source={require('../../../assets/cognix-tutor-avatar.png')} style={styles.avatarImg} />
-          <View style={styles.onlineDot} />
-        </View>
         <View style={{ flex: 1 }}>
-          <Text style={styles.headerTitle}>Cognix</Text>
-          <Text style={styles.headerSub}>Ton tuteur IA · disponible 24h/24</Text>
+          <Text style={styles.title}>Studio</Text>
+          <Text style={styles.sub}>Cognix IA transforme tes cours</Text>
         </View>
-        {quotaRemaining !== null && (
-          <View
-            style={[styles.quotaBadge, quotaRemaining <= 2 && styles.quotaBadgeLow]}
-            accessible
-            accessibilityLabel={quotaText ?? `${quotaRemaining} questions restantes aujourd’hui`}
-          >
-            <Text style={styles.quotaValue}>{quotaRemaining}</Text>
-            <Text style={styles.quotaText}>question{quotaRemaining > 1 ? 's' : ''}</Text>
+        {credits && credits.limit !== null && (
+          <View style={styles.credits} accessible accessibilityLabel={`${credits.remaining ?? 0} crédits Studio restants ce mois-ci`}>
+            <Text style={styles.creditsValue}>{credits.remaining ?? 0}</Text>
+            <Text style={styles.creditsLabel}>crédits</Text>
           </View>
         )}
       </View>
 
-      {quotaReached && (
-        <View style={styles.quotaNotice} accessibilityLiveRegion="polite">
-          <Text style={styles.quotaNoticeText}>{quotaText ?? 'Ton quota quotidien Cognix IA est atteint. Il sera renouvelé demain.'}</Text>
-          <TouchableOpacity onPress={() => router.push('/abonnement' as any)} accessibilityRole="button">
-            <Text style={styles.quotaNoticeLink}>Voir les formules →</Text>
-          </TouchableOpacity>
-        </View>
-      )}
-
-      {/* Messages */}
-      <FlatList
-        ref={listRef}
-        data={messages}
-        keyExtractor={(item) => item.id}
-        style={styles.messageList}
-        contentContainerStyle={styles.messageContent}
-        keyboardShouldPersistTaps="handled"
-        ListEmptyComponent={
-          <View style={styles.emptyState}>
-            <View style={styles.welcome}>
-              <Image source={require('../../../assets/cognix-tutor.png')} style={styles.welcomeImg} resizeMode="contain" />
-              <View style={styles.welcomeBubble}>
-                <Text style={styles.welcomeTitle}>Salut ! Moi, c’est Cognix</Text>
-                <Text style={styles.welcomeText}>
-                  Pose-moi une question sur tes cours : je t’explique pas à pas, avec des exemples, jusqu’à ce que ce soit clair.
-                </Text>
-              </View>
-            </View>
-            <Text style={styles.suggestTitle}>Pour commencer</Text>
-            <View style={styles.suggestions}>
-              {SUGGESTIONS.map((s) => (
-                <TouchableOpacity key={s.text} style={styles.suggestion} activeOpacity={0.85} onPress={() => setInput(s.text)}>
-                  <Text style={styles.suggestionSubject}>{s.subject}</Text>
-                  <Text style={styles.suggestionText}>{s.text}</Text>
-                </TouchableOpacity>
-              ))}
-            </View>
-          </View>
-        }
-        renderItem={({ item }) => (
-          <View style={[styles.msgRow, item.role === 'user' && styles.msgRowUser]}>
-            {item.role === 'assistant' && (
-              <Image source={require('../../../assets/cognix-tutor-avatar.png')} style={styles.msgAvatar} />
-            )}
-            <View style={[styles.bubble, item.role === 'user' ? styles.bubbleUser : styles.bubbleAssistant]}>
-              {item.role === 'assistant' && item.streaming && !item.content ? (
-                <TypingDots />
-              ) : (
-                <Text style={[styles.bubbleText, item.role === 'user' && styles.bubbleTextUser]}>
-                  {item.role === 'assistant' ? cleanAnswer(item.content) : item.content}
-                  {item.streaming && <Text style={styles.cursor}> ▍</Text>}
-                </Text>
-              )}
-            </View>
-          </View>
-        )}
-      />
-
-      {/* Saisie */}
-      <View style={styles.inputBar}>
-        <View style={styles.inputWrap}>
-          <TextInput
-            style={styles.input}
-            placeholder="Pose ta question à Cognix…"
-            placeholderTextColor={colors.textMuted}
-            value={input}
-            onChangeText={setInput}
-            multiline
-            maxLength={2000}
-            returnKeyType="send"
-            onSubmitEditing={sendMessage}
-          />
-          <TouchableOpacity
-            style={[styles.sendBtn, (!input.trim() || loading) && styles.sendBtnDisabled]}
-            onPress={sendMessage}
-            disabled={!input.trim() || loading}
-            accessibilityRole="button"
-            accessibilityLabel="Envoyer"
-          >
-            {loading ? <LoaderDots color={"#fff"} size={6} /> : <SolarIcon name="send" size={20} color="#fff" />}
-          </TouchableOpacity>
-        </View>
+      <View style={styles.grid}>
+        {TILES.map((t, i) => {
+          const closed = Boolean(t.gate && available && !available[t.gate])
+          return (
+            <FadeIn key={t.key} delay={60 + i * 50} style={styles.cell}>
+              <TouchableOpacity
+                style={[styles.tile, closed && { opacity: 0.55 }]}
+                activeOpacity={0.85}
+                disabled={closed}
+                onPress={() => router.push(t.route as any)}
+                accessibilityRole="button"
+                accessibilityLabel={`${t.label} : ${t.hint}${closed ? ' (bientôt disponible)' : ''}`}
+              >
+                <View style={[styles.tileIcon, { backgroundColor: `${t.tint}1A` }]}>
+                  <Ionicons name={t.icon} size={24} color={t.tint} />
+                </View>
+                <Text style={styles.tileLabel}>{t.label}</Text>
+                <Text style={styles.tileHint} numberOfLines={2}>{t.hint}</Text>
+                {closed && <View style={styles.soon}><Text style={styles.soonText}>Bientôt</Text></View>}
+              </TouchableOpacity>
+            </FadeIn>
+          )
+        })}
       </View>
-    </KeyboardAvoidingView>
-  )
-}
 
-/** Trois points qui ondulent pendant que Cognix prépare sa réponse. */
-function TypingDots() {
-  const dots = useRef([0, 1, 2].map(() => new Animated.Value(0))).current
-  useEffect(() => {
-    const loops = dots.map((d, i) =>
-      Animated.loop(
-        Animated.sequence([
-          Animated.delay(i * 150),
-          Animated.timing(d, { toValue: 1, duration: 300, useNativeDriver: true }),
-          Animated.timing(d, { toValue: 0, duration: 300, useNativeDriver: true }),
-          Animated.delay((2 - i) * 150),
-        ])
-      )
-    )
-    loops.forEach((l) => l.start())
-    return () => loops.forEach((l) => l.stop())
-  }, [dots])
-  return (
-    <View style={styles.dots} accessibilityLabel="Cognix écrit…">
-      {dots.map((d, i) => (
-        <Animated.View
-          key={i}
-          style={[styles.dot, { opacity: d.interpolate({ inputRange: [0, 1], outputRange: [0.35, 1] }), transform: [{ translateY: d.interpolate({ inputRange: [0, 1], outputRange: [0, -4] }) }] }]}
-        />
-      ))}
-    </View>
+      <View style={styles.sectionHead}>
+        <Text style={styles.section}>Mes créations</Text>
+        {jobs.length > 0 && (
+          <TouchableOpacity onPress={() => router.push('/studio' as any)}><Text style={styles.seeAll}>TOUT VOIR</Text></TouchableOpacity>
+        )}
+      </View>
+      {jobs.length === 0 ? (
+        <Text style={styles.empty}>Tes podcasts et vidéos apparaîtront ici.</Text>
+      ) : jobs.map((job) => {
+        const active = isMediaJobActive(job.status)
+        const tone = job.status === 'completed' ? '#0B8A46' : job.status === 'failed' ? colors.red : colors.primary
+        return (
+          <TouchableOpacity key={job.id} style={styles.job} onPress={() => router.push(`/studio/${job.id}` as any)} activeOpacity={0.88}>
+            <Ionicons name={job.options.contentType === 'podcast' ? 'mic-outline' : 'play-circle-outline'} size={22} color={colors.primary} />
+            <View style={{ flex: 1 }}>
+              <Text style={styles.jobTitle} numberOfLines={1}>{job.source.title}</Text>
+              <Text style={[styles.jobMeta, { color: tone }]}>
+                {contentLabel(job.options.contentType)} · {STATUS_LABEL[job.status]}{active ? ` · ${job.progress} %` : ''}
+              </Text>
+            </View>
+            <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
+          </TouchableOpacity>
+        )
+      })}
+    </ScrollView>
   )
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background },
-  header: {
-    flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: colors.primary,
-    paddingTop: 52, paddingHorizontal: 20, paddingBottom: 22, borderBottomLeftRadius: 32, borderBottomRightRadius: 32,
-  },
-  avatarRing: { width: 54, height: 54, borderRadius: 27, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' },
-  avatarImg: { width: 50, height: 50, borderRadius: 25 },
-  onlineDot: { position: 'absolute', right: 1, bottom: 2, width: 13, height: 13, borderRadius: 7, backgroundColor: '#22C55E', borderWidth: 2, borderColor: '#fff' },
-  headerTitle: { fontSize: 20, fontFamily: fonts.headingBlack, color: '#fff' },
-  headerSub: { fontSize: 12, color: '#ffffffd0', marginTop: 1 },
-  quotaBadge: { alignItems: 'center', backgroundColor: 'rgba(255,255,255,0.18)', paddingHorizontal: 10, paddingVertical: 6, borderRadius: 16 },
-  quotaBadgeLow: { backgroundColor: 'rgba(229,57,53,0.9)' },
-  quotaValue: { fontSize: 16, fontFamily: fonts.headingBlack, color: '#fff', lineHeight: 18 },
-  quotaText: { fontSize: 9, color: '#fff' },
-  quotaNotice: { backgroundColor: '#FFF8E6', marginHorizontal: 16, marginTop: 12, borderRadius: radius.lg, borderWidth: 1, borderColor: '#F2D48A', paddingHorizontal: 14, paddingVertical: 10 },
-  quotaNoticeText: { fontSize: 13, color: '#5C4300' },
-  quotaNoticeLink: { fontSize: 13, color: colors.text, fontFamily: fonts.body, marginTop: 4 },
-  messageList: { flex: 1 },
-  messageContent: { padding: 16, gap: 12, flexGrow: 1 },
-  emptyState: { flex: 1, paddingTop: 4 },
-  welcome: { flexDirection: 'row', alignItems: 'flex-end', gap: 4, marginBottom: 22 },
-  welcomeImg: { width: 120, height: 120, marginLeft: -10 },
-  welcomeBubble: {
-    flex: 1, backgroundColor: colors.card, borderRadius: 20, borderBottomLeftRadius: 4, padding: 14,
-    borderWidth: 1, borderColor: colors.cardBorder, marginBottom: 18, ...cardShadow,
-  },
-  welcomeTitle: { fontSize: 15, fontFamily: fonts.headingBlack, color: colors.text, marginBottom: 4 },
-  welcomeText: { fontSize: 13, color: colors.textMuted, lineHeight: 19 },
-  suggestTitle: { fontSize: 12, fontFamily: fonts.body, color: colors.textMuted, letterSpacing: 1, textTransform: 'uppercase', marginBottom: 10 },
-  suggestions: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  suggestion: {
-    width: '47%', flexGrow: 1, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.cardBorder,
-    borderRadius: 18, padding: 14, ...cardShadow,
-  },
-  suggestionSubject: { fontSize: 10, fontFamily: fonts.body, color: colors.primary, letterSpacing: 0.8, textTransform: 'uppercase', marginBottom: 4 },
-  suggestionText: { fontSize: 13, color: colors.text, lineHeight: 18 },
-  msgRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 8 },
-  msgRowUser: { justifyContent: 'flex-end' },
-  msgAvatar: { width: 30, height: 30, borderRadius: 15, backgroundColor: '#fff', borderWidth: 1, borderColor: colors.cardBorder },
-  bubble: { maxWidth: '82%', paddingHorizontal: 15, paddingVertical: 11, borderRadius: 20 },
-  bubbleUser: { backgroundColor: colors.primary, borderBottomRightRadius: 6 },
-  bubbleAssistant: { backgroundColor: colors.card, borderWidth: 1, borderColor: colors.cardBorder, borderBottomLeftRadius: 6, ...cardShadow },
-  bubbleText: { fontSize: 14, color: colors.text, lineHeight: 21 },
-  bubbleTextUser: { color: '#fff' },
-  cursor: { color: colors.primary },
-  dots: { flexDirection: 'row', gap: 5, paddingVertical: 6, paddingHorizontal: 2 },
-  dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.primary },
-  inputBar: { paddingHorizontal: 12, paddingTop: 8, paddingBottom: 12, backgroundColor: colors.background },
-  inputWrap: {
-    flexDirection: 'row', alignItems: 'flex-end', gap: 8, backgroundColor: colors.card, borderRadius: 26,
-    borderWidth: 1, borderColor: colors.cardBorder, paddingLeft: 16, paddingRight: 6, paddingVertical: 6, ...cardShadow,
-  },
-  input: { flex: 1, fontSize: 14, color: colors.text, maxHeight: 120, paddingVertical: 8 },
-  sendBtn: { width: 42, height: 42, borderRadius: 21, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
-  sendBtnDisabled: { opacity: 0.4 },
+  content: { padding: 20, paddingTop: 56, paddingBottom: 40, gap: 12 },
+  header: { flexDirection: 'row', alignItems: 'center', marginBottom: 6 },
+  title: { fontSize: 26, fontFamily: fonts.headingBlack, color: colors.text },
+  sub: { fontSize: 13, fontFamily: fonts.regular, color: colors.textMuted, marginTop: 2 },
+  credits: { alignItems: 'center', backgroundColor: colors.card, borderRadius: radius.lg, paddingHorizontal: 14, paddingVertical: 8, borderWidth: 1, borderColor: colors.cardBorder },
+  creditsValue: { fontSize: 18, fontFamily: fonts.heading, color: colors.primary },
+  creditsLabel: { fontSize: 10, fontFamily: fonts.body, color: colors.textMuted, textTransform: 'uppercase' },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 12 },
+  cell: { width: '48.5%' },
+  tile: { backgroundColor: colors.card, borderRadius: 22, padding: 16, minHeight: 138, borderWidth: 1, borderColor: colors.cardBorder, ...cardShadow },
+  tileIcon: { width: 46, height: 46, borderRadius: 14, alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
+  tileLabel: { fontSize: 16, fontFamily: fonts.heading, color: colors.text },
+  tileHint: { fontSize: 12, fontFamily: fonts.regular, color: colors.textMuted, marginTop: 3, lineHeight: 16 },
+  soon: { position: 'absolute', top: 12, right: 12, backgroundColor: colors.primaryTint, borderRadius: radius.full, paddingHorizontal: 8, paddingVertical: 3 },
+  soonText: { fontSize: 10, fontFamily: fonts.body, color: colors.primary },
+  sectionHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 14 },
+  section: { fontSize: 17, fontFamily: fonts.heading, color: colors.text },
+  seeAll: { fontSize: 12, fontFamily: fonts.body, color: colors.primary },
+  empty: { fontSize: 13, fontFamily: fonts.regular, color: colors.textMuted },
+  job: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: colors.card, borderRadius: radius.lg, padding: 14, borderWidth: 1, borderColor: colors.cardBorder },
+  jobTitle: { fontSize: 14, fontFamily: fonts.body, color: colors.text },
+  jobMeta: { fontSize: 12, fontFamily: fonts.body, marginTop: 2 },
 })

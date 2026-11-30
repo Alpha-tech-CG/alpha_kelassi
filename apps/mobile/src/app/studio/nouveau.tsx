@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ScrollView, View, Text, TouchableOpacity, StyleSheet, TextInput, Switch, Alert } from 'react-native'
-import { useRouter } from 'expo-router'
+import { useLocalSearchParams, useRouter } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
 import { useAudioPlayer, useAudioPlayerStatus, setAudioModeAsync } from 'expo-audio'
 import {
@@ -62,8 +62,11 @@ export default function NouveauStudio() {
   const [style, setStyle] = useState<MediaStyle>('tableau_blanc')
   const [voices, setVoices] = useState<MediaVoice[] | null>(null)
   const [voiceId, setVoiceId] = useState('')
-  const [kind, setKind] = useState<MediaContentType>('podcast')
-  const [duration, setDuration] = useState<MediaDuration>(10)
+  // La tuile du Studio choisit le type (?type=podcast|video).
+  const params = useLocalSearchParams<{ type?: string }>()
+  const initialKind: MediaContentType = params.type === 'video' ? 'video' : 'podcast'
+  const [kind, setKind] = useState<MediaContentType>(initialKind)
+  const [duration, setDuration] = useState<MediaDuration>(initialKind === 'video' ? 3 : 10)
   const [formats, setFormats] = useState<MediaFormat[]>(['9:16'])
   const wantVideo = kind === 'video'
   const wantPodcast = kind === 'podcast'

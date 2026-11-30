@@ -137,7 +137,7 @@ export default function HomeScreen() {
 
         {/* Studio : vidéos et podcasts générés depuis un cours */}
         <FadeIn delay={480}>
-          <TouchableOpacity style={styles.studio} activeOpacity={0.9} onPress={() => router.push('/studio' as any)}>
+          <TouchableOpacity style={styles.studio} activeOpacity={0.9} onPress={() => router.push('/(tabs)/tuteur' as any)}>
             <View style={styles.studioIcon}><SolarIcon name="play" size={24} color="#fff" /></View>
             <View style={{ flex: 1 }}>
               <Text style={styles.studioTitle}>Studio : ton cours en vidéo</Text>
@@ -172,7 +172,7 @@ export default function HomeScreen() {
 
         {/* CTA Cognix */}
         <FadeIn delay={700}>
-        <TouchableOpacity style={styles.cta} onPress={() => router.push('/(tabs)/tuteur')}>
+        <TouchableOpacity style={styles.cta} onPress={() => router.push('/cognix-ia' as any)}>
           <View style={{ flex: 1 }}>
             <Text style={styles.ctaTitle}>Besoin d'aide ?</Text>
             <Text style={styles.ctaSub}>Demande à Cognix, ton tuteur IA !</Text>
