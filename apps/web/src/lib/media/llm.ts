@@ -4,6 +4,9 @@ import { GEMINI_CHAT_MODELS } from '@/lib/ai/model'
 import { buildPodcastOutlinePrompt, buildPodcastPartPrompt, buildPodcastPrompt, buildScriptPrompt, type PodcastOutline, type PodcastRequest, type ScriptRequest } from './script-prompt'
 import { checkPodcastDuration, checkScriptDuration, normalizeScript, parsePodcastJson, parsePodcastOutline, parsePodcastPart, parseScriptJson } from './script-schema'
 import { MediaError, logMedia } from './errors'
+import { QuotaMemory, dailyQuotaOf } from './rate-limit'
+
+const quota = new QuotaMemory()
 
 /**
  * Écriture du script par Gemini. La réponse est validée par Zod ; si elle est
@@ -24,8 +27,13 @@ const geminiGenerator: TextGenerator = async (prompt) => {
   const key = process.env['GEMINI_API_KEY']
   if (!key) throw new MediaError('LLM_NOT_CONFIGURED')
   if (!_genai) _genai = new GoogleGenAI({ apiKey: key })
+  // Modèles à la limite du jour : on ne les rappelle plus (chaque essai brûle
+  // du quota partagé avec Cognix IA). Tous à la limite : échec net, sans relance.
+  const models = quota.available(GEMINI_CHAT_MODELS)
+  if (!models.length) throw new MediaError('LLM_QUOTA_DAY', 'tous les modèles sont à leur limite du jour')
   let lastError: unknown
-  for (const model of GEMINI_CHAT_MODELS) {
+  let allDaily = true
+  for (const model of models) {
     try {
       const resp = await _genai.models.generateContent({
         model,
@@ -35,12 +43,17 @@ const geminiGenerator: TextGenerator = async (prompt) => {
       const text = resp.text ?? ''
       if (text) return text
       lastError = new Error('réponse vide')
+      allDaily = false
     } catch (err) {
       lastError = err
-      logMedia('llm_model_failed', { model, error: err instanceof Error ? err.message : String(err) })
+      const daily = dailyQuotaOf(err)
+      if (daily) quota.markExhausted(model, daily.retryAfterSeconds)
+      else allDaily = false
+      logMedia('llm_model_failed', { model, daily: Boolean(daily), error: err instanceof Error ? err.message.slice(0, 300) : String(err) })
     }
   }
-  throw new MediaError('LLM_FAILED', lastError instanceof Error ? lastError.message : String(lastError))
+  const detail = lastError instanceof Error ? lastError.message : String(lastError)
+  throw new MediaError(allDaily ? 'LLM_QUOTA_DAY' : 'LLM_FAILED', detail.slice(0, 500))
 }
 
 export async function generateCourseScript(

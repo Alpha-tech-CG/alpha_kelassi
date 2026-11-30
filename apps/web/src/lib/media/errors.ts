@@ -15,6 +15,7 @@ export const MEDIA_ERRORS = {
   STUDIO_DISABLED:      { status: 503, retryable: false, message: 'Le Studio est momentanément fermé. Réessaie plus tard.' },
   LLM_NOT_CONFIGURED:   { status: 503, retryable: false, message: 'La création du script est momentanément indisponible.' },
   LLM_FAILED:           { status: 502, retryable: true,  message: 'Cognix IA n’a pas réussi à écrire le script. Relance la création.' },
+  LLM_QUOTA_DAY:        { status: 503, retryable: false, message: 'Le Studio a atteint sa limite pour aujourd’hui. Rien ne t’a été décompté ; réessaie demain.' },
   LLM_INVALID_SCRIPT:   { status: 502, retryable: true,  message: 'Le script proposé était incomplet. Relance la création.' },
   SCRIPT_INVALID:       { status: 422, retryable: false, message: 'Le script contient des erreurs. Corrige les points signalés.' },
   SCRIPT_NOT_EDITABLE:  { status: 409, retryable: false, message: 'Le script ne peut plus être modifié : la génération a commencé.' },

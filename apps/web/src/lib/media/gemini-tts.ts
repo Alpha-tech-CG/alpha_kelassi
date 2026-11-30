@@ -1,4 +1,5 @@
 import { MediaError } from './errors'
+import { parseRateLimit } from './rate-limit'
 import { buildDialogueTtsBody, decodeTtsAudio, type DialogueLine, type Pcm } from './dialogue-audio'
 
 /**
@@ -21,15 +22,7 @@ export function ttsErrorFromResponse(status: number, body: string): MediaError {
   return new MediaError('SPEECH_FAILED', detail)
 }
 
-/**
- * Lecture d'une réponse 429 de Google : limite par jour (inutile d'attendre)
- * ou par minute, avec le délai conseillé (`retryDelay`, ex. « 37s »).
- */
-export function parseRateLimit(body: string): { daily: boolean; retryAfterSeconds: number | null } {
-  const daily = /PerDay|per day/i.test(body)
-  const m = /"retryDelay"\s*:\s*"(\d+(?:\.\d+)?)s"/.exec(body) ?? /retry in (\d+(?:\.\d+)?)s/i.exec(body)
-  return { daily, retryAfterSeconds: m ? Math.ceil(Number(m[1])) : null }
-}
+export { parseRateLimit } from './rate-limit'
 
 /** Attente maximale acceptée avant de réessayer après une limite par minute. */
 const MAX_RATE_WAIT_SECONDS = 65
