@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback } from 'react'
 import { adminFetch } from '@/lib/admin-fetch'
+import { chapterLabel, chapterTotals } from '@/lib/subject-chapters'
 
 interface Subject {
   id: string
@@ -10,6 +11,8 @@ interface Subject {
   track_type: 'generale' | 'technique'
   country_code: string
   icon: string | null
+  parent_subject_id: string | null
+  chapter_count: number
   doc_count: number
   video_count: number
 }
@@ -80,6 +83,9 @@ export default function AdminSubjectsPage() {
     if (res.ok) setSubjects((list) => list.filter((x) => x.id !== s.id))
     else setError(res.error ?? 'Suppression impossible')
   }
+
+  const ownChapters = new Map(subjects.map((s) => [s.id, s.chapter_count ?? 0]))
+  const totals = chapterTotals(subjects, (id) => ownChapters.get(id) ?? 0)
 
   return (
     <div className="px-8 py-8 max-w-5xl">
@@ -175,7 +181,9 @@ export default function AdminSubjectsPage() {
                                   <p className="font-semibold text-gray-900 truncate">{s.name}</p>
                                 )}
                                 <p className="text-xs text-gray-400 mt-0.5">
-                                  {s.doc_count} cours · {s.video_count} vidéo{s.video_count > 1 ? 's' : ''}
+                                  {chapterLabel(totals.get(s.id))}
+                                  {s.doc_count > 0 && ` · ${s.doc_count} PDF`}
+                                  {s.video_count > 0 && ` · ${s.video_count} vidéo${s.video_count > 1 ? 's' : ''}`}
                                 </p>
                               </div>
                               <div className="flex items-center gap-1 flex-shrink-0">

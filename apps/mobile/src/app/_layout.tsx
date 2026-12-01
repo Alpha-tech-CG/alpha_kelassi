@@ -197,6 +197,27 @@ export default function RootLayout() {
     }
   }, [ready, navState?.key, session, segments, router])
 
+  // Session RESTAURÉE (appli rouverte) : le contrôle ci-dessus ne joue qu'en sortant
+  // des écrans de connexion. Un élève qui avait quitté l'appli pendant le choix des
+  // matières arrivait donc directement sur les onglets, inscription non terminée.
+  // Depuis la migration 090, la base ne lui montre alors que les NOMS des matières :
+  // 0 chapitre partout. On le renvoie finir son parcours (une fois par compte).
+  const onboardingChecked = useRef<string | null>(null)
+  useEffect(() => {
+    if (!ready || !navState?.key || !session) return
+    const first = segments[0] as string | undefined
+    if (first === '(auth)' || first === 'onboarding') return
+    if (onboardingChecked.current === session.user.id) return
+    onboardingChecked.current = session.user.id
+    supabase.from('users').select('role, onboarding_completed').eq('id', session.user.id).single()
+      .then(({ data }) => {
+        // Hors ligne ou erreur : `data` est null, on ne bloque personne.
+        if (data?.role === 'student' && data.onboarding_completed === false) {
+          router.replace('/onboarding' as any)
+        }
+      })
+  }, [ready, navState?.key, session, segments, router])
+
   const appReady = fontsLoaded && ready
 
   // Le splash animé reste monté par-dessus l'appli pendant que celle-ci démarre
