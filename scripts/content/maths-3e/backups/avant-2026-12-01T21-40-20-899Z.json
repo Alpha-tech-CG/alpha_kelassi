@@ -1,0 +1,20 @@
+[
+ {
+  "table": "exercises",
+  "id": "5ca18f80-d1db-4d8e-856e-9cf1bbbc12f3",
+  "action": "soft-delete",
+  "before": {
+   "id": "5ca18f80-d1db-4d8e-856e-9cf1bbbc12f3",
+   "title": "Théorème de Pythagore (niveau ⭐⭐) v2"
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "46047415-761a-47d2-bbf0-ad2c64af55e8",
+  "action": "soft-delete",
+  "before": {
+   "id": "46047415-761a-47d2-bbf0-ad2c64af55e8",
+   "title": "Théorème de Pythagore (niveau ⭐⭐⭐) v2"
+  }
+ }
+]

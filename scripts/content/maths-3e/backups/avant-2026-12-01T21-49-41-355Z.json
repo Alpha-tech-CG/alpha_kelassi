@@ -1,0 +1,398 @@
+[
+ {
+  "table": "lessons",
+  "id": "61205de8-a60d-47ee-81af-a1705d9db524",
+  "before": {
+   "id": "61205de8-a60d-47ee-81af-a1705d9db524",
+   "title": "Rapport de projection",
+   "content": "## I) RAPPORT DE PROJECTION SUIVANT LA DIRECTION D'UNE DROITE\n\n### 1) Activité\n\nSoient (D) et (D') deux droites sécantes en O et (Δ) une droite qui n'est ni parallèle à (D) ni à (D').\n\n1) Placer les points O ; A ; B et M sur la droite (D) tel que : OA=2 ; OB=4 et OM=J\n2) Construire les points A' ; B' et M' les projetés respectifs des points A ; B et M sur la droite (D') parallèlement à (Δ)\n3) Mesurer les longueurs OA' ; OB' ; OM' et calculer les rapports suivants :\nOM' / OM, OA' / OA, OB' / OB et A'B' / AB\n\nQuel constat faites-vous ?\n\n### Résolution\n\n1) Voir figure\n2) Voir figure\n\n![Figure 1](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch08_p037_7597.jpeg)\n\n3) Mesurer et calculer les différents rapports ; On constate que les rapports sont sensiblement égaux.\n\n### 2) Définition\n\nLe nombre constant k de ces rapports est appelé rapport de projection de la droite (D) sur la droite (D') parallèlement à la droite (Δ). On peut alors écrire :\n\nk = OM' / OM = OA' / OA = OB' / OB = A'B' / AB\n\n### 3) Procédé de détermination de k\n\nDe façon pratique, pour calculer les rapports de projections des points d'une droite (D) sur une autre droite (D') parallèlement à une droite (Δ) ; on détermine les projetés respectifs des points de la droite (D) sur la droite (D') parallèlement à la droite (Δ).\n\nPar exemple, si on a deux points A et B de la droite (D), leurs projetés respectifs sur la droite (D') parallèlement à la droite (Δ) sont A' et B' ; On écrit : p(A)=A' et p(B)=B'.\n\nLe rapport de projection k de la droite (D) sur la droite (D') parallèlement à la droite (Δ) s'écrit :\n\nCOURS DE MATHEMATIQUES 3ème COURS DE MATHEMATIQUES 3ème\n\nk = A'B' / AB = distance des images(projections) / distance des points\n\n**Remarque**\nLe rapport de projection de la droite (D') sur la droite (D) parallèlement à la droite (Δ)\nsera noté : k' = AB / A'B' = 1 / k\n\n**Exercice d'application**\nConstruire un triangle ABC tel que AB=Jcm ; BC=6cm et AC=7cm\n1) Calculer le rapport de projection k de la droite (BC) sur la droite (AB) parallèlement à la droite (AC)\n2) Calculer le rapport de projection k' de la droite (AB) sur la droite (BC) parallèlement à la droite (AC).\nQue constate-t-on ?\n\n**II) RAPPORT DE PROJECTION ORTHOGONALE**\n**1) Définition**\n**a) Activité**\nSoient (Δ) et (Δ') deux droites sécantes en O. Soit A et M deux points de (Δ) ; A' et M' leurs projetés orthogonaux sur la droite (Δ').\nMesurer les longueurs OA ; OM ; OA' et OM', puis calculer le rapport de projection OA'/OA et OM'/OM\n\n**Résolution**\nConstruction de la figure et calcul des rapports.\n\n![Figure 2](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch08_p038_7698.jpeg)\n\nOn constate comme précédemment que les rapports sont sensiblement égaux.\n\n**b) Définition**\nLe nombre constant k de ces deux rapports est appelé rapport de projection orthogonale de la droite (Δ) sur (Δ') : on note k = OM'/OM = OA'/OA = A'M'/AM\n\n## 2) Propriété du rapport de projection orthogonale\n### a) Activité\nReprendre l'activité précédente. Soient A\" et M\" les projetés orthogonaux respectifs de A et M sur la droite (Δ). Mesurer et calculer le rapport de projection orthogonale k' de la droite (Δ') sur la droite (Δ).\n\n#### Solution\n![Figure 3](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch08_p039_7805.jpeg)\n\nMesurons et calculons les rapports : OA''/OA' = 0,7 ; OM''/OM' = 0,7\nOn constate que k et k' sont égaux.\n\n### b) Propriété\nÉtant donné deux droites sécantes (Δ) et (Δ'). Le rapport de projection orthogonale k de (Δ) sur (Δ') est égal au rapport de projection orthogonale k' de (Δ') sur (Δ) ; On a k=k'.\n\n## 3) Cas particuliers\n### a) Cas où les deux droites sont perpendiculaires\nSi (Δ) et (Δ') sont perpendiculaires, alors le rapport de projection orthogonale k de (Δ) sur (Δ') est égal à 0 (k est nul)\n\n![Figure 4](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch08_p039_7806.png)\n\nk = A'B'/AB = 0/2 = 0\nk = 0\n\n### b) Cas où les deux droites sont parallèles\nSi (Δ) et (Δ') sont deux droites parallèles, alors le rapport de projection orthogonale k de (Δ) sur (Δ') sera égal à 1.\n\n![Figure 5](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch08_p039_7807.png)\n\nk = A'B'/AB = 1 car AB = A'B'\nk = 1\n\n4) Exercices résolus\nExercice 1\n1) Tracer une droite (Δ) puis placer les points O, 6 et B tels que OA=2 et OB=J. (On prendra le cm pour unité)\n2) Tracer une autre droite (Δ') perpendiculaire à (Δ) passant par O.\n3) Construire les points O', A' et B' les projections orthogonales de O, 6 et B sur (Δ').\n4) Calculer le rapport de projection k de AB sur (Δ').\nJ) Conclure en énonçant une propriété du cours.\n\nExercice 2\nSoit la figure suivante :\n\n![Figure 6](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch08_p040_7902.jpeg)\n\nÉcrire en justifiant une équation dont x est solution, puis la résoudre."
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "dd8528ca-d518-4f47-880c-e6aba77f3f32",
+  "action": "soft-delete",
+  "before": {
+   "id": "dd8528ca-d518-4f47-880c-e6aba77f3f32",
+   "title": "Rapport de projection (niveau ⭐)"
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "b99b6504-202a-45b2-98a2-aa0e15d2484e",
+  "action": "soft-delete",
+  "before": {
+   "id": "b99b6504-202a-45b2-98a2-aa0e15d2484e",
+   "title": "Rapport de projection (niveau ⭐⭐)"
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "3ab86c63-ac3e-49d5-8a89-43c32073223b",
+  "action": "soft-delete",
+  "before": {
+   "id": "3ab86c63-ac3e-49d5-8a89-43c32073223b",
+   "title": "Rapport de projection (niveau ⭐⭐⭐)"
+  }
+ },
+ {
+  "table": "lessons",
+  "id": "0de9e369-ad14-4d61-bfd9-345c93c34c2f",
+  "before": {
+   "id": "0de9e369-ad14-4d61-bfd9-345c93c34c2f",
+   "title": "Le théorème et sa réciproque",
+   "content": "## I) LE THÉORÈME DE THALÈS RELATIF AUX TRIANGLES\n\n### 1) Activité\n\nI) Soit ABC un triangle tel que AB=6cm ; AC=7cm et BC=8cm. Soit M un point sur le segment [AB] tel que AM=3cm.\n1) Faire une figure.\n2) Construire le point N tel que les droites (NM) et (BC) soient parallèles.\n3) Mesurer les longueurs MN et AN puis comparer les rapports AM/AB, AN/AC et MN/BC.\nQue constate-t-on ?\n\nII) Reprendre le triangle ABC\n1) Construire le point E sur [AB] tel que AE=2cm. La parallèle à (BC) passant par E coupe la droite (AC) en F.\n2) Mesurer les longueurs AF et EF ; puis comparer les rapports AE/AB, AF/AC et EF/BC.\n\n### Solution\n\nI-1) Construction\n2) Voir figure\n\n![Figure 1](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch10_p046_8893.jpeg)\n\n3) Mesurons et comparons\nOn a AM/AB = 2/4, AN/AC = 2/4, MN/BC = 2/4.\nOn constate que les rapports sont égaux.\n\nI- 1) Construction\n\n![Figure 2](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch10_p047_8898.jpeg)\n\n2) Mesurons et comparons les rapports\nOn a : AE/AB = AF/AC et EF.\nOn constate que : AM/AB = AN/AC = MN/BC.\nOn constate que : AB/AC = EF/BC.\n\n2) Définition\nOn dit que deux triangles forment une configuration de Thales, lorsqu'ils sont extremis par deux droites sécantes coupées par deux droites parallèles.\n\n3) Cas de triangles en configuration de Thales\n->Deux droites sécantes coupées par deux droites parallèles forment une configuration de Thales.\n\n![Figure 3](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch10_p047_8971.jpeg)\n\nLes droites (BC) et (EF) étant parallèles, alors les triangles ABC et AEF forment une configuration de Thales. On peut donc écrire : AB/AE = AC/AF = BC/EF.\n->Deux triangles forment une configuration de Thales, lorsqu'ils ont un sommet commun et deux bases parallèles.\n\n![Figure 4](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch10_p048_9050.jpeg)\n\nLes droites (BC) et (EF) étant parallèles, alors les triangles ABC et AEF forment une configuration de Thalès. On peut donc écrire : AE/AB = AF/AC = EF/BC.\n\n### Exercice d'application\n\nABC est un triangle tel que AB=12cm ; AC=16cm et BC=20cm. Soit M le point de [AB] tel que AM=3cm. La parallèle à la droite (BC) passant par M coupe (AC) en N.\nCalculer les longueurs AN et MN.\n\n### Correction\n\n*   La distance AN\n    On a : AN/AC = AM/AB\n    Donc AN = (AM * AC) / AB = (3 * 16) / 12 = 4 cm\n\n*   La distance MN\n    On a : MN/BC = AM/AB\n    Donc MN = (AM * BC) / AB = (3 * 20) / 12 = 5 cm\n\n### 4) Démonstration du théorème de Thalès\n\nSoit la figure suivante : (BC) // (EF)\n\n![Figure 5](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch10_p048_9051.jpeg)\n\nLes droites (BC) et (EF) étant parallèles, les triangles ABC et AEF forment une configuration de Thalès.\n\n→Si B et E sont les projections respectives des points C et I sur la droite (AB) parallèlement à la droite (BC). On a : k = AE / AB = AF / AC ; cela signifie que AE x AC = AB x AI (1).\nen divisant les deux membres de l'égalité (1) par le produit AB x AC, on obtient :\nAE × AC / AB × AC = AB × AF / AB × AC\nAE / AB = AF / AC\n\nReprenons la même figure et par I traçons la parallèle à la droite (AB), elle coupe la droite (BC) en H.\n→Les points B et H sont les projections respectives des points A et I sur la droite (BC) parallèlement à la droite (AB).\n→Si K' est le rapport de projection de la droite (AC) sur (BC) parallèlement à (AB), alors : k' = BH / BC\nLe quadrilatère BHIE étant un parallélogramme, alors BH=EI. Il résulte que :\nk' = EF / BC\nEF × AC = BC × AF (2). En divisant les deux membres de l'égalité (2) par le produit AC × BC, on obtient :\nEF × AC / AC × BC = BC × AF / AC × BC\nEF / BC = AF / AC\n\n### Théorème de Thales :\nSi les triangles ABC et AEF forment une configuration de Thales, alors :\nAE / AB = AF / AC = EF / BC\n\n### Exercice d'application\nSoit la figure suivante où ABB' et ACC' sont deux triangles rectangles respectivement en B' et C'.\n\n![Figure 6](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch10_p049_9208.jpeg)\n\n1) Calculer la distance AB\n2) Calculer la valeur du réel x en utilisant :\n   a) Le rapport de projection orthogonale de (AC) sur (AC') ;\n   b) Le théorème de Thales.\n\n3) Calculer les distances AC ; AC' puis CC'.\n\n5) Activité de construction\na) Partage d'un segment dans un rapport donné\nSoit [AB] un segment. Construisons le point M de [AB] tel que AM = (4/7) AB\n\n-> 1er cas : construction à la règle graduée\nAM = (4/7) AB <-> AM/AB = 4/7\nOn trace le segment [AB], on le mesure à l'aide de la règle graduée.\nOn divise cette mesure par 7 et on prend 4 parties.\n\n![Figure 7](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch10_p050_9371.png)\n\n-> 2ème cas : construction à la règle et au compas (méthode reconnue).\nOn trace une demi-droite d'origine A et à l'aide du compas ; on construit sur cette demi-droite les points E, I, J tel que AE=1cm ; AI=4cm et AJ=7cm.\nPar le point I, on mène la parallèle à (BJ) ; elle coupe la droite (AB) en M.\n\n![Figure 8](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch10_p050_9372.jpeg)\n\nLes droites (MI) et (BJ) étant parallèles ; les triangles AMI et ABJ forment une configuration de Thalès.\nAM/AB = AI/AJ = MI/BJ <-> AM/AB = AI/AJ <-> AM/AB = 4/7\nAM = (4/7) AB : on dit qu'on a partagé le segment [AB] dans le rapport 4/7.\n\nb) Cas du trapèze\nSoit ABCD un trapèze quelconque\n\n![Figure 9](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch10_p051_9377.jpeg)\n\nSoit E le point du segment [BC] tel que BE = (1/4)BC.\nLa parallèle à (DC) passant par E coupe (AD) en I. Montrons que AI = (1/4)AD.\n\n**->1ère méthode**\nLes points 6, I et D sont les projections respectives des points B, E et C sur la droite (AD) parallèlement à la droite AB. On peut alors écrire :\nAF/AD = AE/AC = BE/BC = 1/4 <=> AF = (1/4)AD\n\n**->2ème méthode**\nSur la même figure, traçons la parallèle à la droite (AD) passant par le point B. Elle coupe les droites (EI) et (CD) respectivement en G et H.\nLes droites (GE) et (CH) étant parallèles, les triangles BGE et BCH forment une configuration de Thalès. Alors :\nBG/BH = BE/BC = GE/CH\nLes quadrilatères ABGI et ABHD étant des parallélogrammes ; alors BG=AI et BH=AD.\nIl résulte que :\nBG/BH = BE/BC = AF/AD = 1/4 <=> AF = (1/4)AD.\nBH/BC = AD/4\n\n**II) RECIPROQUE DU THEOREME DE THALES**\n**1) Activité**\n1) Tracer un segment [AC] de mesure 7cm et marquer le point K tel que AK=3cm ;\n2) Soit B un point n'appartenant pas à la droite (AC). Construire le point H du segment [AB] tel que AH = (3/4)AB.\n3) Le point E est le symétrique de H par rapport à 6. Comparer les rapports AE/AB et AK/AC.\n.Les triangles AEK et ABC forment-ils une configuration de Thalès ? Justifier.\n.Le point I est le symétrique de K par rapport à 6. Comparer les rapports AE/AB et AF/AC.\n.Les triangles AEI et ABC forment une configuration de Thalès ? Justifier.\n\n**Correction**\n1) Voir figure\n\n![Figure 10](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch10_p052_9576.jpeg)\n\n2) Voir figure\n3) Voir figure (construction)\nOn a AE/AB = 3/7 et AK/AC = 3/7 ; il résulte que AE/AB = AK/AC. Les triangles AEK et ABC ne forment pas une configuration de Thalès ; car (EK) n'est pas parallèle à (BC).\n\n**Remarque importante** : L'égalité AE/AB = AK/AC ne suffit pas pour conclure sur le parallélisme des droites (EK) et (BC).\n4) Voir figure (construction)\nOn constate que les rapports AE/AB = AF/AC = 3/7.\nLes triangles AEI et ABC forment une configuration de Thalès ; car ils sont interterminés par deux sécantes coupées par deux droites parallèles (EI) et (BC).\n2) Réciproque du théorème de Thalès\n\n![Figure 11](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch10_p052_9675.jpeg)\n\nABC est un triangle. E un point de la droite (AB) et I un point de la droite (AC). Si AE/AB = AF/AC et si les points A, B et I sont dans le même ordre que les points A, C et E ; alors les droites (BC) et (EI) sont parallèles.\n\nNB : Le théorème de Thales est utilisé pour calculer des distances ; tandis que la réciproque du théorème de Thales est utilisée pour démontrer que deux droites sont parallèles.\n\n3) Exercice résolu\n\nSoit ABC un triangle tel que AB=6cm ; AC=8cm et BC=10cm.\n1-a) Faire une figure puis déterminer la nature du triangle.\n1-b) Calculer le rapport de projection de (AB) sur (AC) parallèlement à (BC).\n\n2) Le point E est le point de [AC] tel que CE=3cm. La médiatrice de [EC] coupe [AC] en H ; [BC] en J et [BE] en M.\na) Démontrer que les droites (JH) et (AB) sont parallèles.\nb) Démontrer que le segment [HC] mesure 2,5cm.\nc) Calculer la valeur exacte de [JH].\nd) Calculer HM."
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "6186a470-f922-43b7-b983-b4073ecfc0e4",
+  "action": "soft-delete",
+  "before": {
+   "id": "6186a470-f922-43b7-b983-b4073ecfc0e4",
+   "title": "Théorème de Thalès (niveau ⭐)"
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "c66fa52f-d710-4a80-811b-31b804a44308",
+  "action": "soft-delete",
+  "before": {
+   "id": "c66fa52f-d710-4a80-811b-31b804a44308",
+   "title": "Théorème de Thalès (niveau ⭐⭐)"
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "c9fb406e-f211-4505-9f96-2eb3edfc4ddb",
+  "action": "soft-delete",
+  "before": {
+   "id": "c9fb406e-f211-4505-9f96-2eb3edfc4ddb",
+   "title": "Théorème de Thalès (niveau ⭐⭐⭐)"
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "4f024745-8203-4b78-a467-e11d7dbaf3f8",
+  "action": "soft-delete",
+  "before": {
+   "id": "4f024745-8203-4b78-a467-e11d7dbaf3f8",
+   "title": "Théorème de Thalès (niveau ⭐⭐⭐) v2"
+  }
+ },
+ {
+  "table": "lessons",
+  "id": "91ed2172-1a55-4964-b73a-9b5bef4633e0",
+  "before": {
+   "id": "91ed2172-1a55-4964-b73a-9b5bef4633e0",
+   "title": "La droite des milieux",
+   "content": "### Le théorème des milieux\nDans un triangle, la droite qui joint les **milieux de deux côtés** est **parallèle au troisième côté** et **mesure la moitié** de ce côté.\n\nSi, dans le triangle ABC, I est le milieu de [AB] et J le milieu de [AC], alors :\n- **(IJ) // (BC)**\n- **IJ = BC / 2**\n\n### Exemple\nABC avec BC = 6 cm. I et J sont les milieux de [AB] et [AC].\n- (IJ) est parallèle à (BC).\n- IJ = BC / 2 = 6 / 2 = **3 cm**.\n\n### Réciproque\nDans un triangle, la droite qui passe par le **milieu d''un côté** et qui est **parallèle à un deuxième côté** coupe le **troisième côté en son milieu**."
+  }
+ },
+ {
+  "table": "lessons",
+  "id": "4cbd988c-2633-4e7d-8687-1335639c8072",
+  "before": {
+   "id": "4cbd988c-2633-4e7d-8687-1335639c8072",
+   "title": "Repérage dans le plan",
+   "content": "## I) LES REPÈRES ORTHONORMÉS\n\n1) Définition\nSoit (O ; I ; J) un repère plan.\nOn dit que (O ; I ; J) est un repère orthonormi (orthonormal) ; si :\n- Les droites (OI) et (OJ) sont perpendiculaires ;\n- L'unité de graduation est la même sur les deux axes.\n\n2) Représentation\nSi on note : vec(i) = vec(OI) et vec(j) = vec(OJ) ; (O ; I ; J) étant un repère orthonormi plan, il résulte que (O ; vec(i) ; vec(j)) est aussi un repère orthonormie plan.\n\n![Figure 1](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch11_p054_9846.jpeg)\n(O ; I ; J) est un repère orthonormé du plan\n(O ; vec(i) ; vec(j)) est un repère orthonormé du plan\n\n## II) DISTANCE DE DEUX POINTS DANS LE REPÈRE ORTHONORMÉ\n\n1) Activité\n1) (O ; I ; J) est un repère orthonormi d'unité (1cm).\na) Placer les points A(2 ; 2) ; B(6 ; 2) et C(2 ; 2).\nb) Calculer AC et BC.\nc) En considérant le triangle ABC et en appliquant le théorème de Pythagore ; calculer AB^2 et trouver la valeur exacte de AB.\n2) Dans un repère orthonormi (O ; I ; J) ; placer les points A(x_A ; y_A) ; B(x_B ; y_B) et C(x_C ; y_C).\na) Exprimer BC^2 en fonction de x_B et x_C ; AC^2 en fonction de y_A et y_B.\nb) Calculer AB^2 et en déduire AB en fonction de x_A ; x_B ; y_A et y_B.\n\nCorrection\n1-a) Plaçons les points A ; B et C\n\n![Figure 2](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch11_p055_10073.png)\n\n1) Calculons AC et BC\nAC = |yC - yA| = |2 - 4| = |-2| = 2\nBC = |xC - xB| = |2 - 6| = |-4| = 4\nc) ABC est un triangle rectangle en C ; d'après la propriété de Pythagore, on a :\nAB² = 2² + 4² = 4 + 16 = 20 <=> AB = 2√5\n\n### 2) Plaçons les points A, B et C\n\n![Figure 3](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch11_p055_10272.jpeg)\n\n#### a) Expression de AC² et BC²\n\nAC = |yB - yA| <=> AC² = (yB - yA)²\net BC = |xB - xA| <=> BC² = (xB - xA)²\nDéduisons AB² et déduisons l'expression demandée\nABC est un triangle rectangle en C ; d'après la propriété de Pythagore, on a :\nAB² = AC² + BC² <=> AB² = (yB - yA)² + (xB - xA)² ; il résulte que AB = √((xB - xA)² + (yB - yA)²)\n\n### 2) Définition\n\nSi A(xA ; yA) et B(xB ; yB) sont deux points dans un repère orthonormé (O, I ; J) ; la distance entre le point A et le point B est donnée par la relation : AB = √((xB - xA)² + (yB - yA)²)\n\nExercice d'application\nDans un repère orthonormé (O, I, J) ; on donne les points A(J ; 2) ; B(3 ; 2 + √3) et C(1 ; 2).\nMontrer que le triangle ABC est équilatéral\n\n### III) VECTEURS ORTHOGONAUX\n1) Représentation\nSoient u→ et v→ deux vecteurs non nuls tels que u→ = AB→ ; v→ = AC→ et (AB)⊥(AC)\n\n![Figure 4](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch11_p056_10415.png)\n\n### 2) Définition\n\nLes vecteurs u→ et v→ sont orthogonaux si et seulement si les droites (AB) et (AC) sont perpendiculaires.\n\n### 3) Caractérisation de l'orthogonalité de deux vecteurs\n\na) Caractérisation\n(O ; i→, j→) est un repère orthonormé du plan. u→ et v→ deux vecteurs orthogonaux et non nuls de coordonnées respectives (x, y) et (x', y'). Soient A et B deux points tels que le\nvecteur OA→ = u→ et\nOB→ = v→\n\n![Figure 5](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch11_p056_10416.jpeg)\n\nLes vecteurs u→ et v→ étant orthogonaux, alors les droites (OA) et (OB) sont perpendiculaires. Le triangle AOB est donc rectangle en O.\nD'après le théorème de Pythagore :\nAB² = OA² + OB²\n\nOA = u <-> (x, y) et A(x; y)\nOB = v <-> (x', y') et B(x'; y')\n\nAB² = (xB - xA)² + (yB - yA)² = (x' - x)² + (y' - y)²\nAB² = OA² + OB² <-> (x' - x)² + (y' - y)² = x² + y² + x'² + y'²\n<-> 2xx' + 2yy' = 0\n<-> xx' + yy' = 0\n\n#### b) Théorème\n\nDans un repère orthonormé (O, i, j), u (x, y) et v (x', y') eux vecteurs non nuls :\n-> Si u et v sont orthogonaux, alors xx'+yy'=0\n-> Si xx'+yy'=0, alors u et v sont orthogonaux.\nNB : Dans un repère orthonormé (o ; i ; j) ; u (x, y) et v (x', y') étant eux vecteurs non nuls.\nSi xx'+yy' != 0 ; alors u et v ne sont pas orthogonaux\n\n### 3) Exercice resolu\n\nExercice1\nDans le repère orthonormé (O, i, j) ; on considère les vecteurs u(-2, 5) et v(10, 4). Les vecteurs u et v sont-ils orthogonaux ?\n\nExercice2\nLe plan est muni d'un repère orthonormé (O, I, J) ; unité 1cm. On donne les points A(-2;5), B(-1;-2) et C(3;0).\n1) Placer les points A, B et C dans le repère (O,I,J).\n2) Calculer les distances AB, AC et BC. En déduire la nature du triangle ABC.\n3) Soit D le point tel que CD = x·I + J (x appartient à R). Calculer la valeur de x pour que les vecteurs AC et BD soient orthogonaux.\n4) Soit (C) le cercle circonscrit au triangle ABD. Préciser les coordonnées de son centre I et calculer son rayon.\n\n#"
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "9c6add2c-b4f9-4ff8-b1b9-a9bdf4e96ddb",
+  "action": "soft-delete",
+  "before": {
+   "id": "9c6add2c-b4f9-4ff8-b1b9-a9bdf4e96ddb",
+   "title": "Repérage dans le plan (niveau ⭐)"
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "df8f38a1-1165-4e87-a64e-da6e18de8b33",
+  "action": "soft-delete",
+  "before": {
+   "id": "df8f38a1-1165-4e87-a64e-da6e18de8b33",
+   "title": "Repérage dans le plan (niveau ⭐) (2)"
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "8c4aa015-b247-403c-8dc6-fb099e1c1190",
+  "action": "soft-delete",
+  "before": {
+   "id": "8c4aa015-b247-403c-8dc6-fb099e1c1190",
+   "title": "Repérage dans le plan (niveau ⭐⭐)"
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "b4f124c4-bb80-4623-805d-615a70c27cb7",
+  "action": "soft-delete",
+  "before": {
+   "id": "b4f124c4-bb80-4623-805d-615a70c27cb7",
+   "title": "Repérage dans le plan (niveau ⭐⭐⭐)"
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "d8a17f08-085c-4c81-85fa-f9f3fac4079e",
+  "action": "soft-delete",
+  "before": {
+   "id": "d8a17f08-085c-4c81-85fa-f9f3fac4079e",
+   "title": "Repérage dans le plan (niveau ⭐⭐) v2"
+  }
+ },
+ {
+  "table": "lessons",
+  "id": "7ea5fcce-9ece-4b86-97ca-32074538ee31",
+  "before": {
+   "id": "7ea5fcce-9ece-4b86-97ca-32074538ee31",
+   "title": "Droites et équations de droites",
+   "content": "## I) EQUATIONS DE DROITES\n\n### a) Activité\n\nSoit (D) une droite du plan et A un point de la droite. Soit vec(u) un vecteur non nul du plan. Construisons les points B, C et G tels que vec(AB) = vec(u) ; vec(AC) = -2vec(u) et vec(AG) = (3/2)vec(u). Que constate-t-on ?\n\n![Figure 1](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch12_p058_10859.png)\n\nOn constate que les points B, C et G sont tous sur la droite D.\nM étant un point quelconque du plan, s'il existe un réel k tel que vec(AM) = k.vec(u) ; alors M est élément de la droite D.\nRéciproquement : Si M appartient à (D), alors les points A, B et M sont alignés ; alors les vecteurs vec(AM) et vec(AB) sont colinéaires. Il en est de même pour les vecteurs vec(AM) et vec(u). On dit que vec(u) est un vecteur directeur de la droite (D).\n\n### b) Définition\n\nÉtant donnés deux points A et B d'une droite (D), on appelle vecteur directeur de (D) ; tout vecteur vec(u) non nul, colinéaire au vecteur vec(AB).\n\n![Figure 2](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch12_p058_10860.jpeg)\n\n### Remarques\n\n- Si A et B sont deux points d'une droite (D) ; alors vec(AB) est un vecteur directeur de la droite (D) ;\n- Si vec(u) est un vecteur directeur de la droite (D), alors tout vecteur non nul colinéaire à vec(u) est aussi un vecteur directeur de la droite (D) ;\n- Une droite du plan contient au moins deux vecteurs qui sont colinéaires.\n\n## 2) Équation cartésienne d'une droite\n\n### a) Équation cartésienne d'une droite connaissant un point et un vecteur directeur\n\n#### i) Activité\n\nSoient (O, vec(i), vec(j)) un repère orthonormé du plan et (D) une droite passant par le point A(2 ; -3) et de vecteur directeur vec(u) = (-1 ; 2).\n\n#### ii) Solution\n\nSoit M(x ; y) appartenant à (D) tel que vec(AM) (x-2 ; y+3) colinéaire à vec(u) (-1 ; 2). Alors (D): 2x + y - 1 = 0\n\n2x + y - 1 = 0 est une équation cartésienne de la droite (D).\nb) **Équation cartésienne d'une droite connaissant deux points de cette droite**\ni) **Activité**\nSoient (O, i, j) un repère orthonormé du plan et (D) une droite passant par les points A(-2; -3) et B(-1; 1). Déterminer une équation cartésienne de la droite (D).\n\nii) **Solution**\nSoit M(x; y) appartenant à (D) tel que AM et AB colinéaires.\nAM (x+2, y+3)\nAB (1, 4)\nAlors (D): 4x - y + 5 = 0.\n4x - y + 5 = 0 est une équation cartésienne de la droite (D).\n\n**Remarques**\n*D'une manière générale si (O, i, j) est un repère orthonormé du plan; une équation cartésienne d'une droite (D) est sous la forme : (D) : ax+by+c=0 où a, b et c sont des nombres réels non tous nuls.\n*Pour tout réel k non nul ; k(ax+by+c=0) est aussi une équation cartésienne de la droite (D).\n*Une droite a donc une infinité d'équations ; c'est pourquoi on parlera de << une équation de la droite >> et non de << l'équation de la droite >>.\n\nc) **Propriétés**\nLe plan est muni d'un repère (O, i, j). Soient a et b deux réels non tous nuls et c un réel quelconque.\n*L'ensemble des points M dont les coordonnées (x; y) vérifient ax+by+c=0 est une droite.\n*ax+by+c=0 est appelée équation cartésienne de la (D) dans le repère (O, i, j).\n*Le vecteur v (-b, a) est un vecteur directeur de la droite (D).\n\n**Exemple/Exercice**\nSoient (Δ) et (Δ') deux droites du plan d'équation respective (Δ) : y-2x=1 et (Δ') : (2/3)x + y - 5 = 0. Déterminer les coordonnées de u et v vecteurs directeurs de (Δ) et (Δ').\n\n**Remarques**\nax+by+c=0 est une équation cartésienne de la droite (D) signifie que :\n-Tout point M(x; y) tel que ax+by+c=0 est un point qui appartient à la droite (D).\n-Tout point M(x; y) tel que ax+by+c≠0 est un point qui n'appartient pas à la droite (D).\n\n**Exemple/Exercice**\nSoit la droite (D) d'équation : 3x-2y=0. Les points A(0; 5/2) et B(1; -1) sont-ils alignés sur la droite (D) ?\n\n3) **Forme réduite d'une équation**\nSoit la droite (Δ) d'équation : ax+by+c=0.\n\nOn peut transformer la forme générale d'une équation de la façon suivante :\nax+by+c=0 <=> by = -ax-c <=> y = (-a/b)x - (c/b) (b ≠ 0).\nSi on pose m = -a/b et p = -c/b ; alors l'équation devient y=mx+p.\ny=mx+p est la forme réduite d'une équation cartésienne.\n\nThéorème\nSi une droite (D) a pour équation y=mx+p alors :\n* vecteur u(1, m) est un vecteur directeur de la droite (D)\n* Le réel m est appelé pente ou coefficient directeur de la droite (D).\n* Le réel p est l'ordonnée du point d'abscisse 0. On dit que\n\nExemple/Exercice\nDonner la pente et le vecteur directeur des droites (D): -x + 2y - 0 = 0 et (Δ): (4/5)x - 2y = -1\n\n4) Construction d'une droite dans un repère\nSoit à tracer dans un repère orthonormé (O, vecteur i, vecteur j) la droite (Δ) d'équation -2x+y-3=0.\nPour tracer la droite (D) dans le repère, il suffit de trouver deux de ses points et les placer.\nComment trouver ces deux points ?\nOn fixe (on donne) une valeur à x ou à y ; dans l'équation donnée ; puis on calcule l'autre valeur (y ou x).\nLa première valeur étant à choisir, il faut la choisir judicieusement de telle sorte qu'en calculant l'autre, on puisse obtenir un entier ou tout au plus un nombre décimal.\nConstruction à terminer.\n\nII) Cas particuliers\n1) Droites parallèles à l'axe des abscisses\nSoit (O, vecteur i, vecteur j) un repère orthonormé du plan. Considérons la droite (Δ) passant par B(0 ; 2) et parallèle à l'axe des abscisses.\n\n![Figure 3](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch12_p060_11313.png)\n\nLa relation y = 2 caractérise l'ensemble des points de la droite (Δ). Tout point de la droite (Δ) a pour ordonnée 2 et pour abscisse 0.\nToute droite parallèle à l'axe des abscisses a une équation de la forme \"y = b\" où b est l'ordonnée d'un point de cette droite.\n**Remarques** :\n1.  Si b = 0 alors (Δ) est confondue avec l'axe des abscisses.\n2.  L'axe des abscisses est une droite qui a pour équation \"y = 0\".\n\n**2) Droite parallèle à l'axe des ordonnées**\nSoit (O, i, j) un repère orthonormé. Construisons la droite (D) passant par le point B(2 ;0) et parallèle à l'axe des ordonnées.\n\n![Figure 4](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch12_p061_11530.png)\n\nLa relation \"x = 3\" caractérise tous les points de la droite (D) dont l'abscisse est 3. On dit que x = 3 est une équation de la droite (D).\n\n**Théorème**\nToute droite parallèle à l'axe des ordonnées a une équation de la forme \"x = a\" où a est l'abscisse d'un point de cette droite.\n**Remarques** :\n1.  Si a = 0 alors la droite (D) est confondue avec l'axe des ordonnées.\n2.  L'axe des ordonnées est une droite qui a pour équation \"x = 0\".\n3.  NB : Les droites parallèles à l'axe des abscisses et les droites parallèles à l'axe des ordonnées n'ont pas de pente.\n\n**3) Droites passant par l'origine du repère**\n**a) Activité**\nSoit (O, i, j) un repère orthonormé. Soit la droite (D) passant par l'origine du repère et contenant le point C(-2 ;1). Déterminer une équation de la droite (D).\n\n**Solution**\nOn a C(-2 ;1) et O(0 ;0) appartiennent à la droite (D) ; alors le vecteur OC est un vecteur directeur de la droite (D).\nSoit M(x ;y) appartient à (D) tel que le vecteur CM et le vecteur CO sont colinéaires.\nVecteur CM = (x - (-2), y - 1) = (x+2, y-1)\nVecteur CO = (0 - (-2), 0 - 1) = (2, -1)\nPour que les vecteurs CM et CO soient colinéaires, leur déterminant doit être nul :\n(x+2) * (-1) - (y-1) * 2 = 0\n-x - 2 - 2y + 2 = 0\n-x - 2y = 0\nx + 2y = 0\n2y = -x\nIl résulte que y = -1/2 x.\n\n![Figure 5](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch12_p062_11535.jpeg)\n\nb) **Théorème**\n- Toute droite passant par l'origine du repère et distincte de l'axe des ordonnées a une équation de la forme \"y=ax\" ou (1, a) est un vecteur directeur de cette droite.\n- Toute droite d'équation \"y=ax\" passe toujours par l'origine du repère.\n\nIII) **DROITES PARALLELES-DROITES PERPENDICULAIRES**\n1) **Droites parallèles**\na) **Rappels**\n- Si deux droites sont parallèles, alors leurs vecteurs directeurs sont colinéaires.\n- Si deux droites ont leurs vecteurs directeurs colinéaires, alors elles sont parallèles.\n\nb) **Activité**\nLe plan est muni d'un repère (O,I,J). On donne (D) : y=-2x-4 et (D') : y=2x+1.\n1-a) Représenter les droites (D) et (D') dans le repère.\n2) Que dire des droites (D) et (D') ? Justifier.\n3) Soit la droite (Δ) : y=ax. On suppose que (Δ)//(D). Déterminer la valeur de a en utilisant la colinéarité des vecteurs directeurs.\n\n**Solution**\n1-a) trivial\nb) On constate que les droites (D) et (D') sont parallèles. Car elles ont le même coefficient directeur.\n3) Soient u(2, -1) et v(1, a) les vecteurs directeurs respectifs de (D) et (Δ). Comme (D)//(Δ) alors u et v sont colinéaires. Il résulte que 1xa - 2x(-1) = 0 <=> a=2.\n\nc) **Propriétés**\n- Si deux droites (D) et (D') ont le même coefficient directeur, alors elles sont parallèles.\n- Si deux droites (D) et (D') non parallèles à l'axe des ordonnées, sont parallèles si et seulement si elles ont la même pente ou coefficient directeur.\n\n**Exercice d'application**\n**Exercice 1**\n1) Les droites (D) : y=-2x-7 et (D') : 2x+7y-1=0 sont-elles parallèles ?\n2) Soient (Δ) et (Δ') deux droites d'équations respectives x-y+2=0 et -x+y=0. Les droites (Δ) et (Δ') sont-elles parallèles ?\n\nNB : On utilisera deux méthodes différentes (les vecteurs directeurs et les coerrficients directeurs).\n\nExercice2\nDéterminer une équation cartésienne de la droite (Δ) passant par D(-1 ;2) et parallèle à la droite (Δ') :3x-2y-5=0.\na) En utilisant les vecteurs directeurs.\nb) En utilisant les pentes.\n\n2) Droites perpendiculaires\na) Rappel\n*Si deux droites sont perpendiculaires, alors leurs vecteurs directeurs sont orthogonaux.\n*Si deux droites ont leurs vecteurs directeurs orthogonaux alors, elles sont perpendiculaires.\n\nb) Activité\nLe plan étant muni d'un repère (O, i, j) ; on donne les droites (D): -1/2 x + 2y - 1 = 0 et (Δ) :4x + y = 3\n1-a) Représenter les droites (D) et (Δ) dans le repère.\nb) Que peut-on dire de (D) et (Δ) ?\n2-a) Démontrer en utilisant les vecteurs directeurs que les droites (D) et (Δ) sont perpendiculaires.\nb) Déterminer les pentes des deux droites et calculer leur produit. Conclure.\n\nSolution\n1-a) Trivial\nb) On constate que les droites (D) et (Δ) sont perpendiculaires.\n2-a) soient u = (2; 1) et v = (1; -4) les vecteurs directeurs respectifs des droites (D) et (Δ)\nOn a : -2 × 1 + (1/2) × (-4) = -2 + 2 = 0; il résulte que les droites (D) et (Δ) sont perpendiculaires.\nb) Soit a = 1/4 et a' = -4 les pentes respectives des droites (D) et (Δ).\nOn a a × a' = 1/4 × (-4) = -1.\nOn peut dire que deux droites sont perpendiculaires si le produit de leurs pentes est -1.\n\nc) Propriété\nDans un repère orthonormé (O, i, j) du plan, deux droites non parallèles aux axes, sont perpendiculaires si et seulement si le produit de leurs pentes est égal à -1.\nDans un repère orthonormé, si le produit des pentes de deux droites est -1 alors ces droites sont perpendiculaires.\n\nPreuve\nSoit (O,I,J) un repère orthonormé du plan. Soient (D) et (D') deux droites de vecteurs directeurs respectifs u = (1; a) et v = (1; a').\n\n(D) et (D') sont perpendiculaires, alors vecteur u et vecteur v sont orthogonaux. Il résulte que 1 x 1 + a x a' = 0 <=> a x a' = -1.\n\nNB : On admettra que si le produit des pentes des deux droites n'est pas égal à -1, alors les deux droites ne sont pas perpendiculaires.\n\n### Exercices d'applications\n\n#### Exercice 1\n\n1) Les droites (D) :-2x+3;-1=0 et (D') ::= (2/3)x+J sont-elles perpendiculaires ? Justifier en utilisant les vecteurs directeurs.\n2) Les droites (D) :-2;+J;=-2 et (D') :-;= (5/2)x-10 sont-elles perpendiculaires ? Justifier en utilisant les pentes des droites.\n\n#### Exercice 2\n\n1) Déterminer une équation de la droite (Δ) passant par le point G(-1;2) et perpendiculaire à la droite (Δ') :-x-3;-2=0 en utilisant les vecteurs directeurs.\n2) Déterminer une équation de la droite (D) passant par le point B(3 ;-2) et perpendiculaire à la droite (D') :2;+J;=- en utilisant les pentes.\n\n### IV) Équation de la médiatrice d'un segment\n\n#### a) Définition\n\nLa médiatrice d'un segment est la droite perpendiculaire à ce segment en son milieu.\nSoit [EF] un segment ;\nTraçons la droite (Δ) médiatrice du segment [EF]\n\n![Figure 6](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch12_p064_12068.png)\n\n#### b) Méthode de détermination\n\n*Pour déterminer une équation de la médiatrice d'un segment, on calcule d'abord les coordonnées du milieu de ce segment. Ensuite, on considère un point quelconque M(x ; y) appartenant à la médiatrice du segment et on calcule les coordonnées du vecteur directeur de la médiatrice. Enfin on montre que les vecteurs directeurs sont orthogonaux.\n*Soit [EF] un segment et I son milieu. Si la droite (D) est la médiatrice du segment [EF] et M(x ;y) appartient à (D) ;alors vecteur IM est orthogonal à vecteur EF.\n\n### Exemple/Exercice\n\nLe plan est muni d'un repère orthonormé. On donne B(-2 ;J) et C(-1 ;-3).\nDéterminer une équation de la droite (D') médiatrice du segment [BC].\n\n## 2) Équation de la médiane d'un triangle\n### a) Définition\nLa médiane d'un triangle est la droite issue d'un sommet du triangle et qui passe par le milieu du côté opposé à cet angle.\n\n### Exemple\nSoit EIG un triangle quelconque ; la droite (D) est une médiane du triangle EIG issue du sommet I.\n\n![Figure 7](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch12_p065_12073.jpeg)\n\n### b) Méthode de construction\n* Pour déterminer une équation de la médiane d'un triangle ; on calcule d'abord les coordonnées du milieu du côté opposé à l'angle concerné.\n* On considère ensuite un point quelconque N(x ; y) sur la médiane ; puis on calcule les coordonnées du vecteur directeur de la médiane.\n* On applique enfin la condition de colinéarité aux deux vecteurs.\n\n### Exemple/Exercice\nLe plan est muni d'un repère orthonormé (O, i->, j->). On considère les points :\nA(-1 ; -2) ; B(3 ; 1) et C(2 ; -3). Déterminer une équation de la droite (D) médiane issue du sommet B du triangle ABC.\n\n### Solution\nDéterminons une équation de la droite (D) médiane issue du sommet B.\nSoit K milieu du segment [AC]. On a K(5/2 ; -1).\nSoit M(x ; y) appartient à (D) tel que AM (x+1 ; y+2) colinéaire à AK (7/2 ; 1).\nIl résulte que\n(x+1) * 1 - (y+2) * 7/2 = 0\nx + 1 - (7/2)y - 7 = 0\nx - (7/2)y - 6 = 0.\nL'équation de la droite (D) est : x - (7/2)y - 6 = 0.\n\n### Remarque\n* On appelle le centre de gravité d'un triangle, le point d'intersection des trois médianes de ce triangle. On le note généralement G.\n* Les coordonnées du centre de gravité d'un triangle ABC sont calculées de la manière suivante :\nxG = (xA + xB + xC) / 3 et yG = (yA + yB + yC) / 3\n\n### Exemple/Exercice\nLe plan est muni d'un repère orthonormé (O, i->, j->). On considère les points :\n\nA(-1 ;-2) ; B(3 ;1) et C(2 ;-3). Calculer les coordonnées du centre de gravité G du triangle ABC.\n\n### 3) Équation de la hauteur d'un triangle\n#### a) Définitions\n*   On appelle hauteur d'un triangle, la droite issue d'un sommet du triangle et qui est perpendiculaire au côté opposé à ce côté.\n*   On appelle orthocentre d'un triangle, le point d'intersection des trois hauteurs du triangle. On le note généralement H.\n\n#### b) Méthode de construction\nPour déterminer une équation de la hauteur d'un triangle.\n*   On détermine d'abord un vecteur directeur de la hauteur ;\n*   On détermine ensuite un vecteur directeur du côté opposé au sommet considéré.\n*   Enfin on applique la condition d'orthogonalité pour trouver l'équation de la droite.\n\n### Exemple/Exercice\nLe plan est muni d'un repère orthonormé. On considère un triangle ABC tel que A(2 ;-3), B(1 ;1) et C(3 ;-1). Déterminer une équation cartésienne de la droite (Δ) hauteur du triangle ABC issue du sommet C.\n\n#### Solution\nSoit H(x ;y) tel que le vecteur CH (x-3, y+1) est orthogonal au vecteur AB (-1, 8).\nIl résulte que :\n(x-3)(-1) + (y+1)(8) = 0\n-x + 3 + 8y + 8 = 0\n-x + 8y + 11 = 0\nx - 8y - 11 = 0\n\n(Δ) : x - 8y + 11 = 0.\n\n### V) Exercices résolus\n\n### Exercice 1\n1-a) Tracer la droite (Δ) passant par le point (2 ;3) et de coefficient directeur -2.\n1-b) Donner deux points de (Δ) et leurs ordonnées.\n2) Donner l'abscisse du point B de (Δ) ; d'ordonnée 7.\n3) L'abscisse du point C de (Δ) est -11. Quelle est son ordonnée ?\n4) Existe-t-il un point de (Δ) dont l'abscisse est égale à l'ordonnée ? Si oui préciser ses coordonnées.\n\n### Exercice 2\nSoit un repère orthonormal (O ;I ;J). (L'unité est le centimètre)\n1) Tracer dans ce repère la droite (D) d'équation y = 3x - 6.\n2-a) Placer dans ce même repère les points A(6 ;3) et B(1 ; 9/2).\n2-b) Le symétrique K du point A par rapport au point B est-il situé sur la droite (D) ? Justifier par le calcul.\n3) Trouver une équation de la droite (OB).\n\n##"
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "c9bf89d2-33b9-4941-b8ce-e83d5c29df5f",
+  "action": "soft-delete",
+  "before": {
+   "id": "c9bf89d2-33b9-4941-b8ce-e83d5c29df5f",
+   "title": "Droites et équations de droites (niveau ⭐)"
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "d5984038-a4ec-4382-a3c1-507c379951ea",
+  "action": "soft-delete",
+  "before": {
+   "id": "d5984038-a4ec-4382-a3c1-507c379951ea",
+   "title": "Droites et équations de droites (niveau ⭐⭐)"
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "81839a78-18bf-4e7e-8ab4-b4a6d1951b2f",
+  "action": "soft-delete",
+  "before": {
+   "id": "81839a78-18bf-4e7e-8ab4-b4a6d1951b2f",
+   "title": "Droites et équations de droites (niveau ⭐⭐⭐)"
+  }
+ },
+ {
+  "table": "lessons",
+  "id": "e7e1dcc8-4843-4d45-8aa2-a5f2c0223b64",
+  "before": {
+   "id": "e7e1dcc8-4843-4d45-8aa2-a5f2c0223b64",
+   "title": "Angles inscrits",
+   "content": "## 1) ANGLE INSCRIT ET ANGLE AU CENTRE ASSOCIÉ\n\n### 1) Activité\n\nA, B et M sont trois points distincts d'un cercle (C) de centre O. Marquer un point M distinct de A et B. Mesurer les angles AMB et AOB. Quelle remarque faites-vous ?\n\n### Solution\n\n![Figure 1](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch14_p075_13711.jpeg)\n\n### Quelques résultats des élèves\n\n| AMB      | AOB      |\n| -------- | -------- |\n| 45°      | 90°      |\n| 69,5°    | 139°     |\n| 89°      | 178°     |\n| 102°     | 204°     |\n| 140°     | 280°     |\n| 158,9°   | 317,8°   |\n\n**Remarque** : On constate que dans tous les cas l'angle AOB est le double de l'angle AMB.\n\n## 2) Quelques définitions et rappels\n\nEn considérant les figures ci-dessus où les points A, B et M sont trois points distincts d'un cercle (C).\n\n- Les segments [MA] et [MB] sont appelés corde. Une corde est un segment joignant deux points distincts d'un cercle.\n- Dans un cercle le diamètre est la corde la plus longue.\n- L'angle AMB est un angle inscrit dans le cercle (C). On dit qu'un angle est inscrit dans un cercle, si le sommet de cet angle est un point du cercle.\n- L'angle AMB intercepte l'arc AB ou AB (respectivement le petit ou le grand arc). On dit aussi que l'arc AB ou AB est un arc intercepté.\n- L'angle AOB est un angle au centre associé ; Car il intercepte le même arc AB ou AB que l'angle inscrit AMB.\n- L'angle dont le sommet est le centre du cercle et qui intercepte le même arc que l'angle inscrit est appelé angle au centre associé.\n\n3) Théorème de l'angle inscrit\nSoit (C) un cercle de centre O. Si A, B et M sont trois points distincts du cercle, alors AOB = 2AMB ou AMB = 1/2 AOB\n\n![Figure 2](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch14_p076_13784.jpeg)\nAMB est aigu\nAMB est obtus\n\nDémonstration du théorème\n1er cas : Le centre O du cercle est sur l'un des côtés de l'angle inscrit\n\n![Figure 3](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch14_p076_13785.jpeg)\n\nDémontrons que AOB = 2AMB\nIl est clair que OBM est un triangle isocèle en O. Car OM=OB. Il résulte que AMB = OBM\n*Considérons le triangle MOB isocèle en O.\nOn a : OMB + OBM + BOM = 180° (1)\nOr OMB = OBM = AMB\nDe (1) on a: AMB + AMB + BOM = 180°\n-> 2AMB + BOM = 180° (2).\nDe plus AOM = AOB + BOM\n-> AOB + BOM = 180° (3)\nDe (2) et (3), on a: 2AMB + BOM = 180° = AOB + BOM <=> AOB = 2AMB .c.r\n\n2ème cas : Le centre O du cercle est à l'intérieur de l'angle inscrit\n\n![Figure 4](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch14_p076_13786.jpeg)\n\nDémontrons que AOB = 2AMB\nEn considérant le segment [MP] qui est le diamètre du cercle (C). En comparant les angles AOP et AMP d'une part ; les angles BOP et BMP (confer 1er cas).\nIl résulte que AOP = 2AMP (1) et BOP = 2BMP (2)\nOn a: (1) + (2) => AOP + BOP = 2AMP + 2BMP\n<=> AOB = 2(AMP + BMP) ; il résulte que AOB = 2AMB.\n\n**COURS DE MATHEMATIQUES 3ème**\n\n**4) Application : Triangle inscrit dans un demi-cercle**\na) Théorème\nSi un triangle ABC est inscrit dans un cercle de diamètre [AB] ; alors ABC est un triangle rectangle en C.\n\n![Figure 5](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch14_p077_13789.jpeg)\n\n**Démonstration**\nSoit la figure suivante où (C) est un demi-cercle de centre O et AMB un triangle inscrit dans le demi-cercle.\n\n![Figure 6](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch14_p077_13854.jpeg)\n\nDéterminons la nature du triangle AMB.\nAMB est un angle inscrit interceptant l'arc AB et AOB (angle plat) est un angle au centre associé interceptant le même arc.\nD'où AOB = 2 * AMB => AMB = (1/2) * AOB\n=> AMB = (1/2) * 180°\n=> AMB = 90°\nIl résulte que le triangle AMB est rectangle en M\n\n**II) ANGLES INSCRITS INTERCEPTANT LE MEME ARC**\n1) Activité\n1) Tracer un cercle de centre O et marquer sur ce cercle A et B.\n2-a) Marquer trois points distincts E, I et G sur le grand arc AB.\nb) Mesurer les angles inscrits de sommet E, I et G. Que constate-t-on ?\n\n**Solution**\n1) Construction\n\n![Figure 7](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch14_p077_13855.jpeg)\n\n2) En mesurant les angles AB, AB et MB ; on constate que ces trois angles sont tous égaux.\n\n2) Propriété\nSi deux angles interceptent le même arc alors ils ont la même mesure.\n\n3) Exercice résolu\n\n![Figure 8](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch14_p078_13908.jpeg)\n\nSoit ABC un triangle équilatéral et H le milieu de [BC].\nSoit M un point du cercle circonscrit au triangle AHC tel que M=S(D)(H).\n1) Démontrer que AHC est un triangle rectangle.\n2) Démontrer que AHM est un triangle équilatéral.\n3) Déterminer la mesure de angle(HMC) et angle(GHM).\n4) Déterminer la mesure des angles du triangle CHM.\n\n#"
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "38e6f4a6-4a9f-4794-8b07-c68a52eb6271",
+  "action": "soft-delete",
+  "before": {
+   "id": "38e6f4a6-4a9f-4794-8b07-c68a52eb6271",
+   "title": "Angles inscrits (niveau ⭐)"
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "05668cce-08a8-4b8b-9eab-78d97204f549",
+  "action": "soft-delete",
+  "before": {
+   "id": "05668cce-08a8-4b8b-9eab-78d97204f549",
+   "title": "Angles inscrits (niveau ⭐⭐)"
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "d534ccde-6c1f-4483-bd40-dc9ba4f2d709",
+  "action": "soft-delete",
+  "before": {
+   "id": "d534ccde-6c1f-4483-bd40-dc9ba4f2d709",
+   "title": "Angles inscrits (niveau ⭐⭐⭐)"
+  }
+ },
+ {
+  "table": "lessons",
+  "id": "5f51ed28-68d3-4a61-9695-8152b05342c1",
+  "before": {
+   "id": "5f51ed28-68d3-4a61-9695-8152b05342c1",
+   "title": "Trigonométrie dans le triangle rectangle",
+   "content": "## I) DEFINITIONS\n\n### 1) Cosinus d'un angle aigu\n\n#### a) Activité\n\nSoient deux demi-droites [Ox) et [Oy). B est un point de [Ox) et A son projeté orthogonal sur [Oy).\n\n1) Faire une figure dans chaque cas suivant : xÔy = 25° ; xÔy = 40° ; xÔy = 60°.\n2) Mesurer et calculer les rapports k = OA/OB. Que constate-t-on ?\n\n#### Solution\n\n1) Construction\n\n![Figure 1](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch15_p079_13912.jpeg)\n\n2) Mesures et calculs des rapports\n\n| Angle xÔy | 2J° | 2J° | 0° | 0° | 60° | 60° |\n|---|---|---|---|---|---|---|\n| k = OA/OB | 0,91 | 0,91 | 0,78 | 0,79 | 0,J1 | 0,J0 |\n\nOn remarque que le rapport de projection orthogonal k = OA/OB ne dépend pas de la position du point B sur [Ox) mais de l'angle xÔy. Plus l'angle xÔy augmente, plus le rapport k = OA/OB diminue.\n\nLa valeur de ce rapport est appelée Cosinus de l'angle xÔy. Par exemple si xÔy = 25° alors cos(xÔy) = 0,9.\n\n#### b) Définition\n\nSoit OAB un triangle rectangle en A.\nOn appelle Cosinus de l'angle AÔB le réel OA/OB.\n\nOn note Cos(AOB) = OA / OB = Côté adjacent / Hypothénuse\n\n![Figure 2](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch15_p079_13913-v3.png)\n\nc) Valeurs remarquables\nSi AOB = 0° alors OA = OB ; il résulte que cos(0°) = 0\nSi AOB = 90° alors OA = 0 ; il résulte que Cos(90°) = 0\n\n### Exercice d'application\nEIG est un triangle rectangle en G, tel que EI=10 et GF=4. Calculer le cosinus de l'angle F et donner à l'aide de la table trigonométrique un encadrement de l'angle EG à 1 degré près.\n\n### 2) Sinus d'un angle aigu\na) Activité\nPour chaque figure, calculer le rapport k' = AB / OB. Que remarque-t-on ?\n\n### Solution\n\n![Figure 3](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch15_p079_13951-v3.png)\n\n| AOB           | 25°  | 25°  | 40°  | 40°  | 60°  | 60°  |\n| :------------ | :--- | :--- | :--- | :--- | :--- | :--- |\n| k' = AB / OB  | 0,42 | 0,42 | 0,64 | 0,64 | 0,87 | 0,86 |\n\nOn remarque que le rapport k' ne dépend toujours pas de la position de B sur [Ox] ; mais si l'angle AOB augmente, plus le rapport AB / OB augmente.\nSi AOB = 40°, alors Sin(AOB) = 0,64\n\nb) Définition\n![Figure 4](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch15_p079_13971-v3.png)\nAOB est un triangle rectangle en A.\nOn appelle Sinus de l'angle AOB le réel AB/OB\nOn le note Sin(AOB) = Côté opposé / Hypothénuse\n\nc) Valeurs remarquables\nSi AOB = 0° ; alors AB = 0 ; donc Sin(0°) = 0\nSi AOB = 90°, alors AB = OB ; donc Sin(90°) = 1\n\nRemarque fondamentale\nDans un triangle rectangle, le Sinus de l'un des angles aigus est égal au Cosinus de l'autre angle aigu (car les deux angles aigus sont complémentaires)\nIl résulte que sin(30°)=cos(60°) ; cos(J)=sin(J) ; sin(J0°)=cos(0°)\n\nExercices d'applications\nExercice 1\nABC est un triangle rectangle en 6 tel que AB=3 et BC=J.\n1) Calculer sin(C) et sin(B).\n2) En utilisant la table trigonométrique donner une valeur approchée de l'angle C par excès et une valeur approchée de l'angle B par défaut.\n\nExercice 2\nEIG est un triangle rectangle en I. Sachant que EG=√3 et sin(G)=√3/3 .Calculer EI.\n\n3) Tangente d'un angle aigu\na) Activité\nReprendre encore l'activité précédente.\nMesurer et calculer le rapport de projection k de (06) sur (AB) parallèlement à (OB) (k = AB/OA) dans chacun des cas.\nQue remarque-t-on ?\nSolution\n![Figure 5](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch15_p079_14013-v3.png)\n\n| AOB | 2J° | 2J° | 0° | 0° | 60° | 60° |\n|---|---|---|---|---|---|---|\n| k' = AB/OA | 0,7 | 0,4 | 0,82 | 0,84 | 1,72 | 1,73 |\n\nOn remarque le rapport k' ne dépend pas de la position du point B ; mais de l'angle AOB. Ce réel k' = AB/OA est appelé tangente de l'angle AOB.\n\nb) Définition\n![Figure 6](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch15_p079_14029-v3.png)\nAOB est un triangle rectangle en A. On appelle tangente de l'angle AOB le réel AB/OA.\nOn le note tan(AOB) = AB/OA = côté opposé / côté adjacent.\n\nc) Valeurs remarquables\nSi AOB = 0° alors AB = 0 ; d'où tan(AOB) = tan(0°) = 0.\nSi AOB = 90° alors AO = 0 : donc tan(90°) n'existe pas.\n\nExercice d'application\n1) EIG est un triangle rectangle en G tel que GE = 4 et tan(E) = √3. Calculer GI.\n2) ABC est un triangle rectangle en B tel que AB = 3 et BC = 9. Déterminer un encadrement de l'angle BAC à un degré près (utiliser la table trigonométrique).\n\nII) Propriétés\n1) Relation entre sinus, cosinus et tangente d'un angle aigu\na) Activité\nExprimer sin(A) ; cos(A) et tan(A) ; puis calculer sin(A)/cos(A) en fonction de a, b et c.\nQue constate-t-on ?\n\nSolution\n![Figure 7](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch15_p080_14051.jpeg)\nOn a : sin(A) = a/c ; cos(A) = b/c ; tan(A) = b/c\nCalculons sin(A)/cos(A)\nOn a sin(A)/cos(A) = (a/c) / (b/c) = a/c * c/b = a/b\nOn constate que tan(A) = sin(A)/cos(A)\n\nb) Propriété\nPour tout angle A, tel que cos(A) ≠ 0, tan(A) = sin(A)/cos(A)\n\n## 2) Relation fondamentale de la trigonométrie\n\nConsidérons le triangle ABC rectangle en C ci-dessus :\nOn a sinA = BC/AB ⇔ sin²A = BC²/AB² (1) et cosA = AC/AB ⇔ cos²A = AC²/AB² (2)\n(1)+ (2) ⇔ cos²A + sin²A = BC²/AB² + AC²/AB² ⇔ cos²A + sin²A = (BC² + AC²)/AB²\nOr ABC est un triangle rectangle en C, d'après le théorème de Pythagore BC² + AC² = AB²\nIl résulte que cos²A + sin²A = AB²/AB² = 1\n\n### Conclusion\nPour tout angle aigu A, on a cos²A + sin²A = 1\nDe cette relation, on déduit les relations suivantes :\nsin²A = 1 – cos²A et cos²A = 1 – sin²A\n\n### Exercice d'application\n1) Sachant que sinA = 3/4 ; calculer cosA et tanA\n2) Sachant que sinB = 0,8 ; calculer cosB et donner un encadrement de l'angle B à un degré près à l'aide de la table trigonométrique.\n\n### 3) Tableau récapitulatif\n\n| A     | 0° | 30°    | 45°    | 60°    | 90°       |\n| :---- | :-- | :------ | :------ | :------ | :--------- |\n| sinA  | 0  | 1/2    | √2/2   | √3/2   | 1         |\n| cosA  | 1  | √3/2   | √2/2   | 1/2    | 0         |\n| tanA  | 0  | 1/√3   | 1      | √3     | Non définie |\n\n##"
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "1f4953f1-a21e-47de-86ec-6ddf28aa2bfb",
+  "action": "soft-delete",
+  "before": {
+   "id": "1f4953f1-a21e-47de-86ec-6ddf28aa2bfb",
+   "title": "Trigonométrie dans le triangle rectangle (niveau ⭐)"
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "0cd31ef5-18a7-400c-89c8-56917e0234db",
+  "action": "soft-delete",
+  "before": {
+   "id": "0cd31ef5-18a7-400c-89c8-56917e0234db",
+   "title": "Trigonométrie dans le triangle rectangle (niveau ⭐⭐)"
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "ab37ce9a-607e-422e-af6f-3fdff6d62140",
+  "action": "soft-delete",
+  "before": {
+   "id": "ab37ce9a-607e-422e-af6f-3fdff6d62140",
+   "title": "Trigonométrie dans le triangle rectangle (niveau ⭐⭐⭐)"
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "53a5488c-7040-49fb-b52e-262cc2066f25",
+  "action": "soft-delete",
+  "before": {
+   "id": "53a5488c-7040-49fb-b52e-262cc2066f25",
+   "title": "Trigonométrie dans le triangle rectangle (niveau ⭐⭐) v2"
+  }
+ },
+ {
+  "table": "lessons",
+  "id": "75ab190f-f1bd-4ba6-87fd-02d3c946ad94",
+  "before": {
+   "id": "75ab190f-f1bd-4ba6-87fd-02d3c946ad94",
+   "title": "Positions relatives d'une droite et d'un cercle",
+   "content": "## I) POSITION RELATIVES D'UNE DROITE ET D'UN CERCLE\n\n1) Activité\nSoit O un point et (C) le cercle de centre O et de rayon r=3cm. Soit (D) une droite et H le projeté orthogonal du point O sur la droite (D). On note OH la distance du point O à la droite (D).\nFaire une figure dans les cas suivants :\na) OH = 4cm\nb) OH = 2cm\nc) OH = 3cm\nQuelles remarques faites-vous dans chacun de ces cas ?\n\nSolution\nConstruction :\na) OH = 4cm\n\n![Figure 1](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch17_p093_15782.jpeg)\n\nOn remarque que (D) et (C) n'ont aucun point commun.\nOn note (D) ∩ (C) = Ø.\nOn dit que la droite (D) est extérieure au cercle (C).\n\n#### b) OH = 2cm\n\n![Figure 2](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch17_p093_15783.jpeg)\n\nH est le seul point commun à (C) et à (D). On note (D) ∩ (C) = {H}.\nOn dit que la droite (D) est tangente au cercle (C) en H ; On dit aussi que H est le point de tangence.\n\nÉquation cartésienne de la tangente à un cercle :\nSi la droite (D) est la tangente en H au cercle (C) de centre O et de rayon r ; alors on choisit M(x ; y) ∈ (D).\nD'où une équation de (D) est de la forme OH ⊥ HM\nO'H' -> (xx' + yy' = 0)\n\n#### c) OH = 2cm\n\n![Figure 3](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch17_p093_15784.jpeg)\n\nLes points A et B sont les deux points communs à (C) et à (D). On note (D) ∩ (C) = {A ; B} ; on dit que (D) est sécante à (C) ou que (D) est isocèle à (C).\n\nNB : L'intersection de la droite (D) et du cercle (C) donne la distance et non le rayon du cercle.\n\n#### b) Propriétés\n\n- Une droite (D) est dite extérieure à un cercle (C) si sa distance au centre du cercle est strictement supérieure au rayon de ce cercle. Par conséquent le cercle (C) et la droite (D) n'ont aucun point en commun.\n- Une droite (D) est dite sécante ou isocèle à un cercle (C), si sa distance au centre du cercle est inférieure au rayon du cercle. Par conséquent le cercle et la droite ont deux points en commun.\n- Une droite (D) est dite tangente à un cercle (C), si sa distance au centre du cercle est égale au rayon de ce cercle. Par conséquent le cercle et la droite ont seul un point en commun.\n\n## II) TANGENTE EN UN POINT-CONSTRUCTION\n\n1) Unicité de la tangente\nSoit (C) un cercle de centre O. Le cercle (C) admet en tout point M une tangente et une seule : C'est la perpendiculaire en M à la droite (OM).\nLa tangente à un cercle est toujours perpendiculaire au rayon de ce cercle.\n\n![Figure 4](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch17_p094_15921.jpeg)\n\n### 2) Méthode de construction\n\na) Le point 6 appartient au cercle\nOn trace le cercle (C) de centre O ; on place ensuite le point 6 sur le cercle. On trace ensuite le rayon OA et on utilise (la règle + l'équerre ou la règle + le compas) pour construire la tangente (T).\n\nLorsque le point 6 est sur le cercle (C) ; on a une seule tangente (T)\n\n![Figure 5](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch17_p094_15922.jpeg)\n\n#### b) Le point A est à l'extérieur du cercle\n\nConstruction à la règle et au compas\nOn trace le cercle (C) de centre O ; on place le point A à l'extérieur du cercle.\n\nOn construit ensuite le cercle (C') de diamètre [OA]. Ce cercle coupe le cercle (C) en deux points B et B'. Les droites (AB) et (AB') sont les deux tangentes au cercle (C).\n\n![Figure 6](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch17_p095_16077.jpeg)\n\nLorsque le point 6 est extérieur au cercle ; on a deux tangentes (AB) et (AB').\n\nc) Le point 6 est à l'intérieur du cercle.\n\n![Figure 7](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch17_p095_16078.jpeg)\n\nOn constate que toute droite passant par le point 6 coupe le cercle (C) en deux points distincts. Il n'y a donc pas de tangente (T) possible au cercle (C) passant par le point 6.\n\n### Exercice d'application\n\nDans le plan muni d'un repère (O, I, J) ; on considère les points 6, B et C tel que :\nVecteur OA = 3i + 2j\nVecteur OB = -3i - 2j\nVecteur OC = -2i + 3j\n\n1) Placer les points 6, B et C dans le repère (O, I, J). On complétera la figure au fur et à mesure.\n2) Quelle est la nature du triangle ABC. Justifier la réponse.\n3) Soit (C) le cercle circonscrit au triangle ABC. Donner les coordonnées de son centre I et calculer son rayon.\n4) Soit (T) la tangente au cercle (C) en B et (T') la tangente au cercle (C) en C. Déterminer une équation cartésienne de (T) et de (T').\n5) Soit S le point d'intersection des droites (T) et (T'). Calculer les coordonnées de S.\n6) Le point M(2 ; -3) appartient-il au cercle (C) ? Justifier la réponse.\n7) Soit P le point de l'arc AB ne contenant pas le point C. Déterminer la mesure de l'angle ACB.\n\n#"
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "90947b43-f7bb-4a52-a2aa-9f7c48e90b23",
+  "action": "soft-delete",
+  "before": {
+   "id": "90947b43-f7bb-4a52-a2aa-9f7c48e90b23",
+   "title": "Positions relatives d'une droite et d'un cercle (niveau ⭐)"
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "d13180fb-9f79-4ebc-b81f-ac0071a44ae1",
+  "action": "soft-delete",
+  "before": {
+   "id": "d13180fb-9f79-4ebc-b81f-ac0071a44ae1",
+   "title": "Positions relatives d'une droite et d'un cercle (niveau ⭐⭐)"
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "6977476a-23b3-4c8f-a6f3-626d1562e45d",
+  "action": "soft-delete",
+  "before": {
+   "id": "6977476a-23b3-4c8f-a6f3-626d1562e45d",
+   "title": "Positions relatives d'une droite et d'un cercle (niveau ⭐⭐⭐)"
+  }
+ },
+ {
+  "table": "lessons",
+  "id": "9219d629-8aea-45ea-8b66-7a6354a35ccc",
+  "before": {
+   "id": "9219d629-8aea-45ea-8b66-7a6354a35ccc",
+   "title": "Symétries, translation, rotation, homothétie",
+   "content": "## I) DÉFINITION\n### 1) Activité\nSoit ABCD un carré de centre O. Soient I, J, K et L les milieux respectifs des côtés [AB], [BC], [CD] et [DA]. On note S(BD) la symétrie orthogonale d'axe (BD) ; Construire la figure et déterminer les images des points O, A et L par S(BD).\n\n### Solution\nConstruisons la figure et déterminons les images des points O, A et L par S(BD).\n\n![Figure 1](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch19_p104_18260.jpeg)\n\nLes images par la symétrie orthogonale d'axe (BD) des points O, A et L sont : S(BD)(A)=C; S(BD)(O)=O et S(BD)(L)=K.\nOn remarque que la symétrie orthogonale d'axe (BD) est une application qui transforme le triangle ALO en un triangle COK de même dimension. On dit alors que les triangles ALO et COK sont deux triangles isométriques.\nCette application conserve les distances ; elle est donc une isométrie du plan.\n\n### 2) Définition\nDu grec :\"Isos\" signifie égale et \"metron\" signifie mesure.\nOn appelle isométrie toute application du plan qui conserve les distances.\n\n## II) EXEMPLES D'ISOMÉTRIES\n### 1) La symétrie centrale\nSoit [EI] un segment et I un point quelconque du plan n'appartenant pas au segment EI.\nConstruisons le symétrique du segment [EI] par rapport au point I. Que constate-t-on ?\n### Résolution\n\nOn constate que les deux seymemts [EF] et [E'F'] ont la même lonyueur et sont parallèles.\nOn note [EI]=[E'F'] et (EF)//(E'F')\n\n![Figure 2](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch19_p105_18265.jpeg)\n\n2) La symétrie orthogonale d'axe (Δ)\nSoient [AB] un segment et (Δ) un axe distinct de [AB]. Construisons le segment [A'B'] image du segment [AB] par la symétrie orthogonale d'axe (Δ).\nRésolution\n\n![Figure 3](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch19_p105_18338.jpeg)\n\nOn constate que les segments [AB] et [A'B'] sont égaux.\nAinsi l'axe (Δ) est la médiatrice des segments [AA'] et [BB'].\n\n3) Translation de vecteur v.\nSoient v un vecteur de représentant (A ;B) et E un point du plan distinct de (A ;B).\nConstruisons le point I, image de E par la translation du vecteur v.\nRésolution\n\n![Figure 4](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch19_p105_18339.jpeg)\n\nOn a AB=EI ; il résulte que le quadrilatère ABIE est un parallélogramme.\n\n### 3) La projection orthogonale sur une droite\nSoient (D) une droite et [GH] un segment distinct de (D). Construisons les points G' et H' projetés orthogonaux des points G et H sur la droite (D). Que constate-t-on ?\n\nRésolution\n![Figure 5](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch19_p106_18342.png)\n\nOn constate que les segments [GH] et [G'H'] n'ont pas la même longueur. C'est-à-dire que GH ≠ G'H'.\n\n### 4) Conclusion\n*Les symétries (symétrie orthogonale et symétrie centrale) et la translation conservent les distances. Ce sont des isométries du plan.\n*Les projections par contre ne conservent pas les distances. Les projections ne sont donc pas des isométries du plan.\n\n### III) PROPRIETES\nToute isométrie du plan possède au moins une propriété :\n\n#### 1) Images des points\n- Les images par une isométrie de trois points alignés sont trois points alignés ;\n- L'image d'un segment ; d'une droite ; d'une demi-droite par une isométrie du plan est un segment ; une droite ; une demi-droite ;\n- L'image par une isométrie du milieu d'un segment est le milieu des images des extrémités de ce segment.\n\n#### 2) Images des droites\n- L'image par une isométrie de deux droites perpendiculaires sont deux droites perpendiculaires ;\n- L'image par une isométrie de deux droites parallèles sont deux droites parallèles.\n\n#### 3) Images d'angle et d'aires\n- L'image par une isométrie d'un angle est un angle de même mesure ;\n- L'image par une isométrie d'une surface est une surface de même aire ;\n- L'image par une isométrie d'une figure géométrique est une figure géométrique de même dimension.\n\n### 4) Exercices résolus\n\n**Exercice 1**\nCOD est un triangle isocèle rectangle en O.\n1) Déterminer la mesure des deux angles ODC et OCD.\n2) C'O'D' est l'image de COD par la symétrie orthogonale d'axe (D) ; sans faire la construction, déterminer la mesure de l'angle C'O'D'.\n3) Quelle serait la mesure de l'angle O''D''C'' si le triangle C'O'D' était l'image du triangle COD par une translation ? Justifier la réponse.\n\n**Exercice 2**\nSoit les points M(-1 ;1) ; G(2 ;1) ; R(2 ;2) et E(-2 ;-2)\n1) Placer les points M,G,R et E dans un repère orthonormé.\n2) Construire les symétriques N et S des points E et G par rapport à R.\n3) Démontrer que MGRE est un rectangle.\n4) En déduire la nature du quadrilatère GNSE.\n\n**Exercice 3**\n1-a) Dessiner un parallélogramme ABCD.\nb) Quels sont les points P et Q tels que : vecteur DP = vecteur DA + vecteur AB ? et vecteur CQ = vecteur CD + vecteur CB ?\n2) Soit t la translation de vecteur AD.\na) Construire l'image E du point C par la translation t.\nb) Quel est le transformé par la translation t du triangle ABC ?\nc) Comparer vecteur AC et vecteur DE."
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "b719c941-bf4f-4f05-9177-6923d86a1d19",
+  "action": "soft-delete",
+  "before": {
+   "id": "b719c941-bf4f-4f05-9177-6923d86a1d19",
+   "title": "Transformations du plan (niveau ⭐)"
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "f1a89438-6e08-4a54-b76b-b430cd6730d8",
+  "action": "soft-delete",
+  "before": {
+   "id": "f1a89438-6e08-4a54-b76b-b430cd6730d8",
+   "title": "Transformations du plan (niveau ⭐⭐)"
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "1eb726d1-bcc8-4282-bc9e-27a35f23afa6",
+  "action": "soft-delete",
+  "before": {
+   "id": "1eb726d1-bcc8-4282-bc9e-27a35f23afa6",
+   "title": "Transformations du plan (niveau ⭐⭐⭐)"
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "18b807af-0a18-43dd-994f-00c0539e4ea0",
+  "action": "soft-delete",
+  "before": {
+   "id": "18b807af-0a18-43dd-994f-00c0539e4ea0",
+   "title": "Transformations du plan (niveau ⭐⭐) v2"
+  }
+ },
+ {
+  "table": "lessons",
+  "id": "0a72a6fb-a15e-405a-a009-592bf7bda79d",
+  "before": {
+   "id": "0a72a6fb-a15e-405a-a009-592bf7bda79d",
+   "title": "Aires et volumes",
+   "content": "I) RAPPELS\n1) Le polygone\n- Un polygone est une figure géométrique qui a plusieurs côtés (le triangle ; les quadrilatères ; les pentagones...).\n- On dit qu'un polygone est régulier lorsque tous ses côtés sont égaux... et inscriptible dans un cercle (le triangle équilatéral ; le carré ; le pentagone régulier...).\n\n2) Le cône de révolution\n\n![Figure 1](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch20_p108_18837.jpeg)\n\n- Un cône de révolution est un solide obtenu en faisant tourner un triangle rectangle autour de l'un de ses côtés de l'angle droit.\n- La base d'un cône de révolution est un disque de surface : S_b = πr²\n- Le volume d'un cône de révolution est donné par la formule : V = (S_b × h) / 3 (avec S_b la surface de la base et h la hauteur du cône).\n- L'aire latérale d'un cône est donnée par la formule : A_l = (P × a) / 2 (avec P le périmètre de la base et a la génératrice du cône).\n- L'aire totale d'un cône de révolution est donnée par la formule suivante : A_t = A_l + S_b\n- Dans la représentation d'un patron, l'angle du secteur α est donné par la formule : α = (360° × r) / a (avec r le rayon de la base du cône et a la génératrice du cône).\n\n### 3) La pyramide\n\n![Figure 2](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch20_p109_18974.jpeg)\n\nUne pyramide est un solide dont la base est un polygone et les faces latérales sont des triangles ayant un sommet commun qui est le sommet de la pyramide.\n-Une pyramide est dite régulière lorsque sa base est un polygone régulier et les arêtes latérales ont la même longueur.\n-Dans une pyramide régulière, la hauteur de la pyramide passe toujours par le centre du cercle circonscrit au polygone de sa base et est perpendiculaire à toute droite contenue dans le plan de cette base.\n-Le volume d'une pyramide est donné par la formule : V = (Sb x h) / 3 (avec la surface de la base et h la hauteur de la pyramide).\n-Si la base est un carré alors : Sb = côté x côté\n*triangle alors : Sb = (Base x hauteur) / 2\n*rectangle alors : Sb = L x l\n-L'aire latérale d'une pyramide est donnée par la formule : Al = (P x a) / 2 (avec P le périmètre de la base et a l'arête latérale de la pyramide)\n-L'aire totale d'un cône de révolution est donnée par la formule suivante : At = Al + Sb\n\n### 4) Autres formules\n\n-Volume d'un cube : V = a x a x a = a³\n-Volume d'un pavé ou parallélépipède rectangle : V = L x l x h\n-Volume d'un cylindre de révolution : V = Sb x h avec Sb = πr² et h la hauteur du cylindre.\n\n### II) APPLICATION DU THEOREME DE PYTHAGORE\nExemple/Exercice\n\nSoit TABC une pyramide régulière de hauteur TH, dont la base est un triangle équilatéral de côté 6 cm et l'arête latérale TA = 8 cm. Soit I le milieu du côté BC.\n1) Réaliser un patron de cette pyramide.\n2) Représenter cette pyramide en perspective cavalière ; on placera les points I et H.\n3) Calculer la surface latérale de cette pyramide.\n4) a) Démontrer que TIC est un triangle rectangle ;\nb) Démontrer que TI² = JJ et en déduire TI.\nJ-a) Démontrer que le triangle BIH est rectangle en I ;\nb) En déduire la mesure de l'angle HBI ;\nc) Sachant que cos(30°) = √3 / 2 ; montrer que BH = 2√3.\n6) En considérant le triangle TBH rectangle en H ; montrer que la hauteur TH = 2√13.\n\n**Résolution**\n1) Réalisons un patron de cette pyramide\n\n![Figure 3](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch20_p110_19095.jpeg)\n\n2) Représentons cette pyramide en perspective et plaçons les points I et H.\n\n![Figure 4](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch20_p111_19274.jpeg)\n\n3) Calculons la surface latérale de cette pyramide.\nLa formule de la surface latérale est donnée par la formule `P x TB / 2` avec `P = 3 x 3`.\n`Al = (9 x 8) / 2 = 36 cm²`\n\n-a) Démontrons que le triangle TIC est rectangle.\nTBC est un triangle isocèle en T et I milieu de [BC] ; alors la droite (TI) est la médiatrice de [BC]. D'où (TI) perpendiculaire à (BC) ; il résulte que le triangle TIC est rectangle en I.\n  b) Démontrons que TI²=64-9=55 ; puis déduisons TI.\nTIC est un triangle rectangle en I ; d'après le théorème de Pythagore : `TI²=TC²-CI²`.\n`TI²=8²-3² = 64-9 = 55`.\n`TI = √55`.\n\n5-a) Démontrons que le triangle BIH est rectangle en I.\nABC est un triangle équilatéral et I milieu de [BC] ; alors la droite (BI) est à la fois médiane et médiatrice de [BC]. D'où (BI) perpendiculaire à (BC) ; il résulte que le triangle BIH est rectangle en I.\n  b) Déduisons-en la mesure de l'angle HBI.\nABC est un triangle équilatéral ; alors la demi-droite [BJ) est la bissectrice de l'angle ABC. Or `ABC = 60°` ; d'où `JBC = 60° / 2 = 30°`. Comme H appartient à [BJ] et I appartient à [BC] ; il résulte que\n`HBI = 30°`\n\nc) Montrons que `BH = 2√3`.\nBIH est un triangle rectangle en I ; d'où `cosHBI = BI / BH`.\n`cos30° = (√3) / 2 = 3 / BH`.\n`BH = 6 / √3`. Il résulte que `BH = 2√3`.\n\n6) Montrons que la hauteur `TH = 2√13`.\nLa hauteur d'une pyramide est toujours perpendiculaire au plan de la base. Comme H appartient au plan de la base ; alors le triangle TBH est rectangle en H.\nD'après le théorème de Pythagore : `TH² = TB² - BH²`.\n`TH² = 8² - (2√3)² = 64 - 12 = 52`.\nIl résulte que `TH = √52 = 2√13`.\n\nIII) APPLICATION DU THEOREME DE THALES\n\n1) Sections planes\n![Figure 5](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch20_p112_19475.jpeg)\n\nIl est souvent plus aisé d'utiliser l'échelle de réduction pour effectuer certaines opérations. L'échelle de réduction généralement est donnée par la formule : k = SE/SA (voir figures). Lorsque k est connu, elle peut être utilisée pour suivre les longueurs ; les aires et les volumes.\n*Pour calculer une longueur connaissant k ; on pose : SE/SA = SJ/SI = EF/AB = ... = k\n*Pour calculer une surface (aire) ; on pose : Aire homologue de la face réduite / Aire de la face de la pyramide = k²\n*Pour suivre un volume connaissant k ; on pose : Volume homologue de la pyramide réduite / Volume de la pyramide = k³\nVolume homologue de la pyramide\n\n2) Application du théorème de Thales\nOn applique généralement le théorème de Thales lorsque le solide est sectionné par un plan parallèle à la base. Les droites étant parallèles ; on obtient une configuration de Thales.\n\nExemple/Exercice\nSoit un cône de révolution de sommet S et de hauteur SH=8cm ; dont la base est un disque de centre H et de rayon r=Jcm. Ce cône est sectionné par un plan parallèle à la base au 3/4 à partir du sommet S (SA'/SA = 3/4). Soit O un point du cercle de base ; on note O' le point d'intersection de la droite (SO) avec le plan de la section et H' le centre du cône réduit.\n1) Faire un dessin de ce cône en perspective cavalière.\n2) Calculer la génératrice SO de ce cône.\n3-a) Représenter un patron de ce cône.\nb) Calculer la surface latérale et la surface totale de ce cône.\nc) En suivre la surface du cône réduit en utilisant l'échelle de réduction k = 3/4.\n3-a) Démontrer que les triangles SOH et SOH' forment une configuration de Thales.\nb) En suivre SH' ; SO' et calculer le rayon r' du cône réduit.\nc) Calculer le volume V du cône ; puis en suivre le volume V' du cône réduit en utilisant l'échelle de réduction.\n\n## Résolution\n\n1) Faisons un dessin\n\n![Figure 6](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch20_p113_19518.jpeg)\n\n2) Calculons la génératrice SA\nLe triangle SAH est rectangle en H ; d'après le théorème de Pythagore :\nSA² = SH² + AH² ↔ SA² = 64 + 36 = 100 ↔ SA = 10\n\n3-a) Représentons un patron de ce cône\nOn a l'angle du secteur α = (360° × r) / SA = (360° × 6) / 10 ↔ α = 216°\n\n![Figure 7](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch20_p113_19519.jpeg)\n\nb) Calculons la surface latérale et la surface totale de ce cône.\nOn a A_l = (P × SA) / 2 ↔ A_l = (2πr × SA) / 2 = (2 × π × 6 × 10) / 2 = 60π = 188,4 cm²\nA_t = A_l + S_b ↔ A_t = 188,4 + 3,14 × 36 = 188,4 + 113,04 = 301,44 cm²\n\nc) Divisons la surface du cône réduit\nPosons A_t : la surface du cône et A'_t : la surface du cône réduit.\nOn a A'_t / A_t = k² <=> A'_t = A_t × k² <=> S' = (9/16) × 301,44 = 169,56 <=> S' = 169,56 cm²\n\n3-a) Démontrons que les triangles SAH et SA'H' forment une configuration de Thales.\nLes droites (SA) et (SH) sont sécantes en S ; de plus elles sont coupées par deux droites parallèles (AH) et (A'H'). Il résulte que les triangles SAH et SA'H' forment une configuration de Thales.\n\nb) Divisons en SA' ; SH' puis calculons le rayon r' du cône réduit.\n-Divisons en SA et SA'\nOn a SA' / SA = 3/4 <=> SA' = (3/4) × 10 = 7,5 <=> SA' = 7,5cm\n\nOn a SH' / SH = 3/4 <=> SH' = (3/4) × 8 = 6 <=> SH' = 6cm ;\n-Calculons le rayon r' du cône réduit.\nD'après le théorème de Thales ; on a r' / r = SA' / SA <=> r' = (SA' × r) / SA <=> r' = (7,5 × 6) / 10 = 4,5\nAlors r' = 4,5cm.\n\nc) Calculons le volume V du cône ; puis divisons le volume V' du cône réduit en utilisant l'échelle de réduction.\n-Le volume du cône est : V = (1/3) × π × r² × h <=> V = (1/3) × 3,14 × 36 × 8 = 301,44\n<=> V = 301,44 cm³\n-Divisons en le volume V' du cône réduit :\nOn a V' / V = (3/4)³ <=> V' = (27/64) × 301,44 <=> V' = 127,17 <=> V' = 127,17 cm³\n\nOu bien V' = (1/3) × π × r'² × h' <=> V' = (1/3) × 3,14 × 4,5 × 4,5 × 6 = 127,17 cm³\n\n4) Exercices résolu\n![Figure 8](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/bepc-figures-v2/ch20_p115_19686.jpeg)\nLa figure ci-dessous représente un cône de révolution de sommet S et de base un disque de centre I et de diamètre AB=6cm. La section de ce cône par un plan parallèle au plan de la base, donne un cône réduit dont la base est un disque de rayon I'A'=2cm. On appelle (C) le grand cône ; (C') le cône réduit et on donne SI'=3cm.\n\n1) Calculer la hauteur SI du cône (C) ;\n2) Calculer la génératrice SB du cône (C) ;\n3) Calculer la SA' de deux manières différentes.\n4) Calculer la surface latérale de ce cône ;\n5) Calculer le volume de ce cône (C) ;\n6) Calculer le volume du cône réduit (C') ; puis en déduire le volume du tronc de ce cône.\n\n### À retenir\n- Cône de révolution : Sb = πr², V = (Sb×h)/3, Al = (P×a)/2 (a = génératrice), At = Al + Sb\n- Pyramide : V = (Sb×h)/3, Al = (P×a)/2 (a = arête latérale), At = Al + Sb\n- Cube : V = a³ ; pavé/parallélépipède rectangle : V = L×l×h ; cylindre de révolution : V = Sb×h avec Sb = πr²\n- Section par un plan parallèle à la base (échelle de réduction k) : longueurs × k, aires × k², volumes × k³\n"
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "51353aa8-6bd6-409a-923f-5abcb6d17332",
+  "action": "soft-delete",
+  "before": {
+   "id": "51353aa8-6bd6-409a-923f-5abcb6d17332",
+   "title": "Pyramide et cône de révolution (niveau ⭐)"
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "be562432-4f3b-418b-a7a6-a921d4af6c31",
+  "action": "soft-delete",
+  "before": {
+   "id": "be562432-4f3b-418b-a7a6-a921d4af6c31",
+   "title": "Pyramide et cône de révolution (niveau ⭐⭐)"
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "2a755b25-f5d7-43b9-b2a9-15202ad784db",
+  "action": "soft-delete",
+  "before": {
+   "id": "2a755b25-f5d7-43b9-b2a9-15202ad784db",
+   "title": "Pyramide et cône de révolution (niveau ⭐⭐⭐)"
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "56ceb6e2-66b5-41b6-8df3-9d7b28a52e6f",
+  "action": "soft-delete",
+  "before": {
+   "id": "56ceb6e2-66b5-41b6-8df3-9d7b28a52e6f",
+   "title": "Pyramide et cône de révolution (niveau ⭐⭐) v2"
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "91cb9070-da9e-4ba9-9898-c89e14e3a289",
+  "action": "soft-delete",
+  "before": {
+   "id": "91cb9070-da9e-4ba9-9898-c89e14e3a289",
+   "title": "Pyramide et cône de révolution (niveau ⭐⭐⭐) v2"
+  }
+ }
+]
