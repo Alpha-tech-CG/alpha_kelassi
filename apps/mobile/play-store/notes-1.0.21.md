@@ -25,6 +25,15 @@ Nouveau : ta photo de profil et ta photo de couverture. Parle à Cognix à voix 
 - Les podcasts restent réservés aux administrateurs (`MEDIA_PODCAST_ENABLED=admins`).
 - La 1.0.21 ajoute des modules natifs : elle doit être installée (APK / Play), une mise à jour à distance d'une 1.0.20 ne suffit pas.
 
+## Permissions Android (vérifié le 01/12)
+
+`expo-audio` déclare de lui-même `FOREGROUND_SERVICE` et `FOREGROUND_SERVICE_MEDIA_PLAYBACK`
+(contrôles sur l'écran verrouillé, enregistrement en arrière-plan). L'appli n'utilise ni l'un ni l'autre
+(jamais `setActiveForLockScreen`, jamais `allowsBackgroundRecording`). Ces permissions sont retirées par
+`android.blockedPermissions` dans `app.json` : sinon la Play Console exige la déclaration « Services de
+premier plan » avec une vidéo de démonstration. Si un jour on veut les contrôles audio sur l'écran
+verrouillé, il faudra les remettre ET remplir cette déclaration.
+
 ## Avant de lancer le build (01/12)
 
 1. Clé Gemini **facturée** posée sur Vercel (`GEMINI_API_KEY`, production) puis site redéployé.
