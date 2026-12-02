@@ -173,9 +173,14 @@ export function AdminUsersClient() {
                 <td className="px-4 py-3 text-gray-600 whitespace-nowrap">{u.usage.corrections_month} / {TUTOR_CORRECTION_MONTHLY_LIMITS[u.effective_plan] + u.usage.corrections_bonus}</td>
                 <td className="px-4 py-3"><span className={`px-2 py-0.5 rounded-full text-xs font-bold ${u.role === 'admin' ? 'bg-red-100 text-red-700' : 'bg-blue-50 text-blue-700'}`}>{u.role === 'admin' ? 'Admin' : 'Élève'}</span></td>
                 <td className="px-4 py-3">
-                  <button type="button" onClick={() => setSelected(u)} className="px-3 py-1.5 bg-gray-900 text-white rounded-lg text-xs font-bold hover:bg-gray-700 whitespace-nowrap">
-                    Gérer
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <a href={`/admin/users/${u.id}`} className="px-3 py-1.5 bg-blue-50 text-blue-700 rounded-lg text-xs font-bold hover:bg-blue-100 whitespace-nowrap">
+                      Fiche
+                    </a>
+                    <button type="button" onClick={() => setSelected(u)} className="px-3 py-1.5 bg-gray-900 text-white rounded-lg text-xs font-bold hover:bg-gray-700 whitespace-nowrap">
+                      Gérer
+                    </button>
+                  </div>
                 </td>
               </tr>
             ))}

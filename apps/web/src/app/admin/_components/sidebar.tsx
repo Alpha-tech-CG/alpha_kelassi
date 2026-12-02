@@ -4,8 +4,8 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { SignOutButton } from '@/components/sign-out-button'
 import {
-  Activity, BookMarked, CalendarDays, Clapperboard, CreditCard, Eye, Gauge, GraduationCap, Headphones,
-  LayoutDashboard, Library, LineChart, ListChecks, Megaphone, Presentation, ScrollText, ShieldCheck,
+  Activity, AlertTriangle, BookMarked, CalendarDays, Clapperboard, CreditCard, Eye, Gauge, GraduationCap, Headphones,
+  LayoutDashboard, Library, LineChart, ListChecks, Megaphone, Presentation, Radio, ScrollText, ShieldCheck,
   Trash2, Trophy, UserCheck, UserPlus, Users, X, type LucideIcon,
 } from 'lucide-react'
 import { Logo } from '@/components/brand/logo'
@@ -26,6 +26,8 @@ const GROUPS: NavGroup[] = [
     title: 'Pilotage',
     items: [
       { href: '/admin', label: 'Vue d’ensemble', icon: LayoutDashboard, hint: 'Chiffres clés, à traiter' },
+      { href: '/admin/direct', label: 'En direct', icon: Radio, hint: 'Ce que font les élèves, en temps réel' },
+      { href: '/admin/problemes', label: 'Problèmes', icon: AlertTriangle, hint: 'Support, paiements, inscriptions bloquées' },
     ],
   },
   {
