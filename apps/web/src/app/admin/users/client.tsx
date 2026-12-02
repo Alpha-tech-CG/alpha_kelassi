@@ -251,7 +251,7 @@ function ManageDialog({ user, onClose, onChanged }: { user: AdminUser; onClose: 
   const needsReason = action !== 'role'
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center bg-black/40 p-4 overflow-y-auto" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/40 p-4 overflow-y-auto" onClick={onClose}>
       <div role="dialog" aria-modal="true" aria-labelledby="manage-title" className="bg-white rounded-2xl shadow-xl w-full max-w-3xl p-5 sm:p-6 my-8" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-start justify-between gap-4">
           <div>
@@ -609,7 +609,7 @@ function CreateDialog({ onClose, onCreated }: { onClose: () => void; onCreated: 
 
   const input = 'mt-1 w-full border rounded-lg px-3 py-2 bg-white'
   return (
-    <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center bg-black/40 p-4 overflow-y-auto" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/40 p-4 overflow-y-auto" onClick={onClose}>
       <div role="dialog" aria-modal="true" aria-labelledby="create-title" className="bg-white rounded-2xl shadow-xl w-full max-w-xl p-5 sm:p-6 my-8" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-start justify-between gap-4">
           <div>
