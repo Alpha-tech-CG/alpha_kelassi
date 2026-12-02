@@ -15,11 +15,11 @@ async function safe<T>(p: PromiseLike<{ data: T[] | null; error: unknown }>): Pr
   }
 }
 
-const BLOCKS: { type: LessonType; icon: string; label: string }[] = [
-  { type: 'cours', icon: '📖', label: 'Cours' },
-  { type: 'resume', icon: '📝', label: 'Résumé' },
-  { type: 'quiz', icon: '✅', label: 'Quiz' },
-  { type: 'video', icon: '🎥', label: 'Vidéo' },
+const BLOCKS: { type: LessonType; label: string }[] = [
+  { type: 'cours', label: 'Cours' },
+  { type: 'resume', label: 'Résumé' },
+  { type: 'quiz', label: 'Quiz' },
+  { type: 'video', label: 'Vidéo' },
 ]
 
 export default async function SubjectChaptersPage({
@@ -135,7 +135,7 @@ export default async function SubjectChaptersPage({
 
       {chapters.length === 0 ? (
         <div className="mb-8 py-16 text-center">
-          <p className="mb-3 text-4xl">🏗️</p>
+          
           <p className="font-medium text-gray-500">
             Chapitres structurés bientôt disponibles pour cette matière.
           </p>
@@ -173,10 +173,9 @@ export default async function SubjectChaptersPage({
                     return (
                       <span
                         key={b.type}
-                        title={b.label}
-                        className={`text-lg ${done ? '' : 'opacity-30 grayscale'}`}
+                        className={`text-xs font-semibold ${done ? 'text-blue-600' : 'text-gray-300'}`}
                       >
-                        {b.icon}
+                        {b.label}
                       </span>
                     )
                   })}
@@ -194,7 +193,7 @@ export default async function SubjectChaptersPage({
       {documents.length > 0 && (
         <div className="border-t border-gray-100 pt-6">
           <h2 className="mb-3 text-sm font-bold uppercase tracking-wider text-gray-400">
-            📄 Documents PDF
+            Documents PDF
           </h2>
           <div className="space-y-1.5">
             {documents.map((d) => (

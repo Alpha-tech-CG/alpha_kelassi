@@ -5,6 +5,7 @@ import { supabase } from '../../lib/supabase'
 import { colors, radius, cardShadow, fonts } from '../../lib/theme'
 import { LessonContent } from '../../components/LessonContent'
 import { MathLessonView } from '../../components/MathLessonView'
+import { needsRichRender } from '../../lib/richContent'
 import { BackButton } from '../../components/BackButton'
 import { CognixLoader } from '../../components/CognixLoader'
 import { originLabel, parseBareme, rayonMeta, PAPER_COLUMNS, type BaremeItem, type ExamKind, type Paper } from '../../lib/prepa'
@@ -17,9 +18,8 @@ import { originLabel, parseBareme, rayonMeta, PAPER_COLUMNS, type BaremeItem, ty
  * tout ou rien par partie) → note enregistrée dans `exam_results`.
  */
 
-const needsRich = (s?: string | null) => !!s && (/\$[^$\n]+\$|\$\$|^[ \t]*\$[ \t]*$/m.test(s) || /^\|.+\|\s*$/m.test(s))
 function Markdown({ content }: { content: string }) {
-  return needsRich(content) ? <MathLessonView content={content} /> : <LessonContent content={content} />
+  return needsRichRender(content) ? <MathLessonView content={content} /> : <LessonContent content={content} />
 }
 
 const KINDS: ExamKind[] = ['bac_test', 'bac_blanc', 'bac_rouge', 'ancien_bac']
@@ -146,7 +146,7 @@ export default function SujetScreen() {
     <View style={styles.container}>
       <View style={styles.header}>
         <BackButton />
-        <Text style={styles.kicker}>{meta.emoji}  {meta.label.toUpperCase()}</Text>
+        <Text style={styles.kicker}>{meta.label.toUpperCase()}</Text>
         <Text style={styles.title}>{paper.title}</Text>
         <Text style={styles.subtitle}>{originLabel(paper)} · durée {fmt(paper.duration_min * 60)}</Text>
       </View>
@@ -255,7 +255,7 @@ const styles = StyleSheet.create({
   primaryText: { color: colors.onPrimary, fontWeight: '900', fontSize: 15 },
   timer: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: colors.navy, marginHorizontal: 16, borderRadius: radius.lg, paddingHorizontal: 14, paddingVertical: 10 },
   timerText: { color: '#fff', fontSize: 22, fontWeight: '900', fontVariant: ['tabular-nums'] },
-  timerBtn: { backgroundColor: '#fff', borderRadius: radius.md, paddingHorizontal: 14, paddingVertical: 8 },
+  timerBtn: { backgroundColor: colors.card, borderRadius: radius.md, paddingHorizontal: 14, paddingVertical: 8 },
   timerBtnText: { color: colors.text, fontWeight: '900' },
   solutionLabel: { fontSize: 12, fontWeight: '900', color: colors.primary, letterSpacing: 1, marginBottom: 8 },
   error: { backgroundColor: '#FDE2E1', color: colors.red, padding: 12, borderRadius: radius.md, marginBottom: 12, fontWeight: '700' },

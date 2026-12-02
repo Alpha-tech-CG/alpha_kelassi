@@ -54,7 +54,7 @@ export default function EnseignantScreen() {
     const json = await res.json().catch(() => ({}))
     setSubmitting(false)
     if (!res.ok) return Alert.alert('Erreur', json.error?.message ?? 'Inscription impossible.')
-    Alert.alert('Dossier envoyé ✅', 'Ton compte enseignant sera validé sous 48h.', [{ text: 'OK', onPress: load }])
+    Alert.alert('Dossier envoyé', 'Ton compte enseignant sera validé sous 48h.', [{ text: 'OK', onPress: load }])
   }
 
   if (loading) return <CognixLoader />
@@ -68,7 +68,6 @@ export default function EnseignantScreen() {
 
       {profile ? (
         <View style={styles.hero}>
-          <Text style={styles.heroEmoji}>{profile.is_verified ? '✅' : '⏳'}</Text>
           <Text style={styles.heroTitle}>{profile.is_verified ? 'Compte enseignant validé' : 'En attente de validation'}</Text>
           <Text style={styles.heroSub}>
             {profile.is_verified

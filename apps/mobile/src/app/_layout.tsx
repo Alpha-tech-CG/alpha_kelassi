@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Text as RNText, AppState, AppStateStatus, View, StyleSheet } from 'react-native'
 import { Stack, useRouter, useSegments, useRootNavigationState } from 'expo-router'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { StatusBar } from 'expo-status-bar'
 import {
   useFonts,
@@ -14,7 +15,12 @@ import { Splash, SPLASH_BG } from '../components/Splash'
 import { LockScreen } from '../components/LockScreen'
 import { startAppLockTracking, shouldRequireUnlock, clearAppLock } from '../lib/appLock'
 import { trackAppOpen } from '../lib/analytics'
+import { UpdateGate } from '../components/UpdateGate'
+import { syncRemindersFromServer, clearReminders, Notifications } from '../lib/reminders'
+import { syncTimetableReminders, clearTimetableReminders } from '../lib/timetable'
+import { registerPushOnLogin } from '../lib/pushNotifications'
 import type { Session } from '@supabase/supabase-js'
+import { colors, isDark } from '../lib/theme'
 
 // Police par défaut de toute l'app = Nunito (design final). Les titres passent
 // en Poppins via `fonts.heading` dans les styles.
@@ -37,6 +43,7 @@ export default function RootLayout() {
   const [ready, setReady] = useState(false)
   const [splashDone, setSplashDone] = useState(false) // animation du logo terminée et effacée
   const [locked, setLocked] = useState(false)
+  const insets = useSafeAreaInsets()
   const segments = useSegments()
   const router = useRouter()
   const navState = useRootNavigationState()
@@ -131,6 +138,38 @@ export default function RootLayout() {
     }
   }, [])
 
+  // Rappels de révision (notifications locales) : reprogrammés à la connexion
+  // et à chaque retour au premier plan, effacés à la déconnexion.
+  const userId = session?.user.id ?? null
+  useEffect(() => {
+    if (!ready) return
+    if (!userId) { clearReminders(); clearTimetableReminders(); return }
+    syncRemindersFromServer()
+    syncTimetableReminders()
+    // Notifications push (messages de groupe, corrections prêtes) : autorisation demandée une fois.
+    registerPushOnLogin()
+    let sub: { remove: () => void } | null = null
+    try {
+      sub = AppState.addEventListener('change', (state) => {
+        if (state === 'active') { syncRemindersFromServer(); syncTimetableReminders() }
+      })
+    } catch { /* no-op */ }
+    return () => { try { sub?.remove() } catch { /* no-op */ } }
+  }, [ready, userId])
+
+  // Toucher une notification ouvre l'écran concerné (planning, emploi du temps,
+  // groupe, correction), y compris quand l'appli était fermée.
+  const lastResponse = Notifications.useLastNotificationResponse()
+  const handledResponse = useRef<string | null>(null)
+  useEffect(() => {
+    if (!navState?.key || !session || !lastResponse) return
+    const id = lastResponse.notification.request.identifier
+    if (handledResponse.current === id) return
+    handledResponse.current = id
+    const url = (lastResponse.notification.request.content.data as { url?: string } | null)?.url
+    if (url && /^\/(planning|emploi-du-temps|groupes|correction)(\/[\w-]+)?$/.test(url)) router.push(url as any)
+  }, [lastResponse, navState?.key, session, router])
+
   function handleUnlock() {
     setLocked(false)
     clearAppLock().catch(() => { /* no-op */ })
@@ -167,7 +206,17 @@ export default function RootLayout() {
         <>
         {/* Transitions animées entre les écrans : glissement latéral, fondu pour les
             écrans de passage (connexion, choix du parcours). */}
-        <Stack screenOptions={{ headerShown: false, animation: 'slide_from_right', animationDuration: 280 }}>
+        {/* Android edge-to-edge : chaque écran garde ses boutons du bas au-dessus
+            de la barre de navigation du système. Les onglets gèrent eux-mêmes
+            cet espace (barre d'onglets plus haute), d'où l'exception (tabs). */}
+        <Stack
+          screenOptions={({ route }) => ({
+            headerShown: false,
+            animation: 'slide_from_right',
+            animationDuration: 280,
+            contentStyle: route.name === '(tabs)' ? undefined : { paddingBottom: insets.bottom, backgroundColor: colors.card },
+          })}
+        >
           <Stack.Screen name="(auth)" options={{ animation: 'fade' }} />
           <Stack.Screen name="(tabs)" options={{ animation: 'fade' }} />
           <Stack.Screen name="cours/[id]" options={{ headerShown: false }} />
@@ -176,7 +225,7 @@ export default function RootLayout() {
           <Stack.Screen name="flashcards/index" options={{ headerShown: false }} />
           <Stack.Screen name="onboarding" options={{ headerShown: false, gestureEnabled: false, animation: 'fade' }} />
         </Stack>
-        <StatusBar style={splashDone ? 'dark' : 'light'} backgroundColor={splashDone ? '#F4F8FE' : SPLASH_BG} />
+        <StatusBar style={splashDone && !isDark ? 'dark' : 'light'} backgroundColor={splashDone ? colors.background : SPLASH_BG} />
         {/* Verrouillage biométrique/PIN : overlay plein écran par-dessus la
             navigation existante, affiché seulement quand un déverrouillage est
             requis (retour au premier plan après > 5 min en arrière-plan). */}
@@ -192,6 +241,8 @@ export default function RootLayout() {
           <Splash ready={appReady} onDone={() => setSplashDone(true)} />
         </View>
       ) : null}
+      {/* Mise à jour OTA appliquée dès l'ouverture (par-dessus tout, splash compris). */}
+      <UpdateGate />
     </>
   )
 }

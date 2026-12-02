@@ -51,15 +51,12 @@ export default function PrepaScreen() {
               accessibilityRole="button"
               accessibilityLabel={`${m.label} : ${m.desc}${locked ? `, formule ${m.planLabel} requise` : ''}`}
             >
-              <View style={[styles.iconBox, featured && styles.iconBoxFeatured]}>
-                <Text style={styles.icon}>{m.emoji}</Text>
-              </View>
               <View style={{ flex: 1 }}>
                 <Text style={[styles.cardTitle, featured && styles.cardTitleFeatured]}>{m.label}</Text>
                 <Text style={[styles.cardDesc, featured && styles.cardDescFeatured]}>{m.desc}</Text>
               </View>
               {locked ? (
-                <View style={styles.lock}><Text style={styles.lockText}>🔒 {m.planLabel}</Text></View>
+                <View style={styles.lock}><Text style={styles.lockText}>{m.planLabel}</Text></View>
               ) : (
                 <Text style={[styles.chevron, featured && { color: '#fff' }]}>›</Text>
               )}

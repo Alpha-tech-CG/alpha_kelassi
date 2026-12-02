@@ -13,11 +13,11 @@ interface Props {
   chapterId: string
 }
 
-const ORDER: { type: LessonType; icon: string; label: string }[] = [
-  { type: 'cours', icon: '📖', label: 'Cours complet' },
-  { type: 'resume', icon: '📝', label: 'Résumé' },
-  { type: 'quiz', icon: '✅', label: 'Quiz' },
-  { type: 'video', icon: '🎥', label: 'Vidéo' },
+const ORDER: { type: LessonType; label: string }[] = [
+  { type: 'cours', label: 'Cours complet' },
+  { type: 'resume', label: 'Résumé' },
+  { type: 'quiz', label: 'Quiz' },
+  { type: 'video', label: 'Vidéo' },
 ]
 
 function youtubeEmbed(url: string): string | null {
@@ -70,7 +70,7 @@ export function LessonBlocks({ lessons, initialDone, subjectId, chapterId }: Pro
       const xp = json?.data?.xp_awarded ?? 0
       setFlash(
         json?.data?.chapter_completed
-          ? '🎓 Chapitre complété à 100 % ! +' + xp + ' XP'
+          ? 'Chapitre complété à 100 % ! +' + xp + ' XP'
           : xp > 0
             ? `+${xp} XP`
             : 'Enregistré ✓'
@@ -107,9 +107,7 @@ export function LessonBlocks({ lessons, initialDone, subjectId, chapterId }: Pro
         className="mt-5 flex items-center justify-between gap-4 rounded-2xl border border-emerald-200 bg-gradient-to-r from-emerald-50 to-teal-50 p-4 transition-all hover:border-emerald-400 hover:shadow-sm"
       >
         <span className="flex items-center gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-xl shadow-sm">
-            ✍️
-          </span>
+          
           <span>
             <span className="block font-bold text-emerald-950">Exercices d’application</span>
             <span className="mt-0.5 block text-xs leading-5 text-emerald-800">
@@ -153,7 +151,7 @@ export function LessonBlocks({ lessons, initialDone, subjectId, chapterId }: Pro
               <div className="mt-4">
                 {done[openLesson.id]?.completed ? (
                   <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-green-600">
-                    ✅ Complété
+                    Complété
                   </span>
                 ) : (
                   <button
@@ -178,7 +176,7 @@ export function LessonBlocks({ lessons, initialDone, subjectId, chapterId }: Pro
               >
                 <span className="font-bold text-[#24483b]">{l.title}</span>
                 <span className="shrink-0 text-xl text-emerald-700 transition-transform group-hover:translate-x-0.5">
-                  {done[l.id]?.completed ? '✅' : '›'}
+                  {done[l.id]?.completed ? '' : '›'}
                 </span>
               </button>
             ))}
@@ -192,7 +190,7 @@ export function LessonBlocks({ lessons, initialDone, subjectId, chapterId }: Pro
     <div className="space-y-6">
       {nothingDone && (
         <div className="rounded-xl border border-blue-100 bg-blue-50 p-3 text-sm text-blue-700">
-          👉 Commence par le <strong>cours</strong>, puis enchaîne résumé, quiz et vidéo.
+          Commence par le <strong>cours</strong>, puis enchaîne résumé, quiz et vidéo.
         </div>
       )}
       {flash && (
@@ -201,7 +199,7 @@ export function LessonBlocks({ lessons, initialDone, subjectId, chapterId }: Pro
         </div>
       )}
 
-      {ORDER.map(({ type, icon, label }) => {
+      {ORDER.map(({ type, label }) => {
         const items = grouped[type]
         if (items.length === 0) return null
         return (
@@ -210,9 +208,6 @@ export function LessonBlocks({ lessons, initialDone, subjectId, chapterId }: Pro
             className="overflow-hidden rounded-[1.75rem] border border-amber-100 bg-white shadow-[0_12px_40px_-30px_rgba(73,57,25,0.35)]"
           >
             <header className="flex items-center gap-3 border-b border-amber-100 bg-gradient-to-r from-[#fff8e8] to-[#f3f8ed] px-5 py-4">
-              <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white text-xl shadow-sm">
-                {icon}
-              </span>
               <h2 className="font-extrabold text-[#24483b]">{label}</h2>
             </header>
             <div className="space-y-7 p-5 sm:p-7">
@@ -284,7 +279,7 @@ export function LessonBlocks({ lessons, initialDone, subjectId, chapterId }: Pro
                     <div className="mt-3">
                       {isDone ? (
                         <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-green-600">
-                          ✅ Complété
+                          Complété
                           {type === 'quiz' && done[l.id]?.score != null
                             ? ` — ${done[l.id]?.score}%`
                             : ''}

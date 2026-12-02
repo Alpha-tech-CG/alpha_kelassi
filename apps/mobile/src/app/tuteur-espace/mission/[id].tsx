@@ -73,7 +73,7 @@ export default function MissionScreen() {
       const { ok, json } = await api(`/missions/${id}/submit`, { method: 'POST', body: JSON.stringify({ photo_url: up.path }) })
       if (!ok) throw new Error(json.error?.message ?? 'Envoi impossible.')
       await load()
-      Alert.alert('Envoyée ✅', 'Ta correction est en cours de vérification par l’IA.')
+      Alert.alert('Envoyée', 'Ta correction est en cours de vérification par l’IA.')
     } catch (e: any) {
       Alert.alert('Oups', e?.message ?? 'Envoi impossible.')
     } finally {
@@ -94,7 +94,7 @@ export default function MissionScreen() {
       {/* Offre : pas encore acceptée */}
       {!detail && (
         <View style={styles.offer}>
-          <Text style={styles.offerEmoji}>⚡</Text>
+          
           <Text style={styles.offerTitle}>Nouvelle mission de correction</Text>
           <Text style={styles.offerSub}>En acceptant, tu as <Text style={{ fontWeight: '900', color: colors.text }}>1h30</Text> pour envoyer ta correction manuscrite. Récompense : <Text style={{ fontWeight: '900', color: '#0B8A46' }}>250 FCFA</Text>.</Text>
           <TouchableOpacity style={[styles.acceptBtn, accepting && { opacity: 0.6 }]} onPress={accept} disabled={accepting}>
@@ -107,7 +107,7 @@ export default function MissionScreen() {
       {detail && (
         <>
           {detail.due_at && detail.status === 'assigned' && (
-            <View style={styles.dueBanner}><Text style={styles.dueText}>⏱️ À rendre avant {new Date(detail.due_at).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</Text></View>
+            <View style={styles.dueBanner}><Text style={styles.dueText}>À rendre avant {new Date(detail.due_at).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</Text></View>
           )}
 
           <Photo title="Énoncé de l’exercice" url={detail.exercise_url} />
@@ -116,14 +116,14 @@ export default function MissionScreen() {
           {/* Retour IA (échec 1re tentative) */}
           {detail.last_solution?.ai_status === 'error' && (
             <View style={styles.feedback}>
-              <Text style={styles.feedbackTitle}>⚠️ Correction à revoir (tentative {detail.last_solution.attempt}/2)</Text>
+              <Text style={styles.feedbackTitle}>Correction à revoir (tentative {detail.last_solution.attempt}/2)</Text>
               <Text style={styles.feedbackText}>{detail.last_solution.ai_feedback}</Text>
             </View>
           )}
 
           {(detail.status === 'assigned') && (
             <TouchableOpacity style={[styles.submitBtn, submitting && { opacity: 0.6 }]} onPress={submitSolution} disabled={submitting}>
-              <Text style={styles.submitText}>{submitting ? 'Envoi…' : detail.last_solution?.ai_status === 'error' ? 'Renvoyer ma correction' : '📷  Envoyer ma correction'}</Text>
+              <Text style={styles.submitText}>{submitting ? 'Envoi…' : detail.last_solution?.ai_status === 'error' ? 'Renvoyer ma correction' : 'Envoyer ma correction'}</Text>
             </TouchableOpacity>
           )}
 
@@ -135,7 +135,7 @@ export default function MissionScreen() {
           )}
 
           {(detail.status === 'delivered') && (
-            <View style={styles.done}><Text style={styles.doneText}>✅ Correction validée et livrée à l’élève. 250 FCFA crédités.</Text></View>
+            <View style={styles.done}><Text style={styles.doneText}>Correction validée et livrée à l’élève. 250 FCFA crédités.</Text></View>
           )}
         </>
       )}

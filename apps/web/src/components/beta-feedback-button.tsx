@@ -44,7 +44,7 @@ export function BetaFeedbackButton() {
         suppressHydrationWarning
         title="Donner un avis"
       >
-        💬 Feedback
+        Feedback
       </button>
 
       {/* Modal */}
@@ -53,7 +53,7 @@ export function BetaFeedbackButton() {
           <div className="bg-white rounded-2xl p-6 w-full max-w-sm shadow-2xl">
             {submitted ? (
               <div className="text-center py-4">
-                <p className="text-3xl mb-2">🙏</p>
+                
                 <p className="font-semibold">Merci pour ton retour !</p>
               </div>
             ) : (
@@ -72,7 +72,7 @@ export function BetaFeedbackButton() {
                       onClick={() => setRating(s)}
                       className={`text-2xl transition-transform hover:scale-110 ${s <= rating ? 'grayscale-0' : 'grayscale opacity-30'}`}
                     >
-                      ⭐
+
                     </button>
                   ))}
                 </div>

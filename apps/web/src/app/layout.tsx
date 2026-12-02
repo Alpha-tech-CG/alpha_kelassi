@@ -17,7 +17,7 @@ const montserrat = Montserrat({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env['NEXT_PUBLIC_SITE_URL'] ?? 'https://alpha-kelassi-web.vercel.app'),
+  metadataBase: new URL(process.env['NEXT_PUBLIC_SITE_URL'] ?? 'https://cognixlearning.com'),
   title: {
     default: 'Cognix — Révisions CEPE, BEPC & BAC au Congo',
     template: '%s | Cognix',
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     follow: true,
   },
   alternates: {
-    canonical: process.env['NEXT_PUBLIC_SITE_URL'] ?? 'https://kelassi.app',
+    canonical: process.env['NEXT_PUBLIC_SITE_URL'] ?? 'https://cognixlearning.com',
   },
 }
 
@@ -62,10 +62,41 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // dynamique : c'est voulu, une page mise en cache servirait un nonce périmé.
   const nonce = (await headers()).get('x-nonce') ?? undefined
 
+  // Données structurées (SEO). Aide Google à comprendre l'éditeur et le site.
+  const siteUrl = process.env['NEXT_PUBLIC_SITE_URL'] ?? 'https://cognixlearning.com'
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'EducationalOrganization',
+        '@id': `${siteUrl}/#organization`,
+        name: 'Cognix',
+        url: siteUrl,
+        logo: `${siteUrl}/icon-192.png`,
+        description:
+          "App de révision IA pour les élèves congolais : cours résumés, examens d'État officiels avec corrigés et tuteur IA pour préparer le CEPE, le BEPC et le BAC.",
+        areaServed: { '@type': 'Country', name: 'Congo' },
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${siteUrl}/#website`,
+        url: siteUrl,
+        name: 'Cognix',
+        inLanguage: 'fr',
+        publisher: { '@id': `${siteUrl}/#organization` },
+      },
+    ],
+  }
+
   return (
     <html lang="fr" className={montserrat.variable} style={{ colorScheme: 'light' }}>
       <head>
         <link rel="manifest" href="/manifest.webmanifest" />
+        <script
+          nonce={nonce}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <link rel="apple-touch-icon" href="/icon-192.png" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>

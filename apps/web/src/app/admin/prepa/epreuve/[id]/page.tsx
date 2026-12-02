@@ -227,7 +227,7 @@ export default function AdminEpreuvePage() {
         body: JSON.stringify({ document_id: docId, count, quiz_id: id }),
       })
       if (!res.ok) { setError(res.error ?? 'Génération impossible.'); return }
-      setNotice(`✅ ${res.data?.question_count ?? 0} questions ajoutées — relis-les avant de publier.`)
+      setNotice(`${res.data?.question_count ?? 0} questions ajoutées — relis-les avant de publier.`)
       await load()
     } finally {
       setGenerating(false)
@@ -246,7 +246,7 @@ export default function AdminEpreuvePage() {
         <div>
           <h1 className="text-2xl font-black text-gray-900">{ep.title}</h1>
           <p className="text-gray-500 text-sm mt-1">
-            {ep.exam_kind ? `${EXAM_KIND_META[ep.exam_kind].emoji} ${EXAM_KIND_META[ep.exam_kind].label}` : 'Épreuve'} · {ep.subjects?.name} · {questions.length} question{questions.length > 1 ? 's' : ''}
+            {ep.exam_kind ? `${EXAM_KIND_META[ep.exam_kind].label}` : 'Épreuve'} · {ep.subjects?.name} · {questions.length} question{questions.length > 1 ? 's' : ''}
           </p>
         </div>
         {!ep.deleted_at && (
@@ -276,7 +276,7 @@ export default function AdminEpreuvePage() {
           <label className="text-xs font-bold text-gray-600 uppercase">Rayon
             <select value={meta.exam_kind} onChange={(e) => setMeta((m) => ({ ...m, exam_kind: e.target.value as ExamKind }))}
               className="mt-1 w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm font-normal normal-case">
-              {EXAM_KINDS.map((k) => <option key={k} value={k}>{EXAM_KIND_META[k].emoji} {EXAM_KIND_META[k].label}</option>)}
+              {EXAM_KINDS.map((k) => <option key={k} value={k}>{EXAM_KIND_META[k].label}</option>)}
             </select>
           </label>
           <div className="grid grid-cols-2 gap-3">
@@ -306,7 +306,7 @@ export default function AdminEpreuvePage() {
 
       {/* ── Génération IA ────────────────────────────────────────────────── */}
       <form onSubmit={generate} className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 sm:p-6 mb-6">
-        <p className="font-bold text-gray-900 mb-1">✨ Générer des questions par IA</p>
+        <p className="font-bold text-gray-900 mb-1">Générer des questions par IA</p>
         <p className="text-xs text-gray-400 mb-3">À partir d&apos;un document indexé de la matière (cours ou sujet). Les questions s&apos;ajoutent à la suite.</p>
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
           <select value={docId} onChange={(e) => setDocId(e.target.value)} className="sm:col-span-2 border border-gray-200 rounded-xl px-3 py-2.5 text-sm">

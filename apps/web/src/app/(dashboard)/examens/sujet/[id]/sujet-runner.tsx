@@ -141,7 +141,7 @@ export function SujetRunner({ paper, statement, subjectId, subjectName, mode, pa
 
       <h1 className="text-2xl font-black text-gray-900">{paper.title}</h1>
       <p className="text-sm text-gray-500 mt-1 mb-6">
-        {meta.emoji} {meta.label} · {originLabel(paper)} · durée {fmt(paper.duration_min * 60)}
+        {meta.label} · {originLabel(paper)} · durée {fmt(paper.duration_min * 60)}
       </p>
 
       {error && <p className="mb-4 rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">{error}</p>}

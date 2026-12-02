@@ -6,7 +6,7 @@ import { NotificationBanner } from '@/components/notification-banner'
 import { SignOutButton } from '@/components/sign-out-button'
 import {
   Home, BookOpen, FileText, Bot, Layers, TrendingUp,
-  Crown, Wrench, ListChecks, CalendarClock, PlayCircle, Sparkles, type LucideIcon,
+  Crown, Wrench, ListChecks, CalendarClock, PlayCircle, Sparkles, Clapperboard, type LucideIcon,
 } from 'lucide-react'
 import { PLAN_META, normalizePlan } from '@alpha-kelassi/types'
 
@@ -27,6 +27,7 @@ const NAV: NavItem[] = [
   { href: '/cours',      label: 'Cours',       Icon: BookOpen   },
   { href: '/examens',    label: 'Prépa',       Icon: FileText   },
   { href: '/videos',     label: 'Vidéos',      Icon: PlayCircle },
+  { href: '/studio',     label: 'Studio',      Icon: Clapperboard },
   { href: '/tuteur',     label: 'Cognix IA',   Icon: Bot        },
   { href: '/flashcards', label: 'Flashcards',  Icon: Layers     },
   { href: '/quiz',       label: 'QCM',         Icon: ListChecks },

@@ -1,9 +1,9 @@
-import { useEffect, useState, useCallback } from 'react'
+import { useState, useCallback } from 'react'
 import { ScrollView, View, Text, TouchableOpacity, StyleSheet, RefreshControl } from 'react-native'
 import { useRouter, useFocusEffect } from 'expo-router'
 import { supabase } from '../../lib/supabase'
 import { API_URL } from '../../lib/config'
-import { colors, radius, cardShadow, fonts, subjectIcon } from '../../lib/theme'
+import { colors, radius, cardShadow, fonts } from '../../lib/theme'
 import { BackButton, BACK_BUTTON_WIDTH } from '../../components/BackButton'
 import { CognixLoader } from '../../components/CognixLoader'
 
@@ -92,7 +92,7 @@ export default function CalendrierScreen() {
       <View style={styles.banner}>
         <Text style={styles.bannerMonth}>{calendar?.month?.label ?? 'Calendrier CEPE'}</Text>
         <Text style={styles.bannerTerm}>{calendar?.term?.label ?? ''}{calendar?.year?.label ? ` · ${calendar.year.label}` : ''}</Text>
-        {calendar?.is_holiday && <Text style={styles.bannerHoliday}>🏖️ Hors période scolaire — dernier mois affiché</Text>}
+        {calendar?.is_holiday && <Text style={styles.bannerHoliday}>Hors période scolaire — dernier mois affiché</Text>}
       </View>
 
       <Section title="Ce mois-ci" emptyText="Rien de programmé pour ce mois.">
@@ -107,7 +107,7 @@ export default function CalendrierScreen() {
             key={it.id}
             item={it}
             onPress={() => router.push(`/chapitre/${it.chapter_id}` as any)}
-            badge={it.weakness_score !== undefined ? (it.weakness_score >= 50 ? '⚠️ À revoir' : '🔁 Entretien') : undefined}
+            badge={it.weakness_score !== undefined ? (it.weakness_score >= 50 ? 'À revoir' : 'Entretien') : undefined}
           />
         ))}
       </Section>
@@ -116,7 +116,7 @@ export default function CalendrierScreen() {
         <Text style={styles.sectionTitle}>Prochain examen</Text>
         {exam?.available && exam.quiz ? (
           <TouchableOpacity style={styles.examCard} onPress={() => router.push(`/quiz/${exam.quiz!.id}` as any)} activeOpacity={0.85}>
-            <Text style={styles.examIcon}>📝</Text>
+            
             <View style={{ flex: 1 }}>
               <Text style={styles.examTitle} numberOfLines={2}>{exam.quiz.title}</Text>
               <Text style={styles.examSub}>{exam.is_dedicated ? 'Composition du trimestre' : 'Annale suggérée'}</Text>
@@ -146,7 +146,6 @@ function ChapterRow({ item, onPress, badge }: { item: CalItem; onPress: () => vo
   const subjectName = item.subjects?.name ?? ''
   return (
     <TouchableOpacity style={styles.row} onPress={onPress} activeOpacity={0.85}>
-      <View style={styles.rowIcon}><Text style={{ fontSize: 20 }}>{subjectIcon(subjectName)}</Text></View>
       <View style={{ flex: 1 }}>
         <Text style={styles.rowTitle} numberOfLines={1}>{item.chapters?.title ?? '—'}</Text>
         <Text style={styles.rowSub} numberOfLines={1}>{subjectName}</Text>

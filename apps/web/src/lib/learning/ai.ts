@@ -1,4 +1,5 @@
 import { GoogleGenAI } from '@google/genai'
+import { GEMINI_MODEL } from '@/lib/ai/model'
 import type { MissedQuestion, RevisionRecommendation, SubjectErrorStat, SubjectProgress } from './analytics'
 
 /**
@@ -20,7 +21,7 @@ async function askJson<T>(prompt: string, parts: object[] = []): Promise<T | nul
   if (!client) return null
   try {
     const resp = await client.models.generateContent({
-      model: 'gemini-2.5-flash',
+      model: GEMINI_MODEL,
       config: { thinkingConfig: { thinkingBudget: 0 }, responseMimeType: 'application/json' },
       contents: [{ role: 'user', parts: [{ text: prompt }, ...parts] }],
     })

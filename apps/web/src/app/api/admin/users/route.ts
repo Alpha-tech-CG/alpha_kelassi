@@ -27,7 +27,7 @@ export async function GET(req: NextRequest) {
     console.error('[/api/admin/users]', error)
     return NextResponse.json({ error: { code: 'DB_ERROR', message: 'Une erreur est survenue, réessaie plus tard.' } }, { status: 500 })
   }
-  const rows = (users ?? []) as { id: string; full_name: string | null; email: string | null; phone: string | null; role: string; plan: string; plan_review?: string | null; onboarding_completed?: boolean | null; created_at: string }[]
+  const rows = (users ?? []) as { id: string; full_name: string | null; email: string | null; phone: string | null; role: string; plan: string; plan_review?: string | null; onboarding_completed?: boolean | null; study_level_pref?: string | null; track_type?: string | null; created_at: string }[]
   const ids = rows.map((u) => u.id)
 
   const now = new Date().toISOString()
@@ -65,6 +65,8 @@ export async function GET(req: NextRequest) {
       id: u.id, full_name: u.full_name, email: u.email, phone: u.phone, role: u.role, created_at: u.created_at,
       account,
       onboarding_completed: !!u.onboarding_completed,
+      study_level: u.study_level_pref ?? null,
+      track_type: u.track_type ?? null,
       signup_incomplete: isSignupIncomplete(account, u.onboarding_completed ?? null),
       plan: subscriptionPlan,
       effective_plan: u.role === 'admin' ? 'pro_max' : subscriptionPlan,

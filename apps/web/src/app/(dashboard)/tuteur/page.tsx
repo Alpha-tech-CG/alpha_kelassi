@@ -28,10 +28,10 @@ interface Session {
 }
 
 const SUGGESTIONS = [
-  { icon: '🔬', text: 'Explique-moi la photosynthèse' },
-  { icon: '📐', text: 'Comment résoudre une équation du 2nd degré ?' },
-  { icon: '📈', text: "Qu'est-ce que la dérivée ?" },
-  { icon: '🌍', text: 'Résume le chapitre sur la colonisation' },
+  { text: 'Explique-moi la photosynthèse' },
+  { text: 'Comment résoudre une équation du 2nd degré ?' },
+  { text: "Qu'est-ce que la dérivée ?" },
+  { text: 'Résume le chapitre sur la colonisation' },
 ]
 
 /* ── Compression image (max 1024px, JPEG 80%) ─────────────────────────── */
@@ -139,7 +139,7 @@ export default function TuteurPage() {
     const hasImage = !!selectedImage
     if ((!hasText && !hasImage) || loading) return
 
-    const question    = hasText ? input.trim() : '📷 Aide-moi avec cet exercice.'
+    const question    = hasText ? input.trim() : 'Aide-moi avec cet exercice.'
     const imageToSend = selectedImage
     setInput('')
     setSelectedImage(null)
@@ -187,7 +187,7 @@ export default function TuteurPage() {
         }
         setMessages((prev) => prev.map((m) =>
           m.id === assistantMsg.id
-            ? { ...m, content: `❌ ${err?.error?.message ?? 'Erreur'}`, streaming: false }
+            ? { ...m, content: `${err?.error?.message ?? 'Erreur'}`, streaming: false }
             : m
         ))
         setLoading(false)
@@ -218,7 +218,7 @@ export default function TuteurPage() {
               if (payload.error) {
                 setMessages((prev) => prev.map((m) =>
                   m.id === assistantMsg.id
-                    ? { ...m, content: `❌ ${payload.error}`, streaming: false }
+                    ? { ...m, content: `${payload.error}`, streaming: false }
                     : m
                 ))
                 return
@@ -244,7 +244,7 @@ export default function TuteurPage() {
       if (!hasContent) {
         setMessages((prev) => prev.map((m) =>
           m.id === assistantMsg.id
-            ? { ...m, content: '❌ Cognix n\'a pas pu répondre. Réessaie dans quelques secondes.', streaming: false }
+            ? { ...m, content: 'Cognix n\'a pas pu répondre. Réessaie dans quelques secondes.', streaming: false }
             : m
         ))
         return
@@ -257,7 +257,7 @@ export default function TuteurPage() {
     } catch {
       setMessages((prev) => prev.map((m) =>
         m.id === assistantMsg.id
-          ? { ...m, content: '❌ Erreur de connexion. Réessaie.', streaming: false }
+          ? { ...m, content: 'Erreur de connexion. Réessaie.', streaming: false }
           : m
       ))
     } finally {
@@ -292,7 +292,7 @@ export default function TuteurPage() {
             onClick={newSession}
             className="w-full flex items-center justify-center gap-2 py-2.5 bg-emerald-600 text-white rounded-xl text-sm font-semibold hover:bg-emerald-700 transition-colors"
           >
-            ✏️ Nouvelle conversation
+            Nouvelle conversation
           </button>
         </div>
 
@@ -302,7 +302,7 @@ export default function TuteurPage() {
             {sessions.length > 0 && (
               <button onClick={clearHistory} disabled={clearingHistory}
                 className="text-xs text-red-400 hover:text-red-600 transition-colors disabled:opacity-40">
-                {clearingHistory ? '…' : '🗑 Effacer'}
+                {clearingHistory ? '…' : 'Effacer'}
               </button>
             )}
           </div>
@@ -333,7 +333,7 @@ export default function TuteurPage() {
             </div>
             <div className="p-3 border-b">
               <button onClick={newSession} className="w-full py-2 bg-emerald-600 text-white rounded-xl text-sm font-semibold hover:bg-emerald-700">
-                ✏️ Nouvelle conversation
+                Nouvelle conversation
               </button>
             </div>
             <div className="flex-1 overflow-y-auto p-2 space-y-1">
@@ -353,7 +353,7 @@ export default function TuteurPage() {
               <div className="p-3 border-t">
                 <button onClick={clearHistory} disabled={clearingHistory}
                   className="w-full py-2 text-xs text-red-500 border border-red-200 rounded-xl hover:bg-red-50 disabled:opacity-40">
-                  {clearingHistory ? 'Suppression…' : '🗑 Effacer l\'historique'}
+                  {clearingHistory ? 'Suppression…' : 'Effacer l\'historique'}
                 </button>
               </div>
             )}
@@ -377,7 +377,7 @@ export default function TuteurPage() {
           <div className="flex items-center gap-2">
             {sourcesCount > 0 && (
               <span className="hidden sm:inline-flex items-center gap-1 text-xs bg-blue-50 text-blue-600 px-2.5 py-1 rounded-full font-medium">
-                📚 {sourcesCount} source{sourcesCount > 1 ? 's' : ''}
+                {sourcesCount} source{sourcesCount > 1 ? 's' : ''}
               </span>
             )}
             {quotaRemaining !== null && (
@@ -398,13 +398,13 @@ export default function TuteurPage() {
           {messages.length === 0 && (
             <div className="max-w-2xl mx-auto">
               <div className="bg-gradient-to-br from-emerald-500 to-teal-600 rounded-3xl p-8 text-white text-center mb-8">
-                <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4">🤖</div>
+                
                 <h2 className="text-2xl font-black mb-2">Bonjour ! Je suis Cognix</h2>
                 <p className="text-emerald-100 text-sm leading-relaxed max-w-sm mx-auto">
                   Ton tuteur IA pour le BEPC et le BAC. Pose tes questions ou envoie une photo de ton exercice — je te guide pour trouver la réponse toi-même !
                 </p>
                 <div className="mt-4 inline-flex items-center gap-2 bg-white/20 rounded-xl px-3 py-1.5 text-xs font-medium">
-                  📷 Nouveau : envoie une photo d'exercice
+                  Nouveau : envoie une photo d'exercice
                 </div>
               </div>
               <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider text-center mb-4">Questions populaires</p>
@@ -412,7 +412,6 @@ export default function TuteurPage() {
                 {SUGGESTIONS.map((s) => (
                   <button key={s.text} onClick={() => setInput(s.text)}
                     className="flex items-center gap-3 text-left px-4 py-3.5 bg-white rounded-2xl border border-gray-100 hover:border-emerald-200 hover:bg-emerald-50 hover:shadow-sm transition-all group">
-                    <span className="text-xl flex-shrink-0">{s.icon}</span>
                     <span className="text-sm text-gray-700 group-hover:text-emerald-700 font-medium leading-snug">{s.text}</span>
                   </button>
                 ))}
@@ -437,12 +436,12 @@ export default function TuteurPage() {
                       </div>
                     )}
                     {/* Texte */}
-                    {msg.content && msg.content !== '📷 Aide-moi avec cet exercice.' && (
+                    {msg.content && msg.content !== 'Aide-moi avec cet exercice.' && (
                       <div className="px-4 py-3 rounded-2xl rounded-br-sm text-sm whitespace-pre-wrap leading-relaxed bg-emerald-600 text-white shadow-md">
                         {msg.content}
                       </div>
                     )}
-                    {msg.content === '📷 Aide-moi avec cet exercice.' && !msg.image && (
+                    {msg.content === 'Aide-moi avec cet exercice.' && !msg.image && (
                       <div className="px-4 py-3 rounded-2xl rounded-br-sm text-sm bg-emerald-600 text-white shadow-md">
                         {msg.content}
                       </div>
@@ -476,7 +475,7 @@ export default function TuteurPage() {
           {/* Contexte exercice */}
           {exerciseContext && (
             <div className="flex items-center gap-2 mb-3 px-3 py-2 bg-blue-50 border border-blue-100 rounded-xl text-xs text-blue-700">
-              <span>📋</span>
+              
               <span className="flex-1">Contexte exercice chargé</span>
               <button onClick={() => setExerciseContext(null)} className="text-blue-400 hover:text-blue-700 font-bold">✕</button>
             </div>
@@ -494,7 +493,7 @@ export default function TuteurPage() {
                 >✕</button>
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-xs font-semibold text-emerald-700">📷 Image prête à envoyer</p>
+                <p className="text-xs font-semibold text-emerald-700">Image prête à envoyer</p>
                 <p className="text-xs text-emerald-600 mt-0.5">Ajoute une question ou envoie directement.</p>
               </div>
             </div>
@@ -528,9 +527,7 @@ export default function TuteurPage() {
                     ? 'bg-emerald-100 border-emerald-400 text-emerald-600'
                     : 'bg-white border-gray-200 text-gray-400 hover:border-emerald-300 hover:text-emerald-500 hover:bg-emerald-50'
                 } disabled:opacity-40`}
-              >
-                📷
-              </button>
+              ><span className="text-xs font-semibold">Photo</span></button>
 
               {/* Zone de texte */}
               <div className="flex-1 relative">

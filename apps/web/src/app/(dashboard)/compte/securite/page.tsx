@@ -106,13 +106,13 @@ function SecuriteContent() {
 
       {required && !verifiedFactor && (
         <div className="mb-6 p-4 bg-amber-50 border border-amber-100 text-amber-800 rounded-xl text-sm">
-          🔒 Active la double authentification pour accéder à l&apos;espace admin.
+          Active la double authentification pour accéder à l&apos;espace admin.
         </div>
       )}
 
       <div className="bg-white rounded-2xl border border-gray-100 p-6">
         <div className="flex items-center gap-3 mb-4">
-          <span className="text-3xl">🔐</span>
+          
           <h1 className="text-xl font-bold text-gray-900">Double authentification</h1>
         </div>
 

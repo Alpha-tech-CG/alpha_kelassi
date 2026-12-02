@@ -11,7 +11,6 @@ const LEVELS = [
     value: 'bepc',
     label: 'BEPC',
     sub: '3ème — Brevet d\'Études du Premier Cycle',
-    icon: '📘',
     gradient: 'from-blue-500 to-blue-600',
     border: 'border-blue-300',
     bg: 'bg-blue-50',
@@ -21,7 +20,6 @@ const LEVELS = [
     value: 'bac_c',
     label: 'BAC C',
     sub: 'Mathématiques & Sciences Physiques',
-    icon: '🔬',
     gradient: 'from-[#35C0F0] to-blue-600',
     border: 'border-blue-300',
     bg: 'bg-blue-50',
@@ -31,7 +29,6 @@ const LEVELS = [
     value: 'bac_d',
     label: 'BAC D',
     sub: 'Sciences de la Vie et de la Terre',
-    icon: '🌿',
     gradient: 'from-emerald-500 to-emerald-600',
     border: 'border-emerald-300',
     bg: 'bg-emerald-50',
@@ -41,7 +38,6 @@ const LEVELS = [
     value: 'bac_a',
     label: 'BAC A',
     sub: 'Lettres, Philosophie & Sciences Humaines',
-    icon: '📖',
     gradient: 'from-amber-500 to-orange-500',
     border: 'border-amber-300',
     bg: 'bg-amber-50',
@@ -66,7 +62,6 @@ export default function RegisterPage() {
   const [step, setStep] = useState(1)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [success, setSuccess] = useState(false)
 
   function validateStep1() {
     if (!fullName.trim()) return 'Entre ton nom complet.'
@@ -109,31 +104,6 @@ export default function RegisterPage() {
       setStep(1)
     }
     setLoading(false)
-  }
-
-  // ── SUCCESS ──
-  if (success) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-cx-paper via-white to-[#BFD9FB] px-4">
-        <div className="w-full max-w-md bg-white rounded-[40px] overflow-hidden shadow-[0_30px_80px_-40px_rgba(15,27,45,0.35)] p-10 text-center">
-          <div className="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center text-4xl mx-auto mb-6">📧</div>
-          <h2 className="text-2xl font-black text-gray-900 mb-3">Vérifie ton email !</h2>
-          <p className="text-gray-500 text-sm leading-relaxed">
-            Un lien de confirmation a été envoyé à<br />
-            <strong className="text-gray-900">{email}</strong>
-          </p>
-          <p className="text-gray-400 text-xs mt-4">
-            Clique sur le lien dans l'email pour activer ton compte et commencer à réviser.
-          </p>
-          <Link
-            href="/login"
-            className="inline-block mt-8 w-full py-3 bg-blue-600 text-white rounded-2xl font-bold hover:bg-blue-700 transition-colors text-sm"
-          >
-            Aller à la connexion
-          </Link>
-        </div>
-      </div>
-    )
   }
 
   return (
@@ -232,7 +202,7 @@ export default function RegisterPage() {
                         onClick={() => setShowPassword(!showPassword)}
                         className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-sm"
                       >
-                        {showPassword ? '🙈' : '👁️'}
+                        {showPassword ? 'Cacher' : 'Voir'}
                       </button>
                     </div>
                     <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
@@ -313,9 +283,6 @@ export default function RegisterPage() {
                           <span className="text-white text-xs font-bold">✓</span>
                         </div>
                       )}
-                      <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${l.gradient} flex items-center justify-center text-xl mb-3 shadow-sm`}>
-                        {l.icon}
-                      </div>
                       <p className="font-black text-gray-900 text-base">{l.label}</p>
                       <p className="text-xs text-gray-400 mt-0.5 leading-tight">{l.sub}</p>
                     </button>
@@ -344,7 +311,7 @@ export default function RegisterPage() {
                   disabled={!level || !consent || loading}
                   className="w-full py-3.5 bg-blue-600 text-white rounded-2xl font-bold text-sm hover:bg-blue-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                 >
-                  {loading ? 'Création du compte…' : 'Créer mon compte 🚀'}
+                  {loading ? 'Création du compte…' : 'Créer mon compte'}
                 </button>
               </>
             )}

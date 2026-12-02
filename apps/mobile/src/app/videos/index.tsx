@@ -53,7 +53,7 @@ export default function VideosScreen() {
 
       {videos.length === 0 ? (
         <View style={styles.empty}>
-          <Text style={styles.emptyIcon}>🎬</Text>
+          
           <Text style={styles.emptyText}>Aucune vidéo disponible pour le moment.</Text>
         </View>
       ) : (
@@ -66,7 +66,7 @@ export default function VideosScreen() {
               <View style={styles.playBadge}><Text style={styles.playBadgeText}>▶</Text></View>
             </View>
             <View style={styles.meta}>
-              <Text style={styles.videoTitle} numberOfLines={2}>{v.title} {v.is_premium ? '⭐' : ''}</Text>
+              <Text style={styles.videoTitle} numberOfLines={2}>{v.title} {v.is_premium ? '· Premium' : ''}</Text>
               <Text style={styles.videoSub}>
                 {v.subjects?.name ? `${v.subjects.name}` : ''}
                 {v.duration_sec ? ` · ${Math.floor(v.duration_sec / 60)} min` : ''}

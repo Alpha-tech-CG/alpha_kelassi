@@ -75,11 +75,6 @@ export default async function CoursDetailPage({ params }: { params: Promise<{ id
       {/* Header */}
       <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 mb-5">
         <div className="flex items-start gap-4">
-          <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-2xl flex-shrink-0 ${
-            isExam ? 'bg-blue-100' : 'bg-blue-100'
-          }`}>
-            {isExam ? '📝' : '📖'}
-          </div>
           <div className="flex-1 min-w-0">
             <h1 className="text-xl font-black text-gray-900 leading-snug mb-2">{doc.title}</h1>
             <div className="flex flex-wrap items-center gap-2">
@@ -93,11 +88,11 @@ export default async function CoursDetailPage({ params }: { params: Promise<{ id
               )}
               {doc.year && <span className="text-xs text-gray-400 font-medium">{doc.year}</span>}
               {doc.is_premium && (
-                <span className="text-xs bg-amber-100 text-amber-700 px-2.5 py-1 rounded-full font-bold">⭐ Abonnés</span>
+                <span className="text-xs bg-amber-100 text-amber-700 px-2.5 py-1 rounded-full font-bold">Abonnés</span>
               )}
               {!hasText && (
                 <span className="text-xs bg-orange-50 text-orange-600 px-2.5 py-1 rounded-full font-medium">
-                  ⏳ Indexation en cours…
+                  Indexation en cours…
                 </span>
               )}
             </div>
@@ -114,14 +109,14 @@ export default async function CoursDetailPage({ params }: { params: Promise<{ id
                 title="Télécharger le fichier original"
                 className="flex items-center gap-1.5 px-3 py-2.5 border border-gray-200 text-gray-600 rounded-xl text-sm font-medium hover:bg-gray-50 transition-colors"
               >
-                ⬇️ <span className="hidden sm:inline">Fichier</span>
+ <span className="hidden sm:inline">Fichier</span>
               </a>
             )}
             <Link
               href={`/tuteur?document=${doc.id}`}
               className="flex items-center gap-2 px-4 py-2.5 bg-emerald-600 text-white rounded-xl text-sm font-bold hover:bg-emerald-700 transition-colors shadow-sm"
             >
-              🤖 <span className="hidden sm:inline">Demander à Cognix</span><span className="sm:hidden">Cognix</span>
+ <span className="hidden sm:inline">Demander à Cognix</span><span className="sm:hidden">Cognix</span>
             </Link>
           </div>
         </div>
@@ -137,7 +132,7 @@ export default async function CoursDetailPage({ params }: { params: Promise<{ id
           ) : (
             /* Fallback : document pas encore indexé — affiche message */
             <div className="p-12 text-center">
-              <p className="text-4xl mb-4">⏳</p>
+              
               <p className="text-gray-700 font-semibold mb-2">Contenu en cours de traitement</p>
               <p className="text-gray-400 text-sm max-w-xs mx-auto">
                 Le texte de ce document est en cours d'extraction. Reviens dans quelques minutes.

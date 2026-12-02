@@ -54,7 +54,7 @@ export default function QuizListScreen() {
 
       {weak.length > 0 && (
         <View style={styles.weakCard}>
-          <Text style={styles.weakTitle}>⚠️  Tes points faibles</Text>
+          <Text style={styles.weakTitle}>Tes points faibles</Text>
           {weak.map((w) => (
             <View key={w.subject_id} style={styles.weakRow}>
               <Text style={styles.weakSubject}>{w.subject_name}</Text>
@@ -66,15 +66,14 @@ export default function QuizListScreen() {
 
       {quizzes.length === 0 ? (
         <View style={styles.empty}>
-          <Text style={styles.emptyIcon}>✅</Text>
+          
           <Text style={styles.emptyText}>Aucun QCM disponible pour le moment.</Text>
         </View>
       ) : (
         quizzes.map((quiz) => (
           <TouchableOpacity key={quiz.id} style={styles.quizCard} onPress={() => router.push(`/quiz/${quiz.id}` as any)}>
-            <View style={styles.quizIcon}><Text style={{ fontSize: 20 }}>✅</Text></View>
             <View style={{ flex: 1 }}>
-              <Text style={styles.quizTitle} numberOfLines={1}>{quiz.title} {quiz.is_premium ? '⭐' : ''}</Text>
+              <Text style={styles.quizTitle} numberOfLines={1}>{quiz.title} {quiz.is_premium ? '· Premium' : ''}</Text>
               <Text style={styles.quizMeta}>
                 {quiz.subjects?.name ? `${quiz.subjects.name} · ` : ''}{Math.round(quiz.time_limit_sec / 60)} min
               </Text>

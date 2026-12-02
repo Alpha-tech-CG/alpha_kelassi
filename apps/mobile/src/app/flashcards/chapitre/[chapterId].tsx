@@ -68,7 +68,7 @@ export default function ChapterFlashcardsScreen() {
   const header = (
     <View style={styles.header}>
       <BackButton />
-      <Text style={styles.kicker}>🃏  FLASHCARDS</Text>
+      <Text style={styles.kicker}>FLASHCARDS</Text>
       <Text style={styles.title} numberOfLines={2}>{title}</Text>
     </View>
   )
@@ -81,7 +81,7 @@ export default function ChapterFlashcardsScreen() {
         {/* Paquet vide en Gratuit : le chapitre est sans doute fermé (RLS, comme ses leçons). */}
         {!error && me?.plan === 'free' ? (
           <View style={styles.content}>
-            <Text style={styles.empty}>🔒 Les flashcards de ce chapitre sont incluses dès la formule Starter.</Text>
+            <Text style={styles.empty}>Les flashcards de ce chapitre sont incluses dès la formule Starter.</Text>
             <TouchableOpacity style={styles.btn} onPress={() => router.push('/abonnement?plan=starter' as any)}>
               <Text style={styles.btnText}>Voir les formules</Text>
             </TouchableOpacity>

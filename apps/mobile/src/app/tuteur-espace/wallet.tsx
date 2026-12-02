@@ -115,7 +115,7 @@ export default function WalletScreen() {
         txns.map((t) => (
           <View key={t.id} style={styles.txnRow}>
             <View style={[styles.txnIcon, { backgroundColor: t.type === 'credit' ? '#E6F7EE' : colors.primaryTint }]}>
-              <Text>{t.type === 'credit' ? '➕' : '➖'}</Text>
+              <Text>{t.type === 'credit' ? '+' : '−'}</Text>
             </View>
             <View style={{ flex: 1 }}>
               <Text style={styles.txnLabel}>{t.type === 'credit' ? 'Correction validée' : 'Retrait'}</Text>

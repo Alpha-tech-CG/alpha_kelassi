@@ -34,8 +34,20 @@ function LessonImage({ uri }: { uri: string }) {
  * pour « Astuce CEPE » (jaune), « Piège à éviter » (rouge), « Exercice » (vert).
  */
 
+// Pas d'emoji à l'écran : les repères (💡, ⚠️, ✏️…) servent seulement à détecter les encarts (calloutOf).
+// Pas de \p{Extended_Pictographic} ici : sous Hermes (Android), ce filtre effaçait TOUT le texte
+// (bulles du tuteur vides, 28/11). Plages explicites, sans drapeau u : emojis seulement, les
+// symboles utiles (→ ↔ ✓ ✗ © ≤ ½ ∞ ℝ ⇒) restent.
+const EMOJI_ONE =
+  '(?:\\uD83C[\\uDC00-\\uDFFF]|\\uD83D[\\uDC00-\\uDEFF]|\\uD83E[\\uDD00-\\uDEFF]|' +
+  '[\\u2600-\\u26FF\\u2705\\u270A-\\u270F\\u2712\\u2714\\u2716\\u271D\\u2721\\u2728\\u2733\\u2734\\u2744\\u2747' +
+  '\\u274C\\u274E\\u2753-\\u2755\\u2757\\u2763\\u2764\\u2795-\\u2797\\u27A1\\u27B0\\u27BF\\u2B05-\\u2B07\\u2B1B' +
+  '\\u2B1C\\u2B50\\u2B55\\u231A\\u231B\\u23E9-\\u23F3\\u23F8-\\u23FA\\u3030\\u303D\\u3297\\u3299])'
+const EMOJI_RE = new RegExp(`${EMOJI_ONE}[\\uFE0E\\uFE0F]?(?:\\u200D${EMOJI_ONE}[\\uFE0E\\uFE0F]?)*[ \\t\\u00A0]*`, 'g')
+const stripEmoji = (s: string) => s.replace(EMOJI_RE, '')
+
 function inline(text: string, keyBase: string): React.ReactNode[] {
-  const parts = text.split(/\*\*/)
+  const parts = stripEmoji(text).split(/\*\*/)
   return parts.map((p, i) =>
     i % 2 === 1 ? (
       <Text key={`${keyBase}-b${i}`} style={styles.bold}>
@@ -305,9 +317,6 @@ export function LessonContent({ content }: { content: string }) {
         out.push(
           <View key={key++} style={[styles.callout, st]}>
             <View style={styles.calloutHead}>
-              <View style={[styles.calloutIcon, badge]}>
-                <Text style={{ fontSize: 16 }}>{callout.icon}</Text>
-              </View>
               <Text style={styles.calloutTitle}>{callout.label}</Text>
             </View>
             {body}
@@ -396,13 +405,13 @@ const styles = StyleSheet.create({
   },
   lessonHeadingEyebrow: {
     marginBottom: 4,
-    color: '#628356',
+    color: colors.textMuted,
     fontSize: 10,
     fontWeight: '900',
     letterSpacing: 1.1,
   },
   lessonHeadingTitle: {
-    color: '#214B3D',
+    color: colors.text,
     fontFamily: fonts.heading,
     fontSize: 20,
     lineHeight: 28,
@@ -436,10 +445,10 @@ const styles = StyleSheet.create({
   },
   keywordIcon: { backgroundColor: '#DCEBCF' },
   developmentIcon: { backgroundColor: '#F9E5B5' },
-  sectionIconText: { color: '#52713E', fontSize: 14, fontWeight: '900' },
+  sectionIconText: { color: colors.textMuted, fontSize: 14, fontWeight: '900' },
   sectionTitle: {
     flex: 1,
-    color: '#214B3D',
+    color: colors.text,
     fontFamily: fonts.heading,
     fontSize: 16,
     lineHeight: 23,
@@ -530,7 +539,7 @@ const styles = StyleSheet.create({
   },
   noteLabel: {
     marginBottom: 4,
-    color: '#52713E',
+    color: colors.textMuted,
     fontFamily: fonts.heading,
     fontSize: 10,
     letterSpacing: 0.7,
@@ -558,8 +567,8 @@ const styles = StyleSheet.create({
   },
   introIconText: { color: '#4C8058', fontSize: 18, fontWeight: '900' },
   introHeadingCopy: { flex: 1 },
-  introEyebrow: { color: '#628356', fontSize: 9, fontWeight: '900', letterSpacing: 1.1 },
-  introTitle: { color: '#214B3D', fontFamily: fonts.heading, fontSize: 17, lineHeight: 23 },
+  introEyebrow: { color: colors.textMuted, fontSize: 9, fontWeight: '900', letterSpacing: 1.1 },
+  introTitle: { color: colors.text, fontFamily: fonts.heading, fontSize: 17, lineHeight: 23 },
   quote: {
     borderLeftWidth: 4,
     borderLeftColor: '#D89A38',
@@ -576,7 +585,7 @@ const styles = StyleSheet.create({
     borderColor: colors.cardBorder,
     borderRadius: 14,
     overflow: 'hidden',
-    backgroundColor: '#fff',
+    backgroundColor: colors.card,
   },
   trow: { flexDirection: 'row', borderBottomWidth: 1, borderBottomColor: colors.cardBorder },
   trowAlt: { backgroundColor: '#F7FAFF' },
@@ -592,7 +601,7 @@ const styles = StyleSheet.create({
   headCell: { fontFamily: fonts.body, color: '#fff' },
   tableHint: { marginTop: 6, fontSize: 11, color: colors.textMuted, textAlign: 'center' },
   figure: { marginVertical: 10, alignItems: 'center' },
-  image: { borderRadius: 16, backgroundColor: '#fff' },
+  image: { borderRadius: 16, backgroundColor: colors.card },
   caption: {
     fontSize: 12,
     color: colors.textMuted,

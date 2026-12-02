@@ -24,7 +24,7 @@ interface PrepaData { epreuves: Epreuve[]; chapters: Chapter[]; sujets: Sujet[] 
 
 type Tab = ExamKind | 'td'
 const TABS: Tab[] = [...EXAM_KINDS, 'td']
-const tabLabel = (t: Tab) => (t === 'td' ? '✏️ TD' : `${EXAM_KIND_META[t].emoji} ${EXAM_KIND_META[t].label}`)
+const tabLabel = (t: Tab) => (t === 'td' ? 'TD' : `${EXAM_KIND_META[t].label}`)
 
 const EMPTY_FORM = { title: '', year: '', minutes: 60, premium: false }
 
@@ -124,7 +124,7 @@ function PrepaAdmin() {
           <h1 className="text-2xl font-black text-gray-900">Prépa — examens & TD</h1>
           <p className="text-gray-500 text-sm mt-1">Ajoute, modifie ou retire les épreuves de chaque matière. Une épreuve supprimée va dans la corbeille et se restaure.</p>
         </div>
-        <Link href="/admin/corbeille" className="text-sm font-semibold text-gray-600 hover:text-gray-900 bg-white border border-gray-200 rounded-xl px-3 py-2">🗑️ Corbeille</Link>
+        <Link href="/admin/corbeille" className="text-sm font-semibold text-gray-600 hover:text-gray-900 bg-white border border-gray-200 rounded-xl px-3 py-2">Corbeille</Link>
       </div>
 
       {/* Classe et matière */}
@@ -232,7 +232,7 @@ function PrepaAdmin() {
                   {list.map((ep) => (
                     <div key={ep.id} className="bg-white rounded-xl border border-gray-100 shadow-sm px-4 py-3 flex items-center justify-between gap-3 flex-wrap">
                       <div className="min-w-0">
-                        <p className="font-semibold text-gray-900">{ep.title} {ep.is_premium ? '⭐' : ''}</p>
+                        <p className="font-semibold text-gray-900">{ep.title} {ep.is_premium ? '· Premium' : ''}</p>
                         <p className="text-xs text-gray-400 mt-0.5">
                           {ep.year ? `${ep.year} · ` : ''}{Math.round(ep.time_limit_sec / 60)} min · {ep.question_count} question{ep.question_count > 1 ? 's' : ''}
                           {ep.question_count === 0 && <span className="text-amber-600 font-semibold"> · pas encore visible (aucune question)</span>}
@@ -262,7 +262,7 @@ function PrepaAdmin() {
                     <div className="space-y-2">
                       {data!.sujets.map((d) => (
                         <div key={d.id} className="bg-white rounded-xl border border-gray-100 px-4 py-2.5 text-sm flex items-center justify-between gap-3">
-                          <span className="text-gray-800">{d.title} {d.is_premium ? '⭐' : ''}</span>
+                          <span className="text-gray-800">{d.title} {d.is_premium ? '· Premium' : ''}</span>
                           <span className="text-xs text-gray-400 flex-shrink-0">{d.year ?? ''} {d.corrige_url ? '· corrigé' : ''}</span>
                         </div>
                       ))}

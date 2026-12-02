@@ -147,8 +147,8 @@ export default function CguPage() {
               <h2 className="mb-3 text-lg font-semibold">10. Contact</h2>
               <p>
                 Pour toute question :{' '}
-                <a href="mailto:support@kelassi.app" className="text-blue-600">
-                  support@kelassi.app
+                <a href="mailto:info@alphatechcongo.com" className="text-blue-600">
+                  info@alphatechcongo.com
                 </a>
               </p>
             </section>

@@ -106,7 +106,7 @@ interface TableDialogProps {
   onInsert: (markdown: string) => void
 }
 
-const ALIGN_ICON: Record<Align, string> = { left: '⬅', center: '↔', right: '➡' }
+const ALIGN_ICON: Record<Align, string> = { left: '←', center: '↔', right: '→' }
 
 function TableDialog({ initial, onCancel, onInsert }: TableDialogProps) {
   // Étape 1 : choix des dimensions par survol (grille type Word). Ignorée en édition.
@@ -327,7 +327,7 @@ function ImageDialog({ onCancel, onInsert }: { onCancel: () => void; onInsert: (
           <img src={preview} alt="Aperçu du schéma" className="max-h-40 max-w-full object-contain rounded-lg" />
         ) : (
           <>
-            <span className="text-3xl">🖼️</span>
+            
             <span className="text-sm font-bold text-gray-600">Glisse une image ici, ou clique pour la choisir</span>
             <span className="text-xs text-gray-400">JPEG, PNG, WebP ou GIF — 5 Mo max</span>
           </>
@@ -505,11 +505,11 @@ export function MarkdownEditor({ value, onChange, rows = 8, placeholder, require
         </button>
         <button type="button" onClick={() => setDialog('image')} title="Importer un schéma (image)"
           className="px-2.5 py-1.5 rounded-lg text-xs font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 transition">
-          🖼️ Schéma
+          Schéma
         </button>
         <button type="button" onClick={() => setPreview((p) => !p)} title="Aperçu du rendu élève"
           className={`${btn} ml-auto ${preview ? 'bg-white text-gray-900 shadow-sm' : ''}`}>
-          👁 Aperçu
+          Aperçu
         </button>
       </div>
 

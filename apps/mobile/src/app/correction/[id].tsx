@@ -121,7 +121,7 @@ export default function CorrectionDetail() {
       </View>
 
       {m.status === 'assigned' && m.due_at && (
-        <Text style={styles.eta}>⏱️ Rendu estimé avant {new Date(m.due_at).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</Text>
+        <Text style={styles.eta}>Rendu estimé avant {new Date(m.due_at).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</Text>
       )}
 
       {/* Résultat livré */}
@@ -145,7 +145,7 @@ export default function CorrectionDetail() {
       )}
 
       {m.status === 'pending' && (m.priority ?? 0) > 0 && (
-        <Text style={styles.eta}>⚡ Demande traitée en priorité (Pro Max)</Text>
+        <Text style={styles.eta}>Demande traitée en priorité (Pro Max)</Text>
       )}
 
       {/* Analyse approfondie (Pro Max) */}

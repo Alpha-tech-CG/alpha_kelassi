@@ -93,7 +93,7 @@ export default function ProgressionCepePage() {
                       : 'border-gray-200 text-gray-400 bg-white'
                     }`}
                   >
-                    {c.is_completed ? '✓' : !c.is_unlocked ? '🔒' : i + 1}
+                    {c.is_completed ? '✓' : !c.is_unlocked ? '–' : i + 1}
                   </div>
                   {i < chapters.length - 1 && <div className={`w-0.5 flex-1 min-h-[24px] my-0.5 ${c.is_completed ? 'bg-blue-600' : 'bg-gray-200'}`} />}
                 </div>
@@ -106,7 +106,7 @@ export default function ProgressionCepePage() {
                     : 'bg-white border-gray-100 hover:border-blue-200 hover:shadow-sm'
                   }`}
                 >
-                  <span className="text-lg flex-shrink-0">📘</span>
+                  
                   <div className="min-w-0 flex-1">
                     <p className={`text-sm font-semibold truncate ${!c.is_unlocked ? 'text-gray-400' : 'text-gray-900'}`}>{c.title}</p>
                     <p className="text-xs text-gray-400 truncate">

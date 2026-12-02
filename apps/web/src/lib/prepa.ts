@@ -12,11 +12,11 @@
 export const EXAM_KINDS = ['bac_test', 'bac_blanc', 'bac_rouge', 'ancien_bac'] as const
 export type ExamKind = (typeof EXAM_KINDS)[number]
 
-export const EXAM_KIND_META: Record<ExamKind, { label: string; emoji: string; hint: string }> = {
-  bac_test:   { label: 'Bac test',   emoji: '⏱️', hint: 'Chronométré, sans note finale' },
-  bac_blanc:  { label: 'Bac blanc',  emoji: '📝', hint: 'Chronométré et noté, comme le jour J' },
-  bac_rouge:  { label: 'Bac rouge',  emoji: '🔴', hint: 'Difficile : −1 point par erreur' },
-  ancien_bac: { label: 'Ancien bac', emoji: '📜', hint: 'Sujets des sessions précédentes' },
+export const EXAM_KIND_META: Record<ExamKind, { label: string; hint: string }> = {
+  bac_test:   { label: 'Bac test', hint: 'Chronométré, sans note finale' },
+  bac_blanc:  { label: 'Bac blanc', hint: 'Chronométré et noté, comme le jour J' },
+  bac_rouge:  { label: 'Bac rouge', hint: 'Difficile : −1 point par erreur' },
+  ancien_bac: { label: 'Ancien bac', hint: 'Sujets des sessions précédentes' },
 }
 
 export const isExamKind = (v: unknown): v is ExamKind =>
@@ -39,11 +39,11 @@ export function examName(level: string | null | undefined): string {
 export function rayonMeta(rayon: PrepaRayon, level: string | null | undefined) {
   const exam = examName(level)
   switch (rayon) {
-    case 'bac_test':   return { label: `${exam} test`,     emoji: '⏱️', desc: 'Chronométré, pour te tester',               mode: 'bac_test' as const,  plan: 'starter' }
-    case 'bac_blanc':  return { label: `${exam} blanc`,    emoji: '📝', desc: 'Chronométré et noté, comme le jour J',     mode: 'bac_blanc' as const, plan: 'pro' }
-    case 'bac_rouge':  return { label: `${exam} rouge`,    emoji: '🔴', desc: 'Difficile : −1 point par erreur',         mode: 'bac_rouge' as const, plan: 'pro' }
-    case 'ancien_bac': return { label: `Anciens ${exam}`,  emoji: '📜', desc: 'Les sujets des sessions passées',         mode: null,                 plan: 'starter' }
-    case 'td':         return { label: 'TD',               emoji: '✏️', desc: 'Exercices corrigés, chapitre par chapitre', mode: null,               plan: null }
+    case 'bac_test':   return { label: `${exam} test`, desc: 'Chronométré, pour te tester',               mode: 'bac_test' as const,  plan: 'starter' }
+    case 'bac_blanc':  return { label: `${exam} blanc`, desc: 'Chronométré et noté, comme le jour J',     mode: 'bac_blanc' as const, plan: 'pro' }
+    case 'bac_rouge':  return { label: `${exam} rouge`, desc: 'Difficile : −1 point par erreur',         mode: 'bac_rouge' as const, plan: 'pro' }
+    case 'ancien_bac': return { label: `Anciens ${exam}`, desc: 'Les sujets des sessions passées',         mode: null,                 plan: 'starter' }
+    case 'td':         return { label: 'TD', desc: 'Exercices corrigés, chapitre par chapitre', mode: null,               plan: null }
   }
 }
 

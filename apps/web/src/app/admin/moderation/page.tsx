@@ -47,7 +47,7 @@ export default function AdminModerationPage() {
       {loading ? (
         <div className="flex justify-center py-16"><div className="w-6 h-6 border-2 border-blue-700 border-t-transparent rounded-full animate-spin" /></div>
       ) : rows.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-gray-100 p-12 text-center text-gray-400">Aucun signalement ouvert 🛡️</div>
+        <div className="bg-white rounded-2xl border border-gray-100 p-12 text-center text-gray-400">Aucun signalement ouvert</div>
       ) : (
         <div className="space-y-4">
           {rows.map((f) => (

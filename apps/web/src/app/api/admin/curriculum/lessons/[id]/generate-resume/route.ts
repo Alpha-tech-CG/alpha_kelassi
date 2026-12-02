@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireAdmin, supabaseAdmin } from '@/lib/admin-guard'
 import { GoogleGenAI } from '@google/genai'
+import { GEMINI_MODEL } from '@/lib/ai/model'
 import { syncAfterChange } from '@/lib/chapter-copies'
 
 let _genai: GoogleGenAI | null = null
@@ -55,7 +56,7 @@ ${source}`
   let resume: string
   try {
     const response = await getGenai().models.generateContent({
-      model: 'gemini-2.5-flash',
+      model: GEMINI_MODEL,
       contents: [{ role: 'user', parts: [{ text: prompt }] }],
     })
     resume = (response.text ?? '').trim()

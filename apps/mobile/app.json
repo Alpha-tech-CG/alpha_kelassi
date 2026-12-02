@@ -2,8 +2,15 @@
   "expo": {
     "name": "Cognix",
     "slug": "kelassi",
-    "version": "1.0.15",
-    "runtimeVersion": "1.0.6",
+    "version": "1.0.21",
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/ad3730f4-1cad-4acb-b4b9-f1f7bf722fcc",
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 0
+    },
     "scheme": "kelassi",
     "orientation": "portrait",
     "jsEngine": "hermes",
@@ -31,10 +38,12 @@
         "backgroundColor": "#00030C"
       },
       "package": "com.kelassi.app",
-      "versionCode": 16,
+      "versionCode": 22,
       "allowBackup": false,
       "permissions": [
-        "android.permission.INTERNET"
+        "android.permission.INTERNET",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
       ]
     },
     "plugins": [
@@ -59,8 +68,25 @@
           "android": {
             "compileSdkVersion": 36,
             "targetSdkVersion": 36,
-            "minSdkVersion": 24
+            "minSdkVersion": 24,
+            "enableProguardInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true,
+            "extraProguardRules": "-keep class com.shockwave.** { *; }\n-dontwarn com.shockwave.**"
           }
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#1E74E8",
+          "defaultChannel": "rappels-revision"
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Utilisé pour envoyer des messages vocaux dans tes groupes de révision."
         }
       ]
     ],

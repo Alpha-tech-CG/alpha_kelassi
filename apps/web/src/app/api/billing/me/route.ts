@@ -13,10 +13,11 @@ export async function GET(req: Request) {
   if (!user) return NextResponse.json({ error: { code: 'UNAUTHORIZED' } }, { status: 401 })
 
   const ent = await getEntitlements(user.id)
-  const [ai, corrections, priority, subs, txs] = await Promise.all([
+  const [ai, corrections, priority, media, subs, txs] = await Promise.all([
     readUsage(ent, 'ai_questions').catch(() => null),
     readUsage(ent, 'tutor_corrections').catch(() => null),
     readUsage(ent, 'priority_group_questions').catch(() => null),
+    readUsage(ent, 'media_credits').catch(() => null),
     supabaseAdmin.from('subscriptions')
       .select('id, plan, status, billing_interval, amount, currency, started_at, expires_at, cancelled_at, source, created_at')
       .eq('user_id', user.id).order('created_at', { ascending: false }).limit(20),
@@ -46,7 +47,7 @@ export async function GET(req: Request) {
       transactions: txs.data ?? [],
       features: Object.fromEntries(FEATURE_KEYS.map((f) => [f, canAccessFeature(ent.plan, f)])),
       exam_modes: allowedExamModes(ent.plan),
-      usage: { ai_questions: ai, tutor_corrections: corrections, priority_group_questions: priority },
+      usage: { ai_questions: ai, tutor_corrections: corrections, priority_group_questions: priority, media_credits: media },
     },
   })
 }

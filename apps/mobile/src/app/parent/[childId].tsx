@@ -94,7 +94,7 @@ export default function ChildDashboard() {
       {!!d.child_plan && <Text style={styles.planLine}>Formule de ton enfant : {planLabel(d.child_plan)}</Text>}
 
       {(d.flags_count ?? 0) > 0 && (
-        <View style={styles.alert}><Text style={styles.alertText}>⚠️ {d.flags_count} signalement{d.flags_count! > 1 ? 's' : ''} lié{d.flags_count! > 1 ? 's' : ''} à ce compte.</Text></View>
+        <View style={styles.alert}><Text style={styles.alertText}>{d.flags_count} signalement{d.flags_count! > 1 ? 's' : ''} lié{d.flags_count! > 1 ? 's' : ''} à ce compte.</Text></View>
       )}
 
       {RANK[level] >= 1 && (
@@ -108,8 +108,8 @@ export default function ChildDashboard() {
         </>
       )}
       <View style={[styles.metaCard, { marginTop: 12 }]}>
-        <Text style={styles.metaRow}>⭐ {d.xp.toLocaleString('fr-FR')} XP au total</Text>
-        <Text style={styles.metaRow}>🕓 Dernière activité : {d.last_active ? new Date(d.last_active).toLocaleDateString('fr-FR') : '—'}</Text>
+        <Text style={styles.metaRow}>{d.xp.toLocaleString('fr-FR')} XP au total</Text>
+        <Text style={styles.metaRow}>Dernière activité : {d.last_active ? new Date(d.last_active).toLocaleDateString('fr-FR') : '—'}</Text>
       </View>
 
       {RANK[level] >= 2 && (
@@ -133,7 +133,7 @@ export default function ChildDashboard() {
             <>
               <Text style={styles.section} accessibilityRole="header">Points à travailler</Text>
               <View style={styles.metaCard}>
-                {d.weak_areas.map((w) => <Text key={w.subject_name} style={styles.metaRow}>📌 {w.subject_name} : {w.error_rate} % d’erreurs ({w.answered} réponses)</Text>)}
+                {d.weak_areas.map((w) => <Text key={w.subject_name} style={styles.metaRow}>{w.subject_name} : {w.error_rate} % d’erreurs ({w.answered} réponses)</Text>)}
               </View>
             </>
           )}
@@ -163,7 +163,7 @@ export default function ChildDashboard() {
           <Text style={styles.section} accessibilityRole="header">Groupes rejoints</Text>
           {!d.groups?.length ? <Text style={styles.muted}>Aucun groupe.</Text> : (
             <View style={styles.metaCard}>
-              {d.groups.map((g, i) => <Text key={i} style={styles.groupRow}>👥 {g}</Text>)}
+              {d.groups.map((g, i) => <Text key={i} style={styles.groupRow}>{g}</Text>)}
             </View>
           )}
         </>
@@ -195,7 +195,7 @@ export default function ChildDashboard() {
           <Switch value={d.settings.weekly_report_email} onValueChange={(v) => saveSettings({ weekly_report_email: v })} trackColor={{ true: colors.primary, false: '#CBD5C7' }} thumbColor="#fff" accessibilityLabel="Rapport hebdomadaire par email" />
         </View>
       </View>
-      <Text style={styles.privacy}>🔒 Tu ne peux jamais lire les messages privés de ton enfant — sa vie privée est respectée.</Text>
+      <Text style={styles.privacy}>Tu ne peux jamais lire les messages privés de ton enfant — sa vie privée est respectée.</Text>
       {saving && <Text style={styles.saving}>Enregistrement…</Text>}
     </ScrollView>
   )

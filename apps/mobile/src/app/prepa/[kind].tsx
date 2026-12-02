@@ -4,7 +4,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router'
 import { supabase } from '../../lib/supabase'
 import { useLevel } from '../../hooks/useLevel'
 import { useBilling } from '../../hooks/useBilling'
-import { colors, radius, cardShadow, fonts, subjectIcon } from '../../lib/theme'
+import { colors, radius, cardShadow, fonts } from '../../lib/theme'
 import { isRayon, rayonMeta, MODE_LABEL, originLabel, pickSimulationPaper, PAPER_COLUMNS, type ExamMode, type Paper } from '../../lib/prepa'
 import { BackButton } from '../../components/BackButton'
 import { CognixLoader } from '../../components/CognixLoader'
@@ -155,8 +155,8 @@ export default function PrepaRayonScreen() {
       ...MODES.map((m) => {
         const ml = MODE_LABEL[m]
         return !me || allowed.has(m)
-          ? { text: `${ml.emoji}  ${ml.label}`, onPress: () => router.push(`/quiz/${ep.id}?mode=${m}` as any) }
-          : { text: `🔒  ${ml.label} — ${ml.planLabel}`, onPress: () => router.push(`/abonnement?plan=${ml.plan}` as any) }
+          ? { text: `${ml.label}`, onPress: () => router.push(`/quiz/${ep.id}?mode=${m}` as any) }
+          : { text: `${ml.label} — ${ml.planLabel}`, onPress: () => router.push(`/abonnement?plan=${ml.plan}` as any) }
       }),
       { text: 'Annuler', style: 'cancel' as const },
     ])
@@ -189,7 +189,7 @@ export default function PrepaRayonScreen() {
         label={subject ? 'Matières' : 'Retour'}
         onPress={subject ? () => setSubjectId(null) : undefined}
       />
-      <Text style={styles.kicker}>{meta.emoji}  {meta.label.toUpperCase()}</Text>
+      <Text style={styles.kicker}>{meta.label.toUpperCase()}</Text>
       <Text style={styles.title}>{subject ? subject.name : 'Choisis ta matière'}</Text>
       {!subject && <Text style={styles.subtitle}>{meta.desc}</Text>}
     </View>
@@ -210,7 +210,6 @@ export default function PrepaRayonScreen() {
             return (
               <TouchableOpacity key={s.id} style={[styles.card, n === 0 && styles.cardEmpty]} activeOpacity={0.9}
                 onPress={() => setSubjectId(s.id)}>
-                <View style={styles.cardIcon}><Text style={{ fontSize: 22 }}>{subjectIcon(s.name)}</Text></View>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.cardTitle} numberOfLines={1}>{s.name}</Text>
                   <Text style={styles.cardSub}>
@@ -264,30 +263,29 @@ export default function PrepaRayonScreen() {
       <ScrollView contentContainerStyle={styles.content}>
         {locked && (
           <TouchableOpacity style={styles.lockBanner} onPress={() => router.push(`/abonnement?plan=${meta.plan}` as any)}>
-            <Text style={styles.lockBannerText}>🔒 {meta.label} : inclus dans la formule {meta.planLabel}. Voir les formules ›</Text>
+            <Text style={styles.lockBannerText}>{meta.label} : inclus dans la formule {meta.planLabel}. Voir les formules ›</Text>
           </TouchableOpacity>
         )}
 
         {redige.length > 0 && meta.mode && (
           <TouchableOpacity style={styles.simu} activeOpacity={0.9} onPress={() => void simulation(redige)}>
-            <Text style={{ fontSize: 28 }}>🎲</Text>
+            
             <View style={{ flex: 1 }}>
               <Text style={styles.simuTitle}>Lancer une simulation</Text>
               <Text style={styles.simuSub}>Un sujet complet, chronométré, corrigé avec le barème. Sujets officiels et sujets inédits en alternance.</Text>
             </View>
-            <Text style={[styles.chevron, { color: '#fff' }]}>{locked ? '🔒' : '›'}</Text>
+            <Text style={[styles.chevron, { color: '#fff' }]}>{locked ? '' : '›'}</Text>
           </TouchableOpacity>
         )}
 
         {redige.length > 0 && <Text style={[styles.section, { marginTop: 0 }]}>Sujets rédigés</Text>}
         {redige.map((p) => (
           <TouchableOpacity key={p.id} style={styles.card} activeOpacity={0.9} onPress={() => openPaper(p)}>
-            <View style={styles.cardIcon}><Text style={{ fontSize: 20 }}>{p.origin === 'reel' ? '📜' : '✨'}</Text></View>
             <View style={{ flex: 1 }}>
               <Text style={styles.cardTitle} numberOfLines={2}>{p.title}</Text>
               <Text style={styles.cardSub}>{originLabel(p)} · {Math.floor(p.duration_min / 60)} h{p.duration_min % 60 ? ` ${p.duration_min % 60}` : ''} · corrigé et barème</Text>
             </View>
-            <Text style={styles.chevron}>{locked ? '🔒' : '›'}</Text>
+            <Text style={styles.chevron}>{locked ? '' : '›'}</Text>
           </TouchableOpacity>
         ))}
         {redige.length > 0 && list.length > 0 && <Text style={styles.section}>QCM</Text>}
@@ -298,14 +296,13 @@ export default function PrepaRayonScreen() {
 
         {list.map((ep) => (
           <TouchableOpacity key={ep.id} style={styles.card} activeOpacity={0.9} onPress={() => startEpreuve(ep)}>
-            <View style={styles.cardIcon}><Text style={{ fontSize: 22 }}>{meta.emoji}</Text></View>
             <View style={{ flex: 1 }}>
-              <Text style={styles.cardTitle} numberOfLines={2}>{ep.title} {ep.is_premium ? '⭐' : ''}</Text>
+              <Text style={styles.cardTitle} numberOfLines={2}>{ep.title} {ep.is_premium ? '· Premium' : ''}</Text>
               <Text style={styles.cardSub}>
                 {ep.year ? `Session ${ep.year} · ` : ''}{Math.round(ep.time_limit_sec / 60)} min · {ep.question_total} question{ep.question_total > 1 ? 's' : ''}
               </Text>
             </View>
-            <Text style={styles.chevron}>{locked ? '🔒' : '›'}</Text>
+            <Text style={styles.chevron}>{locked ? '' : '›'}</Text>
           </TouchableOpacity>
         ))}
 
@@ -314,9 +311,8 @@ export default function PrepaRayonScreen() {
             <Text style={styles.section}>Sujets officiels (PDF)</Text>
             {pdfs.map((d) => (
               <TouchableOpacity key={d.id} style={styles.card} activeOpacity={0.9} onPress={() => router.push(`/examens/${d.id}` as any)}>
-                <View style={styles.cardIcon}><Text style={{ fontSize: 20 }}>📄</Text></View>
                 <View style={{ flex: 1 }}>
-                  <Text style={styles.cardTitle} numberOfLines={2}>{d.title} {d.is_premium ? '⭐' : ''}</Text>
+                  <Text style={styles.cardTitle} numberOfLines={2}>{d.title} {d.is_premium ? '· Premium' : ''}</Text>
                   <Text style={styles.cardSub}>{[d.year, d.session].filter(Boolean).join(' · ') || 'Sujet'}</Text>
                 </View>
                 <Text style={styles.chevron}>›</Text>

@@ -2,7 +2,7 @@ import { createServerClient, type CookieOptions } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 import { buildCsp, createNonce } from '@/lib/csp'
 
-const PUBLIC_ROUTES = ['/', '/login', '/register', '/forgot-password', '/update-password', '/verify-otp', '/mfa-challenge', '/confirmer', '/cgu', '/confidentialite', '/telecharger', '/offline']
+const PUBLIC_ROUTES = ['/', '/login', '/register', '/forgot-password', '/update-password', '/verify-otp', '/mfa-challenge', '/confirmer', '/cgu', '/confidentialite', '/suppression-compte', '/telecharger', '/offline']
 const AUTH_ROUTES = ['/login', '/register']
 
 /**
@@ -11,7 +11,7 @@ const AUTH_ROUTES = ['/login', '/register']
  * lecture du contenu d'une leçon reste protégée — la garde est posée dans la
  * page de chapitre, pas ici, car elle dépend du contenu affiché.
  */
-const PUBLIC_PREFIXES = ['/cours']
+const PUBLIC_PREFIXES = ['/cours', '/rejoindre']
 
 export async function middleware(request: NextRequest) {
   // CSP à nonce : transmise à Next.js dans la requête (il pose le nonce sur ses
@@ -71,5 +71,8 @@ export async function middleware(request: NextRequest) {
 export const config = {
   // sw.js et le manifeste restent hors middleware : un service worker ou un
   // manifeste redirigé vers /login ne s'installe pas pour un visiteur.
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|sw\\.js|sw-off\\.js|manifest\\.webmanifest|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)'],
+  // robots.txt et sitemap.xml aussi : redirigés vers /login, ils seraient
+  // illisibles pour les moteurs de recherche (référencement cassé).
+  // .well-known/ : fichiers de vérification de propriété du domaine.
+  matcher: ['/((?!_next/static|_next/image|favicon.ico|sw\\.js|sw-off\\.js|manifest\\.webmanifest|robots\\.txt|sitemap\\.xml|\\.well-known/|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)'],
 }

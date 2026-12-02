@@ -31,7 +31,7 @@ export default function LoginPage(): React.JSX.Element {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
     if (params.get('confirmed') === '1') {
-      setNotice('Ton e-mail est confirmé ✅ Connecte-toi ici ou dans l’app Cognix.')
+      setNotice('Ton e-mail est confirmé Connecte-toi ici ou dans l’app Cognix.')
     } else if (params.get('error') === 'auth_callback_error') {
       setError('Ce lien a expiré ou a été ouvert sur un autre appareil. Si tu as déjà cliqué dessus, ton e-mail est confirmé : connecte-toi.')
     }
@@ -122,7 +122,7 @@ export default function LoginPage(): React.JSX.Element {
                   tab === t ? 'bg-white shadow text-gray-900' : 'text-gray-500 hover:text-gray-700'
                 }`}
               >
-                {t === 'email' ? '📧 Email' : '📱 SMS'}
+                {t === 'email' ? 'Email' : 'SMS'}
               </button>
             ))}
           </div>
@@ -163,7 +163,7 @@ export default function LoginPage(): React.JSX.Element {
                     onClick={() => setShowPassword(!showPassword)}
                     className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-sm"
                   >
-                    {showPassword ? '🙈' : '👁️'}
+                    {showPassword ? 'Cacher' : 'Voir'}
                   </button>
                 </div>
                 <div className="text-right mt-1.5">

@@ -6,7 +6,6 @@ import {
   TouchableOpacity,
   StyleSheet,
   KeyboardAvoidingView,
-  Platform,
   ActivityIndicator,
 } from 'react-native'
 import { router, useLocalSearchParams } from 'expo-router'
@@ -74,17 +73,17 @@ export default function VerifyEmailScreen() {
       setError(/rate limit|seconds/i.test(err.message) ? 'Patiente un peu avant de redemander un code.' : 'Envoi impossible pour le moment.')
       return
     }
-    setInfo('Nouveau code envoyé ✅')
+    setInfo('Nouveau code envoyé')
     setWait(RESEND_DELAY)
   }
 
   return (
-    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.container}>
+    <KeyboardAvoidingView behavior="padding" style={styles.container}>
       <View style={styles.header}>
         <BackButton label="Connexion" onPress={() => router.replace('/(auth)/login')} />
       </View>
       <View style={styles.body}>
-        <Text style={styles.emoji}>📩</Text>
+        
         <Text style={styles.title}>{name ? `Plus qu’une étape, ${name} !` : 'Confirme ton e-mail'}</Text>
         <Text style={styles.subtitle}>
           Entre le code à 6 chiffres envoyé à{'\n'}

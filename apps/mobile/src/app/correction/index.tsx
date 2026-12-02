@@ -19,7 +19,7 @@ export const STATUS: Record<Mission['status'], { label: string; bg: string; fg: 
   pending:   { label: 'En attente d’un tuteur', bg: '#EEF1F6', fg: colors.textMuted },
   assigned:  { label: 'Correction en cours',    bg: colors.primaryTint, fg: colors.primary },
   submitted: { label: 'Vérification…',          bg: colors.primaryTint, fg: colors.primary },
-  delivered: { label: 'Corrigé ✅',             bg: '#E6F7EE', fg: '#0B8A46' },
+  delivered: { label: 'Corrigé',             bg: '#E6F7EE', fg: '#0B8A46' },
   failed:    { label: 'Corrigé par l’IA',       bg: '#E6F7EE', fg: '#0B8A46' },
   disputed:  { label: 'Contestation en cours',  bg: '#FFF3E0', fg: '#C77700' },
 }
@@ -64,7 +64,7 @@ export default function CorrectionsScreen() {
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); load() }} tintColor={colors.primary} />}
           ListEmptyComponent={
             <View style={styles.empty}>
-              <Text style={styles.emptyIcon}>📝</Text>
+              
               <Text style={styles.emptyTitle}>Aucune correction</Text>
               <Text style={styles.emptySub}>Envoie la photo d’un exercice et un tuteur te le corrige à la main.</Text>
             </View>

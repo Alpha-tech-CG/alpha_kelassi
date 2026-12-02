@@ -30,12 +30,12 @@ export const XP = {
 
 // ── Badges ───────────────────────────────────────────────────────────────────
 export const BADGES = {
-  first_steps:       { label: 'Premiers pas',       icon: '🌱', description: 'Premier cours consulté'           },
-  streak_3:          { label: '3 jours consécutifs', icon: '🔥', description: 'Révise 3 jours d\'affilée'       },
-  streak_7:          { label: 'Une semaine !',        icon: '💪', description: 'Révise 7 jours d\'affilée'       },
-  flashcard_veteran: { label: 'Flashcard veteran',   icon: '🃏', description: '50 flashcards révisées'          },
-  curious_mind:      { label: 'Esprit curieux',      icon: '🤔', description: '10 questions posées à Kelassi'   },
-  chapter_master:    { label: 'Maître de chapitre',  icon: '🎓', description: 'Premier chapitre complété à 100%' },
+  first_steps:       { label: 'Premiers pas', description: 'Premier cours consulté'           },
+  streak_3:          { label: '3 jours consécutifs', description: 'Révise 3 jours d\'affilée'       },
+  streak_7:          { label: 'Une semaine !', description: 'Révise 7 jours d\'affilée'       },
+  flashcard_veteran: { label: 'Flashcard veteran', description: '50 flashcards révisées'          },
+  curious_mind:      { label: 'Esprit curieux', description: '10 questions posées à Kelassi'   },
+  chapter_master:    { label: 'Maître de chapitre', description: 'Premier chapitre complété à 100%' },
 } as const
 
 export type BadgeCode = keyof typeof BADGES

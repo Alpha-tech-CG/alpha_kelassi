@@ -24,7 +24,7 @@ export default function InviterParent() {
       </View>
 
       <View style={styles.body}>
-        <Text style={styles.emoji}>👨‍👩‍👧</Text>
+        
         <Text style={styles.intro}>Génère un code et donne-le à ton parent. Il pourra suivre ta progression (jamais tes messages privés).</Text>
 
         {code ? (

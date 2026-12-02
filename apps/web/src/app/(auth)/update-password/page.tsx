@@ -74,13 +74,13 @@ export default function UpdatePasswordPage(): React.JSX.Element {
             <p className="text-sm text-gray-400 text-center py-8">Chargement…</p>
           ) : done ? (
             <>
-              <div className="text-4xl text-center mb-4">✅</div>
+              
               <h1 className="text-2xl font-black text-gray-900 mb-1 text-center">Mot de passe mis à jour</h1>
               <p className="text-sm text-gray-500 text-center">Redirection en cours…</p>
             </>
           ) : !hasSession ? (
             <>
-              <div className="text-4xl text-center mb-4">⚠️</div>
+              
               <h1 className="text-2xl font-black text-gray-900 mb-1 text-center">Lien invalide ou expiré</h1>
               <p className="text-sm text-gray-500 text-center mb-7">
                 Ce lien de réinitialisation n&apos;est plus valide. Demandes-en un nouveau.
@@ -122,7 +122,7 @@ export default function UpdatePasswordPage(): React.JSX.Element {
                       onClick={() => setShowPassword(!showPassword)}
                       className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-sm"
                     >
-                      {showPassword ? '🙈' : '👁️'}
+                      {showPassword ? 'Cacher' : 'Voir'}
                     </button>
                   </div>
                   <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1">

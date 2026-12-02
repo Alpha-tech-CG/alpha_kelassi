@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { ScrollView, View, Text, TouchableOpacity, StyleSheet, Alert, Image } from 'react-native'
 import { useRouter } from 'expo-router'
 import { supabase } from '../../lib/supabase'
-import { colors, radius, cardShadow, fonts, subjectIcon } from '../../lib/theme'
+import { colors, radius, cardShadow, fonts } from '../../lib/theme'
 import { pickAndUpload } from '../../lib/uploads'
 import { api, planErrorOf, type LockedInfo, type UsageView } from '../../lib/billing'
 import { LockedFeature } from '../../components/LockedFeature'
@@ -111,7 +111,7 @@ export default function NouvelleCorrection() {
           const on = subjectId === s.id
           return (
             <TouchableOpacity key={s.id} style={[styles.chip, on && styles.chipOn]} onPress={() => setSubjectId(s.id)}>
-              <Text style={[styles.chipText, on && styles.chipTextOn]}>{subjectIcon(s.name)} {s.name}</Text>
+              <Text style={[styles.chipText, on && styles.chipTextOn]}>{s.name}</Text>
             </TouchableOpacity>
           )
         })}
@@ -144,7 +144,7 @@ function PhotoSlot({ slot, busy, onPress, placeholder }: { slot: Slot; busy: boo
         </>
       ) : (
         <>
-          <Text style={styles.slotIcon}>📷</Text>
+          
           <Text style={styles.slotText}>{placeholder}</Text>
         </>
       )}

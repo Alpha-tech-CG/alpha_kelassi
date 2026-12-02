@@ -20,7 +20,7 @@ export function LockedFeature({ info, compact = false, fallbackTitle }: { info: 
       accessible
       accessibilityLabel={`${title} ${info?.body ?? ''} Formule requise : ${label}${info?.price ? `, à partir de ${info.price}` : ''}.`}
     >
-      <Text style={styles.icon} importantForAccessibility="no">🔒</Text>
+      
       <Text style={styles.title}>{title}</Text>
       {!!info?.body && <Text style={styles.body}>{info.body}</Text>}
       <Text style={styles.plan}>Formule requise : {label}{info?.price ? ` — à partir de ${info.price}` : ''}</Text>

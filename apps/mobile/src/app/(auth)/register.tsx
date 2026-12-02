@@ -6,7 +6,6 @@ import {
   TouchableOpacity,
   StyleSheet,
   KeyboardAvoidingView,
-  Platform,
   ScrollView,
   Animated,
   ActivityIndicator,
@@ -17,7 +16,7 @@ import { supabase } from '../../lib/supabase'
 import { API_URL } from '../../lib/config'
 import { LEVEL_LABEL, colors, fonts, radius, cardShadow } from '../../lib/theme'
 import { BackButton } from '../../components/BackButton'
-import { PASSWORD_RULES, WEAK_PASSWORD_MESSAGE, isPasswordValid } from '../../lib/password'
+import { PASSWORD_RULES, WEAK_PASSWORD_MESSAGE, isPasswordValid, passwordErrorMessage } from '../../lib/password'
 import { track } from '../../lib/analytics'
 
 /**
@@ -28,6 +27,22 @@ import { track } from '../../lib/analytics'
  * handle_new_user (migrations 066-067) les recopie dans public.users. La classe
  * choisie ici évite à l'onboarding de la redemander (il passe aux matières).
  */
+
+// Fautes de frappe fréquentes sur les domaines courants : le code partirait
+// vers une adresse inexistante et l'élève croirait que l'envoi ne marche pas.
+const DOMAIN_TYPOS: Record<string, string> = {
+  'gmail.con': 'gmail.com', 'gmail.co': 'gmail.com', 'gmail.cm': 'gmail.com', 'gmail.om': 'gmail.com',
+  'gmail.fr': 'gmail.com', 'gmai.com': 'gmail.com', 'gmial.com': 'gmail.com', 'gamil.com': 'gmail.com',
+  'gmal.com': 'gmail.com', 'gmaill.com': 'gmail.com', 'gnail.com': 'gmail.com',
+  'yahoo.con': 'yahoo.com', 'yaho.com': 'yahoo.com', 'yahoo.fr.com': 'yahoo.fr',
+  'hotmail.con': 'hotmail.com', 'hotmal.com': 'hotmail.com', 'hotmai.com': 'hotmail.com',
+  'outlook.con': 'outlook.com', 'outlok.com': 'outlook.com', 'icloud.con': 'icloud.com',
+}
+function emailTypoSuggestion(mail: string): string | null {
+  const at = mail.lastIndexOf('@')
+  const fix = DOMAIN_TYPOS[mail.slice(at + 1)]
+  return fix ? `${mail.slice(0, at + 1)}${fix}` : null
+}
 
 type Cycle = 'primaire' | 'college' | 'lycee'
 type Goal = 'examen' | 'notes' | 'retard' | 'rythme'
@@ -60,11 +75,11 @@ function classDetail(s: Series): string {
 }
 
 const CITIES = ['Brazzaville', 'Pointe-Noire', 'Dolisie', 'Nkayi', 'Ouesso', 'Owando', 'Impfondo', 'Madingou']
-const GOALS: { value: Goal; emoji: string; title: string }[] = [
-  { value: 'examen', emoji: '🎓', title: 'Réussir mon examen' },
-  { value: 'notes', emoji: '📈', title: 'Améliorer mes notes' },
-  { value: 'retard', emoji: '⏱️', title: 'Rattraper mon retard' },
-  { value: 'rythme', emoji: '🌱', title: 'Apprendre à mon rythme' },
+const GOALS: { value: Goal; title: string }[] = [
+  { value: 'examen', title: 'Réussir mon examen' },
+  { value: 'notes', title: 'Améliorer mes notes' },
+  { value: 'retard', title: 'Rattraper mon retard' },
+  { value: 'rythme', title: 'Apprendre à mon rythme' },
 ]
 
 const STEPS = ['prenom', 'nom', 'naissance', 'classe', 'ecole', 'ville', 'objectif', 'compte'] as const
@@ -106,6 +121,9 @@ export default function RegisterScreen() {
   const [password, setPassword] = useState('')
   const [password2, setPassword2] = useState('')
   const [showPassword, setShowPassword] = useState(false)
+  // Acceptation explicite des CGU et de la politique de confidentialité :
+  // obligatoire pour créer le compte (exigence Play Store / protection des données).
+  const [acceptedTerms, setAcceptedTerms] = useState(false)
 
   const [series, setSeries] = useState<Series[] | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -173,8 +191,11 @@ export default function RegisterScreen() {
   async function submit() {
     const mail = email.trim().toLowerCase()
     if (!/^\S+@\S+\.\S+$/.test(mail)) return setError('Adresse e-mail invalide.')
+    const typo = emailTypoSuggestion(mail)
+    if (typo) return setError(`Vérifie ton adresse : voulais-tu écrire ${typo} ?`)
     if (!isPasswordValid(password)) return setError(WEAK_PASSWORD_MESSAGE)
     if (password !== password2) return setError('Les deux mots de passe ne sont pas identiques.')
+    if (!acceptedTerms) return setError('Coche la case pour accepter les CGU et la politique de confidentialité.')
     setError(null)
     setLoading(true)
     const { data, error: signUpError } = await supabase.auth.signUp({
@@ -191,6 +212,7 @@ export default function RegisterScreen() {
           school: school.trim() || undefined,
           city: city.trim(),
           goal,
+          terms_accepted_at: new Date().toISOString(),
         },
         emailRedirectTo: `${API_URL}/login?confirmed=1`, // repli si le modèle d'e-mail garde un lien
       },
@@ -198,16 +220,23 @@ export default function RegisterScreen() {
     setLoading(false)
     if (signUpError) {
       // Mot de passe refusé par Supabase : le dire, jamais « vérifie ta connexion ».
-      const weak = signUpError.code === 'weak_password' || /password should|weak/i.test(signUpError.message)
+      const passwordMsg = passwordErrorMessage(signUpError as { code?: string; message: string; reasons?: string[] })
       setError(
-        weak
-          ? WEAK_PASSWORD_MESSAGE
+        passwordMsg
+          ? passwordMsg
           : /already registered|already exists/i.test(signUpError.message)
           ? 'Un compte existe déjà avec cet e-mail. Connecte-toi.'
           : /rate limit/i.test(signUpError.message)
             ? 'Trop d’essais, réessaie dans quelques minutes.'
             : 'Inscription impossible pour le moment. Vérifie ta connexion et réessaie.'
       )
+      return
+    }
+    // E-mail déjà inscrit et confirmé : Supabase répond « succès » sans erreur
+    // ni e-mail (anti-énumération), mais l'utilisateur renvoyé n'a aucune
+    // identité. Sans ce test, l'élève attend un code qui ne viendra jamais.
+    if (data.user && !data.session && (data.user.identities?.length ?? 0) === 0) {
+      setError('Un compte existe déjà avec cet e-mail. Connecte-toi avec ton mot de passe.')
       return
     }
     track('register_submitted', { level: klass?.level ?? null })
@@ -228,7 +257,7 @@ export default function RegisterScreen() {
   const canSkip = step === 'ecole'
 
   return (
-    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.container}>
+    <KeyboardAvoidingView behavior="padding" style={styles.container}>
       <View style={styles.header}>
         <BackButton label={stepIndex === 0 ? 'Connexion' : 'Retour'} onPress={back} />
         <Text style={styles.counter}>
@@ -265,7 +294,7 @@ export default function RegisterScreen() {
 
           {step === 'nom' && (
             <>
-              <Text style={styles.title}>Enchanté, {firstName.trim()} 👋</Text>
+              <Text style={styles.title}>Enchanté, {firstName.trim()}</Text>
               <Text style={styles.subtitle}>Et ton nom de famille ?</Text>
               <TextInput
                 placeholderTextColor={colors.outlineVariant}
@@ -436,7 +465,6 @@ export default function RegisterScreen() {
                     setError(null)
                   }}
                 >
-                  <Text style={styles.goalEmoji}>{g.emoji}</Text>
                   <Text style={[styles.optionTitle, goal === g.value && styles.optionTitleOn]}>{g.title}</Text>
                 </TouchableOpacity>
               ))}
@@ -445,7 +473,7 @@ export default function RegisterScreen() {
 
           {step === 'compte' && (
             <>
-              <Text style={styles.title}>Dernière étape 🚀</Text>
+              <Text style={styles.title}>Dernière étape</Text>
               <Text style={styles.subtitle}>Ton e-mail et un mot de passe pour te connecter.</Text>
               <TextInput
                 placeholderTextColor={colors.outlineVariant}
@@ -496,13 +524,27 @@ export default function RegisterScreen() {
               {password2.length > 0 && password2 !== password ? (
                 <Text style={styles.rule}>Les deux mots de passe ne correspondent pas.</Text>
               ) : null}
-              <Text style={styles.legal}>
-                En créant ton compte, tu acceptes les{' '}
-                <Text style={styles.legalLink} onPress={() => Linking.openURL(`${API_URL}/cgu`)}>CGU</Text>
-                {' '}et la{' '}
-                <Text style={styles.legalLink} onPress={() => Linking.openURL(`${API_URL}/confidentialite`)}>politique de confidentialité</Text>
-                {' '}de Cognix.
-              </Text>
+              <TouchableOpacity
+                style={styles.consent}
+                onPress={() => {
+                  setAcceptedTerms((v) => !v)
+                  setError(null)
+                }}
+                accessibilityRole="checkbox"
+                accessibilityState={{ checked: acceptedTerms }}
+                activeOpacity={0.7}
+              >
+                <View style={[styles.checkbox, acceptedTerms && styles.checkboxOn]}>
+                  {acceptedTerms ? <Text style={styles.checkmark}>✓</Text> : null}
+                </View>
+                <Text style={styles.legal}>
+                  J’accepte les{' '}
+                  <Text style={styles.legalLink} onPress={() => Linking.openURL(`${API_URL}/cgu`)}>CGU</Text>
+                  {' '}et la{' '}
+                  <Text style={styles.legalLink} onPress={() => Linking.openURL(`${API_URL}/confidentialite`)}>politique de confidentialité</Text>
+                  {' '}de Cognix.
+                </Text>
+              </TouchableOpacity>
             </>
           )}
 
@@ -511,7 +553,11 @@ export default function RegisterScreen() {
       </Animated.View>
 
       <View style={styles.footer}>
-        <TouchableOpacity style={[styles.btn, loading && styles.btnDisabled]} onPress={onContinue} disabled={loading}>
+        <TouchableOpacity
+          style={[styles.btn, (loading || (step === 'compte' && !acceptedTerms)) && styles.btnDisabled]}
+          onPress={onContinue}
+          disabled={loading}
+        >
           {loading ? (
             <ActivityIndicator color={colors.onPrimary} />
           ) : (
@@ -542,7 +588,7 @@ const styles = StyleSheet.create({
   counter: { fontFamily: fonts.body, color: colors.textMuted, fontSize: 14 },
   track: { height: 6, marginHorizontal: 20, borderRadius: radius.full, backgroundColor: colors.primaryTint, overflow: 'hidden' },
   bar: { height: 6, borderRadius: radius.full, backgroundColor: colors.primary },
-  scroll: { paddingHorizontal: 24, paddingTop: 32, paddingBottom: 24 },
+  scroll: { flexGrow: 1, paddingHorizontal: 24, paddingTop: 32, paddingBottom: 48 },
   kicker: { fontFamily: fonts.body, fontSize: 12, letterSpacing: 1.2, color: colors.primary, marginBottom: 8 },
   title: { fontFamily: fonts.heading, fontSize: 26, color: colors.text, marginBottom: 6 },
   subtitle: { fontFamily: fonts.regular, fontSize: 15, color: colors.textMuted, marginBottom: 22, lineHeight: 21 },
@@ -596,7 +642,21 @@ const styles = StyleSheet.create({
   rules: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 14, rowGap: 4, marginTop: -4, marginBottom: 12 },
   rule: { fontFamily: fonts.regular, fontSize: 12, color: colors.textMuted },
   ruleOk: { color: '#0F8F4F' },
-  legal: { fontFamily: fonts.regular, fontSize: 12, color: colors.textMuted, marginTop: 4, lineHeight: 17 },
+  consent: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, marginTop: 8, paddingVertical: 6 },
+  checkbox: {
+    width: 24,
+    height: 24,
+    borderRadius: 6,
+    borderWidth: 2,
+    borderColor: colors.outlineVariant,
+    backgroundColor: colors.card,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 1,
+  },
+  checkboxOn: { backgroundColor: colors.primary, borderColor: colors.primary },
+  checkmark: { color: colors.onPrimary, fontSize: 15, fontWeight: '900', lineHeight: 18 },
+  legal: { flex: 1, fontFamily: fonts.regular, fontSize: 14, color: colors.text, lineHeight: 20 },
   legalLink: { color: colors.primary, textDecorationLine: 'underline' },
   error: {
     fontFamily: fonts.body,

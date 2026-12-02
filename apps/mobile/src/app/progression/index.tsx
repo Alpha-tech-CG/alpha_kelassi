@@ -128,7 +128,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: colors.card, borderRadius: 20,
     padding: 12, marginBottom: 12, borderWidth: 1, borderColor: colors.cardBorder, ...cardShadow,
   },
-  cardLocked: { backgroundColor: '#F1F4F9', borderColor: '#E3E9F2', shadowOpacity: 0, elevation: 0 },
+  cardLocked: { backgroundColor: colors.surface, borderColor: colors.cardBorder, shadowOpacity: 0, elevation: 0 },
   cardNext: { borderColor: colors.primary, borderWidth: 2 },
   cardTitle: { fontSize: 14, fontFamily: fonts.body, color: colors.text },
   cardSub: { fontSize: 11, color: colors.textMuted, marginTop: 3 },

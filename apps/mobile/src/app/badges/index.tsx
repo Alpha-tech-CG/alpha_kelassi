@@ -6,13 +6,13 @@ import { BackButton, BACK_BUTTON_WIDTH } from '../../components/BackButton'
 import { CognixLoader } from '../../components/CognixLoader'
 
 // Catalogue miroir de apps/web|api/src/lib/xp.ts (BADGES).
-const CATALOG: { code: string; label: string; icon: string; description: string }[] = [
-  { code: 'first_steps',       label: 'Premiers pas',       icon: '🌱', description: 'Premier cours consulté' },
-  { code: 'streak_3',          label: '3 jours consécutifs', icon: '🔥', description: 'Révise 3 jours d’affilée' },
-  { code: 'streak_7',          label: 'Une semaine !',       icon: '💪', description: 'Révise 7 jours d’affilée' },
-  { code: 'flashcard_veteran', label: 'Flashcard vétéran',   icon: '🃏', description: '50 flashcards révisées' },
-  { code: 'curious_mind',      label: 'Esprit curieux',      icon: '🤔', description: '10 questions posées à Cognix' },
-  { code: 'chapter_master',    label: 'Maître de chapitre',  icon: '🎓', description: 'Premier chapitre complété à 100%' },
+const CATALOG: { code: string; label: string; description: string }[] = [
+  { code: 'first_steps',       label: 'Premiers pas', description: 'Premier cours consulté' },
+  { code: 'streak_3',          label: '3 jours consécutifs', description: 'Révise 3 jours d’affilée' },
+  { code: 'streak_7',          label: 'Une semaine !', description: 'Révise 7 jours d’affilée' },
+  { code: 'flashcard_veteran', label: 'Flashcard vétéran', description: '50 flashcards révisées' },
+  { code: 'curious_mind',      label: 'Esprit curieux', description: '10 questions posées à Cognix' },
+  { code: 'chapter_master',    label: 'Maître de chapitre', description: 'Premier chapitre complété à 100%' },
 ]
 
 export default function BadgesScreen() {
@@ -52,7 +52,6 @@ export default function BadgesScreen() {
           const has = earned.has(b.code)
           return (
             <View key={b.code} style={[styles.badge, !has && styles.badgeLocked]}>
-              <Text style={[styles.badgeIcon, !has && styles.iconLocked]}>{has ? b.icon : '🔒'}</Text>
               <Text style={[styles.badgeLabel, !has && styles.textLocked]}>{b.label}</Text>
               <Text style={[styles.badgeDesc, !has && styles.textLocked]}>{b.description}</Text>
             </View>
@@ -75,10 +74,10 @@ const styles = StyleSheet.create({
   counterLabel: { fontSize: 13, color: '#E7F0FD', fontWeight: '700', marginTop: 2 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   badge: { width: '47%', flexGrow: 1, backgroundColor: colors.card, borderRadius: radius.lg, padding: 16, alignItems: 'center', borderWidth: 1, borderColor: colors.cardBorder, ...cardShadow },
-  badgeLocked: { backgroundColor: '#F1F4F9', borderColor: '#E3E9F2' },
+  badgeLocked: { backgroundColor: colors.surface, borderColor: colors.cardBorder },
   badgeIcon: { fontSize: 40, marginBottom: 8 },
   iconLocked: { opacity: 0.5 },
   badgeLabel: { fontSize: 14, fontWeight: '800', color: colors.text, textAlign: 'center' },
   badgeDesc: { fontSize: 11, color: colors.textMuted, textAlign: 'center', marginTop: 4, lineHeight: 15 },
-  textLocked: { color: '#9AA6B5' },
+  textLocked: { color: colors.textMuted },
 })

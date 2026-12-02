@@ -144,12 +144,12 @@ export function AdminDocumentsClient({ subjects, documents: initial }: { subject
                 <td className="px-4 py-3 text-gray-500 uppercase text-xs">{doc.level.replace('_', ' ')}</td>
                 <td className="px-4 py-3">
                   <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${doc.is_premium ? 'bg-amber-100 text-amber-700' : 'bg-blue-100 text-blue-700'}`}>
-                    {doc.is_premium ? '⭐ Premium' : 'Gratuit'}
+                    {doc.is_premium ? 'Premium' : 'Gratuit'}
                   </span>
                 </td>
                 <td className="px-4 py-3">
                   {doc.corrige_url ? (
-                    <span className="text-xs text-emerald-600 font-medium">✅ Disponible</span>
+                    <span className="text-xs text-emerald-600 font-medium">Disponible</span>
                   ) : (
                     <button
                       onClick={() => { setCorrigeDocId(doc.id); setTimeout(() => corrigeRef.current?.click(), 50) }}

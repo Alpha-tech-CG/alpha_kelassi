@@ -59,7 +59,7 @@ export default function AdminTutorsPage() {
       {loading ? (
         <div className="flex justify-center py-16"><div className="w-6 h-6 border-2 border-blue-700 border-t-transparent rounded-full animate-spin" /></div>
       ) : rows.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-gray-100 p-12 text-center text-gray-400">Aucun tuteur en attente 🎉</div>
+        <div className="bg-white rounded-2xl border border-gray-100 p-12 text-center text-gray-400">Aucun tuteur en attente</div>
       ) : (
         <div className="space-y-4">
           {rows.map((t) => (
@@ -70,8 +70,8 @@ export default function AdminTutorsPage() {
                   <p className="text-sm text-gray-500">{t.users?.email ?? '—'}{t.users?.phone ? ` · ${t.users.phone}` : ''}</p>
                   {t.bio && <p className="text-sm text-gray-600 mt-2 italic">“{t.bio}”</p>}
                   <div className="flex gap-3 mt-3">
-                    {t.id_doc_signed && <a href={t.id_doc_signed} target="_blank" rel="noreferrer" className="text-sm text-blue-700 font-semibold underline">📄 CNI</a>}
-                    {t.bac_doc_signed && <a href={t.bac_doc_signed} target="_blank" rel="noreferrer" className="text-sm text-blue-700 font-semibold underline">🎓 Diplôme BAC</a>}
+                    {t.id_doc_signed && <a href={t.id_doc_signed} target="_blank" rel="noreferrer" className="text-sm text-blue-700 font-semibold underline">CNI</a>}
+                    {t.bac_doc_signed && <a href={t.bac_doc_signed} target="_blank" rel="noreferrer" className="text-sm text-blue-700 font-semibold underline">Diplôme BAC</a>}
                   </div>
                 </div>
                 <div className="flex flex-col gap-2 shrink-0">

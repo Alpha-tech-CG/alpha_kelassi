@@ -37,23 +37,20 @@ function cardMarkdown(text: string): string {
 }
 
 const QUALITY_LABELS = [
-  { q: 0, label: 'Oublié', emoji: '😰', bg: 'bg-red-500 hover:bg-red-600 active:bg-red-700' },
+  { q: 0, label: 'Oublié', bg: 'bg-red-500 hover:bg-red-600 active:bg-red-700' },
   {
     q: 2,
     label: 'Difficile',
-    emoji: '😅',
     bg: 'bg-orange-500 hover:bg-orange-600 active:bg-orange-700',
   },
   {
     q: 3,
     label: 'Correct',
-    emoji: '🙂',
     bg: 'bg-yellow-500 hover:bg-yellow-600 active:bg-yellow-700',
   },
   {
     q: 5,
     label: 'Parfait',
-    emoji: '🎯',
     bg: 'bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700',
   },
 ]
@@ -237,7 +234,7 @@ export default function FlashcardsPage() {
     return (
       <div className="flex min-h-screen items-center justify-center">
         <div className="text-center">
-          <div className="mb-4 animate-bounce text-5xl">🃏</div>
+          
           <p className="font-medium text-gray-500">Chargement des cartes…</p>
         </div>
       </div>
@@ -377,7 +374,6 @@ export default function FlashcardsPage() {
 
   if (sessionDone) {
     const pct = stats.reviewed > 0 ? Math.round((stats.correct / stats.reviewed) * 100) : 0
-    const emoji = pct >= 80 ? '🎉' : pct >= 50 ? '👍' : '💪'
     const color =
       pct >= 80
         ? 'from-emerald-500 to-teal-600'
@@ -389,9 +385,9 @@ export default function FlashcardsPage() {
       <div className="flex min-h-screen items-center justify-center px-6">
         <div className="w-full max-w-sm text-center">
           <div
-            className={`h-24 w-24 bg-gradient-to-br ${color} mx-auto mb-6 flex items-center justify-center rounded-3xl text-4xl shadow-lg`}
+            className={`h-24 w-24 bg-gradient-to-br ${color} mx-auto mb-6 flex items-center justify-center rounded-3xl text-3xl font-black text-white shadow-lg`}
           >
-            {emoji}
+            {pct}%
           </div>
           {freeNotice}
           {generatorPanel}
@@ -478,7 +474,7 @@ export default function FlashcardsPage() {
         {/* Context */}
         {(currentCard.documents || currentCard.lessons) && (
           <div className="mb-4 flex items-center gap-2 rounded-xl border border-blue-100 bg-blue-50 px-3 py-2">
-            <span className="text-sm text-blue-500">📚</span>
+            
             <p className="truncate text-xs font-medium text-blue-700">
               {currentCard.lessons
                 ? `${currentCard.lessons.chapters?.subjects?.name ?? ''} · ${currentCard.lessons.chapters?.title ?? ''} — ${currentCard.lessons.title}`
@@ -535,14 +531,13 @@ export default function FlashcardsPage() {
               Comment tu as répondu ?
             </p>
             <div className="mb-3 grid grid-cols-4 gap-2">
-              {QUALITY_LABELS.map(({ q, label, emoji, bg }) => (
+              {QUALITY_LABELS.map(({ q, label, bg }) => (
                 <button
                   key={q}
                   onClick={() => handleReview(q)}
                   disabled={reviewing}
                   className={`${bg} flex flex-col items-center gap-1 rounded-2xl py-3 text-xs font-bold text-white shadow-sm transition-all disabled:opacity-50`}
                 >
-                  <span className="text-lg">{emoji}</span>
                   {label}
                 </button>
               ))}

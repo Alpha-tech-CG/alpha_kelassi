@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ScrollView, View, Text, TextInput, TouchableOpacity, StyleSheet, KeyboardAvoidingView, Platform } from 'react-native'
+import { ScrollView, View, Text, TextInput, TouchableOpacity, StyleSheet, KeyboardAvoidingView } from 'react-native'
 import { useLocalSearchParams } from 'expo-router'
 import { supabase } from '../../lib/supabase'
 import { colors, radius, cardShadow, fonts } from '../../lib/theme'
@@ -9,9 +9,8 @@ import { LessonContent } from '../../components/LessonContent'
 import { MathLessonView } from '../../components/MathLessonView'
 import { BackButton } from '../../components/BackButton'
 import { CognixLoader } from '../../components/CognixLoader'
-
-// Formules LaTeX ou tableaux → rendu riche ; le rendu léger ne gère ni l'un ni l'autre.
-const needsRich = (s?: string | null) => !!s && (/\$[^$\n]+\$|\$\$|^[ \t]*\$[ \t]*$/m.test(s) || /^\|.+\|\s*$/m.test(s))
+// Formules, tableaux, encadrés, italique, images… → rendu riche (le rendu léger ne les gère pas).
+import { needsRichRender } from '../../lib/richContent'
 
 interface Exercise { id: string; title: string; statement: string; difficulty: number; order_index: number }
 const DIFF: Record<number, { label: string; bg: string; fg: string }> = {
@@ -22,7 +21,7 @@ const DIFF: Record<number, { label: string; bg: string; fg: string }> = {
 const MIN_ANSWER = 2
 
 function Markdown({ content }: { content: string }) {
-  return needsRich(content) ? <MathLessonView content={content} /> : <LessonContent content={content} />
+  return needsRichRender(content) ? <MathLessonView content={content} /> : <LessonContent content={content} />
 }
 
 export default function ExercicesScreen() {
@@ -193,7 +192,7 @@ export default function ExercicesScreen() {
   if (loading) return <CognixLoader />
 
   return (
-    <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardAvoidingView style={styles.container} behavior="padding">
       <View style={styles.header}>
         <BackButton />
         <View style={{ flex: 1 }}>

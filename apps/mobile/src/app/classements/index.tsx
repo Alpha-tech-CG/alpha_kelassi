@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback } from 'react'
 import { View, Text, TouchableOpacity, FlatList, StyleSheet, ScrollView } from 'react-native'
 import { supabase } from '../../lib/supabase'
-import { colors, radius, cardShadow, fonts } from '../../lib/theme'
+import { colors, radius, fonts } from '../../lib/theme'
 import { BackButton, BACK_BUTTON_WIDTH } from '../../components/BackButton'
 import { CognixLoader } from '../../components/CognixLoader'
 
@@ -9,7 +9,7 @@ interface Row { rank: number; user_id: string; name: string; xp: number; is_me: 
 interface Group { id: string; name: string }
 type Tab = 'national' | 'groupe'
 
-const medal = (r: number) => (r === 1 ? '🥇' : r === 2 ? '🥈' : r === 3 ? '🥉' : `${r}`)
+const medal = (r: number) => `${r}`
 
 export default function ClassementsScreen() {
   const [tab, setTab] = useState<Tab>('national')
@@ -62,7 +62,7 @@ export default function ClassementsScreen() {
       <View style={styles.tabs}>
         {(['national', 'groupe'] as Tab[]).map((t) => (
           <TouchableOpacity key={t} style={[styles.tab, tab === t && styles.tabOn]} onPress={() => setTab(t)}>
-            <Text style={[styles.tabText, tab === t && styles.tabTextOn]}>{t === 'national' ? '🌍 National' : '👥 Groupe'}</Text>
+            <Text style={[styles.tabText, tab === t && styles.tabTextOn]}>{t === 'national' ? 'National' : 'Groupe'}</Text>
           </TouchableOpacity>
         ))}
       </View>

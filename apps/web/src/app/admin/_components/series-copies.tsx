@@ -64,7 +64,7 @@ export function SeriesTargetPicker({ subjects, sourceName, exclude, value, onCha
                 <span className="text-gray-400">→</span>
                 <select value={subjectId} onChange={(e) => onChange({ ...value, [level]: e.target.value })}
                   className="flex-1 min-w-[12rem] border border-gray-200 rounded-lg px-2 py-1.5 text-sm">
-                  <option value="">➕ Créer la matière « {sourceName} »</option>
+                  <option value="">Créer la matière « {sourceName} »</option>
                   {options.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
                 </select>
               </div>
@@ -119,7 +119,7 @@ export function SeriesCopiesPanel({ chapterId }: { chapterId: string }) {
       })
       if (!res.ok) { setError(res.error); return }
       const n = res.data?.created.length ?? 0
-      setNotice(`✅ Cours publié dans ${n} autre${n > 1 ? 's' : ''} série${n > 1 ? 's' : ''}.${res.data?.failed.length ? ` Échec : ${res.data.failed.join(', ')}.` : ''}`)
+      setNotice(`Cours publié dans ${n} autre${n > 1 ? 's' : ''} série${n > 1 ? 's' : ''}.${res.data?.failed.length ? ` Échec : ${res.data.failed.join(', ')}.` : ''}`)
       setPicked({}); setOpen(false)
       await load()
     } finally {
@@ -132,7 +132,7 @@ export function SeriesCopiesPanel({ chapterId }: { chapterId: string }) {
     try {
       const res = await adminFetch<{ synced: number }>(`/api/admin/curriculum/chapters/${chapterId}/copies`, { method: 'PUT' })
       if (!res.ok) { setError(res.error); return }
-      setNotice(`✅ ${res.data?.synced ?? 0} copie(s) mise(s) à jour.`)
+      setNotice(`${res.data?.synced ?? 0} copie(s) mise(s) à jour.`)
       await load()
     } finally {
       setBusy(null)
@@ -168,7 +168,7 @@ export function SeriesCopiesPanel({ chapterId }: { chapterId: string }) {
 
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div className="min-w-0">
-          <p className="font-bold text-gray-900 text-sm">🔗 Séries</p>
+          <p className="font-bold text-gray-900 text-sm">Séries</p>
           <div className="flex flex-wrap gap-1.5 mt-1.5">
             {info.members.map((m) => (
               <span key={m.chapter_id} className={`inline-flex items-center gap-1.5 text-xs rounded-full px-2.5 py-1 ${m.is_original ? 'bg-blue-50 text-blue-800 font-bold' : 'bg-gray-100 text-gray-700'}`}>
@@ -191,7 +191,7 @@ export function SeriesCopiesPanel({ chapterId }: { chapterId: string }) {
           {!info.is_copy && (
             <button onClick={() => setOpen((o) => !o)}
               className="px-3 py-1.5 bg-blue-50 hover:bg-blue-100 rounded-lg text-xs font-bold text-blue-700">
-              {open ? 'Fermer' : '➕ Ajouter à d’autres séries'}
+              {open ? 'Fermer' : 'Ajouter à d’autres séries'}
             </button>
           )}
         </div>

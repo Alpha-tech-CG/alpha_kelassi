@@ -19,8 +19,7 @@ export function WebVitals() {
   useReportWebVitals((metric) => {
     // Log en dev pour debugging
     if (process.env.NODE_ENV === 'development') {
-      const color = metric.rating === 'good' ? '✅' : metric.rating === 'needs-improvement' ? '⚠️' : '❌'
-      console.debug(`[CWV] ${color} ${metric.name}: ${Math.round(metric.value)}ms (${metric.rating})`)
+      console.debug(`[CWV] ${metric.name}: ${Math.round(metric.value)}ms (${metric.rating})`)
     }
 
     if (process.env.NODE_ENV !== 'production' || !TRACKED.has(metric.name)) return

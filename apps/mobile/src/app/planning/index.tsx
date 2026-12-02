@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from 'react'
-import { ScrollView, View, Text, TouchableOpacity, StyleSheet, Alert } from 'react-native'
+import { ScrollView, View, Text, TouchableOpacity, StyleSheet, Alert, Switch, Linking } from 'react-native'
 import { useRouter } from 'expo-router'
 import { supabase } from '../../lib/supabase'
 import { API_URL } from '../../lib/config'
@@ -7,11 +7,14 @@ import { colors, radius, cardShadow } from '../../lib/theme'
 import { planErrorOf } from '../../lib/billing'
 import { BackButton, BACK_BUTTON_WIDTH } from '../../components/BackButton'
 import { CognixLoader } from '../../components/CognixLoader'
+import { scheduleReminders, getReminderSettings, saveReminderSettings, ensurePermission, DEFAULT_HOUR, type ReminderSettings } from '../../lib/reminders'
+
+const REMINDER_HOURS = [7, 12, 17, 18, 19, 20]
 
 interface Plan { id: string; level: string; title: string; exam_date: string; days_remaining: number }
 interface ExamEvent { id: string; level: string; label: string; exam_date: string }
 interface Subject { id: string; name: string }
-interface Session { id: string; title: string; scheduled_date: string; duration_min: number; is_done: boolean }
+interface Session { id: string; title: string; scheduled_date: string; duration_min: number; is_done: boolean; subjects?: { name: string } | null }
 
 async function token() {
   const { data: { session } } = await supabase.auth.getSession()
@@ -29,7 +32,6 @@ async function api(path: string, init?: RequestInit) {
 export default function PlanningScreen() {
   const router = useRouter()
   const [loading, setLoading] = useState(true)
-  const [level, setLevel] = useState<string | null>(null)
   const [plan, setPlan] = useState<Plan | null>(null)
   const [exams, setExams] = useState<ExamEvent[]>([])
   const [subjects, setSubjects] = useState<Subject[]>([])
@@ -37,11 +39,38 @@ export default function PlanningScreen() {
   const [picked, setPicked] = useState<Set<string>>(new Set())
   const [perDay, setPerDay] = useState(2)
   const [generating, setGenerating] = useState(false)
+  const [reminders, setReminders] = useState<ReminderSettings>({ enabled: true, hour: DEFAULT_HOUR })
 
   const loadSessions = useCallback(async () => {
     const json = await api('/sessions?scope=upcoming')
-    setSessions(json.data ?? [])
+    const list: Session[] = json.data ?? []
+    setSessions(list)
+    // Première fois avec des séances : demande l'autorisation (une seule fois,
+    // Android ne redemande plus si l'élève refuse), puis programme les rappels.
+    const settings = await getReminderSettings()
+    if (settings.enabled && list.some((x) => !x.is_done)) await ensurePermission()
+    await scheduleReminders(list)
   }, [])
+
+  useEffect(() => { getReminderSettings().then(setReminders) }, [])
+
+  async function updateReminders(next: ReminderSettings) {
+    if (next.enabled) {
+      const ok = await ensurePermission()
+      if (!ok) {
+        Alert.alert(
+          'Notifications bloquées',
+          'Autorise les notifications de Cognix dans les réglages du téléphone pour recevoir tes rappels.',
+          [{ text: 'Ouvrir les réglages', onPress: () => Linking.openSettings() }, { text: 'Plus tard', style: 'cancel' }],
+        )
+        return
+      }
+    }
+    setReminders(next)
+    await saveReminderSettings(next)
+    const n = await scheduleReminders(sessions)
+    if (next.enabled && n > 0) Alert.alert('Rappels activés', `Tu seras prévenu à ${next.hour} h les jours où tu as des révisions.`)
+  }
 
   useEffect(() => {
     async function load() {
@@ -49,7 +78,6 @@ export default function PlanningScreen() {
       if (!user) { setLoading(false); return }
       const { data: profile } = await supabase.from('users').select('study_level_pref').eq('id', user.id).single()
       const lvl = (profile as unknown as { study_level_pref?: string } | null)?.study_level_pref ?? null
-      setLevel(lvl)
 
       const planJson = await api('/plan')
       setPlan(planJson.data)
@@ -110,7 +138,9 @@ export default function PlanningScreen() {
   }
 
   async function toggle(s: Session) {
-    setSessions((list) => list.map((x) => x.id === s.id ? { ...x, is_done: !x.is_done } : x))
+    const next = sessions.map((x) => x.id === s.id ? { ...x, is_done: !x.is_done } : x)
+    setSessions(next)
+    scheduleReminders(next)
     await api(`/sessions/${s.id}`, { method: 'PATCH', body: JSON.stringify({ is_done: !s.is_done }) })
   }
 
@@ -129,7 +159,7 @@ export default function PlanningScreen() {
 
       {!plan ? (
         <View style={styles.card}>
-          <Text style={styles.cardTitle}>🎯 Choisis ton examen</Text>
+          <Text style={styles.cardTitle}>Choisis ton examen</Text>
           {exams.length === 0
             ? <Text style={styles.empty}>Aucune date disponible pour ton niveau.</Text>
             : exams.map((e) => (
@@ -148,7 +178,7 @@ export default function PlanningScreen() {
           </View>
 
           <View style={styles.card}>
-            <Text style={styles.cardTitle}>✨ Générer mon emploi du temps</Text>
+            <Text style={styles.cardTitle}>Générer mon emploi du temps</Text>
             <View style={styles.chips}>
               {subjects.map((s) => {
                 const on = picked.has(s.id)
@@ -181,12 +211,38 @@ export default function PlanningScreen() {
             )}
           </View>
 
+          <View style={styles.card}>
+            <View style={styles.remHead}>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.cardTitle}>Rappels de révision</Text>
+                <Text style={styles.remHint}>Une notification les jours où tu as des séances prévues.</Text>
+              </View>
+              <Switch
+                value={reminders.enabled}
+                onValueChange={(v) => updateReminders({ ...reminders, enabled: v })}
+                trackColor={{ true: colors.primary, false: colors.cardBorder }}
+                thumbColor="#fff"
+                accessibilityLabel="Activer les rappels de révision"
+              />
+            </View>
+            {reminders.enabled && (
+              <View style={styles.hourRow}>
+                <Text style={styles.perDayLabel}>Heure :</Text>
+                {REMINDER_HOURS.map((h) => (
+                  <TouchableOpacity key={h} style={[styles.hourBtn, reminders.hour === h && styles.perDayBtnOn]} onPress={() => updateReminders({ ...reminders, hour: h })}>
+                    <Text style={[styles.hourText, reminders.hour === h && styles.perDayTextOn]}>{h} h</Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+            )}
+          </View>
+
           <Text style={styles.sectionTitle}>Aujourd'hui</Text>
           {todaySessions.length === 0
             ? <Text style={styles.empty}>Aucune révision prévue aujourd'hui.</Text>
             : todaySessions.map((s) => (
               <TouchableOpacity key={s.id} style={styles.sessionRow} onPress={() => toggle(s)}>
-                <Text style={styles.checkbox}>{s.is_done ? '✅' : '⬜'}</Text>
+                <Text style={styles.checkbox}>{s.is_done ? '✓' : '○'}</Text>
                 <Text style={[styles.sessionTitle, s.is_done && styles.sessionDone]}>{s.title}</Text>
                 <Text style={styles.sessionDur}>{s.duration_min} min</Text>
               </TouchableOpacity>
@@ -228,9 +284,14 @@ const styles = StyleSheet.create({
   perDayTextOn: { color: '#fff' },
   genBtn: { backgroundColor: colors.primary, borderRadius: radius.md, paddingVertical: 15, alignItems: 'center' },
   genText: { color: '#fff', fontWeight: '800', fontSize: 15 },
+  hourRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
+  remHead: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  remHint: { fontSize: 12, color: colors.textMuted, marginTop: -8, marginBottom: 12 },
+  hourBtn: { paddingHorizontal: 9, height: 34, borderRadius: radius.sm, borderWidth: 1, borderColor: colors.cardBorder, alignItems: 'center', justifyContent: 'center' },
+  hourText: { fontSize: 12, color: colors.textMuted, fontWeight: '700' },
   sectionTitle: { fontSize: 16, fontWeight: '800', color: colors.text, marginBottom: 10 },
   sessionRow: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.card, borderRadius: radius.md, padding: 14, marginBottom: 8, borderWidth: 1, borderColor: colors.cardBorder, ...cardShadow },
-  checkbox: { fontSize: 18, marginRight: 12 },
+  checkbox: { color: colors.primary, fontSize: 18, marginRight: 12 },
   sessionTitle: { flex: 1, fontSize: 15, color: colors.text, fontWeight: '600' },
   sessionDone: { textDecorationLine: 'line-through', color: colors.textMuted },
   sessionDur: { fontSize: 12, color: colors.textMuted },

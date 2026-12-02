@@ -36,7 +36,7 @@ export function ExamensHistorique() {
   return (
     <div className="mb-6">
       <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">
-        🕐 Récemment consultés
+        Récemment consultés
       </p>
       <div className="flex flex-wrap gap-2">
         {history.map((item) => (
@@ -45,7 +45,7 @@ export function ExamensHistorique() {
             href={`/examens/${item.id}`}
             className="inline-flex items-center gap-2 px-3 py-2 bg-white rounded-xl border border-gray-100 hover:border-blue-200 hover:bg-blue-50 transition-all group shadow-sm"
           >
-            <span className="text-base">📝</span>
+            
             <div className="min-w-0">
               <p className="text-xs font-medium text-gray-800 truncate max-w-[180px] group-hover:text-blue-700">
                 {item.title}

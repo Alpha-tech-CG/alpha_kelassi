@@ -51,7 +51,7 @@ export function DocumentReader({ text, title }: Props) {
             blockquote: ({ children }) => (
               <div className="not-prose my-4 border-l-4 border-emerald-400 bg-emerald-50 rounded-r-xl p-4">
                 <div className="flex items-center gap-2 mb-2">
-                  <span className="text-emerald-600 font-bold text-sm uppercase tracking-wide">✏️ Exercice</span>
+                  <span className="text-emerald-600 font-bold text-sm uppercase tracking-wide">Exercice</span>
                 </div>
                 <div className="text-gray-700 text-sm leading-relaxed">{children}</div>
               </div>

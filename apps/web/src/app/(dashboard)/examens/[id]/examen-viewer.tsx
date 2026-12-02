@@ -191,7 +191,7 @@ export function ExamenViewer({
       if (!res.ok) {
         setSolutions((prev) => ({
           ...prev,
-          [exId]: { content: '❌ Impossible d\'obtenir la solution. Réessaie.', streaming: false, shown: true },
+          [exId]: { content: 'Impossible d\'obtenir la solution. Réessaie.', streaming: false, shown: true },
         }))
         return
       }
@@ -224,7 +224,7 @@ export function ExamenViewer({
     } catch {
       setSolutions((prev) => ({
         ...prev,
-        [exId]: { content: '❌ Erreur de connexion. Réessaie.', streaming: false, shown: true },
+        [exId]: { content: 'Erreur de connexion. Réessaie.', streaming: false, shown: true },
       }))
     } finally {
       setSolutions((prev) => ({
@@ -266,8 +266,8 @@ export function ExamenViewer({
               }`}
             >
               {panel === 'enonce'
-                ? '📄 Énoncé'
-                : corrigeIsPremium ? '⭐ Corrigé' : '✅ Corrigé'}
+                ? 'Énoncé'
+                : corrigeIsPremium ? 'Corrigé' : 'Corrigé'}
             </button>
           ))}
         </div>
@@ -278,7 +278,7 @@ export function ExamenViewer({
         <div className={`flex-1 min-w-0 ${corrigeUrl && activePanel !== 'enonce' ? 'hidden lg:block' : ''}`}>
           <div className="flex items-center gap-2 mb-2">
             <span className="text-xs font-semibold uppercase tracking-wide text-blue-600 bg-blue-50 px-2 py-1 rounded-full">
-              📄 Énoncé
+              Énoncé
             </span>
           </div>
           <PDFViewer url={enonceUrl} />
@@ -290,7 +290,7 @@ export function ExamenViewer({
               <span className={`text-xs font-semibold uppercase tracking-wide px-2 py-1 rounded-full ${
                 corrigeIsPremium ? 'text-amber-700 bg-amber-50' : 'text-green-700 bg-green-50'
               }`}>
-                {corrigeIsPremium ? '⭐ Corrigé Premium' : '✅ Corrigé'}
+                {corrigeIsPremium ? 'Corrigé Premium' : 'Corrigé'}
               </span>
             </div>
             <PDFViewer url={corrigeUrl} />
@@ -305,7 +305,7 @@ export function ExamenViewer({
           {/* En-tête */}
           <div className="flex items-center gap-3 flex-wrap">
             <h3 className="text-sm font-semibold text-gray-700 flex items-center gap-2">
-              <span className="text-base">📋</span>
+              
               {totalExercises} exercice{totalExercises > 1 ? 's' : ''} détecté{totalExercises > 1 ? 's' : ''}
             </h3>
             {isGrouped && (
@@ -375,7 +375,7 @@ export function ExamenViewer({
                               : 'bg-gray-100 text-gray-400 hover:bg-blue-100 hover:text-blue-600'
                           }`}
                         >
-                          {isCopied ? '✓' : '🔗'}
+                          {isCopied ? '✓' : ''}
                         </button>
                         <span className="text-gray-400 text-xs">{isOpen ? '▲' : '▼'}</span>
                       </div>
@@ -393,7 +393,7 @@ export function ExamenViewer({
                         <div className="flex items-center gap-2 flex-wrap mb-3">
                           {ex.page_number && (
                             <span className="sm:hidden text-xs text-gray-400 bg-white px-2 py-1 rounded-lg border border-gray-100">
-                              📄 p. {ex.page_number}
+                              p. {ex.page_number}
                             </span>
                           )}
                           {/* Bouton solution complète */}
@@ -407,13 +407,13 @@ export function ExamenViewer({
                             } disabled:opacity-60 disabled:cursor-not-allowed`}
                           >
                             {solutions[ex.id]?.streaming ? (
-                              <><span className="animate-spin">⏳</span> Génération…</>
+                              <> Génération…</>
                             ) : solutions[ex.id]?.shown && solutions[ex.id]?.content ? (
-                              '🔼 Masquer la solution'
+                              'Masquer la solution'
                             ) : solutions[ex.id]?.content ? (
-                              '💡 Afficher la solution'
+                              'Afficher la solution'
                             ) : (
-                              '💡 Solution complète'
+                              'Solution complète'
                             )}
                           </button>
 
@@ -421,7 +421,7 @@ export function ExamenViewer({
                             href={buildTuteurUrl(ex)}
                             className="inline-flex items-center gap-1.5 px-3 py-2 bg-emerald-600 text-white rounded-lg text-xs font-semibold hover:bg-emerald-700 transition-colors shadow-sm"
                           >
-                            🤖 Me faire guider
+                            Me faire guider
                           </Link>
                           <button
                             onClick={() => copyLink(ex.id)}
@@ -431,7 +431,7 @@ export function ExamenViewer({
                                 : 'bg-white text-gray-600 border-gray-200 hover:border-blue-200 hover:text-blue-600'
                             }`}
                           >
-                            {isCopied ? '✓ Lien copié !' : '🔗 Partager'}
+                            {isCopied ? '✓ Lien copié !' : 'Partager'}
                           </button>
                         </div>
 
@@ -439,7 +439,7 @@ export function ExamenViewer({
                         {solutions[ex.id]?.shown && (solutions[ex.id]?.content || solutions[ex.id]?.streaming) && (
                           <div className="rounded-xl border-2 border-amber-200 bg-amber-50/60 overflow-hidden">
                             <div className="flex items-center gap-2 px-4 py-2.5 bg-amber-100 border-b border-amber-200">
-                              <span className="text-base">💡</span>
+                              
                               <p className="text-xs font-bold text-amber-800 uppercase tracking-wide">Solution complète · Cognix IA</p>
                               {solutions[ex.id]?.streaming && (
                                 <span className="ml-auto inline-flex gap-0.5">
@@ -467,7 +467,7 @@ export function ExamenViewer({
       {/* CTA si pas d'exercices indexés */}
       {totalExercises === 0 && (
         <div className="mt-2 flex items-center gap-3 p-4 bg-emerald-50 rounded-xl border border-emerald-100">
-          <span className="text-2xl">🤖</span>
+          
           <div className="flex-1">
             <p className="text-sm font-medium text-emerald-800">Poser une question à Cognix</p>
             <p className="text-xs text-emerald-600 mt-0.5">

@@ -89,7 +89,7 @@ export default async function DashboardPage() {
         <div className="pointer-events-none absolute right-0 top-0 h-64 w-64 -translate-y-1/2 translate-x-1/4 rounded-full bg-white/5" />
         <div className="pointer-events-none absolute bottom-0 left-1/2 h-48 w-48 translate-y-1/2 rounded-full bg-white/5" />
         <div className="relative">
-          <p className="mb-1 text-sm font-medium text-blue-200">{greeting} 👋</p>
+          <p className="mb-1 text-sm font-medium text-blue-200">{greeting}</p>
           <h1 className="mb-2 text-3xl font-black text-white">{firstName}</h1>
           <p className="max-w-xs text-sm text-blue-100">
             Prêt à réviser aujourd'hui ? Continue là où tu t'es arrêté.
@@ -151,7 +151,7 @@ export default async function DashboardPage() {
                       {(p.subjects as { name: string } | null)?.name}
                     </span>
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-orange-500">{p.streak_days}🔥</span>
+                      <span className="text-xs font-bold text-orange-500">{p.streak_days}</span>
                       <span className="text-xs text-gray-400">
                         {Math.round((p.score_avg ?? 0) * 100)}%
                       </span>

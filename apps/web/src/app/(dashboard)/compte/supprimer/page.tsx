@@ -57,7 +57,7 @@ export default function SupprimerComptePage() {
   if (step === 'done') {
     return (
       <div className="max-w-lg mx-auto px-6 py-20 text-center">
-        <p className="text-5xl mb-4">✅</p>
+        
         <h1 className="text-xl font-bold mb-2">Compte supprimé</h1>
         <p className="text-gray-500 text-sm mb-6">
           Toutes tes données ont été effacées. Merci d'avoir utilisé Cognix.
@@ -72,7 +72,7 @@ export default function SupprimerComptePage() {
   if (step === 'error') {
     return (
       <div className="max-w-lg mx-auto px-6 py-20 text-center">
-        <p className="text-5xl mb-4">❌</p>
+        
         <h1 className="text-xl font-bold mb-2">Erreur</h1>
         <p className="text-gray-500 text-sm mb-6">{errorMsg}</p>
         <button
@@ -91,7 +91,7 @@ export default function SupprimerComptePage() {
 
       <div className="bg-white rounded-2xl border border-red-100 p-6">
         <div className="flex items-center gap-3 mb-4">
-          <span className="text-3xl">⚠️</span>
+          
           <h1 className="text-xl font-bold text-red-700">Supprimer mon compte</h1>
         </div>
 

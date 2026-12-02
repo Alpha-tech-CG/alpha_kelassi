@@ -33,7 +33,7 @@ function trustedHosts(extraHosts: string[] = []): Set<string> {
   add(process.env['NEXT_PUBLIC_SITE_URL'])
   add(process.env['VERCEL_URL'])
   // Domaines de prod connus (cf. NEXT_PUBLIC_SITE_URL fallback dans layout.tsx / README).
-  add('https://kelassi.app')
+  add('https://cognixlearning.com')
   add('https://alpha-kelassi-web.vercel.app')
   if (process.env['NODE_ENV'] !== 'production') add('http://localhost:3000')
   extraHosts.forEach(add)
@@ -49,11 +49,17 @@ function trustedHosts(extraHosts: string[] = []): Set<string> {
  */
 export function assertTrustedOrigin(request: Request, extraHosts: string[] = []): boolean {
   const allowed = trustedHosts(extraHosts)
+  // En développement, le serveur peut tourner sur un autre port que 3000.
+  const devLocal = process.env['NODE_ENV'] !== 'production'
+  const isAllowed = (value: string) => {
+    const url = new URL(value)
+    return allowed.has(url.host) || (devLocal && (url.hostname === 'localhost' || url.hostname === '127.0.0.1'))
+  }
 
   const origin = request.headers.get('origin')
   if (origin) {
     try {
-      return allowed.has(new URL(origin).host)
+      return isAllowed(origin)
     } catch {
       return false
     }
@@ -62,7 +68,7 @@ export function assertTrustedOrigin(request: Request, extraHosts: string[] = [])
   const referer = request.headers.get('referer')
   if (referer) {
     try {
-      return allowed.has(new URL(referer).host)
+      return isAllowed(referer)
     } catch {
       return false
     }

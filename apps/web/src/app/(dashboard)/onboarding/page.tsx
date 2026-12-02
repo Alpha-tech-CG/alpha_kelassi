@@ -15,17 +15,15 @@ interface Series {
   level: string
 }
 
-const TRACKS: { value: Track; emoji: string; title: string; desc: string; color: string }[] = [
+const TRACKS: { value: Track; title: string; desc: string; color: string }[] = [
   {
     value: 'generale',
-    emoji: '🎓',
     title: 'Enseignement général',
     desc: 'CEPE, BEPC, BAC A / C / D',
     color: 'border-blue-500 bg-blue-50 hover:border-blue-600',
   },
   {
     value: 'technique',
-    emoji: '🔧',
     title: 'Enseignement technique',
     desc: 'Séries G1, G2, F3…',
     color: 'border-slate-500 bg-slate-50 hover:border-slate-600',
@@ -39,17 +37,14 @@ const LEVEL_ORDER: Record<string, number> = Object.fromEntries(STUDY_LEVELS.map(
 
 const TIPS = [
   {
-    icon: '🎯',
     title: 'Sois précis',
     desc: 'Indique la matière et le sujet. Ex : "Explique la dérivée en Maths BAC C"',
   },
   {
-    icon: '🔍',
     title: 'Demande des exemples',
     desc: '"Donne-moi un exemple" → Cognix adapte sa réponse à ton niveau.',
   },
   {
-    icon: '🔄',
     title: 'Reformule si besoin',
     desc: '"Je n\'ai pas compris, explique autrement" → Cognix réessaie.',
   },
@@ -151,7 +146,7 @@ export default function OnboardingPage() {
           {/* Étape 0 — Filière */}
           {step === 0 && (
             <div>
-              <p className="mb-4 text-center text-4xl">👋</p>
+              
               <h1 className="mb-2 text-center text-2xl font-bold">Bienvenue sur Cognix !</h1>
               <p className="mb-8 text-center text-sm text-gray-500">
                 Quel type d'enseignement suis-tu ?
@@ -163,7 +158,6 @@ export default function OnboardingPage() {
                     onClick={() => handleTrackSelect(t.value)}
                     className={`rounded-xl border-2 p-5 text-left transition-all hover:scale-[1.01] ${t.color}`}
                   >
-                    <p className="mb-1 text-3xl">{t.emoji}</p>
                     <p className="text-lg font-bold text-gray-900">{t.title}</p>
                     <p className="text-xs text-gray-500">{t.desc}</p>
                   </button>
@@ -181,7 +175,7 @@ export default function OnboardingPage() {
               >
                 ← Changer de filière
               </button>
-              <p className="mb-4 text-center text-4xl">🧭</p>
+              
               <h2 className="mb-2 text-center text-xl font-bold">Ton parcours</h2>
               <p className="mb-6 text-center text-sm text-gray-500">
                 Sélectionne ton examen / ta série.
@@ -218,7 +212,7 @@ export default function OnboardingPage() {
               >
                 ← Changer de parcours
               </button>
-              <p className="mb-4 text-center text-4xl">📚</p>
+              
               <h2 className="mb-2 text-center text-xl font-bold">Tes matières prioritaires</h2>
               <p className="mb-6 text-center text-sm text-gray-500">
                 Sélectionne celles que tu veux réviser (optionnel).
@@ -259,12 +253,11 @@ export default function OnboardingPage() {
           {/* Étape 3 — Tuto */}
           {step === 3 && (
             <div>
-              <p className="mb-4 text-center text-4xl">🤖</p>
+              
               <h2 className="mb-2 text-center text-xl font-bold">Comment utiliser Cognix ?</h2>
               <div className="my-6 space-y-3">
                 {TIPS.map((t) => (
                   <div key={t.title} className="flex items-start gap-3 rounded-xl bg-gray-50 p-3">
-                    <span className="text-xl">{t.icon}</span>
                     <div>
                       <p className="text-sm font-semibold">{t.title}</p>
                       <p className="mt-0.5 text-xs text-gray-500">{t.desc}</p>
@@ -284,7 +277,7 @@ export default function OnboardingPage() {
           {/* Étape 4 — Lancement */}
           {step === 4 && (
             <div>
-              <p className="mb-4 text-center text-4xl">🚀</p>
+              
               <h2 className="mb-2 text-center text-xl font-bold">Tout est prêt !</h2>
               <p className="mb-6 text-center text-sm text-gray-500">
                 Ton espace est configuré pour ton parcours. Bonne révision avec Cognix !
@@ -294,7 +287,7 @@ export default function OnboardingPage() {
                 disabled={loading}
                 className="w-full rounded-xl bg-blue-600 py-3 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
               >
-                {loading ? 'Préparation...' : "C'est parti ! 🚀"}
+                {loading ? 'Préparation...' : "C'est parti !"}
               </button>
             </div>
           )}

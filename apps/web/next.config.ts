@@ -27,7 +27,7 @@ const nextConfig: NextConfig = {
   },
 
   // pdfjs-dist et mammoth sont des libs Node.js — ne pas bundler avec webpack
-  serverExternalPackages: ['pdfjs-dist', 'mammoth', 'canvas'],
+  serverExternalPackages: ['pdfjs-dist', 'mammoth', 'canvas', '@remotion/lambda-client'],
 
   // Réduit le JS importé pour les libs lourdes
   experimental: {
