@@ -14,6 +14,7 @@ import { useMyPhotos } from '../../lib/profilePhotos'
 import { Avatar, CoverHeader } from '../../components/ProfilePhotos'
 import { ActionSheet } from '../../components/ActionSheet'
 import { registerPush, unregisterPush } from '../../lib/pushNotifications'
+import { canChangeOwnClass } from '../../lib/classChange'
 import { ensurePermission, getReminderSettings, saveReminderSettings, syncRemindersFromServer } from '../../lib/reminders'
 import { syncTimetableReminders } from '../../lib/timetable'
 
@@ -36,6 +37,8 @@ export default function ProfilScreen() {
   const [syncing, setSyncing] = useState(false)
   const [syncProgress, setSyncProgress] = useState<SyncProgress | null>(null)
   const [deleting, setDeleting] = useState(false)
+  // Changement de classe réservé à quelques comptes (verrou général migr 081/090).
+  const [canChangeClass, setCanChangeClass] = useState(false)
   // Photo de profil + photo de couverture (migr 087), partagées avec l'accueil.
   const { photos, busy: photoBusy, changePhoto, sheet: photoSheet } = useMyPhotos()
 
@@ -43,6 +46,7 @@ export default function ProfilScreen() {
     async function load() {
       const { data: { user } } = await supabase.auth.getUser()
       if (!user) { setLoading(false); return }
+      setCanChangeClass(canChangeOwnClass(user.email))
       const [{ data: me }, { data: prog }, { count: badgeCount }] = await Promise.all([
         supabase.from('users').select('full_name, xp').eq('id', user.id).single(),
         supabase.from('user_progress').select('streak_days').eq('user_id', user.id),
@@ -255,14 +259,25 @@ export default function ProfilScreen() {
             <Text style={styles.chevron}>›</Text>
           </TouchableOpacity>
           <View style={styles.divider} />
-          {/* Classe affichée seulement : la changer permettait de tricher (classements, sujets
-              d'une autre série). Verrouillée aussi côté serveur (migration 081). */}
-          <View style={styles.settingRow}>
-            <View style={{ flex: 1 }}>
-              <Text style={styles.settingTitle}>Niveau d'examen</Text>
-              <Text style={styles.settingSub}>{level ? LEVEL_LABEL[level] : 'non défini'}</Text>
+          {/* Classe verrouillée pour presque tout le monde (triche : classements, sujets
+              d'une autre série — migration 081). Seuls quelques comptes autorisés
+              (lib/classChange) peuvent la changer eux-mêmes ; pour les autres, simple affichage. */}
+          {canChangeClass ? (
+            <TouchableOpacity style={styles.settingRow} onPress={() => router.push('/changer-classe' as never)} accessibilityRole="button">
+              <View style={{ flex: 1 }}>
+                <Text style={styles.settingTitle}>Niveau d'examen</Text>
+                <Text style={styles.settingSub}>{level ? `${LEVEL_LABEL[level]} · appuie pour changer` : 'Appuie pour choisir ta classe'}</Text>
+              </View>
+              <Text style={styles.chevron}>›</Text>
+            </TouchableOpacity>
+          ) : (
+            <View style={styles.settingRow}>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.settingTitle}>Niveau d'examen</Text>
+                <Text style={styles.settingSub}>{level ? LEVEL_LABEL[level] : 'non défini'}</Text>
+              </View>
             </View>
-          </View>
+          )}
           <View style={styles.divider} />
           <TouchableOpacity style={styles.settingRow} onPress={() => router.push('/hors-ligne' as never)}   /* route neuve : types expo-router régénérés au build */>
             <View style={{ flex: 1 }}>
