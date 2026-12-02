@@ -3,6 +3,7 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import { formatFcfa } from '@alpha-kelassi/types'
 import { supabaseAdmin } from '@/lib/admin-guard'
 import { Card } from './stats/_components/sections'
+import { OverviewCharts } from './_components/overview-charts'
 import { loadAppStats } from './stats/_lib'
 
 export const dynamic = 'force-dynamic'
@@ -82,6 +83,14 @@ export default async function AdminOverviewPage() {
         <Tile label="Abonnés payants" value={fr(stats?.conversions.paying_now)} hint="en cours de validité" href="/admin/subscriptions" />
         <Tile label="Encaissé ce mois-ci" value={formatFcfa(revenueMonth)} hint="paiements confirmés" href="/admin/revenus" />
       </div>
+
+      {stats && (
+        <OverviewCharts
+          series={stats.series}
+          platforms={stats.platforms}
+          payingByPlan={stats.conversions.paying_by_plan}
+        />
+      )}
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <Card title="À traiter" className="lg:col-span-2">
