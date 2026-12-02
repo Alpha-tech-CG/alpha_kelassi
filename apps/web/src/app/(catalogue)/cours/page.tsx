@@ -1,3 +1,5 @@
+import { unstable_cache } from 'next/cache'
+import { createClient as createSupabaseClient } from '@supabase/supabase-js'
 import { createClient } from '@/lib/supabase/server'
 import { selectAll } from '@/lib/supabase/select-all'
 import Link from 'next/link'
@@ -174,6 +176,84 @@ interface SubjectCard {
   href: string
 }
 
+/* ── Construction des cartes matières (compteurs par matière racine) ─────── */
+function buildCards(
+  subjects: SubjectRow[],
+  chapters: { id: string; subject_id: string }[],
+  lessons: { chapter_id: string }[]
+): SubjectCard[] {
+  const lessonsByChapter = new Map<string, number>()
+  for (const l of lessons)
+    lessonsByChapter.set(l.chapter_id, (lessonsByChapter.get(l.chapter_id) ?? 0) + 1)
+
+  const own = new Map<string, { chapters: number; lessons: number }>()
+  for (const c of chapters) {
+    const cur = own.get(c.subject_id) ?? { chapters: 0, lessons: 0 }
+    cur.chapters += 1
+    cur.lessons += lessonsByChapter.get(c.id) ?? 0
+    own.set(c.subject_id, cur)
+  }
+
+  const childrenOf = new Map<string, SubjectRow[]>()
+  for (const s of subjects) {
+    if (!s.parent_subject_id) continue
+    const arr = childrenOf.get(s.parent_subject_id) ?? []
+    arr.push(s)
+    childrenOf.set(s.parent_subject_id, arr)
+  }
+
+  const roots = subjects.filter((s) => !s.parent_subject_id)
+  return roots.map((s) => {
+    const kids = childrenOf.get(s.id) ?? []
+    const mine = own.get(s.id) ?? { chapters: 0, lessons: 0 }
+    let chaptersTotal = mine.chapters
+    let lessonsTotal = mine.lessons
+    for (const k of kids) {
+      const kc = own.get(k.id) ?? { chapters: 0, lessons: 0 }
+      chaptersTotal += kc.chapters
+      lessonsTotal += kc.lessons
+    }
+    return {
+      id: s.id,
+      name: s.name,
+      level: s.level,
+      chapters: chaptersTotal,
+      lessons: lessonsTotal,
+      domains: kids.length,
+      // Une matière regroupée passe par l'étape « domaines » ; sinon accès direct aux chapitres.
+      href: kids.length > 0 ? `/cours/matiere/domaines/${s.id}` : `/cours/matiere/${s.id}`,
+    }
+  })
+}
+
+/**
+ * Catalogue complet (tous niveaux) pour le visiteur anonyme. Ce sont des
+ * compteurs de contenu identiques pour tout le monde, qui ne changent qu'aux
+ * imports : on les met en cache (revalidation horaire) avec un client anonyme
+ * SANS cookies — sinon la page refaisait le scan de toutes les leçons à chaque
+ * visite (~2 s de TTFB). `revalidateTag('content')` rafraîchit après un import.
+ */
+const getCatalogueCards = unstable_cache(
+  async (): Promise<SubjectCard[]> => {
+    const sb = createSupabaseClient(
+      process.env['NEXT_PUBLIC_SUPABASE_URL']!,
+      process.env['NEXT_PUBLIC_SUPABASE_ANON_KEY']!
+    )
+    const subjects = await safe<SubjectRow>(
+      sb.from('subjects').select('id, name, level, parent_subject_id').order('name')
+    )
+    const chapters = await safeAll<{ id: string; subject_id: string }>((from, to) =>
+      sb.from('chapters').select('id, subject_id').order('id').range(from, to)
+    )
+    const lessons = await safeAll<{ chapter_id: string }>((from, to) =>
+      sb.from('lessons').select('chapter_id').order('id').range(from, to)
+    )
+    return buildCards(subjects, chapters, lessons)
+  },
+  ['cours-catalogue-cards'],
+  { revalidate: 3600, tags: ['content'] }
+)
+
 export default async function CoursPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
   const { level } = await searchParams
   const supabase = await createClient()
@@ -196,76 +276,32 @@ export default async function CoursPage({ searchParams }: { searchParams: Promis
   }
   const scoped = Boolean(user && userLevel && LEVEL_CONFIG[userLevel])
 
-  // Perf : un élève connecté ne charge QUE le contenu de sa classe (quelques
-  // centaines de lignes). Avant, la page listait TOUTES les leçons de TOUS les
-  // niveaux à chaque requête (pagination 1000 par 1000) — c'était le gros du
-  // temps de réponse. Le visiteur anonyme garde le catalogue complet.
-  const subjectSel = 'id, name, level, parent_subject_id'
-  const subjects = await safe<SubjectRow>(
-    scoped
-      ? supabase.from('subjects').select(subjectSel).eq('level', userLevel! as StudyLevel).order('name')
-      : supabase.from('subjects').select(subjectSel).order('name')
-  )
-  const subjectIds = subjects.map((s) => s.id)
-
-  // chapters et lessons peuvent dépasser la limite de 1000 lignes de PostgREST :
-  // on pagine toujours, mais borné aux matières de la classe quand on est cadré.
-  const chapters = await safeAll<{ id: string; subject_id: string }>((from, to) => {
-    const q = supabase.from('chapters').select('id, subject_id')
-    return (scoped ? q.in('subject_id', subjectIds) : q).order('id').range(from, to)
-  })
-  const chapterIds = chapters.map((c) => c.id)
-  const lessons = await safeAll<{ chapter_id: string }>((from, to) => {
-    const q = supabase.from('lessons').select('chapter_id')
-    return (scoped ? q.in('chapter_id', chapterIds) : q).order('id').range(from, to)
-  })
-
-  /* ── Agrégation des compteurs ───────────────────────────────────────────
-     Les leçons pendent des chapitres, eux-mêmes rattachés à une matière —
-     éventuellement un sous-domaine. On remonte donc les compteurs jusqu'à la
-     matière racine pour que « Français » affiche le total de ses domaines. */
-  const lessonsByChapter = new Map<string, number>()
-  for (const l of lessons)
-    lessonsByChapter.set(l.chapter_id, (lessonsByChapter.get(l.chapter_id) ?? 0) + 1)
-
-  const own = new Map<string, { chapters: number; lessons: number }>()
-  for (const c of chapters) {
-    const cur = own.get(c.subject_id) ?? { chapters: 0, lessons: 0 }
-    cur.chapters += 1
-    cur.lessons += lessonsByChapter.get(c.id) ?? 0
-    own.set(c.subject_id, cur)
+  // Deux chemins :
+  //  • élève connecté → requête LIVE bornée à sa classe (quelques centaines de
+  //    lignes), car ses matières dépendent de son niveau.
+  //  • visiteur anonyme → catalogue complet mis EN CACHE (identique pour tous),
+  //    au lieu de rescanner toutes les leçons de tous les niveaux à chaque visite.
+  let cards: SubjectCard[]
+  if (scoped) {
+    const subjectSel = 'id, name, level, parent_subject_id'
+    const subjects = await safe<SubjectRow>(
+      supabase.from('subjects').select(subjectSel).eq('level', userLevel! as StudyLevel).order('name')
+    )
+    const subjectIds = subjects.map((s) => s.id)
+    // Pagination conservée (une classe peut dépasser 1000 leçons), bornée à la classe.
+    const chapters = await safeAll<{ id: string; subject_id: string }>((from, to) =>
+      supabase.from('chapters').select('id, subject_id').in('subject_id', subjectIds).order('id').range(from, to)
+    )
+    const chapterIds = chapters.map((c) => c.id)
+    const lessons = chapterIds.length
+      ? await safeAll<{ chapter_id: string }>((from, to) =>
+          supabase.from('lessons').select('chapter_id').in('chapter_id', chapterIds).order('id').range(from, to)
+        )
+      : []
+    cards = buildCards(subjects, chapters, lessons)
+  } else {
+    cards = await getCatalogueCards()
   }
-
-  const childrenOf = new Map<string, SubjectRow[]>()
-  for (const s of subjects) {
-    if (!s.parent_subject_id) continue
-    const arr = childrenOf.get(s.parent_subject_id) ?? []
-    arr.push(s)
-    childrenOf.set(s.parent_subject_id, arr)
-  }
-
-  const roots = subjects.filter((s) => !s.parent_subject_id)
-  const cards: SubjectCard[] = roots.map((s) => {
-    const kids = childrenOf.get(s.id) ?? []
-    const mine = own.get(s.id) ?? { chapters: 0, lessons: 0 }
-    let chaptersTotal = mine.chapters
-    let lessonsTotal = mine.lessons
-    for (const k of kids) {
-      const kc = own.get(k.id) ?? { chapters: 0, lessons: 0 }
-      chaptersTotal += kc.chapters
-      lessonsTotal += kc.lessons
-    }
-    return {
-      id: s.id,
-      name: s.name,
-      level: s.level,
-      chapters: chaptersTotal,
-      lessons: lessonsTotal,
-      domains: kids.length,
-      // Une matière regroupée passe par l'étape « domaines » ; sinon accès direct aux chapitres.
-      href: kids.length > 0 ? `/cours/matiere/domaines/${s.id}` : `/cours/matiere/${s.id}`,
-    }
-  })
 
   // Élève connecté : on force sa classe et on masque le sélecteur de niveau.
   const activeLevel = scoped ? userLevel! : level && LEVEL_CONFIG[level] ? level : ''
