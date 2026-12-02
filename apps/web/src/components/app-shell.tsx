@@ -6,7 +6,7 @@ import { NotificationBanner } from '@/components/notification-banner'
 import { SignOutButton } from '@/components/sign-out-button'
 import {
   Home, BookOpen, FileText, Bot, Layers, TrendingUp,
-  Crown, Wrench, ListChecks, CalendarClock, PlayCircle, Sparkles, Clapperboard, type LucideIcon,
+  Crown, Wrench, ListChecks, CalendarClock, PlayCircle, Sparkles, Clapperboard, User, type LucideIcon,
 } from 'lucide-react'
 import { PLAN_META, normalizePlan } from '@alpha-kelassi/types'
 
@@ -21,28 +21,52 @@ import { PLAN_META, normalizePlan } from '@alpha-kelassi/types'
  */
 
 interface NavItem { href: string; label: string; Icon: LucideIcon }
+interface NavGroup { title: string | null; items: NavItem[] }
 
-const NAV: NavItem[] = [
-  { href: '/dashboard',  label: 'Accueil',     Icon: Home       },
-  { href: '/cours',      label: 'Cours',       Icon: BookOpen   },
-  { href: '/examens',    label: 'Prépa',       Icon: FileText   },
-  { href: '/videos',     label: 'Vidéos',      Icon: PlayCircle },
-  { href: '/studio',     label: 'Studio',      Icon: Clapperboard },
-  { href: '/tuteur',     label: 'Cognix IA',   Icon: Bot        },
-  { href: '/flashcards', label: 'Flashcards',  Icon: Layers     },
-  { href: '/quiz',       label: 'QCM',         Icon: ListChecks },
-  { href: '/planning',   label: 'Planning',    Icon: CalendarClock },
-  { href: '/progression',label: 'Progression', Icon: TrendingUp },
-  { href: '/analyse',    label: 'Mon analyse', Icon: Sparkles   },
-  { href: '/billing',    label: 'Formules',    Icon: Crown      },
+/**
+ * Navigation calquée sur l'app mobile (4 pôles : Accueil · Cours · Studio ·
+ * Profil). Sur le bureau, la barre latérale regroupe les pages par pôle plutôt
+ * qu'en une liste à plat ; la Prépa se prend depuis l'accueil comme sur mobile.
+ */
+const NAV_GROUPS: NavGroup[] = [
+  {
+    title: null,
+    items: [
+      { href: '/dashboard', label: 'Accueil', Icon: Home     },
+      { href: '/cours',     label: 'Cours',   Icon: BookOpen },
+      { href: '/examens',   label: 'Prépa',   Icon: FileText },
+    ],
+  },
+  {
+    // Studio = tout ce que Cognix IA crée, comme l'onglet Studio du mobile.
+    title: 'Studio',
+    items: [
+      { href: '/studio',     label: 'Vidéos & podcasts', Icon: Clapperboard },
+      { href: '/videos',     label: 'Mes vidéos',        Icon: PlayCircle   },
+      { href: '/flashcards', label: 'Flashcards',        Icon: Layers       },
+      { href: '/quiz',       label: 'QCM',               Icon: ListChecks   },
+      { href: '/tuteur',     label: 'Cognix IA',         Icon: Bot          },
+    ],
+  },
+  {
+    // Mon espace = le pôle Profil du mobile (suivi + compte + formules).
+    title: 'Mon espace',
+    items: [
+      { href: '/progression', label: 'Progression', Icon: TrendingUp    },
+      { href: '/analyse',     label: 'Mon analyse', Icon: Sparkles      },
+      { href: '/planning',    label: 'Planning',    Icon: CalendarClock },
+      { href: '/profil',      label: 'Profil',      Icon: User          },
+      { href: '/billing',     label: 'Formules',    Icon: Crown         },
+    ],
+  },
 ]
 
+// Barre du bas (web sur téléphone) : exactement les 4 onglets de l'app mobile.
 const MOBILE_NAV: NavItem[] = [
-  { href: '/dashboard',   label: 'Accueil', Icon: Home       },
-  { href: '/cours',       label: 'Cours',   Icon: BookOpen   },
-  { href: '/tuteur',      label: 'IA',      Icon: Bot        },
-  { href: '/flashcards',  label: 'Cartes',  Icon: Layers     },
-  { href: '/progression', label: 'Progrès', Icon: TrendingUp },
+  { href: '/dashboard', label: 'Accueil', Icon: Home        },
+  { href: '/cours',     label: 'Cours',   Icon: BookOpen    },
+  { href: '/studio',    label: 'Studio',  Icon: Clapperboard },
+  { href: '/profil',    label: 'Profil',  Icon: User        },
 ]
 
 export interface ShellProfile {
@@ -90,11 +114,20 @@ export function AppShell({
         </Link>
 
         <nav className="flex-1 space-y-1 overflow-y-auto" aria-label="Menu principal">
-          {NAV.map((item) => (
-            <AppNavLink key={item.href} href={item.href}>
-              <item.Icon className="h-4 w-4 flex-shrink-0" strokeWidth={1.75} aria-hidden="true" />
-              {item.label}
-            </AppNavLink>
+          {NAV_GROUPS.map((group, gi) => (
+            <div key={group.title ?? 'principal'} className={gi > 0 ? 'pt-3' : undefined}>
+              {group.title && (
+                <p className="px-4 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-gray-400">
+                  {group.title}
+                </p>
+              )}
+              {group.items.map((item) => (
+                <AppNavLink key={item.href} href={item.href}>
+                  <item.Icon className="h-4 w-4 flex-shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                  {item.label}
+                </AppNavLink>
+              ))}
+            </div>
           ))}
           {isAdmin && (
             <>

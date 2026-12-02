@@ -1,8 +1,22 @@
-import { Clapperboard } from 'lucide-react'
+import Link from 'next/link'
+import { Clapperboard, Layers, ListChecks, Bot } from 'lucide-react'
 import type { StudyLevel } from '@alpha-kelassi/types'
 import { createClient } from '@/lib/supabase/server'
 import { StudioCreateForm, type ChapterOption } from '@/components/studio/create-form'
 import { MyCreations } from '@/components/studio/my-creations'
+
+/** Outils du Studio (comme les tuiles de l'onglet Studio du mobile). */
+const TOOLS = [
+  { href: '/flashcards', label: 'Flashcards', hint: 'Mémorise l’essentiel', Icon: Layers, tint: 'amber' },
+  { href: '/quiz', label: 'QCM', hint: 'Teste-toi par chapitre', Icon: ListChecks, tint: 'blue' },
+  { href: '/tuteur', label: 'Cognix IA', hint: 'Pose toutes tes questions', Icon: Bot, tint: 'emerald' },
+] as const
+
+const TINT: Record<string, string> = {
+  amber: 'bg-amber-50 text-amber-600',
+  blue: 'bg-blue-50 text-blue-600',
+  emerald: 'bg-emerald-50 text-emerald-600',
+}
 
 export const metadata = { title: 'Studio — Créer une vidéo ou un podcast' }
 
@@ -40,12 +54,34 @@ export default async function StudioPage() {
           <Clapperboard className="w-5 h-5 text-white" strokeWidth={2} />
         </div>
         <div>
-          <h1 className="text-2xl font-black text-gray-900">Créer une vidéo ou un podcast</h1>
-          <p className="text-sm text-gray-500">Choisis un cours, un style et une voix : Cognix IA s’occupe du reste.</p>
+          <h1 className="text-2xl font-black text-gray-900">Studio</h1>
+          <p className="text-sm text-gray-500">Tout ce que Cognix IA crée à partir de tes cours.</p>
         </div>
       </header>
 
-      <StudioCreateForm chapters={chapters} />
+      {/* Outils du Studio */}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        {TOOLS.map((t) => (
+          <Link
+            key={t.href}
+            href={t.href}
+            className="flex items-center gap-3 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
+          >
+            <div className={`flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl ${TINT[t.tint]}`}>
+              <t.Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-sm font-bold text-gray-900">{t.label}</p>
+              <p className="text-xs text-gray-400">{t.hint}</p>
+            </div>
+          </Link>
+        ))}
+      </div>
+
+      <div>
+        <h2 className="mb-3 text-lg font-black text-gray-900">Créer une vidéo ou un podcast</h2>
+        <StudioCreateForm chapters={chapters} />
+      </div>
       <MyCreations />
     </div>
   )

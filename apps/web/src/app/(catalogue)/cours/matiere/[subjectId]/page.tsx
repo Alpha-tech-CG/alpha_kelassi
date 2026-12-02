@@ -116,8 +116,8 @@ export default async function SubjectChaptersPage({
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
       <nav className="mb-6 flex flex-wrap items-center gap-1.5 text-sm">
-        <Link href="/cours/matiere" className="font-medium text-blue-600 hover:underline">
-          Parcours
+        <Link href="/cours" className="font-medium text-blue-600 hover:underline">
+          Mes matières
         </Link>
         <span className="text-gray-300">›</span>
         <span className="font-semibold text-gray-700">{subject.name}</span>

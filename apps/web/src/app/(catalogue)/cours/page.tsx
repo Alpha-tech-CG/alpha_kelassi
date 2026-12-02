@@ -187,6 +187,7 @@ export default async function CoursPage({ searchParams }: { searchParams: Promis
     lessons,
   ] = await Promise.all([
     supabase.auth.getUser(),
+
     safe<SubjectRow>(
       supabase.from('subjects').select('id, name, level, parent_subject_id').order('name')
     ),
@@ -197,6 +198,20 @@ export default async function CoursPage({ searchParams }: { searchParams: Promis
     safeAll<{ chapter_id: string }>((from, to) =>
       supabase.from('lessons').select('chapter_id').order('id').range(from, to)),
   ])
+
+  // Classe de l'élève connecté : sur le web comme sur l'app mobile, il ne voit
+  // que les matières de SA classe — pas tous les niveaux. Un visiteur anonyme
+  // garde le catalogue multi-niveaux (découverte avant inscription).
+  let userLevel: string | null = null
+  if (user) {
+    const { data: profile } = await supabase
+      .from('users')
+      .select('study_level_pref')
+      .eq('id', user.id)
+      .maybeSingle()
+    userLevel = (profile as { study_level_pref?: string | null } | null)?.study_level_pref ?? null
+  }
+  const scoped = Boolean(user && userLevel && LEVEL_CONFIG[userLevel])
 
   /* ── Agrégation des compteurs ───────────────────────────────────────────
      Les leçons pendent des chapitres, eux-mêmes rattachés à une matière —
@@ -245,7 +260,8 @@ export default async function CoursPage({ searchParams }: { searchParams: Promis
     }
   })
 
-  const activeLevel = level && LEVEL_CONFIG[level] ? level : ''
+  // Élève connecté : on force sa classe et on masque le sélecteur de niveau.
+  const activeLevel = scoped ? userLevel! : level && LEVEL_CONFIG[level] ? level : ''
   const visible = activeLevel ? cards.filter((c) => c.level === activeLevel) : cards
   const totalLessons = visible.reduce((a, c) => a + c.lessons, 0)
   const withContent = visible.filter((c) => c.lessons > 0).length
@@ -259,7 +275,9 @@ export default async function CoursPage({ searchParams }: { searchParams: Promis
     <div className="mx-auto max-w-5xl px-4 py-8">
       {/* Header */}
       <div className="mb-6">
-        <h1 className="text-3xl font-black text-gray-900">Cours &amp; Révisions</h1>
+        <h1 className="text-3xl font-black text-gray-900">
+          {scoped ? 'Mes matières' : 'Cours & Révisions'}
+        </h1>
         <p className="mt-1 text-sm text-gray-500">
           {totalLessons} leçon{totalLessons !== 1 ? 's' : ''} · {withContent} matière
           {withContent !== 1 ? 's' : ''} avec du contenu
@@ -267,7 +285,8 @@ export default async function CoursPage({ searchParams }: { searchParams: Promis
         </p>
       </div>
 
-      {/* Onglets niveau */}
+      {/* Onglets niveau — masqués pour un élève connecté (sa classe est fixée) */}
+      {!scoped && (
       <div className="mb-8 flex flex-wrap gap-2">
         {levelTabs.map((tab) => {
           const cfg = LEVEL_CONFIG[tab.value]
@@ -289,6 +308,7 @@ export default async function CoursPage({ searchParams }: { searchParams: Promis
           )
         })}
       </div>
+      )}
 
       {/* Grille */}
       {visible.length === 0 ? (
@@ -355,20 +375,23 @@ export default async function CoursPage({ searchParams }: { searchParams: Promis
         </div>
       )}
 
-      {/* Entrée alternative : parcours par filière → série */}
-      <Link
-        href="/cours/matiere"
-        className="mt-10 flex items-center gap-3 rounded-2xl border-2 border-blue-200 bg-gradient-to-r from-blue-50 to-blue-50 px-5 py-4 transition-all hover:border-blue-400 hover:shadow-md"
-      >
-        <Sparkles className="h-6 w-6 flex-shrink-0 text-blue-600" strokeWidth={1.5} />
-        <div className="min-w-0 flex-1">
-          <p className="text-sm font-bold text-gray-900">Parcours guidé</p>
-          <p className="text-xs text-gray-500">
-            Naviguer par filière et série plutôt que par matière
-          </p>
-        </div>
-        <span className="font-bold text-blue-600">→</span>
-      </Link>
+      {/* Entrée alternative : parcours par filière → série.
+          Réservée au visiteur non connecté : un élève a déjà sa classe fixée. */}
+      {!scoped && (
+        <Link
+          href="/cours/matiere"
+          className="mt-10 flex items-center gap-3 rounded-2xl border-2 border-blue-200 bg-gradient-to-r from-blue-50 to-blue-50 px-5 py-4 transition-all hover:border-blue-400 hover:shadow-md"
+        >
+          <Sparkles className="h-6 w-6 flex-shrink-0 text-blue-600" strokeWidth={1.5} />
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-bold text-gray-900">Parcours guidé</p>
+            <p className="text-xs text-gray-500">
+              Naviguer par filière et série plutôt que par matière
+            </p>
+          </div>
+          <span className="font-bold text-blue-600">→</span>
+        </Link>
+      )}
     </div>
   )
 }
