@@ -465,6 +465,78 @@ FIGURES['miroir-image'] = (() => {
   return svg(470, 300, s)
 })()
 
+// ═══ Chimie ═════════════════════════════════════════════════════════════════
+FIGURES['echelle-ph'] = (() => {
+  const x0 = 30, w = 560, y = 60, step = w / 14
+  let s = ''
+  const col = (i) => i < 7 ? `hsl(${i * 8}, 85%, ${55 + i * 2}%)` : i === 7 ? '#22c55e' : `hsl(${200 + (i - 7) * 8}, 75%, ${60 - (i - 7) * 3}%)`
+  for (let i = 0; i < 14; i++) s += `<rect x="${x0 + i * step}" y="${y}" width="${step}" height="34" fill="${col(i)}"/>`
+  s += rect(x0, y, w, 34, { fill: 'none', color: C.ink, sw: 1.5 })
+  for (let i = 0; i <= 14; i++) s += line([x0 + i * step, y + 34], [x0 + i * step, y + 42], { w: 1.4 }) + text([x0 + i * step, y + 58], String(i), { size: 13 })
+  s += text([x0 + 3.5 * step, y - 14], 'ACIDE', { size: 15, color: C.red, weight: 700 }) + text([x0 + 7 * step, y - 14], 'NEUTRE', { size: 15, color: C.green, weight: 700 }) + text([x0 + 10.5 * step, y - 14], 'BASIQUE', { size: 15, color: C.blue, weight: 700 })
+  s += arrow([x0 + 6.5 * step, y + 78], [x0 + 0.5 * step, y + 78], { color: C.red, w: 2 }) + text([x0 + 3.5 * step, y + 98], 'de plus en plus acide', { size: 12, color: C.red })
+  s += arrow([x0 + 7.5 * step, y + 78], [x0 + 13.5 * step, y + 78], { color: C.blue, w: 2 }) + text([x0 + 10.5 * step, y + 98], 'de plus en plus basique', { size: 12, color: C.blue })
+  return svg(620, 170, s)
+})()
+
+FIGURES['electrolyse'] = (() => {
+  let s = rect(120, 120, 220, 120, { fill: 'rgba(56,189,248,0.18)', color: C.ink, rx: 6 })
+  const tube = (x, h, label, color) => rect(x - 18, 70, 36, 130, { fill: 'rgba(255,255,255,0.6)', color: C.ink }) + `<rect x="${x - 16}" y="72" width="32" height="${h}" fill="${color}" opacity="0.35"/>` +
+    line([x, 240], [x, 205], { w: 4 }) + text([x, 60], label, { size: 13, weight: 700, color })
+  s += tube(180, 80, 'H₂ (2 V)', C.blue) + tube(280, 40, 'O₂ (V)', C.red)
+  for (const [x, y] of [[176, 190], [184, 176], [178, 160], [282, 186], [278, 170]]) s += circle([x, y], 3, { w: 1.2, color: C.grey })
+  s += line([180, 240], [180, 270]) + line([280, 240], [280, 270]) + wire([[180, 270], [200, 270]]) + wire([[260, 270], [280, 270]]) + wire([[200, 270], [260, 270]]) + battery([230, 270])
+  s += text([150, 292], 'cathode (−)', { size: 12, color: C.blue }) + text([310, 292], 'anode (+)', { size: 12, color: C.red }) + text([230, 232], 'eau + soude', { size: 12, color: C.grey })
+  return svg(460, 305, s)
+})()
+
+FIGURES['molecule-eau'] = (() => {
+  const O = [200, 80], a = (104.5 / 2) * Math.PI / 180, L = 95
+  const H1 = [O[0] - L * Math.sin(a), O[1] + L * Math.cos(a)], H2 = [O[0] + L * Math.sin(a), O[1] + L * Math.cos(a)]
+  return svg(400, 200, line(O, H1, { w: 4, color: C.grey }) + line(O, H2, { w: 4, color: C.grey }) +
+    circle(O, 30, { fill: '#ef4444', color: '#991b1b' }) + text([O[0], O[1] + 7], 'O', { size: 20, color: '#fff', weight: 700 }) +
+    circle(H1, 20, { fill: '#f8fafc', color: C.ink }) + text([H1[0], H1[1] + 6], 'H', { size: 17, weight: 700 }) +
+    circle(H2, 20, { fill: '#f8fafc', color: C.ink }) + text([H2[0], H2[1] + 6], 'H', { size: 17, weight: 700 }) +
+    path(`M${O[0] - 38 * Math.sin(a) - 4},${O[1] + 38 * Math.cos(a)} Q${O[0]},${O[1] + 52} ${O[0] + 38 * Math.sin(a) + 4},${O[1] + 38 * Math.cos(a)}`, { color: C.purple, w: 1.8 }) +
+    text([O[0], O[1] + 70], '≈ 105°', { size: 13, color: C.purple }) + text([O[0] + 85, O[1] + 25], 'd(O–H) = 0,096 nm', { size: 12, color: C.grey, anchor: 'start' }))
+})()
+
+FIGURES['mailles-cubiques'] = (() => {
+  const cube = (ox, title, extra) => {
+    const a = 90, d = 36, P = (x, y, z) => [ox + x * a + z * d, 190 - y * a - z * d]
+    const v = [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]]
+    const edges = [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]]
+    let s = edges.map(([i, j]) => line(P(...v[i]), P(...v[j]), { w: 1.6, color: (i === 0 && j === 4) || (i === 3 && j === 0 && false) ? C.grey : C.ink })).join('')
+    for (const p of v) s += circle(P(...p), 9, { fill: '#93c5fd', color: C.blue, w: 1.5 })
+    for (const p of extra) s += circle(P(...p), 9, { fill: '#fca5a5', color: C.red, w: 1.5 })
+    return s + text([ox + 63, 240], title, { size: 13, weight: 700 })
+  }
+  const faces = [[0.5, 0.5, 0], [0.5, 0.5, 1], [0.5, 0, 0.5], [0.5, 1, 0.5], [0, 0.5, 0.5], [1, 0.5, 0.5]]
+  return svg(560, 255, cube(30, 'cubique simple', []) + cube(210, 'cubique centrée', [[0.5, 0.5, 0.5]]) + cube(390, 'cubique à faces centrées', faces))
+})()
+
+FIGURES['benzene'] = (() => {
+  const c = [150, 110], r = 55
+  const pts = Array.from({ length: 6 }, (_, i) => [c[0] + r * Math.cos(Math.PI / 6 + i * Math.PI / 3), c[1] + r * Math.sin(Math.PI / 6 + i * Math.PI / 3)])
+  let s = poly(pts, { close: true, w: 2.4 })
+  for (const i of [0, 2, 4]) { const a = pts[i], b = pts[(i + 1) % 6]; const m = (t) => [a[0] + (b[0] - a[0]) * t + (c[0] - (a[0] + b[0]) / 2) * 0.18, a[1] + (b[1] - a[1]) * t + (c[1] - (a[1] + b[1]) / 2) * 0.18]; s += line(m(0.18), m(0.82), { w: 2.2 }) }
+  for (const p of pts) { const u = unit(sub(p, c)); const q = [p[0] + u[0] * 32, p[1] + u[1] * 32]; s += line([p[0] + u[0] * 4, p[1] + u[1] * 4], [q[0] - u[0] * 10, q[1] - u[1] * 10], { w: 1.8 }) + text([q[0], q[1] + 6], 'H', { size: 15 }) + text([p[0] - u[0] * 0, p[1] + 5], '', {}) }
+  const c2 = [400, 110]
+  const p2 = Array.from({ length: 6 }, (_, i) => [c2[0] + r * Math.cos(Math.PI / 6 + i * Math.PI / 3), c2[1] + r * Math.sin(Math.PI / 6 + i * Math.PI / 3)])
+  s += poly(p2, { close: true, w: 2.4 }) + circle(c2, 32, { w: 2.2 })
+  return svg(520, 230, s + text([150, 222], 'formule développée (C₆H₆)', { size: 12, color: C.grey }) + text([400, 222], 'notation simplifiée', { size: 12, color: C.grey }))
+})()
+
+FIGURES['tour-distillation'] = (() => {
+  let s = rect(170, 30, 90, 330, { fill: '#f1f5f9', color: C.ink, rx: 10 })
+  const fr = [['Gaz : butane, propane', '< 40 °C'], ['Essence', '40 – 180 °C'], ['Kérosène (pétrole lampant)', '180 – 250 °C'], ['Gazole', '250 – 350 °C'], ['Fioul (mazout)', '> 350 °C']]
+  fr.forEach(([n, t], i) => { const y = 60 + i * 55; s += line([170, y + 18], [260, y + 18], { color: C.grey, w: 1.2, dash: '5 4' }) + arrow([260, y], [320, y], { color: C.blue, w: 2 }) + text([328, y + 5], n, { size: 13, anchor: 'start' }) + text([160, y + 5], t, { size: 11, color: C.grey, anchor: 'end' }) })
+  s += arrow([260, 345], [320, 345], { color: C.ink, w: 2 }) + text([328, 350], 'Résidus : bitumes, paraffines', { size: 13, anchor: 'start' })
+  s += arrow([60, 330], [170, 330], { color: C.red, w: 3 }) + text([60, 318], 'pétrole brut', { size: 12, color: C.red, anchor: 'start' }) + text([60, 352], 'chauffé à 370 °C', { size: 11, color: C.grey, anchor: 'start' })
+  s += arrow([215, 330], [215, 50], { color: C.orange, w: 1.6, dash: '4 4', head: 8 }) + text([30, 30], 'haut : les plus légers', { size: 11, color: C.grey, anchor: 'start' })
+  return svg(560, 380, s)
+})()
+
 export { FIGURES }
 
 // ─── Écriture sur disque pour relecture ─────────────────────────────────────
