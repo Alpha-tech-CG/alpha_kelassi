@@ -2,14 +2,20 @@ import { NextRequest, NextResponse } from 'next/server'
 import { requireAdmin, supabaseAdmin } from '@/lib/admin-guard'
 import { z } from 'zod'
 
-/** GET /api/admin/subjects — liste les matières avec le nombre de contenus rattachés */
+/**
+ * GET /api/admin/subjects — liste les matières avec le nombre de contenus rattachés.
+ *
+ * `chapter_count` compte les chapitres (là où vivent les cours depuis la migration
+ * 027). `doc_count` ne compte que les anciens PDF (table `documents`) : l'afficher
+ * seul faisait croire que toutes les matières étaient vides.
+ */
 export async function GET(_req: NextRequest) {
   const guard = await requireAdmin()
   if ('error' in guard) return guard.error
 
   const { data, error } = await supabaseAdmin
     .from('subjects')
-    .select('id, name, level, track_type, country_code, icon, parent_subject_id, documents(count), videos(count)')
+    .select('id, name, level, track_type, country_code, icon, parent_subject_id, chapters(count), documents(count), videos(count)')
     .order('track_type', { ascending: true })
     .order('level', { ascending: true })
     .order('name', { ascending: true })
@@ -31,6 +37,7 @@ export async function GET(_req: NextRequest) {
     track_type: s['track_type'],
     icon: s['icon'],
     parent_subject_id: s['parent_subject_id'] ?? null,
+    chapter_count: (s['chapters'] as { count: number }[] | null)?.[0]?.count ?? 0,
     doc_count: (s['documents'] as { count: number }[] | null)?.[0]?.count ?? 0,
     video_count: (s['videos'] as { count: number }[] | null)?.[0]?.count ?? 0,
   }))
@@ -79,5 +86,5 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: { code: 'DB_ERROR', message: 'Une erreur est survenue, réessaie plus tard.' } }, { status: 500 })
   }
 
-  return NextResponse.json({ data: { ...data, doc_count: 0, video_count: 0 } }, { status: 201 })
+  return NextResponse.json({ data: { ...data, chapter_count: 0, doc_count: 0, video_count: 0 } }, { status: 201 })
 }

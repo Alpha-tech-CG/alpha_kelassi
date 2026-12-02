@@ -1,3 +1,4 @@
+import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { AppShell, type ShellProfile } from '@/components/app-shell'
 import { PublicShell } from '@/components/public-shell'
@@ -23,9 +24,14 @@ export default async function CatalogueLayout({ children }: { children: React.Re
 
   const { data: profile } = await supabase
     .from('users')
-    .select('full_name, plan, role')
+    .select('full_name, plan, role, onboarding_completed')
     .eq('id', user.id)
     .maybeSingle()
+
+  // Élève connecté dont l'inscription n'est pas terminée : depuis la migration 090,
+  // la base ne lui montre aucun chapitre (moins qu'un visiteur anonyme). On le
+  // renvoie choisir son parcours plutôt que de lui afficher des matières vides.
+  if (profile?.role === 'student' && profile.onboarding_completed === false) redirect('/onboarding')
 
   const isAdmin = isAllowedAdminEmail(user.email) && (profile as ShellProfile | null)?.role === 'admin'
   const ent = await getEntitlements(user.id)

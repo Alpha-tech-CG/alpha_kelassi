@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { ScrollView, View, Text, TouchableOpacity, StyleSheet, Image } from 'react-native'
-import { useRouter } from 'expo-router'
+import { useFocusEffect, useRouter } from 'expo-router'
 import { supabase } from '../../lib/supabase'
 import { useLevel } from '../../hooks/useLevel'
 import { colors, radius, cardShadow, LEVEL_LABEL, fonts } from '../../lib/theme'
@@ -13,6 +13,8 @@ import { useBilling } from '../../hooks/useBilling'
 import { useMyPhotos } from '../../lib/profilePhotos'
 import { Avatar, CoverHeader } from '../../components/ProfilePhotos'
 import { useBadges, badgeLabel, type Badges } from '../../lib/badges'
+import { getRecentSubjects } from '../../lib/recentSubjects'
+import { pickHomeSubjects, type RecentOpen } from '../../lib/homeSubjects'
 
 interface SubjectVM { id: string; name: string; icon: string | null; progress: number }
 
@@ -33,6 +35,9 @@ export default function HomeScreen() {
   // Photo de profil et de couverture choisies dans l'onglet Profil.
   const { photos } = useMyPhotos()
   const badges = useBadges()
+  // Matières ouvertes récemment (relues à chaque retour sur l'accueil).
+  const [recent, setRecent] = useState<RecentOpen[]>([])
+  useFocusEffect(useCallback(() => { getRecentSubjects().then((r) => setRecent([...r])).catch(() => null) }, []))
   const [name, setName] = useState('')
   const [xp, setXp] = useState(0)
   const [streak, setStreak] = useState(0)
@@ -163,14 +168,14 @@ export default function HomeScreen() {
 
         {/* Tes Matières */}
         <View style={styles.sectionHead}>
-          <Text style={styles.sectionTitle}>Tes Matières</Text>
+          <Text style={styles.sectionTitle}>Tes dernières matières</Text>
           <TouchableOpacity onPress={() => router.push('/(tabs)/cours')}><Text style={styles.seeAll}>VOIR TOUT</Text></TouchableOpacity>
         </View>
         {subjects.length === 0 ? (
           <Text style={styles.empty}>Choisis ton parcours pour voir tes matières.</Text>
         ) : (
           <View style={styles.grid}>
-            {subjects.slice(0, 6).map((s, i) => (
+            {pickHomeSubjects(subjects, recent, 2).map((s, i) => (
               <FadeIn key={s.id} delay={420 + i * 70} style={styles.subjectCell}>
               <TouchableOpacity style={styles.subjectCard} onPress={() => router.push(`/parcours/${s.id}` as any)}>
                 <Image source={subjectArtwork(s.name)} style={styles.subjectImg} resizeMode="cover" />

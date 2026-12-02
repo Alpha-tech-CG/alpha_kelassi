@@ -7,6 +7,7 @@ import { subjectArtwork } from '../../../lib/subjectArtwork'
 import { ImageTile } from '../../../components/ImageTile'
 import { BackButton, BACK_BUTTON_WIDTH } from '../../../components/BackButton'
 import { CognixLoader } from '../../../components/CognixLoader'
+import { markSubjectOpened } from '../../../lib/recentSubjects'
 
 interface Domain {
   id: string
@@ -19,6 +20,8 @@ interface Domain {
 
 export default function ParcoursDomainesScreen() {
   const { subjectId } = useLocalSearchParams<{ subjectId: string }>()
+  // Accueil : les deux dernières matières ouvertes.
+  useEffect(() => { markSubjectOpened(subjectId) }, [subjectId])
   const router = useRouter()
   const [name, setName] = useState('Matière')
   const [domains, setDomains] = useState<Domain[]>([])

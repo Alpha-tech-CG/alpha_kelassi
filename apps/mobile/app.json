@@ -44,6 +44,11 @@
         "android.permission.INTERNET",
         "android.permission.RECORD_AUDIO",
         "android.permission.MODIFY_AUDIO_SETTINGS"
+      ],
+      "blockedPermissions": [
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+        "android.permission.FOREGROUND_SERVICE_MICROPHONE"
       ]
     },
     "plugins": [
@@ -58,7 +63,7 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Utilisé pour joindre la photo de ton énoncé et de ton travail à corriger."
+          "photosPermission": "Utilisé pour choisir ta photo de profil et de couverture, la photo de tes groupes, et joindre la photo de ton énoncé à corriger ou à envoyer dans un groupe."
         }
       ],
       "expo-font",
@@ -86,7 +91,7 @@
       [
         "expo-audio",
         {
-          "microphonePermission": "Utilisé pour envoyer des messages vocaux dans tes groupes de révision."
+          "microphonePermission": "Utilisé pour parler à voix haute avec Cognix, ton tuteur, et envoyer des messages vocaux dans tes groupes de révision."
         }
       ]
     ],

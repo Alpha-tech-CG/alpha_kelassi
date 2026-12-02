@@ -86,9 +86,19 @@ Captures recommandées (depuis l'app réelle) : écran d'accueil, un cours avec 
 | Infos financières | Historique d'achats | Oui | Non | Non | Abonnements |
 | ID appareil/autres | Adresse IP | Oui | Non | Oui | Sécurité / anti-abus |
 | Journaux | Rapports de plantage / diagnostics | Oui | Non | Non | Stabilité |
+| Photos et vidéos | Photos (profil, couverture, photo de groupe, photos envoyées dans les groupes) | Oui | Oui‡ | Non | Profil, messagerie de groupe |
+| Fichiers audio | Enregistrements vocaux (messages vocaux de groupe, questions posées à voix haute à Cognix) | Oui | Oui† | Non | Messagerie de groupe, tuteur IA vocal |
+| Messages | Messages des groupes de révision | Oui | Oui‡ | Non | Messagerie de groupe |
+| ID appareil/autres | Jeton de notifications (push) | Oui | Non | Non | Notifications (messages de groupe, corrections prêtes) |
+| Activité dans l'app | Emploi du temps de l'élève | Oui | Non | Non | Rappels de cours et de révision |
 
 *\* soit e-mail soit téléphone (une méthode de connexion).*
-*† les questions sont envoyées à l'API Google Gemini pour générer la réponse.*
+*† les questions (texte ou voix) sont envoyées à l'API Google Gemini pour générer la réponse ; les questions vocales ne sont pas conservées.*
+*‡ visibles des membres du groupe ; photos et messages vérifiés par l'IA (Google Gemini) pour la modération.*
+
+> **Ajouté pour la 1.0.21 (30/11/2026)** : photos de profil / couverture / groupe, conversation vocale
+> avec Cognix, emploi du temps, notifications push. Mettre à jour la section « Sécurité des données »
+> de la Console AVANT de publier la 1.0.21 en production (pas nécessaire pour le test interne).
 
 **Pratiques de sécurité à cocher :**
 - ✅ Données chiffrées en transit (TLS)

@@ -35,7 +35,7 @@ application mobile (Expo).
 ## Studio (vidéos et podcasts générés)
 
 Spécification : `docs/course-video-feature.md`. Installation : `docs/media-generation-setup.md`.
-Code : `apps/web/src/lib/media/` (script, voix `speech.ts`, étapes `pipeline.ts`, rendu `video.ts`), routes `api/generation/*`, `api/voices`, `api/webhooks/remotion`, page `(dashboard)/studio` ; composition Remotion `apps/video` ; écrans mobiles `apps/mobile/src/app/studio/*` (`lib/studio.ts`) ; contrat de rendu `packages/types/src/media-render.ts`. Après toute modification de `apps/video` ou de `media-render.ts` : redéployer le site Remotion (`lambda:deploy-site`).
+Code : `apps/web/src/lib/media/` (script, voix `speech.ts`, étapes `pipeline.ts`, rendu `video.ts`), routes `api/generation/*`, `api/voices`, `api/webhooks/remotion`, page `(dashboard)/studio` ; composition Remotion `apps/video` ; écrans mobiles `apps/mobile/src/app/studio/*` (`lib/studio.ts`, sélecteurs `components/SelectField.tsx`) ; onglet « Studio » = `apps/mobile/src/app/(tabs)/tuteur.tsx` (tuiles Podcast, Vidéo, Flashcards, Cognix IA et dernières créations ; le fichier garde son nom pour ne pas casser les liens) ; le chat Cognix IA est l'écran `apps/mobile/src/app/cognix-ia.tsx` (conversation vocale : `components/VoiceTutor.tsx`) ; contrat de rendu `packages/types/src/media-render.ts`. Après toute modification de `apps/video` ou de `media-render.ts` : redéployer le site Remotion (`lambda:deploy-site`).
 
 Parcours : l'élève choisit un podcast (2 animateurs, Gemini TTS) ou une vidéo (voix off ElevenLabs,
 rendu Remotion Lambda), puis matière → chapitre → partie facultative (`lib/media/chapter-parts.ts`,

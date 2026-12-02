@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useParams } from 'next/navigation'
 import { LEVEL_META, isStudyLevel } from '@alpha-kelassi/types'
 import { adminFetch } from '@/lib/admin-fetch'
+import { chapterLabel, chapterTotals } from '@/lib/subject-chapters'
 
 /**
  * Curriculum — étape 2 : les matières d'une classe.
@@ -84,6 +85,9 @@ export default function AdminClassSubjectsPage() {
   }
 
   const byId = new Map(rows.map((r) => [r.id, r]))
+  // Une matière à domaines (CEPE : Français, Mathématiques, Éveil) n'a pas de
+  // chapitre en propre : on affiche ceux de ses domaines.
+  const totals = chapterTotals(rows, (id) => chapCount[id] ?? 0)
 
   return (
     <div className="px-8 py-8 max-w-4xl">
@@ -137,7 +141,6 @@ export default function AdminClassSubjectsPage() {
         <div className="space-y-2">
           {rows.map((s) => {
             const parent = s.parent_subject_id ? byId.get(s.parent_subject_id) : null
-            const chapters = chapCount[s.id] ?? 0
             return (
               <div key={s.id} className="bg-white rounded-2xl border border-gray-100 shadow-sm px-4 py-3 flex items-center gap-3">
                 <div className="flex-1 min-w-0">
@@ -150,7 +153,7 @@ export default function AdminClassSubjectsPage() {
                     )}
                   </p>
                   <p className="text-xs text-gray-400 mt-0.5">
-                    {chapters} chapitre{chapters !== 1 ? 's' : ''}
+                    {chapterLabel(totals.get(s.id))}
                     {s.track_type === 'technique' && ' · filière technique'}
                   </p>
                 </div>
