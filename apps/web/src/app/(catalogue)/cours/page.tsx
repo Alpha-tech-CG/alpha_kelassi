@@ -2,7 +2,7 @@ import { createClient } from '@/lib/supabase/server'
 import { selectAll } from '@/lib/supabase/select-all'
 import Link from 'next/link'
 import { SubjectArtwork } from '@/components/subject-artwork'
-import { STUDY_LEVELS } from '@alpha-kelassi/types'
+import { STUDY_LEVELS, type StudyLevel } from '@alpha-kelassi/types'
 import { Sparkles } from 'lucide-react'
 
 /**
@@ -178,26 +178,9 @@ export default async function CoursPage({ searchParams }: { searchParams: Promis
   const { level } = await searchParams
   const supabase = await createClient()
 
-  const [
-    {
-      data: { user },
-    },
-    subjects,
-    chapters,
-    lessons,
-  ] = await Promise.all([
-    supabase.auth.getUser(),
-
-    safe<SubjectRow>(
-      supabase.from('subjects').select('id, name, level, parent_subject_id').order('name')
-    ),
-    // chapters et lessons dépassent (ou approchent) la limite de 1000 lignes
-    // de PostgREST : sans pagination, les compteurs étaient tronqués.
-    safeAll<{ id: string; subject_id: string }>((from, to) =>
-      supabase.from('chapters').select('id, subject_id').order('id').range(from, to)),
-    safeAll<{ chapter_id: string }>((from, to) =>
-      supabase.from('lessons').select('chapter_id').order('id').range(from, to)),
-  ])
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
 
   // Classe de l'élève connecté : sur le web comme sur l'app mobile, il ne voit
   // que les matières de SA classe — pas tous les niveaux. Un visiteur anonyme
@@ -212,6 +195,30 @@ export default async function CoursPage({ searchParams }: { searchParams: Promis
     userLevel = (profile as { study_level_pref?: string | null } | null)?.study_level_pref ?? null
   }
   const scoped = Boolean(user && userLevel && LEVEL_CONFIG[userLevel])
+
+  // Perf : un élève connecté ne charge QUE le contenu de sa classe (quelques
+  // centaines de lignes). Avant, la page listait TOUTES les leçons de TOUS les
+  // niveaux à chaque requête (pagination 1000 par 1000) — c'était le gros du
+  // temps de réponse. Le visiteur anonyme garde le catalogue complet.
+  const subjectSel = 'id, name, level, parent_subject_id'
+  const subjects = await safe<SubjectRow>(
+    scoped
+      ? supabase.from('subjects').select(subjectSel).eq('level', userLevel! as StudyLevel).order('name')
+      : supabase.from('subjects').select(subjectSel).order('name')
+  )
+  const subjectIds = subjects.map((s) => s.id)
+
+  // chapters et lessons peuvent dépasser la limite de 1000 lignes de PostgREST :
+  // on pagine toujours, mais borné aux matières de la classe quand on est cadré.
+  const chapters = await safeAll<{ id: string; subject_id: string }>((from, to) => {
+    const q = supabase.from('chapters').select('id, subject_id')
+    return (scoped ? q.in('subject_id', subjectIds) : q).order('id').range(from, to)
+  })
+  const chapterIds = chapters.map((c) => c.id)
+  const lessons = await safeAll<{ chapter_id: string }>((from, to) => {
+    const q = supabase.from('lessons').select('chapter_id')
+    return (scoped ? q.in('chapter_id', chapterIds) : q).order('id').range(from, to)
+  })
 
   /* ── Agrégation des compteurs ───────────────────────────────────────────
      Les leçons pendent des chapitres, eux-mêmes rattachés à une matière —
