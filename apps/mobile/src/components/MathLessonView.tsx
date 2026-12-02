@@ -18,6 +18,7 @@ const DARK_LESSON_CSS = `
 `
 import { imageMime, localImageUris } from '../lib/richContent'
 import { KATEX_CSS, KATEX_JS_B64, MARKED_JS_B64 } from '../lib/katexBundle'
+import { PURIFY_JS_B64 } from '../lib/purifyBundle'
 import { keepLessonInWebView, LESSON_BASE_URL } from '../lib/webviewLinks'
 import { CognixLoader } from './CognixLoader'
 
@@ -103,6 +104,20 @@ export function MathLessonReader({ content, title }: { content: string; title?: 
   )
 }
 
+/**
+ * JSON inséré tel quel dans un bloc <script> : JSON.stringify n'échappe pas `<`,
+ * donc un cours contenant `</script>` fermerait le bloc et la suite du cours serait
+ * interprétée comme du HTML brut (exécuté avant tout nettoyage). L'échappement unicode de `<` est le
+ * même caractère pour JS, mais le parseur HTML ne le voit plus comme une balise.
+ * U+2028/U+2029 sont échappés par prudence (fins de ligne pour les vieux moteurs).
+ */
+function jsonForScript(value: unknown): string {
+  return JSON.stringify(value)
+    .replace(/</g, '\\u003c')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029')
+}
+
 type LocalImages = Record<string, string>
 const NO_IMAGES: LocalImages = {}
 
@@ -148,9 +163,9 @@ function useLocalImages(content: string): LocalImages | null {
 }
 
 function buildHtml(md: string, opts: { reader?: boolean; title?: string } = {}, images: LocalImages = NO_IMAGES): string {
-  const payload = JSON.stringify(md)
-  const titlePayload = JSON.stringify(opts.title ?? '')
-  const imagesPayload = JSON.stringify(images)
+  const payload = jsonForScript(md)
+  const titlePayload = jsonForScript(opts.title ?? '')
+  const imagesPayload = jsonForScript(images)
   return `<!DOCTYPE html><html><head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
@@ -159,6 +174,7 @@ function buildHtml(md: string, opts: { reader?: boolean; title?: string } = {}, 
 (function(){
   function add(b64){ var s=document.createElement('script'); s.text=decodeURIComponent(escape(atob(b64))); document.head.appendChild(s); }
   try { add("${MARKED_JS_B64}"); add("${KATEX_JS_B64}"); } catch(e){}
+  try { add("${PURIFY_JS_B64}"); } catch(e){}
 })();
 </script>
 <style>
@@ -237,26 +253,72 @@ ${isDark ? DARK_LESSON_CSS : ''}
     );
     if(h > 0 && h !== lastH && window.ReactNativeWebView){ lastH = h; window.ReactNativeWebView.postMessage(String(h)); }
   }
-  // Filet de sécurité avant innerHTML : le contenu vient des cours (rédigés
-  // par l'équipe pédagogique), mais on ne fait pas confiance à 100% à la
-  // chaîne d'import — on retire scripts, gestionnaires d'événements inline
-  // et URLs javascript:/data: avant d'injecter le HTML rendu par marked/katex.
-  function sanitize(html){
-    // NB : on est dans un template literal TS — chaque antislash doit être
-    // doublé, et la balise fermante de script doit rester échappée (antislash
-    // avant la barre), sinon elle fermerait ce bloc et tout le rendu KaTeX tomberait.
-    return html
-      .replace(/<script[\\s\\S]*?<\\/script>/gi, '')
-      .replace(/<iframe[\\s\\S]*?<\\/iframe>/gi, '')
-      .replace(/\\son\\w+\\s*=\\s*("[^"]*"|'[^']*'|[^\\s>]*)/gi, '')
-      .replace(/(href|src)\\s*=\\s*("javascript:[^"]*"|'javascript:[^']*'|"data:text\\/html[^"]*"|'data:text\\/html[^']*')/gi, '$1="#"');
+  // Nettoyage du HTML rendu par marked + KaTeX avant de l'insérer : le contenu
+  // vient des cours (saisis par l'équipe), mais on ne fait pas confiance à 100 %
+  // à la chaîne d'import. DOMPurify (embarqué, cf. lib/purifyBundle.ts) travaille
+  // sur le DOM en liste blanche — un filtre par regex se contourne (attributs
+  // sans guillemets, entités HTML, <object>, <svg>, <base>, <meta refresh>…).
+  // Liste blanche : HTML + SVG + MathML (rendu KaTeX : span/svg/math, class,
+  // style), plus <semantics>/<annotation> de la MathML de KaTeX. URL limitées
+  // à http(s), mailto, ancres et chemins relatifs (plus data:image sur <img>).
+  // NB : on est dans un template literal TS — chaque antislash doit être doublé,
+  // et une balise fermante de script doit rester échappée (antislash avant la barre).
+  var PURIFY_CFG = {
+    USE_PROFILES: { html: true, svg: true, mathMl: true },
+    ADD_TAGS: ['semantics', 'annotation'],
+    ADD_ATTR: ['encoding'],
+    FORBID_TAGS: ['style', 'form', 'button', 'textarea', 'select', 'option', 'base', 'meta', 'link', 'object', 'embed', 'iframe', 'frame', 'frameset', 'dialog', 'template'],
+    FORBID_ATTR: ['action', 'formaction', 'srcset', 'ping', 'target'],
+    ALLOWED_URI_REGEXP: /^(?:(?:https?|mailto):|[^a-z]|[a-z+.\\-]+(?:[^a-z+.\\-:]|$))/i,
+    ALLOW_DATA_ATTR: false,
+    RETURN_DOM_FRAGMENT: true
+  };
+  // Images du cache hors-ligne : chemin file:// → data: URI (cf. useLocalImages).
+  var localImgs = ${imagesPayload};
+  var IMG_DATA = /^data:image\\/(?:png|jpeg|gif|webp|svg\\+xml)[;,]/i;
+  var IMG_B64 = /^data:image\\/(?:png|jpeg|gif|webp|svg\\+xml);base64,/;
+  var imgBySrc = Object.create(null);
+  Object.keys(localImgs).forEach(function(u){
+    var d = localImgs[u], head = typeof d === 'string' ? IMG_B64.exec(d) : null;
+    // Seulement une image en base64. Test « aucun caractère interdit » plutôt que
+    // « [..]+$ », qui déborderait la pile du moteur de regex sur plusieurs Mo.
+    if(u.indexOf('file://') !== 0 || !head || /[^A-Za-z0-9+\\/=\\r\\n]/.test(d.slice(head[0].length))) return;
+    imgBySrc[u] = d;
+    // marked passe les adresses par encodeURI en préservant les « % » déjà présents.
+    try { var e = encodeURI(u); imgBySrc[e] = d; imgBySrc[e.replace(/%25/g, '%')] = d; } catch(err){}
+  });
+  // Appelé par DOMPurify sur chaque élément, AVANT le contrôle de ses attributs : le src
+  // remplacé est donc nettoyé comme les autres, file: n'est jamais autorisé, et rien
+  // n'est remplacé ailleurs que dans le src d'une <img> (ni texte, ni lien).
+  function beforeAttrs(el){
+    if(el.nodeName === 'IMG'){
+      var src = el.getAttribute('src');
+      if(src !== null && imgBySrc[src]) el.setAttribute('src', imgBySrc[src]);
+    }
+    if(el.nodeName === 'INPUT'){ el.setAttribute('type', 'checkbox'); el.setAttribute('disabled', ''); }
+    ['src', 'href', 'xlink:href', 'poster'].forEach(function(n){
+      var v = el.getAttribute && el.getAttribute(n);
+      if(v && /^data:/i.test(v.replace(/[\\x00-\\x20]/g, '')) && !(el.nodeName === 'IMG' && n === 'src' && IMG_DATA.test(v))) el.removeAttribute(n);
+    });
   }
-  var built = false;
-  var ro = null;
-  function build(){
-    if(built) return;
-    if(!window.marked || !window.katex){ return setTimeout(build, 80); }
+  // Fragment DOM (pas de chaîne) : pas de re-parsing entre le nettoyage et l'insertion.
+  function sanitize(html){
+    window.DOMPurify.removeHooks('beforeSanitizeAttributes');
+    window.DOMPurify.addHook('beforeSanitizeAttributes', beforeAttrs);
+    return window.DOMPurify.sanitize(html, PURIFY_CFG);
+  }
+  // Échec fermé : on n'affiche jamais le cours non nettoyé, seulement ce message.
+  function fail(){
     built = true;
+    document.getElementById('c').textContent = 'Le cours n’a pas pu s’afficher. Ferme cette page puis rouvre-la ; si le problème continue, mets l’application à jour.';
+    post();
+    setTimeout(post, 200);
+  }
+  var tries = 0, MAX_TRIES = 60; // 60 × 80 ms, soit environ 5 s
+  var built = false, timer = 0;
+  var ro = null;
+  // Markdown → HTML (marked + KaTeX) → fragment nettoyé.
+  function render(){
     var maths=[];
     // Grandes parties écrites en gras (« **II) APPLICATION AFFINE** ») : traitées comme des titres
     // de même niveau que la partie « I) » (cf. splitSections dans apps/web/src/components/markdown-renderer.tsx).
@@ -280,18 +342,24 @@ ${isDark ? DARK_LESSON_CSS : ''}
       try { return window.katex.renderToString(o.t.replace(/\\\\'/g,"'"),{displayMode:o.d,throwOnError:false}); }
       catch(e){ return o.t; }
     });
-    var c = document.getElementById('c');
-    html = sanitize(html);
-    // Images du cache hors-ligne : chemin file:// remplacé par son data: URI
-    // (marked peut l'avoir passé par encodeURI : on essaie les deux formes).
-    var localImgs = ${imagesPayload};
-    for(var u in localImgs){
-      if(!Object.prototype.hasOwnProperty.call(localImgs, u)) continue;
-      html = html.split(u).join(localImgs[u]);
-      var eu = encodeURI(u);
-      if(eu !== u) html = html.split(eu).join(localImgs[u]);
+    return sanitize(html);
+  }
+  function build(){
+    if(built) return;
+    // Sans DOMPurify (ou s'il ne gère pas ce moteur : il rendrait alors le HTML tel quel),
+    // on n'insère rien. L'attente est bornée, une seule minuterie à la fois.
+    if(!window.marked || !window.katex || !window.DOMPurify || !window.DOMPurify.isSupported){
+      clearTimeout(timer);
+      if(++tries > MAX_TRIES) return fail();
+      timer = setTimeout(build, 80);
+      return;
     }
-    c.innerHTML = html;
+    built = true;
+    var safe;
+    try { safe = render(); } catch(e){ return fail(); }
+    var c = document.getElementById('c');
+    c.textContent = '';
+    c.appendChild(safe);
     // Encadrés : blockquote dont le texte commence par un emoji de type (cf. apps/web/src/components/callouts.ts).
     var kinds = [['📘','definition'],['🏛','theoreme'],['📐','formule'],['💡','comprendre'],['✏','exemple'],['🧭','methode'],['⚠','attention'],['🎯','retenir']];
     // Intitulés en gras en tête de paragraphe (« **💡 Je retiens :** », « **Remarque :** »…) : même liste
@@ -351,7 +419,8 @@ ${isDark ? DARK_LESSON_CSS : ''}
         var el = kids[ki];
         if(isHead(el)){
           var d = document.createElement('details'); d.className = 'sec';
-          var sm = document.createElement('summary'); sm.innerHTML = el.innerHTML;
+          // On déplace les nœuds déjà nettoyés (pas de innerHTML : aucun re-parsing).
+          var sm = document.createElement('summary'); while(el.firstChild) sm.appendChild(el.firstChild);
           cur = document.createElement('div'); cur.className = 'sec-body';
           d.appendChild(sm); d.appendChild(cur); list.appendChild(d); el.remove(); nsec++;
         } else if(cur){ cur.appendChild(el); }
@@ -366,7 +435,7 @@ ${isDark ? DARK_LESSON_CSS : ''}
         c.appendChild(head); c.appendChild(list);
       } else {
         // Une seule partie : on remet le contenu à plat.
-        while(list.firstChild){ var dd = list.firstChild; var h = document.createElement('h' + lvl); h.innerHTML = dd.firstChild.innerHTML; c.appendChild(h); while(dd.lastChild.firstChild) c.appendChild(dd.lastChild.firstChild); list.removeChild(dd); }
+        while(list.firstChild){ var dd = list.firstChild; var h = document.createElement('h' + lvl); var s0 = dd.firstChild; while(s0.firstChild) h.appendChild(s0.firstChild); c.appendChild(h); while(dd.lastChild.firstChild) c.appendChild(dd.lastChild.firstChild); list.removeChild(dd); }
       }
     }
     // Enveloppe les tableaux larges dans un conteneur défilable (jamais coupé).
