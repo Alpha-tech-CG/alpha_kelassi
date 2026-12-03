@@ -11,6 +11,7 @@
 const SELF_CLASS_CHANGE_EMAILS = new Set([
   'blanchemouniet@gmail.com',
   'fresneilm139@gmail.com',
+  'ndialysa7@gmail.com',
 ])
 
 export function canChangeOwnClass(email: string | null | undefined): boolean {

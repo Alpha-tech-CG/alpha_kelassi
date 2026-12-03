@@ -16,6 +16,7 @@ import { supabaseAdmin } from '@/lib/admin-guard'
 const SELF_CLASS_CHANGE_EMAILS = new Set([
   'blanchemouniet@gmail.com',
   'fresneilm139@gmail.com',
+  'ndialysa7@gmail.com',
 ])
 
 const schema = z.object({ study_level: z.enum(STUDY_LEVELS) })
