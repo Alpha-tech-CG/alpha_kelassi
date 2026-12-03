@@ -66,16 +66,43 @@ Le matin, Ngoma a 2 500 F. Il doit 4 000 F à son ami Bouanga. Il reçoit ensuit
 - Calculer une somme algébrique.
 
 ### Je retiens
-**Addition :**
-- **Même signe** : on additionne les distances à zéro et on garde le signe. *$(-3) + (-5) = -8$.*
-- **Signes contraires** : on soustrait la plus petite distance à zéro de la plus grande et on prend le signe du nombre qui a la plus grande distance à zéro. *$(-7) + (+4) = -3$ ; $(+9) + (-2) = +7$.*
-- La somme de deux opposés est $0$ : *$(-6) + 6 = 0$.*
+**Addition de deux nombres relatifs**
 
-**Soustraction :** soustraire un nombre, c'est **ajouter son opposé**.
-*$5 - (-3) = 5 + 3 = 8$ ; $(-2) - 6 = (-2) + (-6) = -8$.*
+- **Même signe** : on additionne les distances à zéro et on garde le signe.
+- **Signes contraires** : on soustrait la plus petite distance à zéro de la plus grande et on prend le signe du nombre le plus éloigné de zéro.
+- La somme de deux nombres opposés vaut $0$.
 
-**Somme algébrique :** on simplifie l'écriture (on supprime les parenthèses et les signes $+$) puis on regroupe les positifs et les négatifs.
-*$-4 + 7 - 3 + 2 = (7 + 2) - (4 + 3) = 9 - 7 = 2$.*
+$$
+\begin{aligned}
+(-3) + (-5) &= -8 \\
+(-7) + (+4) &= -3 \\
+(+9) + (-2) &= +7 \\
+(-6) + 6 &= 0
+\end{aligned}
+$$
+
+**Soustraction**
+
+Soustraire un nombre, c'est **ajouter son opposé**.
+
+$$
+\begin{aligned}
+5 - (-3) &= 5 + 3 = 8 \\
+(-2) - 6 &= (-2) + (-6) = -8
+\end{aligned}
+$$
+
+**Somme algébrique**
+
+On supprime les parenthèses et les signes $+$, puis on regroupe les positifs et les négatifs.
+
+$$
+\begin{aligned}
+-4 + 7 - 3 + 2 &= (7 + 2) - (4 + 3) \\
+&= 9 - 7 \\
+&= 2
+\end{aligned}
+$$
 
 ### Je m'exerce
 1. Calcule : *a)* $(+8) + (+5)$ ; *b)* $(-6) + (-9)$ ; *c)* $(-12) + (+7)$ ; *d)* $(+3{,}5) + (-5)$.
@@ -94,10 +121,37 @@ Un commerçant du marché de Moungali note ses gains (+) et ses pertes (–) de 
 ### Corrigés
 1. *a)* $13$ ; *b)* $-15$ ; *c)* $-5$ ; *d)* $-1{,}5$.
 2. *a)* $-5$ ; *b)* $5$ ; *c)* $-9$ ; *d)* $7$.
-3. $A = (12 + 8) - (5 + 20) = 20 - 25 = -5$. $B = 6 - (3{,}5 + 1{,}5 + 4) = 6 - 9 = -3$.
+3. Calcul de $A$ et de $B$ :
+
+$$
+\begin{aligned}
+A &= (12 + 8) - (5 + 20) \\
+&= 20 - 25 \\
+&= -5
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+B &= 6 - (3{,}5 + 1{,}5 + 4) \\
+&= 6 - 9 \\
+&= -3
+\end{aligned}
+$$
+
 4. $-2 + 7 - 3 = 2$ : niveau 2.
 
-**Évaluation :** 1. Positifs : $15 + 4{,}5 + 20 = 39{,}5$ ; négatifs : $8 + 12 + 6{,}5 = 26{,}5$ ; résultat : $39{,}5 - 26{,}5 = +13$, soit un gain de 13 000 F. 2. Jeudi ($-12$). 3. $20 - (-12) = 20 + 12 = 32$, soit 32 000 F.
+**Évaluation :** 1. On sépare les gains des pertes :
+
+$$
+\begin{aligned}
+\text{gains} &= 15 + 4{,}5 + 20 = 39{,}5 \\
+\text{pertes} &= 8 + 12 + 6{,}5 = 26{,}5 \\
+\text{résultat} &= 39{,}5 - 26{,}5 = +13
+\end{aligned}
+$$
+
+soit un gain de 13 000 F. 2. Jeudi ($-12$). 3. $20 - (-12) = 20 + 12 = 32$, soit 32 000 F.
 
 **Situation de départ :** $2\,500 - 4\,000 + 3\,000 = 1\,500$. Il lui reste 1 500 F après avoir payé sa dette.
 
@@ -115,14 +169,28 @@ Mama Bilongo partage un gâteau de manioc en 8 parts égales et en donne 6 à se
 
 ### Je retiens
 - Une fraction $\dfrac{a}{b}$ ($b \ne 0$) : $a$ est le **numérateur**, $b$ le **dénominateur**. $\dfrac{a}{b}$ est le quotient de $a$ par $b$.
-- On ne change pas une fraction en **multipliant ou divisant** numérateur et dénominateur par un même nombre non nul : *$\dfrac{6}{8} = \dfrac{6 \div 2}{8 \div 2} = \dfrac{3}{4}$.*
-- **Simplifier** : diviser par un diviseur commun. Une fraction est **irréductible** quand on ne peut plus la simplifier. *$\dfrac{18}{24} = \dfrac{3}{4}$ (on divise par 6).*
+- On ne change pas une fraction en **multipliant ou divisant** numérateur et dénominateur par un même nombre non nul.
+
+$$
+\begin{aligned}
+\dfrac{6}{8} &= \dfrac{6 \div 2}{8 \div 2} = \dfrac{3}{4} \\
+\dfrac{18}{24} &= \dfrac{18 \div 6}{24 \div 6} = \dfrac{3}{4}
+\end{aligned}
+$$
+
+- **Simplifier** : diviser par un diviseur commun. Une fraction est **irréductible** quand on ne peut plus la simplifier.
 - **Critères de divisibilité** utiles : par 2 (chiffre des unités pair), par 3 (somme des chiffres divisible par 3), par 5 (se termine par 0 ou 5), par 9 (somme des chiffres divisible par 9), par 10 (se termine par 0).
 - **Comparer** :
   - même dénominateur : la plus grande a le plus grand numérateur : *$\dfrac{5}{7} > \dfrac{3}{7}$* ;
   - même numérateur : la plus grande a le plus petit dénominateur : *$\dfrac{3}{4} > \dfrac{3}{5}$* ;
-  - sinon, on les **réduit au même dénominateur** : *$\dfrac{2}{3}$ et $\dfrac{3}{4} \rightarrow \dfrac{8}{12}$ et $\dfrac{9}{12}$, donc $\dfrac{2}{3} < \dfrac{3}{4}$.*
+  - sinon, on les **réduit au même dénominateur**.
 - Une fraction est **inférieure à 1** si son numérateur est plus petit que son dénominateur.
+
+Exemple de comparaison par réduction au même dénominateur :
+
+$$
+\dfrac{2}{3} = \dfrac{8}{12} \qquad \dfrac{3}{4} = \dfrac{9}{12} \qquad \text{donc} \quad \dfrac{2}{3} < \dfrac{3}{4}
+$$
 
 ### Je m'exerce
 1. Complète : $\dfrac{3}{5} = \dfrac{\ldots}{20}$ ; $\dfrac{7}{4} = \dfrac{21}{\ldots}$ ; $\dfrac{12}{18} = \dfrac{2}{\ldots}$
@@ -141,10 +209,21 @@ Trois élèves ont fait le même devoir sur des barèmes différents : Exaucée 
 ### Corrigés
 1. $\dfrac{12}{20}$ ; $\dfrac{21}{12}$ ; $\dfrac{2}{3}$.
 2. $\dfrac{3}{5}$ ; $\dfrac{3}{4}$ ; $\dfrac{3}{4}$ ; $\dfrac{2}{5}$.
-3. *a)* $\dfrac{5}{9} < \dfrac{7}{9}$ ; *b)* $\dfrac{4}{7} > \dfrac{4}{11}$ ; *c)* $\dfrac{5}{6} = \dfrac{15}{18}$ et $\dfrac{7}{9} = \dfrac{14}{18}$, donc $\dfrac{5}{6} > \dfrac{7}{9}$ ; *d)* $\dfrac{11}{10} > \dfrac{9}{10}$.
-4. Au dénominateur 8 : $\dfrac{4}{8}$ ; $\dfrac{3}{8}$ ; $\dfrac{6}{8}$ ; $\dfrac{5}{8} \rightarrow \dfrac{3}{8} < \dfrac{1}{2} < \dfrac{5}{8} < \dfrac{3}{4}$.
+3. *a)* $\dfrac{5}{9} < \dfrac{7}{9}$ ; *b)* $\dfrac{4}{7} > \dfrac{4}{11}$ ; *d)* $\dfrac{11}{10} > \dfrac{9}{10}$. Pour *c)*, on réduit au dénominateur 18 :
 
-**Évaluation :** 1. $\dfrac{14}{20} = \dfrac{70}{100}$ ; $\dfrac{33}{50} = \dfrac{66}{100}$ ; $\dfrac{7}{10} = \dfrac{70}{100}$. 2. Exaucée et Merveille ex æquo ($\frac{70}{100}$), puis Divin ($\frac{66}{100}$). 3. $33 = 3 \times 11$ et $50 = 2 \times 5 \times 5$ n'ont pas de diviseur commun autre que 1 : $\dfrac{33}{50}$ est irréductible.
+$$
+\dfrac{5}{6} = \dfrac{15}{18} \qquad \dfrac{7}{9} = \dfrac{14}{18} \qquad \text{donc} \quad \dfrac{5}{6} > \dfrac{7}{9}
+$$
+
+4. Au dénominateur 8 : $\dfrac{4}{8}$ ; $\dfrac{3}{8}$ ; $\dfrac{6}{8}$ ; $\dfrac{5}{8}$, donc $\dfrac{3}{8} < \dfrac{1}{2} < \dfrac{5}{8} < \dfrac{3}{4}$.
+
+**Évaluation :** 1. Les trois notes au dénominateur 100 :
+
+$$
+\dfrac{14}{20} = \dfrac{70}{100} \qquad \dfrac{33}{50} = \dfrac{66}{100} \qquad \dfrac{7}{10} = \dfrac{70}{100}
+$$
+
+2. Exaucée et Merveille ex æquo ($\frac{70}{100}$), puis Divin ($\frac{66}{100}$). 3. $33 = 3 \times 11$ et $50 = 2 \times 5 \times 5$ n'ont pas de diviseur commun autre que 1 : $\dfrac{33}{50}$ est irréductible.
 
 **Situation de départ :** $\dfrac{6}{8} = \dfrac{3}{4}$ : les enfants des deux familles ont reçu la même quantité.
 
@@ -160,10 +239,24 @@ Un cultivateur de Kindamba plante du manioc sur 2/5 de son champ et des arachide
 - Additionner et soustraire des fractions dont un dénominateur est multiple de l'autre, puis de dénominateurs quelconques.
 
 ### Je retiens
-- **Même dénominateur** : on additionne (ou soustrait) les numérateurs et on garde le dénominateur. *$\dfrac{3}{7} + \dfrac{2}{7} = \dfrac{5}{7}$ ; $\dfrac{9}{11} - \dfrac{4}{11} = \dfrac{5}{11}$.*
+- **Même dénominateur** : on additionne (ou soustrait) les numérateurs et on garde le dénominateur.
+
+$$
+\begin{aligned}
+\dfrac{3}{7} + \dfrac{2}{7} &= \dfrac{5}{7} \\
+\dfrac{9}{11} - \dfrac{4}{11} &= \dfrac{5}{11}
+\end{aligned}
+$$
+
 - **Dénominateurs différents** : on réduit d'abord au même dénominateur (de préférence le plus petit multiple commun).
-  *$\dfrac{1}{4} + \dfrac{5}{12} = \dfrac{3}{12} + \dfrac{5}{12} = \dfrac{8}{12} = \dfrac{2}{3}$.*
-  *$\dfrac{2}{5} + \dfrac{1}{3} = \dfrac{6}{15} + \dfrac{5}{15} = \dfrac{11}{15}$.*
+
+$$
+\begin{aligned}
+\dfrac{1}{4} + \dfrac{5}{12} &= \dfrac{3}{12} + \dfrac{5}{12} = \dfrac{8}{12} = \dfrac{2}{3} \\
+\dfrac{2}{5} + \dfrac{1}{3} &= \dfrac{6}{15} + \dfrac{5}{15} = \dfrac{11}{15}
+\end{aligned}
+$$
+
 - Un nombre entier s'écrit comme une fraction : *$1 = \dfrac{15}{15}$ ; $3 = \dfrac{3}{1}$.*
 - On simplifie toujours le résultat.
 
@@ -183,13 +276,53 @@ Un réservoir d'eau de 600 litres alimente une concession familiale. Le lundi, o
 
 ### Corrigés
 1. *a)* $\dfrac{7}{9}$ ; *b)* $\dfrac{6}{8} = \dfrac{3}{4}$ ; *c)* $\dfrac{5}{13}$.
-2. *a)* $\dfrac{4}{8} + \dfrac{3}{8} = \dfrac{7}{8}$ ; *b)* $\dfrac{5}{6} - \dfrac{2}{6} = \dfrac{3}{6} = \dfrac{1}{2}$ ; *c)* $\dfrac{7}{10} + \dfrac{4}{10} = \dfrac{11}{10}$.
-3. *a)* $\dfrac{3}{12} + \dfrac{2}{12} = \dfrac{5}{12}$ ; *b)* $\dfrac{9}{12} - \dfrac{8}{12} = \dfrac{1}{12}$ ; *c)* $\dfrac{14}{7} - \dfrac{5}{7} = \dfrac{9}{7}$.
-4. $\dfrac{1}{3} + \dfrac{1}{4} = \dfrac{4}{12} + \dfrac{3}{12} = \dfrac{7}{12}$ ; reste $\dfrac{12}{12} - \dfrac{7}{12} = \dfrac{5}{12}$.
+2. Calculs avec réduction au même dénominateur :
 
-**Évaluation :** 1. $\dfrac{1}{4} + \dfrac{3}{8} + \dfrac{1}{6} = \dfrac{6}{24} + \dfrac{9}{24} + \dfrac{4}{24} = \dfrac{19}{24}$. 2. $1 - \dfrac{19}{24} = \dfrac{5}{24}$. 3. $600 \div 24 = 25$ ; $25 \times 5 = 125$ litres.
+$$
+\begin{aligned}
+\dfrac{1}{2} + \dfrac{3}{8} &= \dfrac{4}{8} + \dfrac{3}{8} = \dfrac{7}{8} \\
+\dfrac{5}{6} - \dfrac{1}{3} &= \dfrac{5}{6} - \dfrac{2}{6} = \dfrac{3}{6} = \dfrac{1}{2} \\
+\dfrac{7}{10} + \dfrac{2}{5} &= \dfrac{7}{10} + \dfrac{4}{10} = \dfrac{11}{10}
+\end{aligned}
+$$
 
-**Situation de départ :** $\dfrac{2}{5} + \dfrac{1}{3} = \dfrac{6}{15} + \dfrac{5}{15} = \dfrac{11}{15}$ ; il reste $\dfrac{15}{15} - \dfrac{11}{15} = \dfrac{4}{15}$ du champ pour le maïs.
+3. De même :
+
+$$
+\begin{aligned}
+\dfrac{1}{4} + \dfrac{1}{6} &= \dfrac{3}{12} + \dfrac{2}{12} = \dfrac{5}{12} \\
+\dfrac{3}{4} - \dfrac{2}{3} &= \dfrac{9}{12} - \dfrac{8}{12} = \dfrac{1}{12} \\
+2 - \dfrac{5}{7} &= \dfrac{14}{7} - \dfrac{5}{7} = \dfrac{9}{7}
+\end{aligned}
+$$
+
+4. Fraction lue, puis restante :
+
+$$
+\begin{aligned}
+\dfrac{1}{3} + \dfrac{1}{4} &= \dfrac{4}{12} + \dfrac{3}{12} = \dfrac{7}{12} \\
+\text{reste} &= \dfrac{12}{12} - \dfrac{7}{12} = \dfrac{5}{12}
+\end{aligned}
+$$
+
+**Évaluation :** 1. Fraction utilisée en trois jours :
+
+$$
+\dfrac{1}{4} + \dfrac{3}{8} + \dfrac{1}{6} = \dfrac{6}{24} + \dfrac{9}{24} + \dfrac{4}{24} = \dfrac{19}{24}
+$$
+
+2. $1 - \dfrac{19}{24} = \dfrac{5}{24}$. 3. $600 \div 24 = 25$ puis $25 \times 5 = 125$ litres.
+
+**Situation de départ :** le champ planté, puis la part restante :
+
+$$
+\begin{aligned}
+\dfrac{2}{5} + \dfrac{1}{3} &= \dfrac{6}{15} + \dfrac{5}{15} = \dfrac{11}{15} \\
+\text{reste} &= \dfrac{15}{15} - \dfrac{11}{15} = \dfrac{4}{15}
+\end{aligned}
+$$
+
+soit $\dfrac{4}{15}$ du champ pour le maïs.
 
 ## Devoir de fin de trimestre 1
 
@@ -214,8 +347,26 @@ Pour la fête du collège, 3/10 du budget va à la sonorisation, 2/5 à la nourr
 
 **Corrigé :**
 Exercice 1 : 1. $4 > 0{,}7 > -2{,}03 > -2{,}3 > -5$. 2. ABCD est un rectangle (AB horizontal de longueur 5, BC vertical de longueur 3).
-Exercice 2 : $A = 5$ ; $B = -4{,}5 + (-3) = -7{,}5$ ; $C = (15 + 6) - (23 + 9) = 21 - 32 = -11$ ; $D = -2 + 9 - 4 = 3$.
-Exercice 3 : 1. $\dfrac{42}{56} = \dfrac{3}{4}$ (on divise par 14). 2. $\dfrac{5}{8} = \dfrac{15}{24}$ et $\dfrac{7}{12} = \dfrac{14}{24}$, donc $\dfrac{5}{8} > \dfrac{7}{12}$. 3. $E = \dfrac{9}{12} + \dfrac{10}{12} = \dfrac{19}{12}$ ; $F = \dfrac{18}{9} - \dfrac{7}{9} = \dfrac{11}{9}$.
+Exercice 2 :
+
+$$
+\begin{aligned}
+A &= (-7) + (+12) = 5 \\
+B &= (-4{,}5) - (+3) = -4{,}5 + (-3) = -7{,}5 \\
+C &= (15 + 6) - (23 + 9) = 21 - 32 = -11 \\
+D &= -2 + 9 - 4 = 3
+\end{aligned}
+$$
+
+Exercice 3 : 1. $\dfrac{42}{56} = \dfrac{3}{4}$ (on divise par 14). 2. $\dfrac{5}{8} = \dfrac{15}{24}$ et $\dfrac{7}{12} = \dfrac{14}{24}$, donc $\dfrac{5}{8} > \dfrac{7}{12}$. 3. Calcul de $E$ et $F$ :
+
+$$
+\begin{aligned}
+E &= \dfrac{3}{4} + \dfrac{5}{6} = \dfrac{9}{12} + \dfrac{10}{12} = \dfrac{19}{12} \\
+F &= 2 - \dfrac{7}{9} = \dfrac{18}{9} - \dfrac{7}{9} = \dfrac{11}{9}
+\end{aligned}
+$$
+
 Exercice 4 : 1. $\dfrac{3}{10} + \dfrac{2}{5} = \dfrac{3}{10} + \dfrac{4}{10} = \dfrac{7}{10}$ ; prix : $\dfrac{10}{10} - \dfrac{7}{10} = \dfrac{3}{10}$. 2. $250\,000 \div 10 \times 3 = 75\,000$ F.
 
 # Trimestre 2
@@ -233,10 +384,22 @@ Une coopérative de Djambala récolte 1 200 kg d'arachides. Elle en vend les 3/4
 - Interpréter « les a/b de » comme une multiplication.
 
 ### Je retiens
-- Prendre les **$\dfrac{a}{b}$ d'une quantité** $Q$, c'est calculer **$\dfrac{a}{b} \times Q$** : on divise $Q$ par $b$ puis on multiplie par $a$. *Les $\dfrac{3}{4}$ de 1 200 kg : $1\,200 \div 4 \times 3 = 900$ kg.*
+- Prendre les **$\dfrac{a}{b}$ d'une quantité** $Q$, c'est calculer $\dfrac{a}{b} \times Q$ : on divise $Q$ par $b$ puis on multiplie par $a$. *Les $\dfrac{3}{4}$ de 1 200 kg : $1\,200 \div 4 \times 3 = 900$ kg.*
 - **Produit de deux fractions** : on multiplie les numérateurs entre eux et les dénominateurs entre eux.
-  *$\dfrac{a}{b} \times \dfrac{c}{d} = \dfrac{a \times c}{b \times d}$.*  *Exemple : $\dfrac{2}{5} \times \dfrac{3}{4} = \dfrac{6}{20} = \dfrac{3}{10}$.*
-- On peut **simplifier avant de multiplier** : *$\dfrac{4}{9} \times \dfrac{3}{8} = \dfrac{4 \times 3}{9 \times 8} = \dfrac{4 \times 3}{3 \times 3 \times 4 \times 2} = \dfrac{1}{6}$.*
+
+$$
+\dfrac{a}{b} \times \dfrac{c}{d} = \dfrac{a \times c}{b \times d}
+$$
+
+- On peut **simplifier avant de multiplier**.
+
+$$
+\begin{aligned}
+\dfrac{2}{5} \times \dfrac{3}{4} &= \dfrac{6}{20} = \dfrac{3}{10} \\
+\dfrac{4}{9} \times \dfrac{3}{8} &= \dfrac{4 \times 3}{9 \times 8} = \dfrac{1}{6}
+\end{aligned}
+$$
+
 - Un entier $n$ vaut $\dfrac{n}{1}$ : *$5 \times \dfrac{2}{3} = \dfrac{10}{3}$.*
 - « Les $\dfrac{a}{b}$ **des** $\dfrac{c}{d}$ » se traduit par un **produit**.
 
@@ -257,10 +420,19 @@ M. Itoua touche un salaire de 180 000 F. Il consacre 1/3 de son salaire au loyer
 ### Corrigés
 1. *a)* $45 \div 3 \times 2 = 30$ ; *b)* $4\,000 \div 8 \times 5 = 2\,500$ F ; *c)* $2{,}5 \div 10 \times 7 = 1{,}75$ m.
 2. *a)* $\dfrac{6}{35}$ ; *b)* $\dfrac{12}{36} = \dfrac{1}{3}$ ; *c)* $\dfrac{30}{12} = \dfrac{5}{2}$ ; *d)* $\dfrac{140}{315} = \dfrac{4}{9}$.
-3. Filles : $48 \div 12 \times 5 = 20$ ; avec tresses : $20 \div 4 \times 3 = 15$.
+3. Filles, puis filles avec tresses : $48 \div 12 \times 5 = 20$ ; $20 \div 4 \times 3 = 15$.
 4. $\dfrac{1 \times 2 \times 3}{2 \times 3 \times 4} = \dfrac{6}{24} = \dfrac{1}{4}$.
 
-**Évaluation :** 1. Loyer : $180\,000 \div 3 = 60\,000$ F ; nourriture : $180\,000 \div 5 \times 2 = 72\,000$ F. 2. $180\,000 - 60\,000 - 72\,000 = 48\,000$ F. 3. Transports : $48\,000 \div 4 = 12\,000$ F ; reste : $48\,000 - 12\,000 = 36\,000$ F.
+**Évaluation :** 1. Loyer et nourriture :
+
+$$
+\begin{aligned}
+\text{loyer} &= 180\,000 \div 3 = 60\,000 \text{ F} \\
+\text{nourriture} &= 180\,000 \div 5 \times 2 = 72\,000 \text{ F}
+\end{aligned}
+$$
+
+2. $180\,000 - 60\,000 - 72\,000 = 48\,000$ F. 3. Transports : $48\,000 \div 4 = 12\,000$ F ; reste : $48\,000 - 12\,000 = 36\,000$ F.
 
 **Situation de départ :** $\dfrac{2}{5} \times \dfrac{3}{4} = \dfrac{6}{20} = \dfrac{3}{10}$ de la récolte ; $1\,200 \div 10 \times 3 = 360$ kg.
 
@@ -277,16 +449,32 @@ Au marché, un régime de bananes coûte *x* francs et un sac de charbon coûte 
 - Utiliser la distributivité pour développer et factoriser des expressions simples.
 
 ### Je retiens
-**Priorités :** on calcule d'abord dans les **parenthèses**, puis les **multiplications et divisions**, enfin les **additions et soustractions** (de gauche à droite).
-*$5 + 3 \times 4 = 5 + 12 = 17$ ; $(5 + 3) \times 4 = 32$.*
+**Priorités opératoires**
 
-**Expression littérale :** une lettre désigne un nombre. On peut supprimer le signe $\times$ devant une lettre ou une parenthèse : *$3 \times x = 3x$ ; $2 \times (a + b) = 2(a + b)$.*
-*Calculer $3x + 5$ pour $x = 4$ : $3 \times 4 + 5 = 17$.*
+On calcule d'abord dans les **parenthèses**, puis les **multiplications et divisions**, enfin les **additions et soustractions** (de gauche à droite).
 
-**Distributivité :** pour tous nombres $k$, $a$, $b$ :
-- *$k(a + b) = ka + kb$* et *$k(a - b) = ka - kb$* (**développer**) ;
-- *$ka + kb = k(a + b)$* (**factoriser**).
-*Exemples : $4(x + 3) = 4x + 12$ ; $7x - 7 \times 2 = 7(x - 2)$ ; $5x + 3x = (5 + 3)x = 8x$.*
+$$
+\begin{aligned}
+5 + 3 \times 4 &= 5 + 12 = 17 \\
+(5 + 3) \times 4 &= 8 \times 4 = 32
+\end{aligned}
+$$
+
+**Expression littérale**
+
+Une lettre désigne un nombre. On peut supprimer le signe $\times$ devant une lettre ou une parenthèse : *$3 \times x = 3x$ ; $2 \times (a + b) = 2(a + b)$.* Pour calculer $3x + 5$ avec $x = 4$ : $3 \times 4 + 5 = 17$.
+
+**Distributivité**
+
+Pour tous nombres $k$, $a$, $b$ : $k(a + b) = ka + kb$ (**développer**) et $ka + kb = k(a + b)$ (**factoriser**).
+
+$$
+\begin{aligned}
+4(x + 3) &= 4x + 12 \\
+7x - 7 \times 2 &= 7(x - 2) \\
+5x + 3x &= (5 + 3)x = 8x
+\end{aligned}
+$$
 
 **Calcul mental :** *$13 \times 101 = 13 \times 100 + 13 \times 1 = 1\,313$.*
 
@@ -310,7 +498,13 @@ Un menuisier de Talangaï fabrique des tables. Le bois de chaque table coûte *x
 3. *a)* $3x + 15$ ; *b)* $12a - 6$ ; *c)* $10 + 2{,}5y$.
 4. *a)* $7(a + b)$ ; *b)* $13x$ ; *c)* $8y$ ; *d)* $5(x + 3)$.
 
-**Évaluation :** 1. $6(x + 4\,000) = 6x + 24\,000$. 2. $6 \times 15\,000 + 24\,000 = 114\,000$ F. 3. Vente : $6 \times 30\,000 = 180\,000$ F ; bénéfice : $180\,000 - 114\,000 = 66\,000$ F.
+**Évaluation :** 1. Coût de 6 tables :
+
+$$
+6(x + 4\,000) = 6x + 24\,000
+$$
+
+2. $6 \times 15\,000 + 24\,000 = 114\,000$ F. 3. Vente : $6 \times 30\,000 = 180\,000$ F ; bénéfice : $180\,000 - 114\,000 = 66\,000$ F.
 
 **Situation de départ :** prix total $= 3x + 2 \times 2\,500 = 3x + 5\,000$. Pour $x = 1\,500$ : $4\,500 + 5\,000 = 9\,500$ F.
 
@@ -334,8 +528,13 @@ Au marché Total, 3 kg de tomates coûtent 1 800 F. Le commerçant annonce une r
 | Prix (F) | 600 | 1 800 | 4 800 |
 
 Coefficient : 600 (prix au kilo).
-- **Quatrième proportionnelle** (produit en croix) : si $\dfrac{a}{b} = \dfrac{c}{d}$ alors *$d = \dfrac{b \times c}{a}$*.
-- **Pourcentage** : prendre *$t\,\%$* d'une quantité, c'est la multiplier par *$\dfrac{t}{100}$*. *$15\,\%$ de $4\,800 = 4\,800 \times \dfrac{15}{100} = 720$.*
+- **Quatrième proportionnelle** (produit en croix) : si $\dfrac{a}{b} = \dfrac{c}{d}$ alors $d = \dfrac{b \times c}{a}$.
+- **Pourcentage** : prendre $t\,\%$ d'une quantité, c'est la multiplier par $\dfrac{t}{100}$.
+
+$$
+15\,\% \text{ de } 4\,800 = 4\,800 \times \dfrac{15}{100} = 720
+$$
+
 - Une **remise** de $t\,\%$ : prix final = prix – remise. Une **augmentation** de $t\,\%$ : prix final = prix + augmentation.
 - **Échelle** d'un plan : distance sur le plan / distance réelle (même unité). *Échelle 1/50 000 : 1 cm représente 50 000 cm = 500 m.*
 - Le graphique d'une situation de proportionnalité est formé de points alignés avec l'origine.
@@ -357,10 +556,18 @@ Une famille consomme 18 m³ d'eau en 30 jours. Le m³ coûte 450 F. La société
 ### Corrigés
 1. $500 \div 2 = 250$ ; $1\,250 \div 5 = 250$ ; $1\,750 \div 7 = 250$ : oui, coefficient 250 F (prix d'un cahier).
 2. 350 km : $6 \times 3{,}5 = 21$ L ; 75 km : $6 \times 0{,}75 = 4{,}5$ L.
-3. *a)* $3\,500 \times \dfrac{20}{100} = 700$ F ; *b)* $250 \times \dfrac{12}{100} = 30$ élèves ; *c)* remise : $8\,000 \times \dfrac{25}{100} = 2\,000$ F ; prix : 6 000 F.
+3. *a)* $3\,500 \times \dfrac{20}{100} = 700$ F ; *b)* $250 \times \dfrac{12}{100} = 30$ élèves ; *c)* remise : $8\,000 \times \dfrac{25}{100} = 2\,000$ F, prix : 6 000 F.
 4. $5 \times 1\,000\,000 = 5\,000\,000$ cm $= 50$ km.
 
-**Évaluation :** 1. $18 \times \dfrac{45}{30} = 27$ m³. 2. $18 \times 450 = 8\,100$ F. 3. Hausse : $450 \times \dfrac{8}{100} = 36$ F ; nouveau prix : 486 F le m³ ; $18 \times 486 = 8\,748$ F.
+**Évaluation :** 1. $18 \times \dfrac{45}{30} = 27$ m³. 2. $18 \times 450 = 8\,100$ F. 3. Hausse du prix du m³, puis nouveau prix de 18 m³ :
+
+$$
+\begin{aligned}
+\text{hausse} &= 450 \times \dfrac{8}{100} = 36 \text{ F} \\
+\text{nouveau prix du m}^3 &= 450 + 36 = 486 \text{ F} \\
+18 \text{ m}^3 &= 18 \times 486 = 8\,748 \text{ F}
+\end{aligned}
+$$
 
 **Situation de départ :** prix au kilo $1\,800 \div 3 = 600$ F ; 8 kg : 4 800 F ; remise : $4\,800 \times \dfrac{15}{100} = 720$ F ; à payer : 4 080 F.
 
@@ -535,7 +742,7 @@ Trois villages A, B et C forment un triangle : AB = 6 km, BC = 8 km, AC = 7 km. 
 
 ### Corrigés
 1. *a)* $180 - 50 - 70 = 60$° ; *b)* $90 - 32 = 58$° ; *c)* $(180 - 40) \div 2 = 70$° pour chaque angle à la base.
-2. *a)* $8 < 4 + 5 = 9$ : oui ; *b)* $7 = 3 + 4$ : triangle « aplati » (les points sont alignés), pas de vrai triangle ; *c)* $9 > 2 + 6 = 8$ : non.
+2. *a)* $8 < 4 + 5$ : oui ; *b)* $7 = 3 + 4$ : triangle « aplati » (les points sont alignés), pas de vrai triangle ; *c)* $9 > 2 + 6$ : non.
 3. AC ≈ 5,4 cm (l'angle en C mesure $180 - 45 - 60 = 75$°).
 4. Construction ; les trois médiatrices sont concourantes.
 
@@ -589,12 +796,38 @@ Pour la cantine du collège, on achète une cuve cylindrique de rayon 0,8 m et d
 *Barème (10 pts) :* volume du cylindre (3) · volume du pavé (2) · conversions et comparaison (2) · coût (3)
 
 ### Corrigés
-1. *a)* 40 cm² ; *b)* $12 \times 7 \div 2 = 42$ m² ; *c)* $3{,}14 \times 3^2 = 28{,}26$ cm².
-2. $3{,}14 \times 60 = 188{,}4$ cm. 1 km $= 100\,000$ cm ; $100\,000 \div 188{,}4 \approx 531$ tours.
-3. Base : $3 \times 4 \div 2 = 6$ cm² ; volume : $6 \times 10 = 60$ cm³.
+1. Les trois aires :
+
+$$
+\begin{aligned}
+\text{parallélogramme} &= 8 \times 5 = 40 \text{ cm}^2 \\
+\text{triangle} &= \dfrac{12 \times 7}{2} = 42 \text{ m}^2 \\
+\text{disque} &= 3{,}14 \times 3^2 = 28{,}26 \text{ cm}^2
+\end{aligned}
+$$
+
+2. Périmètre et nombre de tours :
+
+$$
+\begin{aligned}
+\text{périmètre} &= 3{,}14 \times 60 = 188{,}4 \text{ cm} \\
+\text{tours pour 1 km} &= 100\,000 \div 188{,}4 \approx 531
+\end{aligned}
+$$
+
+3. Base : $\dfrac{3 \times 4}{2} = 6$ cm² ; volume : $6 \times 10 = 60$ cm³.
 4. 2 500 L ; 0,75 L ; 30 000 m².
 
-**Évaluation :** 1. Cylindre : $3{,}14 \times 0{,}8^2 \times 1{,}5 = 3{,}0144$ m³, soit 3 014,4 L. Pavé : $2 \times 1{,}2 \times 1 = 2{,}4$ m³, soit 2 400 L. 2. La cuve cylindrique. 3. $(3{,}0144 + 2{,}4) \times 450 = 5{,}4144 \times 450 \approx 2\,436$ F.
+**Évaluation :** 1. Volume de chaque récipient :
+
+$$
+\begin{aligned}
+\text{cylindre} &= 3{,}14 \times 0{,}8^2 \times 1{,}5 = 3{,}0144 \text{ m}^3 = 3\,014{,}4 \text{ L} \\
+\text{pavé} &= 2 \times 1{,}2 \times 1 = 2{,}4 \text{ m}^3 = 2\,400 \text{ L}
+\end{aligned}
+$$
+
+2. La cuve cylindrique. 3. $(3{,}0144 + 2{,}4) \times 450 = 5{,}4144 \times 450 \approx 2\,436$ F.
 
 **Situation de départ :** $r = 0{,}6$ m ; $V = 3{,}14 \times 0{,}6^2 \times 0{,}5 = 0{,}5652$ m³ $= 565{,}2$ L.
 
@@ -615,8 +848,8 @@ Le professeur principal a relevé le moyen de transport des 40 élèves de la cl
 - L'**effectif** d'une valeur est le nombre de fois où elle apparaît ; l'**effectif total** est la somme des effectifs.
 - La **fréquence** $= \dfrac{\text{effectif}}{\text{effectif total}}$. En pourcentage : $\times 100$. La somme des fréquences vaut 1 (ou 100 %).
 - **Diagramme en bâtons** : la hauteur de chaque bâton est proportionnelle à l'effectif.
-- **Diagramme circulaire** : l'angle de chaque secteur est proportionnel à l'effectif : *angle $=$ fréquence $\times$ 360°*.
-- **Moyenne** : $\dfrac{\text{somme des valeurs}}{\text{effectif total}}$.
+- **Diagramme circulaire** : l'angle de chaque secteur est proportionnel à l'effectif : angle $=$ fréquence $\times$ 360°.
+- **Moyenne** $= \dfrac{\text{somme des valeurs}}{\text{effectif total}}$.
 
 ### Je m'exerce
 1. Complète le tableau de la situation de départ avec les fréquences en %.
@@ -634,11 +867,30 @@ Un vendeur de jus de gingembre note ses ventes de la semaine : lundi 25 bouteill
 
 ### Corrigés
 1. À pied : $\dfrac{18}{40} = 45\,\%$ ; bus : 25 % ; taxi-moto : 20 % ; voiture : 10 %.
-2. $0{,}45 \times 360 = 162$° ; $0{,}25 \times 360 = 90$° ; $0{,}2 \times 360 = 72$° ; $0{,}1 \times 360 = 36$° (total 360°).
+2. Angle de chaque secteur :
+
+$$
+\begin{aligned}
+\text{à pied} &= 0{,}45 \times 360 = 162° \\
+\text{bus} &= 0{,}25 \times 360 = 90° \\
+\text{taxi-moto} &= 0{,}2 \times 360 = 72° \\
+\text{voiture} &= 0{,}1 \times 360 = 36°
+\end{aligned}
+$$
+
 3. 7 (1) ; 8 (1) ; 9 (1) ; 10 (1) ; 11 (1) ; 12 (3) ; 14 (1) ; 15 (1). Somme : 110 ; moyenne : $110 \div 10 = 11$.
 4. $200 \times \dfrac{35}{100} = 70$ personnes.
 
-**Évaluation :** 1. Total : $25 + 30 + 20 + 35 + 50 + 40 = 200$ bouteilles ; moyenne : $200 \div 6 \approx 33{,}3$ bouteilles. 2. $\dfrac{50}{200} = 0{,}25 = 25\,\%$. 3. Bâtons de 2,5 ; 3 ; 2 ; 3,5 ; 5 ; 4 cm.
+**Évaluation :** 1. Total et moyenne :
+
+$$
+\begin{aligned}
+\text{total} &= 25 + 30 + 20 + 35 + 50 + 40 = 200 \text{ bouteilles} \\
+\text{moyenne} &= 200 \div 6 \approx 33{,}3 \text{ bouteilles}
+\end{aligned}
+$$
+
+2. $\dfrac{50}{200} = 0{,}25 = 25\,\%$. 3. Bâtons de 2,5 ; 3 ; 2 ; 3,5 ; 5 ; 4 cm.
 
 **Situation de départ :** un diagramme circulaire montre bien les parts de chaque moyen de transport (voir exercices 1 et 2).
 
@@ -666,7 +918,16 @@ Un pagne de 6 yards coûte 15 000 F.
 2. Sur 50 élèves, 15 préfèrent le football. Quelle est la fréquence en % ? Quel angle représenterait ce groupe dans un diagramme circulaire ? (2 pts)
 
 **Corrigé :**
-Exercice 1 : 1. $A = 13 - 14 = -1$ ; $B = -2{,}5 + 7 = 4{,}5$. 2. $C = \dfrac{8}{12} + \dfrac{5}{12} = \dfrac{13}{12}$ ; $D = \dfrac{28}{168} = \dfrac{1}{6}$. 3. $12x - 6$ ; pour $x = 1{,}5$ : $18 - 6 = 12$.
+Exercice 1 : 1. $A = -8 + 13 - 6 = -1$ ; $B = -2{,}5 + 7 = 4{,}5$. 2. Les deux calculs :
+
+$$
+\begin{aligned}
+C &= \dfrac{2}{3} + \dfrac{5}{12} = \dfrac{8}{12} + \dfrac{5}{12} = \dfrac{13}{12} \\
+D &= \dfrac{7}{8} \times \dfrac{4}{21} = \dfrac{28}{168} = \dfrac{1}{6}
+\end{aligned}
+$$
+
+3. $3(4x - 2) = 12x - 6$ ; pour $x = 1{,}5$ : $18 - 6 = 12$.
 Exercice 2 : 1. $15\,000 \div 6 = 2\,500$ F le yard ; 10 yards : 25 000 F. 2. Baisse : $15\,000 \times \dfrac{20}{100} = 3\,000$ F ; nouveau prix : 12 000 F.
 Exercice 3 : 2. O est le milieu de [BC] et de [AD] : les diagonales de ABDC ont le même milieu, c'est un parallélogramme. 3. Dans le parallélogramme ABDC, les angles consécutifs BAC et ACD sont supplémentaires : ACD = 180° – 70° = 110°.
 Exercice 4 : 1. $V = 3{,}14 \times 20^2 \times 50 = 62\,800$ cm³ $= 62{,}8$ L. 2. $\dfrac{15}{50} = 30\,\%$ ; angle : $0{,}3 \times 360 = 108$°.

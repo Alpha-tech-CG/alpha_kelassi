@@ -1,0 +1,862 @@
+[
+ {
+  "id": "43e7d048-ee81-44d4-aa80-1fa17163ea13",
+  "title": "Addition et soustraction des nombres relatifs",
+  "content": "> **🎯 Situation de départ**\n>\n> Le matin, Ngoma a 2 500 F. Il doit 4 000 F à son ami Bouanga. Il reçoit ensuite 3 000 F de son oncle. Comment calculer sa situation finale avec des nombres relatifs ?\n\n## Objectifs\n\n- Additionner deux nombres relatifs.\n- Soustraire un nombre relatif.\n- Calculer une somme algébrique.\n\n## Je retiens\n\n**Addition :**\n\n- **Même signe** : on additionne les distances à zéro et on garde le signe. *$(-3) + (-5) = -8$.*\n- **Signes contraires** : on soustrait la plus petite distance à zéro de la plus grande et on prend le signe du nombre qui a la plus grande distance à zéro. *$(-7) + (+4) = -3$ ; $(+9) + (-2) = +7$.*\n- La somme de deux opposés est $0$ : *$(-6) + 6 = 0$.*\n\n![Additionner sur la droite graduée : partir de 0, reculer de 7, puis avancer de 4 : on arrive à –3](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m5-addition-relatifs.png?v=1)\n\n*Additionner sur la droite graduée : partir de 0, reculer de 7, puis avancer de 4 : on arrive à –3*\n\n**Soustraction :** soustraire un nombre, c'est **ajouter son opposé**.\n\n*$5 - (-3) = 5 + 3 = 8$ ; $(-2) - 6 = (-2) + (-6) = -8$.*\n\n**Somme algébrique :** on simplifie l'écriture (on supprime les parenthèses et les signes $+$) puis on regroupe les positifs et les négatifs.\n\n*$-4 + 7 - 3 + 2 = (7 + 2) - (4 + 3) = 9 - 7 = 2$.*\n\n> **💡 Retour à la situation de départ**\n>\n> $2\\,500 - 4\\,000 + 3\\,000 = 1\\,500$. Il lui reste 1 500 F après avoir payé sa dette.\n\n> **✏ À toi de jouer**\n>\n> 4 exercices corrigés et une situation d'évaluation t'attendent dans les **Exercices**, en bas de la page. Écris ta réponse avant d'ouvrir le corrigé.\n"
+ },
+ {
+  "table": "exercises",
+  "id": "a52948b4-b354-462b-b112-9548e51be6dc",
+  "before": {
+   "id": "a52948b4-b354-462b-b112-9548e51be6dc",
+   "title": "Exercice 3",
+   "statement": "Calcule : $A = 12 - 5 + 8 - 20$ ; $B = -3{,}5 + 6 - 1{,}5 - 4$.",
+   "difficulty": 2,
+   "order_index": 2,
+   "exercise_solutions": {
+    "solution": "$A = (12 + 8) - (5 + 20) = 20 - 25 = -5$. $B = 6 - (3{,}5 + 1{,}5 + 4) = 6 - 9 = -3$."
+   }
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "45fa20b5-67fd-4360-bc2a-6ab7b97d9b54",
+  "before": {
+   "id": "45fa20b5-67fd-4360-bc2a-6ab7b97d9b54",
+   "title": "Situation d'évaluation",
+   "statement": "Un commerçant du marché de Moungali note ses gains (+) et ses pertes (–) de la semaine en milliers de francs : lundi +15 ; mardi –8 ; mercredi +4,5 ; jeudi –12 ; vendredi +20 ; samedi –6,5.\n\n1. Calcule le résultat de la semaine.\n2. Quel jour a-t-il fait la plus grande perte ?\n3. Quelle est la différence entre le meilleur et le pire jour ?\n\n*Barème (10 pts) :* calcul du résultat avec la méthode (5) · plus grande perte (2) · différence (3)",
+   "difficulty": 3,
+   "order_index": 4,
+   "exercise_solutions": {
+    "solution": "1. Positifs : $15 + 4{,}5 + 20 = 39{,}5$ ; négatifs : $8 + 12 + 6{,}5 = 26{,}5$ ; résultat : $39{,}5 - 26{,}5 = +13$, soit un gain de 13 000 F. 2. Jeudi ($-12$). 3. $20 - (-12) = 20 + 12 = 32$, soit 32 000 F."
+   }
+  }
+ },
+ {
+  "id": "dd183c08-dce6-4cf0-b023-065ce68c06ff",
+  "title": "Les fractions : égalité, simplification, comparaison",
+  "content": "> **🎯 Situation de départ**\n>\n> Mama Bilongo partage un gâteau de manioc en 8 parts égales et en donne 6 à ses enfants. Sa voisine coupe le même gâteau en 4 parts et en donne 3. Les enfants des deux familles ont-ils reçu la même quantité ?\n\n## Objectifs\n\n- Reconnaître des fractions égales et simplifier une fraction.\n- Réduire deux fractions au même dénominateur.\n- Comparer des fractions.\n\n## Je retiens\n\n- Une fraction $\\dfrac{a}{b}$ ($b \\ne 0$) : $a$ est le **numérateur**, $b$ le **dénominateur**. $\\dfrac{a}{b}$ est le quotient de $a$ par $b$.\n- On ne change pas une fraction en **multipliant ou divisant** numérateur et dénominateur par un même nombre non nul : *$\\dfrac{6}{8} = \\dfrac{6 \\div 2}{8 \\div 2} = \\dfrac{3}{4}$.*\n- **Simplifier** : diviser par un diviseur commun. Une fraction est **irréductible** quand on ne peut plus la simplifier. *$\\dfrac{18}{24} = \\dfrac{3}{4}$ (on divise par 6).*\n- **Critères de divisibilité** utiles : par 2 (chiffre des unités pair), par 3 (somme des chiffres divisible par 3), par 5 (se termine par 0 ou 5), par 9 (somme des chiffres divisible par 9), par 10 (se termine par 0).\n- **Comparer** :\n  - même dénominateur : la plus grande a le plus grand numérateur : *$\\dfrac{5}{7} > \\dfrac{3}{7}$* ;\n  - même numérateur : la plus grande a le plus petit dénominateur : *$\\dfrac{3}{4} > \\dfrac{3}{5}$* ;\n  - sinon, on les **réduit au même dénominateur** : *$\\dfrac{2}{3}$ et $\\dfrac{3}{4} \\rightarrow \\dfrac{8}{12}$ et $\\dfrac{9}{12}$, donc $\\dfrac{2}{3} < \\dfrac{3}{4}$.*\n- Une fraction est **inférieure à 1** si son numérateur est plus petit que son dénominateur.\n\n![Fractions égales : 3/4 et 6/8 représentent la même part de la bande](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m5-fractions-egales.png?v=1)\n\n*Fractions égales : 3/4 et 6/8 représentent la même part de la bande*\n\n> **💡 Retour à la situation de départ**\n>\n> $\\dfrac{6}{8} = \\dfrac{3}{4}$ : les enfants des deux familles ont reçu la même quantité.\n\n> **✏ À toi de jouer**\n>\n> 4 exercices corrigés et une situation d'évaluation t'attendent dans les **Exercices**, en bas de la page. Écris ta réponse avant d'ouvrir le corrigé.\n"
+ },
+ {
+  "table": "exercises",
+  "id": "f901b542-c0c4-4792-97ad-a49955ec0622",
+  "before": {
+   "id": "f901b542-c0c4-4792-97ad-a49955ec0622",
+   "title": "Exercice 3",
+   "statement": "Compare : *a)* $\\dfrac{5}{9}$ et $\\dfrac{7}{9}$ ; *b)* $\\dfrac{4}{7}$ et $\\dfrac{4}{11}$ ; *c)* $\\dfrac{5}{6}$ et $\\dfrac{7}{9}$ ; *d)* $\\dfrac{11}{10}$ et $\\dfrac{9}{10}$.",
+   "difficulty": 2,
+   "order_index": 2,
+   "exercise_solutions": {
+    "solution": "*a)* $\\dfrac{5}{9} < \\dfrac{7}{9}$ ; *b)* $\\dfrac{4}{7} > \\dfrac{4}{11}$ ; *c)* $\\dfrac{5}{6} = \\dfrac{15}{18}$ et $\\dfrac{7}{9} = \\dfrac{14}{18}$, donc $\\dfrac{5}{6} > \\dfrac{7}{9}$ ; *d)* $\\dfrac{11}{10} > \\dfrac{9}{10}$."
+   }
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "310abe36-6def-4c5b-8af2-810a57d0daa9",
+  "before": {
+   "id": "310abe36-6def-4c5b-8af2-810a57d0daa9",
+   "title": "Exercice 4",
+   "statement": "Range dans l'ordre croissant : $\\dfrac{1}{2}$ ; $\\dfrac{3}{8}$ ; $\\dfrac{3}{4}$ ; $\\dfrac{5}{8}$.",
+   "difficulty": 2,
+   "order_index": 3,
+   "exercise_solutions": {
+    "solution": "Au dénominateur 8 : $\\dfrac{4}{8}$ ; $\\dfrac{3}{8}$ ; $\\dfrac{6}{8}$ ; $\\dfrac{5}{8} \\rightarrow \\dfrac{3}{8} < \\dfrac{1}{2} < \\dfrac{5}{8} < \\dfrac{3}{4}$."
+   }
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "6f49d155-9ca8-4cd5-be4a-b3b74db477ad",
+  "before": {
+   "id": "6f49d155-9ca8-4cd5-be4a-b3b74db477ad",
+   "title": "Situation d'évaluation",
+   "statement": "Trois élèves ont fait le même devoir sur des barèmes différents : Exaucée a eu 14/20, Divin 33/50 et Merveille 7/10.\n\n1. Écris chaque note sous forme d'une fraction de dénominateur 100.\n2. Range les élèves du meilleur au moins bon.\n3. Simplifie la note de Divin si c'est possible. Justifie.\n\n*Barème (10 pts) :* conversions (4) · rangement (3) · simplification justifiée (3)",
+   "difficulty": 3,
+   "order_index": 4,
+   "exercise_solutions": {
+    "solution": "1. $\\dfrac{14}{20} = \\dfrac{70}{100}$ ; $\\dfrac{33}{50} = \\dfrac{66}{100}$ ; $\\dfrac{7}{10} = \\dfrac{70}{100}$. 2. Exaucée et Merveille ex æquo ($\\frac{70}{100}$), puis Divin ($\\frac{66}{100}$). 3. $33 = 3 \\times 11$ et $50 = 2 \\times 5 \\times 5$ n'ont pas de diviseur commun autre que 1 : $\\dfrac{33}{50}$ est irréductible."
+   }
+  }
+ },
+ {
+  "id": "0aa8a016-a322-4e43-bd3a-42bb7c814649",
+  "title": "Addition et soustraction de fractions",
+  "content": "> **🎯 Situation de départ**\n>\n> Un cultivateur de Kindamba plante du manioc sur 2/5 de son champ et des arachides sur 1/3. Quelle fraction du champ reste libre pour le maïs ?\n\n## Objectifs\n\n- Additionner et soustraire des fractions de même dénominateur.\n- Additionner et soustraire des fractions dont un dénominateur est multiple de l'autre, puis de dénominateurs quelconques.\n\n## Je retiens\n\n- **Même dénominateur** : on additionne (ou soustrait) les numérateurs et on garde le dénominateur. *$\\dfrac{3}{7} + \\dfrac{2}{7} = \\dfrac{5}{7}$ ; $\\dfrac{9}{11} - \\dfrac{4}{11} = \\dfrac{5}{11}$.*\n- **Dénominateurs différents** : on réduit d'abord au même dénominateur (de préférence le plus petit multiple commun).\n  *$\\dfrac{1}{4} + \\dfrac{5}{12} = \\dfrac{3}{12} + \\dfrac{5}{12} = \\dfrac{8}{12} = \\dfrac{2}{3}$.*\n  *$\\dfrac{2}{5} + \\dfrac{1}{3} = \\dfrac{6}{15} + \\dfrac{5}{15} = \\dfrac{11}{15}$.*\n\n![Même dénominateur : on ajoute les numérateurs. Sinon, on réduit d'abord au même dénominateur](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m5-fractions-somme.png?v=1)\n\n*Même dénominateur : on ajoute les numérateurs. Sinon, on réduit d'abord au même dénominateur*\n\n- Un nombre entier s'écrit comme une fraction : *$1 = \\dfrac{15}{15}$ ; $3 = \\dfrac{3}{1}$.*\n- On simplifie toujours le résultat.\n\n> **💡 Retour à la situation de départ**\n>\n> $\\dfrac{2}{5} + \\dfrac{1}{3} = \\dfrac{6}{15} + \\dfrac{5}{15} = \\dfrac{11}{15}$ ; il reste $\\dfrac{15}{15} - \\dfrac{11}{15} = \\dfrac{4}{15}$ du champ pour le maïs.\n\n> **✏ À toi de jouer**\n>\n> 4 exercices corrigés et une situation d'évaluation t'attendent dans les **Exercices**, en bas de la page. Écris ta réponse avant d'ouvrir le corrigé.\n"
+ },
+ {
+  "table": "exercises",
+  "id": "6f6b3bf4-c710-4f70-b408-e4aa51cd1fb9",
+  "before": {
+   "id": "6f6b3bf4-c710-4f70-b408-e4aa51cd1fb9",
+   "title": "Exercice 2",
+   "statement": "Calcule et simplifie : *a)* $\\dfrac{1}{2} + \\dfrac{3}{8}$ ; *b)* $\\dfrac{5}{6} - \\dfrac{1}{3}$ ; *c)* $\\dfrac{7}{10} + \\dfrac{2}{5}$.",
+   "difficulty": 1,
+   "order_index": 1,
+   "exercise_solutions": {
+    "solution": "*a)* $\\dfrac{4}{8} + \\dfrac{3}{8} = \\dfrac{7}{8}$ ; *b)* $\\dfrac{5}{6} - \\dfrac{2}{6} = \\dfrac{3}{6} = \\dfrac{1}{2}$ ; *c)* $\\dfrac{7}{10} + \\dfrac{4}{10} = \\dfrac{11}{10}$."
+   }
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "1fc33dd4-9bd6-47b7-9a72-63714587dd9c",
+  "before": {
+   "id": "1fc33dd4-9bd6-47b7-9a72-63714587dd9c",
+   "title": "Exercice 3",
+   "statement": "Calcule : *a)* $\\dfrac{1}{4} + \\dfrac{1}{6}$ ; *b)* $\\dfrac{3}{4} - \\dfrac{2}{3}$ ; *c)* $2 - \\dfrac{5}{7}$.",
+   "difficulty": 2,
+   "order_index": 2,
+   "exercise_solutions": {
+    "solution": "*a)* $\\dfrac{3}{12} + \\dfrac{2}{12} = \\dfrac{5}{12}$ ; *b)* $\\dfrac{9}{12} - \\dfrac{8}{12} = \\dfrac{1}{12}$ ; *c)* $\\dfrac{14}{7} - \\dfrac{5}{7} = \\dfrac{9}{7}$."
+   }
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "f105c605-3795-4720-8aad-fbd4d0fa04a9",
+  "before": {
+   "id": "f105c605-3795-4720-8aad-fbd4d0fa04a9",
+   "title": "Exercice 4",
+   "statement": "Un élève lit 1/3 de son livre lundi et 1/4 mardi. Quelle fraction lui reste-t-il à lire ?",
+   "difficulty": 2,
+   "order_index": 3,
+   "exercise_solutions": {
+    "solution": "$\\dfrac{1}{3} + \\dfrac{1}{4} = \\dfrac{4}{12} + \\dfrac{3}{12} = \\dfrac{7}{12}$ ; reste $\\dfrac{12}{12} - \\dfrac{7}{12} = \\dfrac{5}{12}$."
+   }
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "c692fc10-2a0f-4c28-a806-a5a980cb88cf",
+  "before": {
+   "id": "c692fc10-2a0f-4c28-a806-a5a980cb88cf",
+   "title": "Situation d'évaluation",
+   "statement": "Un réservoir d'eau de 600 litres alimente une concession familiale. Le lundi, on utilise 1/4 de l'eau ; le mardi, 3/8 ; le mercredi, 1/6.\n\n1. Quelle fraction du réservoir a été utilisée en trois jours ?\n2. Quelle fraction reste-t-il ?\n3. Combien de litres reste-t-il ?\n\n*Barème (10 pts) :* somme des fractions (4) · fraction restante (3) · nombre de litres (3)",
+   "difficulty": 3,
+   "order_index": 4,
+   "exercise_solutions": {
+    "solution": "1. $\\dfrac{1}{4} + \\dfrac{3}{8} + \\dfrac{1}{6} = \\dfrac{6}{24} + \\dfrac{9}{24} + \\dfrac{4}{24} = \\dfrac{19}{24}$. 2. $1 - \\dfrac{19}{24} = \\dfrac{5}{24}$. 3. $600 \\div 24 = 25$ ; $25 \\times 5 = 125$ litres."
+   }
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "f208d9ab-cfa2-4119-8f5d-63c0d6872b17",
+  "before": {
+   "id": "f208d9ab-cfa2-4119-8f5d-63c0d6872b17",
+   "title": "Exercice 2 (5 pts)",
+   "statement": "Calcule : $A = (-7) + (+12)$ ; $B = (-4{,}5) - (+3)$ ; $C = 15 - 23 + 6 - 9$ ; $D = -2 - (-9) + (-4)$.",
+   "difficulty": 2,
+   "order_index": 1,
+   "exercise_solutions": {
+    "solution": "$A = 5$ ; $B = -4{,}5 + (-3) = -7{,}5$ ; $C = (15 + 6) - (23 + 9) = 21 - 32 = -11$ ; $D = -2 + 9 - 4 = 3$."
+   }
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "83384976-d672-4884-a7f2-afec8a72d727",
+  "before": {
+   "id": "83384976-d672-4884-a7f2-afec8a72d727",
+   "title": "Exercice 3 (5 pts)",
+   "statement": "1. Rends irréductible : $\\dfrac{42}{56}$. (1 pt)\n2. Compare $\\dfrac{5}{8}$ et $\\dfrac{7}{12}$. (2 pts)\n3. Calcule : $E = \\dfrac{3}{4} + \\dfrac{5}{6}$ ; $F = 2 - \\dfrac{7}{9}$. (2 pts)",
+   "difficulty": 2,
+   "order_index": 2,
+   "exercise_solutions": {
+    "solution": "1. $\\dfrac{42}{56} = \\dfrac{3}{4}$ (on divise par 14). 2. $\\dfrac{5}{8} = \\dfrac{15}{24}$ et $\\dfrac{7}{12} = \\dfrac{14}{24}$, donc $\\dfrac{5}{8} > \\dfrac{7}{12}$. 3. $E = \\dfrac{9}{12} + \\dfrac{10}{12} = \\dfrac{19}{12}$ ; $F = \\dfrac{18}{9} - \\dfrac{7}{9} = \\dfrac{11}{9}$."
+   }
+  }
+ },
+ {
+  "id": "b5486103-6441-42c5-b54f-e766d2789103",
+  "title": "Multiplication de fractions et fraction d'une quantité",
+  "content": "> **🎯 Situation de départ**\n>\n> Une coopérative de Djambala récolte 1 200 kg d'arachides. Elle en vend les 3/4. Les 2/5 de la quantité vendue partent à Brazzaville. Quelle fraction de la récolte part à Brazzaville, et combien de kilogrammes cela représente-t-il ?\n\n## Objectifs\n\n- Calculer une fraction d'une quantité.\n- Multiplier deux fractions.\n- Interpréter « les a/b de » comme une multiplication.\n\n## Je retiens\n\n- Prendre les **$\\dfrac{a}{b}$ d'une quantité** $Q$, c'est calculer **$\\dfrac{a}{b} \\times Q$** : on divise $Q$ par $b$ puis on multiplie par $a$. *Les $\\dfrac{3}{4}$ de 1 200 kg : $1\\,200 \\div 4 \\times 3 = 900$ kg.*\n- **Produit de deux fractions** : on multiplie les numérateurs entre eux et les dénominateurs entre eux.\n  *$\\dfrac{a}{b} \\times \\dfrac{c}{d} = \\dfrac{a \\times c}{b \\times d}$.*  *Exemple : $\\dfrac{2}{5} \\times \\dfrac{3}{4} = \\dfrac{6}{20} = \\dfrac{3}{10}$.*\n\n![Les 2/5 des 3/4 du rectangle : 6 cases sur 20, soit 2/5 × 3/4 = 6/20 = 3/10](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m5-fraction-produit.png?v=1)\n\n*Les 2/5 des 3/4 du rectangle : 6 cases sur 20, soit 2/5 × 3/4 = 6/20 = 3/10*\n\n- On peut **simplifier avant de multiplier** : *$\\dfrac{4}{9} \\times \\dfrac{3}{8} = \\dfrac{4 \\times 3}{9 \\times 8} = \\dfrac{4 \\times 3}{3 \\times 3 \\times 4 \\times 2} = \\dfrac{1}{6}$.*\n- Un entier $n$ vaut $\\dfrac{n}{1}$ : *$5 \\times \\dfrac{2}{3} = \\dfrac{10}{3}$.*\n- « Les $\\dfrac{a}{b}$ **des** $\\dfrac{c}{d}$ » se traduit par un **produit**.\n\n> **💡 Retour à la situation de départ**\n>\n> $\\dfrac{2}{5} \\times \\dfrac{3}{4} = \\dfrac{6}{20} = \\dfrac{3}{10}$ de la récolte ; $1\\,200 \\div 10 \\times 3 = 360$ kg.\n\n> **✏ À toi de jouer**\n>\n> 4 exercices corrigés et une situation d'évaluation t'attendent dans les **Exercices**, en bas de la page. Écris ta réponse avant d'ouvrir le corrigé.\n"
+ },
+ {
+  "table": "exercises",
+  "id": "799e166d-cb08-4278-9c07-6fcfd66df748",
+  "before": {
+   "id": "799e166d-cb08-4278-9c07-6fcfd66df748",
+   "title": "Exercice 3",
+   "statement": "Dans une classe de 48 élèves, les $\\dfrac{5}{12}$ sont des filles. Les $\\dfrac{3}{4}$ des filles portent des tresses. Combien de filles portent des tresses ?",
+   "difficulty": 2,
+   "order_index": 2,
+   "exercise_solutions": {
+    "solution": "Filles : $48 \\div 12 \\times 5 = 20$ ; avec tresses : $20 \\div 4 \\times 3 = 15$."
+   }
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "4129be95-1011-4ee2-b27f-bcba59e7aea8",
+  "before": {
+   "id": "4129be95-1011-4ee2-b27f-bcba59e7aea8",
+   "title": "Situation d'évaluation",
+   "statement": "M. Itoua touche un salaire de 180 000 F. Il consacre 1/3 de son salaire au loyer, 2/5 à la nourriture et 1/4 du reste aux transports.\n\n1. Calcule la somme consacrée au loyer et à la nourriture.\n2. Combien reste-t-il après ces deux dépenses ?\n3. Calcule la somme consacrée aux transports, puis ce qu'il lui reste à la fin.\n\n*Barème (10 pts) :* loyer et nourriture (4) · reste (2) · transports et reste final (4)",
+   "difficulty": 3,
+   "order_index": 4,
+   "exercise_solutions": {
+    "solution": "1. Loyer : $180\\,000 \\div 3 = 60\\,000$ F ; nourriture : $180\\,000 \\div 5 \\times 2 = 72\\,000$ F. 2. $180\\,000 - 60\\,000 - 72\\,000 = 48\\,000$ F. 3. Transports : $48\\,000 \\div 4 = 12\\,000$ F ; reste : $48\\,000 - 12\\,000 = 36\\,000$ F."
+   }
+  }
+ },
+ {
+  "id": "dc421f55-13a8-48d1-b3ca-68160173fa01",
+  "title": "Calcul littéral : expressions et distributivité",
+  "content": "> **🎯 Situation de départ**\n>\n> Au marché, un régime de bananes coûte *x* francs et un sac de charbon coûte 2 500 F. Maman achète 3 régimes et 2 sacs. Comment écrire le prix total sans connaître *x* ? Combien paie-t-elle si un régime coûte 1 500 F ?\n\n## Objectifs\n\n- Respecter les priorités opératoires.\n- Écrire et calculer une expression littérale.\n- Utiliser la distributivité pour développer et factoriser des expressions simples.\n\n## Je retiens\n\n**Priorités :** on calcule d'abord dans les **parenthèses**, puis les **multiplications et divisions**, enfin les **additions et soustractions** (de gauche à droite).\n\n*$5 + 3 \\times 4 = 5 + 12 = 17$ ; $(5 + 3) \\times 4 = 32$.*\n\n**Expression littérale :** une lettre désigne un nombre. On peut supprimer le signe $\\times$ devant une lettre ou une parenthèse : *$3 \\times x = 3x$ ; $2 \\times (a + b) = 2(a + b)$.*\n\n*Calculer $3x + 5$ pour $x = 4$ : $3 \\times 4 + 5 = 17$.*\n\n**Distributivité :** pour tous nombres $k$, $a$, $b$ :\n\n- *$k(a + b) = ka + kb$* et *$k(a - b) = ka - kb$* (**développer**) ;\n- *$ka + kb = k(a + b)$* (**factoriser**).\n\n> **✏ Exemple**\n>\n> $4(x + 3) = 4x + 12$ ; $7x - 7 \\times 2 = 7(x - 2)$ ; $5x + 3x = (5 + 3)x = 8x$.\n\n**Calcul mental :** *$13 \\times 101 = 13 \\times 100 + 13 \\times 1 = 1\\,313$.*\n\n![La distributivité vue avec des aires : l'aire k(a + b) est la somme des aires ka et kb](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m5-distributivite.png?v=1)\n\n*La distributivité vue avec des aires : l'aire k(a + b) est la somme des aires ka et kb*\n\n> **💡 Retour à la situation de départ**\n>\n> Prix total $= 3x + 2 \\times 2\\,500 = 3x + 5\\,000$. Pour $x = 1\\,500$ : $4\\,500 + 5\\,000 = 9\\,500$ F.\n\n> **✏ À toi de jouer**\n>\n> 4 exercices corrigés et une situation d'évaluation t'attendent dans les **Exercices**, en bas de la page. Écris ta réponse avant d'ouvrir le corrigé.\n"
+ },
+ {
+  "table": "exercises",
+  "id": "2537114a-c3fe-4467-bdb4-d03a18490760",
+  "before": {
+   "id": "2537114a-c3fe-4467-bdb4-d03a18490760",
+   "title": "Situation d'évaluation",
+   "statement": "Un menuisier de Talangaï fabrique des tables. Le bois de chaque table coûte *x* francs et il paie 4 000 F de vernis par table.\n\n1. Écris le coût de fabrication de 6 tables de deux façons (avec et sans parenthèses).\n2. Calcule ce coût si *x* = 15 000.\n3. Il vend chaque table 30 000 F. Quel est son bénéfice pour 6 tables ?\n\n*Barème (10 pts) :* deux écritures (4) · calcul du coût (3) · bénéfice (3)",
+   "difficulty": 3,
+   "order_index": 4,
+   "exercise_solutions": {
+    "solution": "1. $6(x + 4\\,000) = 6x + 24\\,000$. 2. $6 \\times 15\\,000 + 24\\,000 = 114\\,000$ F. 3. Vente : $6 \\times 30\\,000 = 180\\,000$ F ; bénéfice : $180\\,000 - 114\\,000 = 66\\,000$ F."
+   }
+  }
+ },
+ {
+  "id": "697763c0-7d5b-40bd-a9fe-23e98cd25dbf",
+  "title": "Proportionnalité et pourcentages",
+  "content": "> **🎯 Situation de départ**\n>\n> Au marché Total, 3 kg de tomates coûtent 1 800 F. Le commerçant annonce une remise de 15 % pour tout achat de plus de 5 kg. Combien paiera-t-on 8 kg de tomates ?\n\n## Objectifs\n\n- Reconnaître un tableau de proportionnalité et trouver le coefficient.\n- Calculer une quatrième proportionnelle.\n- Appliquer un pourcentage ; utiliser une échelle.\n\n## Je retiens\n\n- Deux grandeurs sont **proportionnelles** si on passe de l'une à l'autre en multipliant toujours par le **même nombre**, le **coefficient de proportionnalité**.\n\n| Masse (kg) | 1 | 3 | 8 |\n|---|---|---|---|\n| Prix (F) | 600 | 1 800 | 4 800 |\n\nCoefficient : 600 (prix au kilo).\n\n- **Quatrième proportionnelle** (produit en croix) : si $\\dfrac{a}{b} = \\dfrac{c}{d}$ alors *$d = \\dfrac{b \\times c}{a}$*.\n- **Pourcentage** : prendre *$t\\,\\%$* d'une quantité, c'est la multiplier par *$\\dfrac{t}{100}$*. *$15\\,\\%$ de $4\\,800 = 4\\,800 \\times \\dfrac{15}{100} = 720$.*\n- Une **remise** de $t\\,\\%$ : prix final = prix – remise. Une **augmentation** de $t\\,\\%$ : prix final = prix + augmentation.\n- **Échelle** d'un plan : distance sur le plan / distance réelle (même unité). *Échelle 1/50 000 : 1 cm représente 50 000 cm = 500 m.*\n- Le graphique d'une situation de proportionnalité est formé de points alignés avec l'origine.\n\n![Les points d'une situation de proportionnalité sont alignés avec l'origine du repère (prix du kilo : 600 F)](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m5-proportionnalite.png?v=1)\n\n*Les points d'une situation de proportionnalité sont alignés avec l'origine du repère (prix du kilo : 600 F)*\n\n> **💡 Retour à la situation de départ**\n>\n> Prix au kilo $1\\,800 \\div 3 = 600$ F ; 8 kg : 4 800 F ; remise : $4\\,800 \\times \\dfrac{15}{100} = 720$ F ; à payer : 4 080 F.\n\n> **✏ À toi de jouer**\n>\n> 4 exercices corrigés et une situation d'évaluation t'attendent dans les **Exercices**, en bas de la page. Écris ta réponse avant d'ouvrir le corrigé.\n"
+ },
+ {
+  "table": "exercises",
+  "id": "85761b6d-9e4d-43c7-91d0-b91b0d9ef20c",
+  "before": {
+   "id": "85761b6d-9e4d-43c7-91d0-b91b0d9ef20c",
+   "title": "Exercice 3",
+   "statement": "Calcule : *a)* 20 % de 3 500 F ; *b)* 12 % de 250 élèves ; *c)* une chemise à 8 000 F soldée à 25 %.",
+   "difficulty": 2,
+   "order_index": 2,
+   "exercise_solutions": {
+    "solution": "*a)* $3\\,500 \\times \\dfrac{20}{100} = 700$ F ; *b)* $250 \\times \\dfrac{12}{100} = 30$ élèves ; *c)* remise : $8\\,000 \\times \\dfrac{25}{100} = 2\\,000$ F ; prix : 6 000 F."
+   }
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "a75e7823-6715-4855-aecb-8da10e66f96e",
+  "before": {
+   "id": "a75e7823-6715-4855-aecb-8da10e66f96e",
+   "title": "Situation d'évaluation",
+   "statement": "Une famille consomme 18 m³ d'eau en 30 jours. Le m³ coûte 450 F. La société d'eau annonce une hausse de 8 %.\n\n1. Combien de m³ la famille consomme-t-elle en 45 jours (même rythme) ?\n2. Calcule le prix actuel de 18 m³.\n3. Calcule le nouveau prix du m³ puis le nouveau prix de 18 m³.\n\n*Barème (10 pts) :* consommation (3) · prix actuel (2) · nouveau prix du m³ (3) · nouveau prix total (2)",
+   "difficulty": 3,
+   "order_index": 4,
+   "exercise_solutions": {
+    "solution": "1. $18 \\times \\dfrac{45}{30} = 27$ m³. 2. $18 \\times 450 = 8\\,100$ F. 3. Hausse : $450 \\times \\dfrac{8}{100} = 36$ F ; nouveau prix : 486 F le m³ ; $18 \\times 486 = 8\\,748$ F."
+   }
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "1b26b10c-ff7d-4616-9223-b3efa4ff407a",
+  "before": {
+   "id": "1b26b10c-ff7d-4616-9223-b3efa4ff407a",
+   "title": "Exercice 2",
+   "statement": "Peut-on construire un triangle avec : *a)* 4 ; 5 ; 8 cm ? *b)* 3 ; 4 ; 7 cm ? *c)* 2 ; 9 ; 6 cm ?",
+   "difficulty": 1,
+   "order_index": 1,
+   "exercise_solutions": {
+    "solution": "*a)* $8 < 4 + 5 = 9$ : oui ; *b)* $7 = 3 + 4$ : triangle « aplati » (les points sont alignés), pas de vrai triangle ; *c)* $9 > 2 + 6 = 8$ : non."
+   }
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "61dff9b1-e4be-43f5-b494-1c4b8627f5d7",
+  "before": {
+   "id": "61dff9b1-e4be-43f5-b494-1c4b8627f5d7",
+   "title": "Exercice 1",
+   "statement": "Calcule l'aire : *a)* d'un parallélogramme de base 8 cm et de hauteur 5 cm ; *b)* d'un triangle de base 12 m et de hauteur 7 m ; *c)* d'un disque de rayon 3 cm.",
+   "difficulty": 1,
+   "order_index": 0,
+   "exercise_solutions": {
+    "solution": "*a)* 40 cm² ; *b)* $12 \\times 7 \\div 2 = 42$ m² ; *c)* $3{,}14 \\times 3^2 = 28{,}26$ cm²."
+   }
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "45c3fa28-6cc3-4f96-8398-681150911dcb",
+  "before": {
+   "id": "45c3fa28-6cc3-4f96-8398-681150911dcb",
+   "title": "Exercice 2",
+   "statement": "Calcule le périmètre d'une roue de vélo de 60 cm de diamètre. Combien de tours fait-elle pour 1 km ?",
+   "difficulty": 1,
+   "order_index": 1,
+   "exercise_solutions": {
+    "solution": "$3{,}14 \\times 60 = 188{,}4$ cm. 1 km $= 100\\,000$ cm ; $100\\,000 \\div 188{,}4 \\approx 531$ tours."
+   }
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "5568100f-3b09-4531-af70-df947ce11518",
+  "before": {
+   "id": "5568100f-3b09-4531-af70-df947ce11518",
+   "title": "Exercice 3",
+   "statement": "Un prisme droit a pour base un triangle rectangle dont les côtés de l'angle droit mesurent 3 cm et 4 cm ; sa hauteur est 10 cm. Calcule son volume.",
+   "difficulty": 2,
+   "order_index": 2,
+   "exercise_solutions": {
+    "solution": "Base : $3 \\times 4 \\div 2 = 6$ cm² ; volume : $6 \\times 10 = 60$ cm³."
+   }
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "4db67882-59f2-4638-b453-2ee84557a2a7",
+  "before": {
+   "id": "4db67882-59f2-4638-b453-2ee84557a2a7",
+   "title": "Situation d'évaluation",
+   "statement": "Pour la cantine du collège, on achète une cuve cylindrique de rayon 0,8 m et de hauteur 1,5 m, et une citerne en forme de pavé droit de 2 m × 1,2 m × 1 m.\n\n1. Calcule le volume de chacune en m³ puis en litres.\n2. Laquelle contient le plus d'eau ?\n3. L'eau coûte 450 F le m³. Combien coûte le remplissage des deux ?\n\n*Barème (10 pts) :* volume du cylindre (3) · volume du pavé (2) · conversions et comparaison (2) · coût (3)",
+   "difficulty": 3,
+   "order_index": 4,
+   "exercise_solutions": {
+    "solution": "1. Cylindre : $3{,}14 \\times 0{,}8^2 \\times 1{,}5 = 3{,}0144$ m³, soit 3 014,4 L. Pavé : $2 \\times 1{,}2 \\times 1 = 2{,}4$ m³, soit 2 400 L. 2. La cuve cylindrique. 3. $(3{,}0144 + 2{,}4) \\times 450 = 5{,}4144 \\times 450 \\approx 2\\,436$ F."
+   }
+  }
+ },
+ {
+  "id": "360473d7-0031-4248-bbdd-00b64c0b0fc9",
+  "title": "Statistiques : effectifs, fréquences, diagrammes",
+  "content": "> **🎯 Situation de départ**\n>\n> Le professeur principal a relevé le moyen de transport des 40 élèves de la classe : 18 à pied, 10 en bus, 8 en taxi-moto, 4 en voiture. Le directeur veut un graphique clair pour la réunion des parents. Lequel choisir et comment le construire ?\n\n## Objectifs\n\n- Organiser des données dans un tableau d'effectifs et de fréquences.\n- Calculer une fréquence en pourcentage.\n- Construire et lire un diagramme en bâtons, un diagramme circulaire.\n\n## Je retiens\n\n- La **population** est l'ensemble étudié ; le **caractère** est ce qu'on observe (moyen de transport, note…).\n- L'**effectif** d'une valeur est le nombre de fois où elle apparaît ; l'**effectif total** est la somme des effectifs.\n- La **fréquence** $= \\dfrac{\\text{effectif}}{\\text{effectif total}}$. En pourcentage : $\\times 100$. La somme des fréquences vaut 1 (ou 100 %).\n- **Diagramme en bâtons** : la hauteur de chaque bâton est proportionnelle à l'effectif.\n- **Diagramme circulaire** : l'angle de chaque secteur est proportionnel à l'effectif : *angle $=$ fréquence $\\times$ 360°*.\n- **Moyenne** : $\\dfrac{\\text{somme des valeurs}}{\\text{effectif total}}$.\n\n![Comment 30 élèves viennent au collège : le même relevé en diagramme en bâtons et en diagramme circulaire (À pied : 12/30 × 360° = 144°)](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m5-diagrammes.png?v=1)\n\n*Comment 30 élèves viennent au collège : le même relevé en diagramme en bâtons et en diagramme circulaire (À pied : 12/30 × 360° = 144°)*\n\n> **💡 Retour à la situation de départ**\n>\n> Un diagramme circulaire montre bien les parts de chaque moyen de transport (voir exercices 1 et 2).\n\n> **✏ À toi de jouer**\n>\n> 4 exercices corrigés et une situation d'évaluation t'attendent dans les **Exercices**, en bas de la page. Écris ta réponse avant d'ouvrir le corrigé.\n"
+ },
+ {
+  "table": "exercises",
+  "id": "1792f43a-8018-499f-8371-2ec49fe83305",
+  "before": {
+   "id": "1792f43a-8018-499f-8371-2ec49fe83305",
+   "title": "Exercice 2",
+   "statement": "Calcule l'angle de chaque secteur du diagramme circulaire.",
+   "difficulty": 1,
+   "order_index": 1,
+   "exercise_solutions": {
+    "solution": "$0{,}45 \\times 360 = 162$° ; $0{,}25 \\times 360 = 90$° ; $0{,}2 \\times 360 = 72$° ; $0{,}1 \\times 360 = 36$° (total 360°)."
+   }
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "05790cf0-762d-4b9a-b49e-2ae739a7572c",
+  "before": {
+   "id": "05790cf0-762d-4b9a-b49e-2ae739a7572c",
+   "title": "Situation d'évaluation",
+   "statement": "Un vendeur de jus de gingembre note ses ventes de la semaine : lundi 25 bouteilles, mardi 30, mercredi 20, jeudi 35, vendredi 50, samedi 40.\n\n1. Calcule le nombre total de bouteilles vendues et la moyenne par jour.\n2. Calcule la fréquence en % des ventes du vendredi.\n3. Construis un diagramme en bâtons (1 cm pour 10 bouteilles).\n\n*Barème (10 pts) :* total et moyenne (4) · fréquence (2) · diagramme (4)",
+   "difficulty": 3,
+   "order_index": 4,
+   "exercise_solutions": {
+    "solution": "1. Total : $25 + 30 + 20 + 35 + 50 + 40 = 200$ bouteilles ; moyenne : $200 \\div 6 \\approx 33{,}3$ bouteilles. 2. $\\dfrac{50}{200} = 0{,}25 = 25\\,\\%$. 3. Bâtons de 2,5 ; 3 ; 2 ; 3,5 ; 5 ; 4 cm."
+   }
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "287a569e-b2a2-4c0b-b983-f0d144395691",
+  "before": {
+   "id": "287a569e-b2a2-4c0b-b983-f0d144395691",
+   "title": "Exercice 1 — Nombres (6 pts)",
+   "statement": "1. Calcule : $A = -8 + 13 - 6$ ; $B = (-2{,}5) - (-7)$. (2 pts)\n2. Calcule et donne le résultat sous forme irréductible : $C = \\dfrac{2}{3} + \\dfrac{5}{12}$ ; $D = \\dfrac{7}{8} \\times \\dfrac{4}{21}$. (2 pts)\n3. Développe $3(4x - 2)$ puis calcule sa valeur pour $x = 1{,}5$. (2 pts)",
+   "difficulty": 2,
+   "order_index": 0,
+   "exercise_solutions": {
+    "solution": "1. $A = 13 - 14 = -1$ ; $B = -2{,}5 + 7 = 4{,}5$. 2. $C = \\dfrac{8}{12} + \\dfrac{5}{12} = \\dfrac{13}{12}$ ; $D = \\dfrac{28}{168} = \\dfrac{1}{6}$. 3. $12x - 6$ ; pour $x = 1{,}5$ : $18 - 6 = 12$."
+   }
+  }
+ },
+ {
+  "id": "fc7e5b11-3e29-476b-8824-9aaa1fd40577",
+  "title": "Multiplication et division des nombres relatifs",
+  "content": "> **🎯 Situation de départ**\n>\n> Un commerçant de Ouenzé perd 2 500 F chaque jour pendant 6 jours à cause d'une panne de son congélateur. Comment écrire cette perte totale avec des nombres relatifs ? Et si on veut savoir combien il perdait par jour en connaissant la perte totale ?\n\n## Objectifs\n\n- Multiplier et diviser des nombres relatifs.\n- Appliquer la règle des signes à un produit de plusieurs facteurs.\n- Calculer une expression en respectant les priorités.\n\n## Je retiens\n\n- **Produit de deux relatifs** : on multiplie les distances à zéro ; le signe est donné par la **règle des signes** :\n  - deux nombres de **même signe** → produit **positif** : $(-3) \\times (-4) = +12$ ; $(+3) \\times (+4) = +12$ ;\n  - deux nombres de **signes contraires** → produit **négatif** : $(-3) \\times (+4) = -12$.\n- **Produit de plusieurs facteurs** : il est **positif** si le nombre de facteurs négatifs est **pair**, **négatif** s'il est **impair**. *$(-2) \\times (-1) \\times (-5) = -10$ (trois facteurs négatifs).*\n- **Quotient** : même règle des signes. $(-15) \\div (-3) = 5$ ; $18 \\div (-6) = -3$. Diviser par 0 est impossible.\n- **Inverse** d'un nombre non nul *a* : $\\dfrac{1}{a}$. L'inverse de $-4$ est $-\\dfrac{1}{4}$.\n- **Priorités** : parenthèses, puis multiplications et divisions, puis additions et soustractions.\n  *$-3 + 4 \\times (-2) = -3 + (-8) = -11$.*\n\n![La règle des signes, valable pour le produit et pour le quotient de deux nombres relatifs](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m4-regle-signes.png?v=1)\n\n*La règle des signes, valable pour le produit et pour le quotient de deux nombres relatifs*\n\n> **💡 Retour à la situation de départ**\n>\n> $6 \\times (-2\\,500) = -15\\,000$ F ; $(-15\\,000) \\div 6 = -2\\,500$ F par jour.\n\n> **✏ À toi de jouer**\n>\n> 4 exercices corrigés et une situation d'évaluation t'attendent dans les **Exercices**, en bas de la page. Écris ta réponse avant d'ouvrir le corrigé.\n"
+ },
+ {
+  "table": "exercises",
+  "id": "17a76f49-4237-4d9d-b11e-01d0969f1a8b",
+  "before": {
+   "id": "17a76f49-4237-4d9d-b11e-01d0969f1a8b",
+   "title": "Exercice 4",
+   "statement": "Calcule : $A = 5 - 3 \\times (-4)$ ; $B = (-2 - 6) \\times (-3)$ ; $C = -12 \\div (2 - 6) + 1$.",
+   "difficulty": 2,
+   "order_index": 3,
+   "exercise_solutions": {
+    "solution": "$A = 5 + 12 = 17$ ; $B = (-8) \\times (-3) = 24$ ; $C = -12 \\div (-4) + 1 = 3 + 1 = 4$."
+   }
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "2b3412ed-7afa-4489-b54f-315d736200b7",
+  "before": {
+   "id": "2b3412ed-7afa-4489-b54f-315d736200b7",
+   "title": "Situation d'évaluation",
+   "statement": "La température à Brazzaville est de 24 °C. Un avion décolle ; la température baisse de 6,5 °C chaque fois qu'il monte de 1 000 m.\n\n1. Écris la variation de température pour une montée de 1 000 m avec un relatif.\n2. Calcule la température à 4 000 m, puis à 10 000 m.\n3. À quelle altitude la température est-elle de –15 °C ?\n\n*Barème (10 pts) :* écriture du relatif (2) · deux températures (4) · altitude (4)",
+   "difficulty": 3,
+   "order_index": 4,
+   "exercise_solutions": {
+    "solution": "1. $-6{,}5$ °C. 2. 4 000 m : $24 + 4 \\times (-6{,}5) = 24 - 26 = -2$ °C ; 10 000 m : $24 + 10 \\times (-6{,}5) = 24 - 65 = -41$ °C. 3. On cherche le nombre *n* de tranches de 1 000 m tel que $24 + n \\times (-6{,}5) = -15$, soit $n \\times 6{,}5 = 39$, $n = 6$ : altitude 6 000 m."
+   }
+  }
+ },
+ {
+  "id": "2e825f2f-6d19-4168-bf90-16adc5cb9860",
+  "title": "Calculs sur les fractions (quotients)",
+  "content": "> **🎯 Situation de départ**\n>\n> Une couturière de Poto-Poto possède 3/4 de mètre de tissu wax. Il lui faut 1/8 de mètre pour un nœud de cheveux. Combien de nœuds peut-elle fabriquer ?\n\n## Objectifs\n\n- Additionner, soustraire, multiplier des quotients relatifs.\n- Diviser par une fraction.\n- Enchaîner les opérations en respectant les priorités.\n\n## Je retiens\n\n- **Signe** : $-\\dfrac{a}{b} = \\dfrac{-a}{b} = \\dfrac{a}{-b}$ ; $\\dfrac{-a}{-b} = \\dfrac{a}{b}$.\n- **Addition / soustraction** : au même dénominateur : $\\dfrac{a}{d} + \\dfrac{b}{d} = \\dfrac{a + b}{d}$.\n- **Multiplication** : $\\dfrac{a}{b} \\times \\dfrac{c}{d} = \\dfrac{a \\times c}{b \\times d}$. On simplifie avant de calculer.\n- **Inverse** de $\\dfrac{a}{b}$ ($a \\ne 0$) : $\\dfrac{b}{a}$.\n- **Division** : diviser par une fraction, c'est **multiplier par son inverse** :\n  $\\dfrac{a}{b} \\div \\dfrac{c}{d} = \\dfrac{a}{b} \\times \\dfrac{d}{c}$.\n  *Exemple : $\\dfrac{3}{4} \\div \\dfrac{1}{8} = \\dfrac{3}{4} \\times \\dfrac{8}{1} = \\dfrac{24}{4} = 6$.*\n\n- Une **fraction de fraction** : $\\dfrac{a/b}{c/d}$ se calcule comme une division.\n- On donne le résultat sous forme **irréductible**.\n\n> **💡 Retour à la situation de départ**\n>\n> $\\dfrac{3}{4} \\div \\dfrac{1}{8} = 6$ nœuds.\n\n> **✏ À toi de jouer**\n>\n> 4 exercices corrigés et une situation d'évaluation t'attendent dans les **Exercices**, en bas de la page. Écris ta réponse avant d'ouvrir le corrigé.\n"
+ },
+ {
+  "table": "exercises",
+  "id": "ddc2a994-28f3-4d8a-9568-aeb534be4415",
+  "before": {
+   "id": "ddc2a994-28f3-4d8a-9568-aeb534be4415",
+   "title": "Exercice 3",
+   "statement": "Calcule : *a)* $\\dfrac{2}{5} \\div \\dfrac{4}{15}$ ; *b)* $\\left(-\\dfrac{3}{7}\\right) \\div 6$ ; *c)* $5 \\div \\left(-\\dfrac{10}{3}\\right)$.",
+   "difficulty": 2,
+   "order_index": 2,
+   "exercise_solutions": {
+    "solution": "*a)* $\\dfrac{2}{5} \\times \\dfrac{15}{4} = \\dfrac{30}{20} = \\dfrac{3}{2}$ ; *b)* $-\\dfrac{3}{7} \\times \\dfrac{1}{6} = -\\dfrac{3}{42} = -\\dfrac{1}{14}$ ; *c)* $5 \\times \\left(-\\dfrac{3}{10}\\right) = -\\dfrac{15}{10} = -\\dfrac{3}{2}$."
+   }
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "bf925250-13c9-4b47-b324-75ef8c16b982",
+  "before": {
+   "id": "bf925250-13c9-4b47-b324-75ef8c16b982",
+   "title": "Exercice 4",
+   "statement": "Calcule : $A = \\dfrac{1}{2} + \\dfrac{3}{4} \\times \\dfrac{2}{9}$ ; $B = \\left(\\dfrac{1}{2} + \\dfrac{3}{4}\\right) \\times \\dfrac{2}{9}$ ; $C = \\left(\\dfrac{2}{3} - 1\\right) \\div \\dfrac{1}{6}$.",
+   "difficulty": 2,
+   "order_index": 3,
+   "exercise_solutions": {
+    "solution": "$A = \\dfrac{1}{2} + \\dfrac{6}{36} = \\dfrac{1}{2} + \\dfrac{1}{6} = \\dfrac{3}{6} + \\dfrac{1}{6} = \\dfrac{4}{6} = \\dfrac{2}{3}$ ; $B = \\dfrac{5}{4} \\times \\dfrac{2}{9} = \\dfrac{10}{36} = \\dfrac{5}{18}$ ; $C = \\left(-\\dfrac{1}{3}\\right) \\times 6 = -2$."
+   }
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "ba556d74-9c99-4bd8-aa35-1a52a74b8d79",
+  "before": {
+   "id": "ba556d74-9c99-4bd8-aa35-1a52a74b8d79",
+   "title": "Situation d'évaluation",
+   "statement": "Un champ de 2 hectares appartient à une famille. Le père en garde 2/5 pour lui et partage le reste également entre ses 4 enfants.\n\n1. Quelle fraction du champ reçoit chaque enfant ?\n2. Quelle surface (en m²) reçoit chaque enfant ?\n3. L'aîné cultive les 5/6 de sa part en manioc. Quelle fraction du champ total est cultivée en manioc par l'aîné ?\n\n*Barème (10 pts) :* fraction par enfant (4) · surface (3) · fraction cultivée (3)",
+   "difficulty": 3,
+   "order_index": 4,
+   "exercise_solutions": {
+    "solution": "1. Reste : $1 - \\dfrac{2}{5} = \\dfrac{3}{5}$ ; par enfant : $\\dfrac{3}{5} \\div 4 = \\dfrac{3}{20}$. 2. 2 ha $= 20\\,000$ m² ; $20\\,000 \\times \\dfrac{3}{20} = 3\\,000$ m². 3. $\\dfrac{5}{6} \\times \\dfrac{3}{20} = \\dfrac{15}{120} = \\dfrac{1}{8}$."
+   }
+  }
+ },
+ {
+  "id": "5bff51cc-b514-4000-a60b-4fd5350e79f1",
+  "title": "Les puissances",
+  "content": "> **🎯 Situation de départ**\n>\n> Une rumeur circule sur WhatsApp : chaque personne qui la reçoit la transfère à 3 personnes en une heure. Combien de personnes la reçoivent à la 6e heure ? Et comment écrire simplement la distance Terre-Soleil, environ 150 000 000 km ?\n\n## Objectifs\n\n- Calculer des puissances d'exposant entier (positif ou négatif).\n- Utiliser les puissances de 10 et l'écriture scientifique.\n- Utiliser les règles de calcul sur les puissances (cas simples).\n\n## Je retiens\n\n- Pour *n* entier $\\ge 1$ : **$a^n = a \\times a \\times \\ldots \\times a$** (*n* facteurs). *a* est la base, *n* l'exposant. *$2^5 = 32$ ; $(-3)^2 = 9$ ; $-3^2 = -9$.*\n- Conventions : **$a^1 = a$** ; **$a^0 = 1$** ($a \\ne 0$) ; **$a^{-n} = \\dfrac{1}{a^n}$**. *$2^{-3} = \\dfrac{1}{8}$.*\n- **Signe** : $(-a)^n$ est positif si *n* est pair, négatif si *n* est impair.\n- **Puissances de 10** : $10^n = 1$ suivi de *n* zéros ; $10^{-n} = 0{,}00\\ldots01$ (*n* chiffres après la virgule). *$10^4 = 10\\,000$ ; $10^{-3} = 0{,}001$.*\n- **Règles** (même base) : $a^m \\times a^n = a^{m+n}$ ; $\\dfrac{a^m}{a^n} = a^{m-n}$ ; $(a^m)^n = a^{m \\times n}$. *$10^3 \\times 10^5 = 10^8$ ; $\\dfrac{10^7}{10^2} = 10^5$.*\n- **Écriture scientifique** : $a \\times 10^n$ avec **$1 \\le a < 10$**. *$150\\,000\\,000 = 1{,}5 \\times 10^8$ ; $0{,}00042 = 4{,}2 \\times 10^{-4}$.*\n\n![Les puissances de 10 : chaque pas vers la droite multiplie par 10](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m4-puissances-10.png?v=1)\n\n*Les puissances de 10 : chaque pas vers la droite multiplie par 10*\n\n> **💡 Retour à la situation de départ**\n>\n> À la 6e heure, $3^6 = 729$ nouvelles personnes ; distance Terre-Soleil $\\approx 1{,}5 \\times 10^8$ km.\n\n> **✏ À toi de jouer**\n>\n> 4 exercices corrigés et une situation d'évaluation t'attendent dans les **Exercices**, en bas de la page. Écris ta réponse avant d'ouvrir le corrigé.\n"
+ },
+ {
+  "table": "exercises",
+  "id": "55078686-8d73-43ab-9604-75c29d85698a",
+  "before": {
+   "id": "55078686-8d73-43ab-9604-75c29d85698a",
+   "title": "Exercice 4",
+   "statement": "La population du Congo est d'environ $6 \\times 10^6$ habitants ; celle du Nigeria d'environ $2{,}3 \\times 10^8$. Combien de fois plus d'habitants le Nigeria compte-t-il (environ) ?",
+   "difficulty": 2,
+   "order_index": 3,
+   "exercise_solutions": {
+    "solution": "$\\dfrac{2{,}3 \\times 10^8}{6 \\times 10^6} = \\dfrac{2{,}3}{6} \\times 10^2 \\approx 0{,}38 \\times 100 \\approx 38$ fois."
+   }
+  }
+ },
+ {
+  "id": "30249d64-f94b-44dc-86d5-87488f4ac399",
+  "title": "Calcul littéral : développer, réduire, factoriser",
+  "content": "> **🎯 Situation de départ**\n>\n> Un terrain rectangulaire mesure (x + 5) m de long et (x + 2) m de large. Le propriétaire veut savoir son aire en fonction de x, sans parenthèses, pour calculer rapidement l'aire pour différentes valeurs de x.\n\n## Objectifs\n\n- Réduire une expression littérale.\n- Développer avec la simple et la double distributivité.\n- Supprimer des parenthèses précédées d'un signe – ; factoriser par un facteur commun.\n\n## Je retiens\n\n- **Réduire** : regrouper les termes semblables. *$3x + 5 - x + 2 = 2x + 7$ ; $4x^2 - x^2 + 3x = 3x^2 + 3x$.*\n- **Notations** : $x \\times x = x^2$ ; $3 \\times x \\times x = 3x^2$.\n- **Suppression de parenthèses** :\n  - précédées de + : on les supprime sans changer les signes : *$+(a - b) = a - b$* ;\n  - précédées de – : on change tous les signes : *$-(a - b + c) = -a + b - c$*.\n- **Simple distributivité** : $k(a + b) = ka + kb$. *$-3(2x - 5) = -6x + 15$.*\n- **Double distributivité** : $(a + b)(c + d) = ac + ad + bc + bd$.\n  *$(x + 5)(x + 2) = x^2 + 2x + 5x + 10 = x^2 + 7x + 10$.*\n\n![La double distributivité vue avec des aires : chaque terme de la première parenthèse multiplie chaque terme de la seconde](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m4-double-distributivite.png?v=1)\n\n*La double distributivité vue avec des aires : chaque terme de la première parenthèse multiplie chaque terme de la seconde*\n\n- **Factoriser** : écrire sous forme de produit en mettant en évidence un **facteur commun** : *$6x + 9 = 3(2x + 3)$ ; $x^2 - 4x = x(x - 4)$.*\n- Pour vérifier un calcul, on peut remplacer x par une valeur simple dans les deux expressions.\n\n> **💡 Retour à la situation de départ**\n>\n> $(x + 5)(x + 2) = x^2 + 7x + 10$.\n\n> **✏ À toi de jouer**\n>\n> 4 exercices corrigés et une situation d'évaluation t'attendent dans les **Exercices**, en bas de la page. Écris ta réponse avant d'ouvrir le corrigé.\n"
+ },
+ {
+  "table": "exercises",
+  "id": "fdf86afe-1148-4ace-be0c-fd847fb5f90b",
+  "before": {
+   "id": "fdf86afe-1148-4ace-be0c-fd847fb5f90b",
+   "title": "Exercice 3",
+   "statement": "Développe et réduis : *a)* $(x + 3)(x + 4)$ ; *b)* $(2x - 1)(x + 5)$ ; *c)* $(3 - x)(2 - x)$.",
+   "difficulty": 2,
+   "order_index": 2,
+   "exercise_solutions": {
+    "solution": "*a)* $x^2 + 4x + 3x + 12 = x^2 + 7x + 12$ ; *b)* $2x^2 + 10x - x - 5 = 2x^2 + 9x - 5$ ; *c)* $6 - 3x - 2x + x^2 = x^2 - 5x + 6$."
+   }
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "c9d811ea-7d9b-4f65-a022-28ab6c985d6f",
+  "before": {
+   "id": "c9d811ea-7d9b-4f65-a022-28ab6c985d6f",
+   "title": "Situation d'évaluation",
+   "statement": "Un menuisier fabrique une table carrée de côté x dm et ajoute une bordure de 1 dm tout autour.\n\n1. Exprime le côté de la table avec la bordure en fonction de x.\n2. Exprime l'aire totale et développe-la.\n3. Exprime l'aire de la bordure seule et réduis-la.\n4. Calcule l'aire de la bordure pour x = 8.\n\n*Barème (10 pts) :* côté (2) · aire développée (3) · aire de la bordure (3) · calcul (2)",
+   "difficulty": 3,
+   "order_index": 4,
+   "exercise_solutions": {
+    "solution": "1. $x + 2$ (1 dm de chaque côté). 2. $(x + 2)(x + 2) = x^2 + 2x + 2x + 4 = x^2 + 4x + 4$. 3. $x^2 + 4x + 4 - x^2 = 4x + 4$. 4. $4 \\times 8 + 4 = 36$ dm²."
+   }
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "37c36f0e-f620-4d4f-8015-e9757a40becd",
+  "before": {
+   "id": "37c36f0e-f620-4d4f-8015-e9757a40becd",
+   "title": "Exercice 1 (5 pts)",
+   "statement": "Calcule : $A = (-6) \\times (-0{,}5) \\times (-4)$ ; $B = -20 \\div 4 - 3 \\times (-2)$ ; $C = (-1)^7 + (-2)^2$.",
+   "difficulty": 2,
+   "order_index": 0,
+   "exercise_solutions": {
+    "solution": "$A = 3 \\times (-4) = -12$ ; $B = -5 + 6 = 1$ ; $C = -1 + 4 = 3$."
+   }
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "7b232cb8-ac5c-43be-98bd-defe3f4ba4af",
+  "before": {
+   "id": "7b232cb8-ac5c-43be-98bd-defe3f4ba4af",
+   "title": "Exercice 2 (5 pts)",
+   "statement": "Calcule et donne le résultat sous forme irréductible : $D = \\dfrac{5}{6} - \\dfrac{1}{4} \\times \\dfrac{2}{3}$ ; $E = \\left(-\\dfrac{3}{4}\\right) \\div \\dfrac{9}{8}$ ; $F = \\left(1 - \\dfrac{1}{3}\\right) \\div \\left(1 + \\dfrac{1}{3}\\right)$.",
+   "difficulty": 2,
+   "order_index": 1,
+   "exercise_solutions": {
+    "solution": "$D = \\dfrac{5}{6} - \\dfrac{2}{12} = \\dfrac{10}{12} - \\dfrac{2}{12} = \\dfrac{8}{12} = \\dfrac{2}{3}$ ; $E = -\\dfrac{3}{4} \\times \\dfrac{8}{9} = -\\dfrac{24}{36} = -\\dfrac{2}{3}$ ; $F = \\dfrac{2}{3} \\div \\dfrac{4}{3} = \\dfrac{2}{3} \\times \\dfrac{3}{4} = \\dfrac{1}{2}$."
+   }
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "432070b0-5fa8-4d50-a66e-11ee60abc540",
+  "before": {
+   "id": "432070b0-5fa8-4d50-a66e-11ee60abc540",
+   "title": "Exercice 4 (6 pts)",
+   "statement": "On donne $G = (2x + 3)(x - 4) - 2x^2$.\n\n1. Développe et réduis G. (3 pts)\n2. Calcule G pour x = –1. (1 pt)\n3. Factorise $10x - 15$. (2 pts)",
+   "difficulty": 2,
+   "order_index": 3,
+   "exercise_solutions": {
+    "solution": "1. $(2x + 3)(x - 4) = 2x^2 - 8x + 3x - 12 = 2x^2 - 5x - 12$ ; $G = -5x - 12$. 2. $G = 5 - 12 = -7$. 3. $5(2x - 3)$."
+   }
+  }
+ },
+ {
+  "id": "f0cbcbeb-4053-4df4-af2f-64b1acc17cec",
+  "title": "Les équations du premier degré",
+  "content": "> **🎯 Situation de départ**\n>\n> Au marché, Bénie achète 3 kg de riz et paie avec un billet de 5 000 F. La vendeuse lui rend 2 300 F. Quel est le prix d'un kilogramme de riz ? Comment mettre ce problème en équation ?\n\n## Objectifs\n\n- Tester si un nombre est solution d'une équation.\n- Résoudre une équation du type ax + b = cx + d.\n- Mettre un problème en équation et le résoudre.\n\n## Je retiens\n\n- Une **équation** est une égalité où figure un nombre inconnu, noté par une lettre. **Résoudre** l'équation, c'est trouver toutes les valeurs de l'inconnue qui rendent l'égalité vraie (les **solutions**).\n- **Règles** : on obtient une équation équivalente si :\n  - on **ajoute ou soustrait** le même nombre aux deux membres ;\n  - on **multiplie ou divise** les deux membres par le même nombre **non nul**.\n- **Méthode** :\n  1. développer et réduire chaque membre ;\n  2. regrouper les termes en x d'un côté, les nombres de l'autre ;\n  3. diviser par le coefficient de x ;\n  4. **vérifier**.\n  *Exemple : $5x - 3 = 2x + 9 \\rightarrow 5x - 2x = 9 + 3 \\rightarrow 3x = 12 \\rightarrow x = 4$. Vérification : $5 \\times 4 - 3 = 17$ et $2 \\times 4 + 9 = 17$.*\n\n![Une équation est comme une balance équilibrée : ce qu'on fait d'un côté, on le fait de l'autre](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m4-balance.png?v=1)\n\n*Une équation est comme une balance équilibrée : ce qu'on fait d'un côté, on le fait de l'autre*\n\n- **Mise en équation** : choisir l'inconnue (dire ce qu'elle représente) ; traduire l'énoncé par une équation ; résoudre ; vérifier et rédiger une phrase-réponse.\n\n> **💡 Retour à la situation de départ**\n>\n> Soit p le prix d'un kilo : $5\\,000 - 3p = 2\\,300 \\rightarrow 3p = 2\\,700 \\rightarrow p = 900$ F.\n\n> **✏ À toi de jouer**\n>\n> 4 exercices corrigés et une situation d'évaluation t'attendent dans les **Exercices**, en bas de la page. Écris ta réponse avant d'ouvrir le corrigé.\n"
+ },
+ {
+  "table": "exercises",
+  "id": "f8d8a360-1b2f-4320-8196-5236573350fa",
+  "before": {
+   "id": "f8d8a360-1b2f-4320-8196-5236573350fa",
+   "title": "Exercice 3",
+   "statement": "Résous : *a)* $7x - 4 = 3x + 8$ ; *b)* $2(x - 3) = 5x + 9$ ; *c)* $4 - (x + 1) = 2x$.",
+   "difficulty": 2,
+   "order_index": 2,
+   "exercise_solutions": {
+    "solution": "*a)* $4x = 12$, $x = 3$ ; *b)* $2x - 6 = 5x + 9 \\rightarrow -3x = 15 \\rightarrow x = -5$ ; *c)* $3 - x = 2x \\rightarrow 3 = 3x \\rightarrow x = 1$."
+   }
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "1c707777-524c-41bd-b4dd-f232a12a821b",
+  "before": {
+   "id": "1c707777-524c-41bd-b4dd-f232a12a821b",
+   "title": "Exercice 4",
+   "statement": "Trois nombres entiers consécutifs ont pour somme 135. Quels sont-ils ?",
+   "difficulty": 2,
+   "order_index": 3,
+   "exercise_solutions": {
+    "solution": "$x + (x + 1) + (x + 2) = 135 \\rightarrow 3x + 3 = 135 \\rightarrow x = 44$ : 44, 45, 46."
+   }
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "622c5037-a711-47a8-831e-cf36aa61a8ac",
+  "before": {
+   "id": "622c5037-a711-47a8-831e-cf36aa61a8ac",
+   "title": "Situation d'évaluation",
+   "statement": "Pour la fête de la classe, les 42 élèves cotisent. Les filles donnent 500 F chacune et les garçons 700 F chacun. La cagnotte contient 24 600 F.\n\n1. On note x le nombre de filles. Exprime le nombre de garçons en fonction de x.\n2. Écris une équation traduisant le problème.\n3. Résous-la et donne le nombre de filles et de garçons.\n4. Vérifie ta réponse.\n\n*Barème (10 pts) :* expression du nombre de garçons (2) · équation (3) · résolution (3) · vérification et phrase-réponse (2)",
+   "difficulty": 3,
+   "order_index": 4,
+   "exercise_solutions": {
+    "solution": "1. $42 - x$. 2. $500x + 700(42 - x) = 24\\,600$. 3. $500x + 29\\,400 - 700x = 24\\,600 \\rightarrow -200x = -4\\,800 \\rightarrow x = 24$ : 24 filles et 18 garçons. 4. $24 \\times 500 + 18 \\times 700 = 12\\,000 + 12\\,600 = 24\\,600$ F."
+   }
+  }
+ },
+ {
+  "id": "2f21eaa0-fa62-4067-8369-e403d53e34ed",
+  "title": "Proportionnalité, pourcentages et vitesse moyenne",
+  "content": "> **🎯 Situation de départ**\n>\n> Un bus de la société Océan du Nord part de Brazzaville à 6 h et arrive à Pointe-Noire, à 510 km, à 15 h. Le prix du billet a augmenté de 12 % et coûte maintenant 11 200 F. Quelle était la vitesse moyenne du bus ? Quel était l'ancien prix du billet ?\n\n## Objectifs\n\n- Appliquer des pourcentages d'augmentation et de diminution successifs ; retrouver une valeur initiale.\n- Calculer une vitesse moyenne, une distance, une durée.\n- Convertir des unités de vitesse et de durée.\n\n## Je retiens\n\n- **Augmenter de t %** revient à multiplier par **$\\left(1 + \\dfrac{t}{100}\\right)$** ; **diminuer de t %**, à multiplier par **$\\left(1 - \\dfrac{t}{100}\\right)$**.\n  *Augmenter de 12 % : $\\times 1{,}12$ ; baisser de 20 % : $\\times 0{,}8$.*\n\n- **Retrouver la valeur initiale** : on divise par le coefficient. *Prix final 11 200 après +12 % : $11\\,200 \\div 1{,}12 = 10\\,000$ F.*\n- **Pourcentages successifs** : on multiplie les coefficients (+10 % puis –10 % : $\\times 1{,}1 \\times 0{,}9 = \\times 0{,}99$, soit une baisse de 1 %).\n- **Vitesse moyenne** : **$v = \\dfrac{d}{t}$** ; d'où **$d = v \\times t$** et **$t = \\dfrac{d}{v}$**. Unités : km/h, m/s.\n- **Conversions** : 1 h = 60 min = 3 600 s ; 1 h 30 min = 1,5 h ; 45 min = 0,75 h. *$36\\text{ km/h} = \\dfrac{36\\,000\\text{ m}}{3\\,600\\text{ s}} = 10\\text{ m/s}$.*\n- La distance parcourue à vitesse constante est **proportionnelle** à la durée.\n\n![À vitesse constante, la distance parcourue est proportionnelle à la durée (ici 60 km/h)](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m4-distance-duree.png?v=1)\n\n*À vitesse constante, la distance parcourue est proportionnelle à la durée (ici 60 km/h)*\n\n> **💡 Retour à la situation de départ**\n>\n> Environ 56,7 km/h ; ancien prix 10 000 F.\n\n> **✏ À toi de jouer**\n>\n> 4 exercices corrigés et une situation d'évaluation t'attendent dans les **Exercices**, en bas de la page. Écris ta réponse avant d'ouvrir le corrigé.\n"
+ },
+ {
+  "id": "4edde4b5-af2c-4df0-9a28-243e83f05c5b",
+  "title": "Le théorème de Pythagore",
+  "content": "> **🎯 Situation de départ**\n>\n> Un électricien doit poser une échelle de 5 m contre le mur d'une maison de Moungali pour atteindre un fil situé à 4,8 m de haut. Le pied de l'échelle doit être à quelle distance du mur ? Et comment un maçon vérifie-t-il qu'un angle de fondation est bien droit avec une corde ?\n\n## Objectifs\n\n- Calculer la longueur d'un côté d'un triangle rectangle.\n- Démontrer qu'un triangle est rectangle ou ne l'est pas (réciproque, contraposée).\n- Utiliser la racine carrée.\n\n## Je retiens\n\n- Dans un triangle rectangle, l'**hypoténuse** est le côté opposé à l'angle droit ; c'est le plus long côté.\n- **Racine carrée** : pour $a \\ge 0$, $\\sqrt{a}$ est le nombre positif dont le carré est a. *$\\sqrt{49} = 7$ ; $\\sqrt{2} \\approx 1{,}414$.*\n- **Théorème de Pythagore** : si un triangle ABC est **rectangle en A**, alors **$BC^2 = AB^2 + AC^2$**.\n- **Réciproque** : si dans un triangle ABC, **$BC^2 = AB^2 + AC^2$**, alors le triangle est **rectangle en A**.\n- **Contraposée** : si $BC^2 \\ne AB^2 + AC^2$ (BC étant le plus grand côté), le triangle n'est **pas** rectangle.\n- *La règle du maçon (3-4-5)* : un triangle de côtés 3, 4 et 5 est rectangle car $3^2 + 4^2 = 9 + 16 = 25 = 5^2$.\n\n![Le triangle 3-4-5 est rectangle : le carré construit sur l'hypoténuse (25 carreaux) vaut la somme des deux autres (16 + 9)](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m4-pythagore.png?v=1)\n\n*Le triangle 3-4-5 est rectangle : le carré construit sur l'hypoténuse (25 carreaux) vaut la somme des deux autres (16 + 9)*\n\n> **💡 Retour à la situation de départ**\n>\n> Distance au mur : $d^2 = 5^2 - 4{,}8^2 = 25 - 23{,}04 = 1{,}96$ ; $d = 1{,}4$ m. Le maçon utilise la règle 3-4-5 (réciproque de Pythagore).\n\n> **✏ À toi de jouer**\n>\n> 4 exercices corrigés et une situation d'évaluation t'attendent dans les **Exercices**, en bas de la page. Écris ta réponse avant d'ouvrir le corrigé.\n"
+ },
+ {
+  "table": "exercises",
+  "id": "20e3ccf8-3728-48f6-9b27-14eae29c2a9c",
+  "before": {
+   "id": "20e3ccf8-3728-48f6-9b27-14eae29c2a9c",
+   "title": "Exercice 1",
+   "statement": "EFG est rectangle en E ; EF = 6 cm, EG = 8 cm. Calcule FG.",
+   "difficulty": 1,
+   "order_index": 0,
+   "exercise_solutions": {
+    "solution": "$FG^2 = 36 + 64 = 100$, $FG = 10$ cm."
+   }
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "f1870123-a574-45d3-b80b-71f83283c969",
+  "before": {
+   "id": "f1870123-a574-45d3-b80b-71f83283c969",
+   "title": "Exercice 2",
+   "statement": "MNP est rectangle en N ; MP = 13 cm, MN = 5 cm. Calcule NP.",
+   "difficulty": 1,
+   "order_index": 1,
+   "exercise_solutions": {
+    "solution": "$NP^2 = 169 - 25 = 144$, $NP = 12$ cm."
+   }
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "9cde2efb-4f7b-41dd-b203-e260097b357e",
+  "before": {
+   "id": "9cde2efb-4f7b-41dd-b203-e260097b357e",
+   "title": "Exercice 3",
+   "statement": "Le triangle de côtés 7 cm, 24 cm, 25 cm est-il rectangle ? Et celui de côtés 6 cm, 9 cm, 11 cm ?",
+   "difficulty": 2,
+   "order_index": 2,
+   "exercise_solutions": {
+    "solution": "$7^2 + 24^2 = 49 + 576 = 625 = 25^2$ : rectangle. $6^2 + 9^2 = 36 + 81 = 117 \\ne 121 = 11^2$ : pas rectangle."
+   }
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "214c0d08-c026-43bc-b6c4-ccf57988c27f",
+  "before": {
+   "id": "214c0d08-c026-43bc-b6c4-ccf57988c27f",
+   "title": "Exercice 4",
+   "statement": "Calcule la diagonale d'un carré de 10 cm de côté (arrondie au mm).",
+   "difficulty": 2,
+   "order_index": 3,
+   "exercise_solutions": {
+    "solution": "$d^2 = 100 + 100 = 200$ ; $d = \\sqrt{200} \\approx 14{,}1$ cm."
+   }
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "4416f619-4a76-4a43-b06f-61937ac47fa5",
+  "before": {
+   "id": "4416f619-4a76-4a43-b06f-61937ac47fa5",
+   "title": "Situation d'évaluation",
+   "statement": "Un terrain de football scolaire est un rectangle de 90 m sur 45 m.\n\n1. Un élève traverse le terrain en diagonale. Quelle distance parcourt-il (arrondie au mètre) ?\n2. Combien de mètres économise-t-il par rapport au trajet le long de deux côtés ?\n3. Pour vérifier que les coins sont droits, le gardien mesure 36 m sur une ligne et 27 m sur l'autre à partir d'un coin, puis 45 m entre les deux points. Le coin est-il droit ? Justifie.\n\n*Barème (10 pts) :* diagonale (4) · économie (2) · vérification avec la réciproque (4)",
+   "difficulty": 3,
+   "order_index": 4,
+   "exercise_solutions": {
+    "solution": "1. $d^2 = 90^2 + 45^2 = 8\\,100 + 2\\,025 = 10\\,125$ ; $d \\approx 100{,}6$ m, soit environ 101 m. 2. $135 - 100{,}6 \\approx 34$ m. 3. $36^2 + 27^2 = 1\\,296 + 729 = 2\\,025 = 45^2$ : d'après la réciproque de Pythagore, le coin est droit."
+   }
+  }
+ },
+ {
+  "id": "d2e47677-81ad-4a28-8e77-4daf053993f4",
+  "title": "La droite des milieux et la proportionnalité dans le triangle (Thalès)",
+  "content": "> **🎯 Situation de départ**\n>\n> Pour mesurer la hauteur d'un manguier de la cour, un élève plante un bâton de 1,5 m et observe que l'extrémité de l'ombre du bâton coïncide avec celle de l'ombre de l'arbre. Il mesure les distances au sol. Comment en déduire la hauteur de l'arbre sans grimper ?\n\n## Objectifs\n\n- Connaître et utiliser les propriétés de la droite des milieux.\n- Utiliser la proportionnalité des longueurs dans un triangle (théorème de Thalès dans le triangle) pour calculer des longueurs.\n\n## Je retiens\n\n**Droite des milieux** (triangle ABC) :\n\n- Si une droite passe par les **milieux de deux côtés**, alors elle est **parallèle au troisième côté**.\n- Le segment qui joint les milieux de deux côtés mesure **la moitié** du troisième côté.\n- Si une droite passe par le milieu d'un côté et est parallèle à un deuxième côté, alors elle coupe le troisième côté en son milieu.\n\n![La droite des milieux : (IJ) est parallèle à (BC) et IJ vaut la moitié de BC](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m4-droite-milieux.png?v=1)\n\n*La droite des milieux : (IJ) est parallèle à (BC) et IJ vaut la moitié de BC*\n\n**Proportionnalité dans le triangle (Thalès)** : soit un triangle ABC, M un point de [AB] et N un point de [AC]. Si **(MN) // (BC)**, alors :\n**$\\dfrac{AM}{AB} = \\dfrac{AN}{AC} = \\dfrac{MN}{BC}$**.\nLes longueurs du petit triangle AMN sont proportionnelles à celles du grand triangle ABC.\n\n> **✏ Exemple**\n>\n> AM = 3, AB = 5, BC = 10 et (MN) // (BC) : $MN = BC \\times \\dfrac{AM}{AB} = 10 \\times \\dfrac{3}{5} = 6$.\n\n![Proportionnalité dans le triangle : si (MN) // (BC), les longueurs de AMN sont proportionnelles à celles de ABC](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m4-thales.png?v=1)\n\n*Proportionnalité dans le triangle : si (MN) // (BC), les longueurs de AMN sont proportionnelles à celles de ABC*\n\n> **💡 Retour à la situation de départ**\n>\n> On utilise la proportionnalité des longueurs (Thalès) : hauteur $= 1{,}5 \\times \\dfrac{\\text{distance arbre}}{\\text{distance bâton}}$.\n\n> **✏ À toi de jouer**\n>\n> 4 exercices corrigés et une situation d'évaluation t'attendent dans les **Exercices**, en bas de la page. Écris ta réponse avant d'ouvrir le corrigé.\n"
+ },
+ {
+  "table": "exercises",
+  "id": "86968839-a4f2-43d8-a318-0e2a08f89b7e",
+  "before": {
+   "id": "86968839-a4f2-43d8-a318-0e2a08f89b7e",
+   "title": "Exercice 2",
+   "statement": "Dans ABC, M ∈ [AB], N ∈ [AC], (MN) // (BC) ; AM = 4, AB = 10, AC = 15. Calcule AN.",
+   "difficulty": 1,
+   "order_index": 1,
+   "exercise_solutions": {
+    "solution": "$AN = AC \\times \\dfrac{AM}{AB} = 15 \\times \\dfrac{4}{10} = 6$."
+   }
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "c3c4cf12-a2ee-4bfe-b46a-3ccb88d18eb0",
+  "before": {
+   "id": "c3c4cf12-a2ee-4bfe-b46a-3ccb88d18eb0",
+   "title": "Exercice 3",
+   "statement": "Même figure : AN = 6, AC = 9, BC = 12. Calcule MN.",
+   "difficulty": 2,
+   "order_index": 2,
+   "exercise_solutions": {
+    "solution": "$MN = BC \\times \\dfrac{AN}{AC} = 12 \\times \\dfrac{6}{9} = 8$."
+   }
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "172aa50a-02df-4648-8fb7-50e6f4aead67",
+  "before": {
+   "id": "172aa50a-02df-4648-8fb7-50e6f4aead67",
+   "title": "Situation d'évaluation",
+   "statement": "Dans la situation de départ : le pied du bâton est à 4 m de l'extrémité de l'ombre commune ; le pied de l'arbre est à 16 m de cette extrémité. Le bâton et l'arbre sont verticaux.\n\n1. Fais un schéma et explique pourquoi les deux verticales sont parallèles.\n2. Calcule la hauteur du manguier.\n3. Quelle hauteur aurait un poteau dont le pied serait à 10 m de l'extrémité de l'ombre ?\n\n*Barème (10 pts) :* schéma et justification du parallélisme (3) · calcul de la hauteur avec Thalès (5) · poteau (2)",
+   "difficulty": 3,
+   "order_index": 4,
+   "exercise_solutions": {
+    "solution": "1. Le bâton et l'arbre sont tous deux perpendiculaires au sol : ils sont parallèles. 2. Soit O l'extrémité de l'ombre ; dans le grand triangle, $\\dfrac{h}{1{,}5} = \\dfrac{16}{4} = 4$ ; $h = 6$ m. 3. $1{,}5 \\times \\dfrac{10}{4} = 3{,}75$ m."
+   }
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "b4113aa4-4eb1-426b-b77d-0bae329c8c34",
+  "before": {
+   "id": "b4113aa4-4eb1-426b-b77d-0bae329c8c34",
+   "title": "Exercice 1 (6 pts)",
+   "statement": "1. Résous : *a)* $3x + 7 = -8$ ; *b)* $5(x - 2) = 2x + 11$. (3 pts)\n2. Un père a 42 ans et son fils 12 ans. Dans combien d'années l'âge du père sera-t-il le double de celui du fils ? (3 pts)",
+   "difficulty": 2,
+   "order_index": 0,
+   "exercise_solutions": {
+    "solution": "1. *a)* $3x = -15$, $x = -5$ ; *b)* $5x - 10 = 2x + 11 \\rightarrow 3x = 21 \\rightarrow x = 7$. 2. $42 + n = 2(12 + n) \\rightarrow 42 + n = 24 + 2n \\rightarrow n = 18$ : dans 18 ans (père 60 ans, fils 30 ans)."
+   }
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "f7dbe597-dee1-4bb5-ab90-9500e4fbe9be",
+  "before": {
+   "id": "f7dbe597-dee1-4bb5-ab90-9500e4fbe9be",
+   "title": "Exercice 3 (5 pts)",
+   "statement": "ABC est un triangle avec AB = 9 cm, AC = 12 cm, BC = 15 cm.\n\n1. Démontre que ABC est rectangle. Préciser en quel point. (2 pts)\n2. M est le point de [AB] tel que AM = 3 cm ; la parallèle à (BC) passant par M coupe [AC] en N. Calcule AN et MN. (3 pts)",
+   "difficulty": 2,
+   "order_index": 2,
+   "exercise_solutions": {
+    "solution": "1. $9^2 + 12^2 = 81 + 144 = 225 = 15^2$ : rectangle en A (BC est le plus grand côté). 2. $\\dfrac{AM}{AB} = \\dfrac{3}{9} = \\dfrac{1}{3}$ ; $AN = 12 \\times \\dfrac{1}{3} = 4$ cm ; $MN = 15 \\times \\dfrac{1}{3} = 5$ cm."
+   }
+  }
+ },
+ {
+  "id": "733a2d32-d65d-4530-8c80-39d489c079e0",
+  "title": "Le cosinus d'un angle aigu",
+  "content": "> **🎯 Situation de départ**\n>\n> Une rampe de chargement au port de Pointe-Noire mesure 12 m et fait un angle de 20° avec le sol. Quelle distance au sol occupe-t-elle ? Inversement, si une échelle de 6 m a son pied à 2 m du mur, quel angle fait-elle avec le sol ?\n\n## Objectifs\n\n- Définir le cosinus d'un angle aigu dans un triangle rectangle.\n- Calculer une longueur à l'aide du cosinus.\n- Calculer un angle à l'aide de la calculatrice.\n\n## Je retiens\n\n- Dans un triangle **rectangle**, pour un angle aigu, on distingue l'**hypoténuse** et le **côté adjacent** à l'angle (côté de l'angle qui n'est pas l'hypoténuse).\n- **$\\cos(\\text{angle}) = \\dfrac{\\text{côté adjacent}}{\\text{hypoténuse}}$**.\n  *Dans ABC rectangle en A : $\\cos(ABC) = \\dfrac{AB}{BC}$.*\n\n![Dans le triangle ABC rectangle en A : cos B̂ = côté adjacent ÷ hypoténuse = AB / BC](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m4-cosinus.png?v=1)\n\n*Dans le triangle ABC rectangle en A : cos B̂ = côté adjacent ÷ hypoténuse = AB / BC*\n\n- Le cosinus d'un angle aigu est **compris entre 0 et 1** ; il n'a pas d'unité.\n- **Calcul d'une longueur** : côté adjacent $=$ hypoténuse $\\times \\cos(\\text{angle})$ ; hypoténuse $=$ côté adjacent $\\div \\cos(\\text{angle})$.\n- **Calcul d'un angle** : on calcule le cosinus, puis on utilise la touche **$\\cos^{-1}$** (ou Arccos) de la calculatrice réglée en **degrés**.\n- Valeurs utiles : $\\cos 0^\\circ = 1$ ; $\\cos 60^\\circ = 0{,}5$ ; $\\cos 90^\\circ = 0$.\n\n> **💡 Retour à la situation de départ**\n>\n> Environ 11,28 m au sol ; l'échelle fait environ 71° avec le sol.\n\n> **✏ À toi de jouer**\n>\n> 4 exercices corrigés et une situation d'évaluation t'attendent dans les **Exercices**, en bas de la page. Écris ta réponse avant d'ouvrir le corrigé.\n"
+ },
+ {
+  "table": "exercises",
+  "id": "3bcfa8e3-1d43-4eed-8d71-c70a4ad467f5",
+  "before": {
+   "id": "3bcfa8e3-1d43-4eed-8d71-c70a4ad467f5",
+   "title": "Exercice 1",
+   "statement": "Dans EFG rectangle en E, écris $\\cos(EFG)$ et $\\cos(EGF)$.",
+   "difficulty": 1,
+   "order_index": 0,
+   "exercise_solutions": {
+    "solution": "$\\cos(EFG) = \\dfrac{EF}{FG}$ ; $\\cos(EGF) = \\dfrac{EG}{FG}$."
+   }
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "25ee041b-1764-4275-bb08-05a4feadb7d7",
+  "before": {
+   "id": "25ee041b-1764-4275-bb08-05a4feadb7d7",
+   "title": "Situation d'évaluation",
+   "statement": "Le bassin a un rayon de 5 m ; [AB] en est un diamètre.\n\n1. Où faut-il placer C pour que l'angle ACB soit droit ? Justifie.\n2. On place C tel que AC = 6 m. Calcule BC.\n3. Une allée droite doit toucher le bassin au point B sans y entrer. Comment la tracer ? Justifie.\n\n*Barème (10 pts) :* position de C justifiée (3) · calcul de BC (4) · construction de la tangente justifiée (3)",
+   "difficulty": 3,
+   "order_index": 4,
+   "exercise_solutions": {
+    "solution": "1. N'importe où sur le cercle (sauf en A et B) : un triangle inscrit dans un cercle avec un côté diamètre est rectangle. 2. AB = 10 m ; ABC rectangle en C : $BC^2 = 10^2 - 6^2 = 64$ ; BC = 8 m. 3. L'allée doit être perpendiculaire au rayon [OB] au point B : c'est la tangente en B."
+   }
+  }
+ },
+ {
+  "id": "dc4b1f22-f165-4a00-9ca9-66728de21300",
+  "title": "Pyramides et cônes de révolution",
+  "content": "> **🎯 Situation de départ**\n>\n> Un vendeur de Talangaï vend des cornets de glace en forme de cône et un artisan fabrique des toits de cases en forme de pyramide à base carrée. Quelle quantité de glace contient un cornet ? Quel est le volume sous un toit ?\n\n## Objectifs\n\n- Reconnaître et décrire une pyramide et un cône de révolution.\n- Construire un patron simple.\n- Calculer le volume d'une pyramide et d'un cône.\n\n## Je retiens\n\n- Une **pyramide** a une **base** polygonale et des **faces latérales triangulaires** qui se rejoignent au **sommet**. La **hauteur** est la distance du sommet au plan de la base. Une pyramide **régulière** a pour base un polygone régulier (carré, triangle équilatéral) et des faces latérales isocèles identiques.\n- Un **cône de révolution** est engendré par un triangle rectangle tournant autour d'un côté de l'angle droit. Il a une base en forme de **disque** de rayon r, une hauteur h, une **génératrice** g ($g^2 = r^2 + h^2$).\n- **Volume** :\n  **$V = \\dfrac{\\text{aire de la base} \\times \\text{hauteur}}{3}$**.\n\n  - pyramide : $V = \\dfrac{B \\times h}{3}$ ;\n  - cône : $V = \\dfrac{\\pi \\times r^2 \\times h}{3}$.\n- Le volume d'une pyramide (ou d'un cône) est le **tiers** du volume du prisme (ou du cylindre) de même base et de même hauteur.\n- Rappel : $1\\text{ dm}^3 = 1\\text{ L}$ ; $1\\text{ cm}^3 = 1\\text{ mL}$.\n\n![Pyramide et cône de révolution : volume = aire de la base × hauteur ÷ 3](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m4-pyramide-cone.png?v=1)\n\n*Pyramide et cône de révolution : volume = aire de la base × hauteur ÷ 3*\n\n> **💡 Retour à la situation de départ**\n>\n> Un cornet contient environ 79 mL de glace ; sous le toit, environ 13,3 m³ d'air.\n\n> **✏ À toi de jouer**\n>\n> 4 exercices corrigés et une situation d'évaluation t'attendent dans les **Exercices**, en bas de la page. Écris ta réponse avant d'ouvrir le corrigé.\n"
+ },
+ {
+  "table": "exercises",
+  "id": "67e80dad-7fa1-411e-a205-1232bc74340a",
+  "before": {
+   "id": "67e80dad-7fa1-411e-a205-1232bc74340a",
+   "title": "Exercice 4",
+   "statement": "Un cône a un rayon de 6 cm et une hauteur de 8 cm. Calcule sa génératrice.",
+   "difficulty": 2,
+   "order_index": 3,
+   "exercise_solutions": {
+    "solution": "$g^2 = 36 + 64 = 100$ ; $g = 10$ cm."
+   }
+  }
+ },
+ {
+  "id": "c211afa5-a828-460d-9263-868fe6fc0094",
+  "title": "Statistiques : moyenne pondérée, médiane, étendue",
+  "content": "> **🎯 Situation de départ**\n>\n> À la fin du trimestre, le professeur principal calcule les moyennes avec les coefficients : français coefficient 3, maths 3, anglais 2, SVT 2, EPS 1. Grâce a eu 12 en français, 9 en maths, 14 en anglais, 11 en SVT et 16 en EPS. Quelle est sa moyenne ? Et comment comparer les résultats de deux classes ?\n\n## Objectifs\n\n- Calculer une moyenne pondérée.\n- Déterminer la médiane et l'étendue d'une série.\n- Interpréter et comparer des séries.\n\n## Je retiens\n\n- **Moyenne pondérée** : on multiplie chaque valeur par son coefficient (ou son effectif), on additionne, puis on divise par la somme des coefficients (ou l'effectif total).\n  *$m = \\dfrac{x_1 \\times n_1 + x_2 \\times n_2 + \\ldots}{n_1 + n_2 + \\ldots}$.*\n\n- **Médiane** : valeur qui partage la série **rangée dans l'ordre croissant** en deux groupes de même effectif.\n  - effectif impair (2p + 1) : la médiane est la valeur de rang p + 1 ;\n  - effectif pair : la médiane est la moyenne des deux valeurs centrales.\n- **Étendue** : plus grande valeur – plus petite valeur. Elle mesure la **dispersion**.\n- Deux séries peuvent avoir la même moyenne mais des étendues ou des médianes différentes.\n\n![La médiane partage la série rangée en deux groupes de même effectif ; l'étendue mesure la dispersion](https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m4-mediane.png?v=1)\n\n*La médiane partage la série rangée en deux groupes de même effectif ; l'étendue mesure la dispersion*\n\n> **💡 Retour à la situation de départ**\n>\n> Moyenne de Grâce ≈ 11,73 ; pour comparer deux classes, on utilise moyenne, médiane et étendue.\n\n> **✏ À toi de jouer**\n>\n> 4 exercices corrigés et une situation d'évaluation t'attendent dans les **Exercices**, en bas de la page. Écris ta réponse avant d'ouvrir le corrigé.\n"
+ },
+ {
+  "table": "exercises",
+  "id": "e65f37d1-3f5a-4e43-a212-eda49548a16b",
+  "before": {
+   "id": "e65f37d1-3f5a-4e43-a212-eda49548a16b",
+   "title": "Exercice 1",
+   "statement": "Calcule la moyenne de Grâce (situation de départ).",
+   "difficulty": 1,
+   "order_index": 0,
+   "exercise_solutions": {
+    "solution": "$\\dfrac{12 \\times 3 + 9 \\times 3 + 14 \\times 2 + 11 \\times 2 + 16 \\times 1}{11} = \\dfrac{36 + 27 + 28 + 22 + 16}{11} = \\dfrac{129}{11} \\approx 11{,}73$."
+   }
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "37fb5e18-6032-4286-bcd6-7d73a39a71d2",
+  "before": {
+   "id": "37fb5e18-6032-4286-bcd6-7d73a39a71d2",
+   "title": "Exercice 1 — Calcul numérique (5 pts)",
+   "statement": "1. Calcule $A = (-3) \\times (-2)^3 + 10 \\div (-5)$. (2 pts)\n2. Calcule $B = \\dfrac{2}{3} - \\dfrac{5}{3} \\times \\dfrac{4}{5}$ (forme irréductible). (1,5 pt)\n3. Donne l'écriture scientifique de $C = 0{,}0006 \\times 10^5 \\times 3$. (1,5 pt)",
+   "difficulty": 2,
+   "order_index": 0,
+   "exercise_solutions": {
+    "solution": "1. $(-2)^3 = -8$ ; $A = 24 + (-2) = 22$. 2. $B = \\dfrac{2}{3} - \\dfrac{4}{3} = -\\dfrac{2}{3}$. 3. $C = 0{,}0006 \\times 3 \\times 10^5 = 0{,}0018 \\times 10^5 = 180 = 1{,}8 \\times 10^2$."
+   }
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "c1c71f27-943f-4db7-86fe-ba595efe3b06",
+  "before": {
+   "id": "c1c71f27-943f-4db7-86fe-ba595efe3b06",
+   "title": "Exercice 2 — Calcul littéral et équation (5 pts)",
+   "statement": "1. Développe et réduis $D = (x - 3)(2x + 1) - 2x(x - 1)$. (2 pts)\n2. Résous l'équation $-3x + 4 = 5 - 2x$. (1 pt)\n3. Un cybercafé propose deux tarifs : A : 300 F l'heure ; B : abonnement de 2 000 F puis 200 F l'heure. Pour combien d'heures les deux tarifs sont-ils égaux ? (2 pts)",
+   "difficulty": 2,
+   "order_index": 1,
+   "exercise_solutions": {
+    "solution": "1. $(x - 3)(2x + 1) = 2x^2 + x - 6x - 3 = 2x^2 - 5x - 3$ ; $D = 2x^2 - 5x - 3 - 2x^2 + 2x = -3x - 3$. 2. $-3x + 2x = 5 - 4 \\rightarrow -x = 1 \\rightarrow x = -1$. 3. $300h = 2\\,000 + 200h \\rightarrow 100h = 2\\,000 \\rightarrow h = 20$ heures."
+   }
+  }
+ },
+ {
+  "table": "exercises",
+  "id": "acc91e52-357a-4bc2-bcf8-a8d521e893d4",
+  "before": {
+   "id": "acc91e52-357a-4bc2-bcf8-a8d521e893d4",
+   "title": "Exercice 3 — Géométrie (6 pts)",
+   "statement": "Le triangle RST est rectangle en R, RS = 6 cm, RT = 8 cm.\n\n1. Calcule ST. (1,5 pt)\n2. Calcule $\\cos(RST)$, puis la mesure de l'angle RST au degré près. (2 pts)\n3. Où se trouve le centre O du cercle circonscrit ? Calcule son rayon. (1,5 pt)\n4. M est le milieu de [RS], N le milieu de [RT]. Calcule MN. (1 pt)",
+   "difficulty": 2,
+   "order_index": 2,
+   "exercise_solutions": {
+    "solution": "1. $ST^2 = 36 + 64 = 100$ ; ST = 10 cm. 2. $\\cos(RST) = \\dfrac{RS}{ST} = \\dfrac{6}{10} = 0{,}6$ ; angle ≈ 53°. 3. Au milieu de l'hypoténuse [ST] ; rayon 5 cm. 4. Droite des milieux : $MN = \\dfrac{ST}{2} = 5$ cm."
+   }
+  }
+ }
+]

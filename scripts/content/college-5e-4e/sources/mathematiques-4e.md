@@ -20,13 +20,41 @@ Un commerçant de Ouenzé perd 2 500 F chaque jour pendant 6 jours à cause d'un
 
 ### Je retiens
 - **Produit de deux relatifs** : on multiplie les distances à zéro ; le signe est donné par la **règle des signes** :
-  - deux nombres de **même signe** → produit **positif** : $(-3) \times (-4) = +12$ ; $(+3) \times (+4) = +12$ ;
-  - deux nombres de **signes contraires** → produit **négatif** : $(-3) \times (+4) = -12$.
-- **Produit de plusieurs facteurs** : il est **positif** si le nombre de facteurs négatifs est **pair**, **négatif** s'il est **impair**. *$(-2) \times (-1) \times (-5) = -10$ (trois facteurs négatifs).*
-- **Quotient** : même règle des signes. $(-15) \div (-3) = 5$ ; $18 \div (-6) = -3$. Diviser par 0 est impossible.
-- **Inverse** d'un nombre non nul *a* : $\dfrac{1}{a}$. L'inverse de $-4$ est $-\dfrac{1}{4}$.
+  - deux nombres de **même signe** → produit **positif** ;
+  - deux nombres de **signes contraires** → produit **négatif**.
+
+$$
+\begin{aligned}
+(-3) \times (-4) &= +12 \\
+(+3) \times (+4) &= +12 \\
+(-3) \times (+4) &= -12
+\end{aligned}
+$$
+
+- **Produit de plusieurs facteurs** : il est **positif** si le nombre de facteurs négatifs est **pair**, **négatif** s'il est **impair**.
+
+$$
+(-2) \times (-1) \times (-5) = -10 \quad \text{(trois facteurs négatifs)}
+$$
+
+- **Quotient** : même règle des signes. Diviser par 0 est impossible.
+
+$$
+\begin{aligned}
+(-15) \div (-3) &= 5 \\
+18 \div (-6) &= -3
+\end{aligned}
+$$
+
+- **Inverse** d'un nombre non nul $a$ : $\dfrac{1}{a}$. L'inverse de $-4$ est $-\dfrac{1}{4}$.
 - **Priorités** : parenthèses, puis multiplications et divisions, puis additions et soustractions.
-  *$-3 + 4 \times (-2) = -3 + (-8) = -11$.*
+
+$$
+\begin{aligned}
+-3 + 4 \times (-2) &= -3 + (-8) \\
+&= -11
+\end{aligned}
+$$
 
 ### Je m'exerce
 1. Calcule : *a)* $(-7) \times 6$ ; *b)* $(-8) \times (-0{,}5)$ ; *c)* $4{,}2 \times (-10)$ ; *d)* $(-1) \times (-1) \times (-1) \times (-1)$.
@@ -46,9 +74,52 @@ La température à Brazzaville est de 24 °C. Un avion décolle ; la températur
 1. *a)* $-42$ ; *b)* $4$ ; *c)* $-42$ ; *d)* $1$.
 2. *a)* $-4$ ; *b)* $4$ ; *c)* $0$.
 3. *a)* trois facteurs négatifs : négatif ($-120$) ; *b)* six facteurs négatifs : positif ($1$).
-4. $A = 5 + 12 = 17$ ; $B = (-8) \times (-3) = 24$ ; $C = -12 \div (-4) + 1 = 3 + 1 = 4$.
+4. Calcul de $A$, $B$ et $C$ :
 
-**Évaluation :** 1. $-6{,}5$ °C. 2. 4 000 m : $24 + 4 \times (-6{,}5) = 24 - 26 = -2$ °C ; 10 000 m : $24 + 10 \times (-6{,}5) = 24 - 65 = -41$ °C. 3. On cherche le nombre *n* de tranches de 1 000 m tel que $24 + n \times (-6{,}5) = -15$, soit $n \times 6{,}5 = 39$, $n = 6$ : altitude 6 000 m.
+$$
+\begin{aligned}
+A &= 5 - 3 \times (-4) \\
+&= 5 + 12 \\
+&= 17
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+B &= (-2 - 6) \times (-3) \\
+&= (-8) \times (-3) \\
+&= 24
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+C &= -12 \div (2 - 6) + 1 \\
+&= -12 \div (-4) + 1 \\
+&= 3 + 1 \\
+&= 4
+\end{aligned}
+$$
+
+**Évaluation :** 1. $-6{,}5$ °C. 2. Températures à 4 000 m et à 10 000 m :
+
+$$
+\begin{aligned}
+24 + 4 \times (-6{,}5) &= 24 - 26 = -2 \\
+24 + 10 \times (-6{,}5) &= 24 - 65 = -41
+\end{aligned}
+$$
+
+soit $-2$ °C et $-41$ °C. 3. On cherche le nombre $n$ de tranches de 1 000 m tel que $24 + n \times (-6{,}5) = -15$ :
+
+$$
+\begin{aligned}
+n \times 6{,}5 &= 39 \\
+n &= 6
+\end{aligned}
+$$
+
+soit une altitude de 6 000 m.
 
 **Situation de départ :** $6 \times (-2\,500) = -15\,000$ F ; $(-15\,000) \div 6 = -2\,500$ F par jour.
 
@@ -65,14 +136,38 @@ Une couturière de Poto-Poto possède 3/4 de mètre de tissu wax. Il lui faut 1/
 - Enchaîner les opérations en respectant les priorités.
 
 ### Je retiens
-- **Signe** : $-\dfrac{a}{b} = \dfrac{-a}{b} = \dfrac{a}{-b}$ ; $\dfrac{-a}{-b} = \dfrac{a}{b}$.
-- **Addition / soustraction** : au même dénominateur : $\dfrac{a}{d} + \dfrac{b}{d} = \dfrac{a + b}{d}$.
-- **Multiplication** : $\dfrac{a}{b} \times \dfrac{c}{d} = \dfrac{a \times c}{b \times d}$. On simplifie avant de calculer.
+- **Signe** d'un quotient :
+
+$$
+-\dfrac{a}{b} = \dfrac{-a}{b} = \dfrac{a}{-b} \qquad \dfrac{-a}{-b} = \dfrac{a}{b}
+$$
+
+- **Addition / soustraction** au même dénominateur :
+
+$$
+\dfrac{a}{d} + \dfrac{b}{d} = \dfrac{a + b}{d}
+$$
+
+- **Multiplication** (on simplifie avant de calculer) :
+
+$$
+\dfrac{a}{b} \times \dfrac{c}{d} = \dfrac{a \times c}{b \times d}
+$$
+
 - **Inverse** de $\dfrac{a}{b}$ ($a \ne 0$) : $\dfrac{b}{a}$.
-- **Division** : diviser par une fraction, c'est **multiplier par son inverse** :
-  $\dfrac{a}{b} \div \dfrac{c}{d} = \dfrac{a}{b} \times \dfrac{d}{c}$.
-  *Exemple : $\dfrac{3}{4} \div \dfrac{1}{8} = \dfrac{3}{4} \times \dfrac{8}{1} = \dfrac{24}{4} = 6$.*
-- Une **fraction de fraction** : $\dfrac{a/b}{c/d}$ se calcule comme une division.
+- **Division** : diviser par une fraction, c'est **multiplier par son inverse**.
+
+$$
+\dfrac{a}{b} \div \dfrac{c}{d} = \dfrac{a}{b} \times \dfrac{d}{c}
+$$
+
+Exemple :
+
+$$
+\dfrac{3}{4} \div \dfrac{1}{8} = \dfrac{3}{4} \times \dfrac{8}{1} = \dfrac{24}{4} = 6
+$$
+
+- Une **fraction de fraction** $\dfrac{a/b}{c/d}$ se calcule comme une division.
 - On donne le résultat sous forme **irréductible**.
 
 ### Je m'exerce
@@ -92,10 +187,52 @@ Un champ de 2 hectares appartient à une famille. Le père en garde 2/5 pour lui
 ### Corrigés
 1. *a)* $-\dfrac{6}{10} + \dfrac{7}{10} = \dfrac{1}{10}$ ; *b)* $\dfrac{4}{6} - \dfrac{5}{6} = -\dfrac{1}{6}$ ; *c)* $-\dfrac{3}{12} - \dfrac{2}{12} = -\dfrac{5}{12}$.
 2. *a)* $-\dfrac{12}{72} = -\dfrac{1}{6}$ ; *b)* $\dfrac{60}{150} = \dfrac{2}{5}$ ; *c)* $-\dfrac{14}{4} = -\dfrac{7}{2}$.
-3. *a)* $\dfrac{2}{5} \times \dfrac{15}{4} = \dfrac{30}{20} = \dfrac{3}{2}$ ; *b)* $-\dfrac{3}{7} \times \dfrac{1}{6} = -\dfrac{3}{42} = -\dfrac{1}{14}$ ; *c)* $5 \times \left(-\dfrac{3}{10}\right) = -\dfrac{15}{10} = -\dfrac{3}{2}$.
-4. $A = \dfrac{1}{2} + \dfrac{6}{36} = \dfrac{1}{2} + \dfrac{1}{6} = \dfrac{3}{6} + \dfrac{1}{6} = \dfrac{4}{6} = \dfrac{2}{3}$ ; $B = \dfrac{5}{4} \times \dfrac{2}{9} = \dfrac{10}{36} = \dfrac{5}{18}$ ; $C = \left(-\dfrac{1}{3}\right) \times 6 = -2$.
+3. Calcul des quotients :
 
-**Évaluation :** 1. Reste : $1 - \dfrac{2}{5} = \dfrac{3}{5}$ ; par enfant : $\dfrac{3}{5} \div 4 = \dfrac{3}{20}$. 2. 2 ha $= 20\,000$ m² ; $20\,000 \times \dfrac{3}{20} = 3\,000$ m². 3. $\dfrac{5}{6} \times \dfrac{3}{20} = \dfrac{15}{120} = \dfrac{1}{8}$.
+$$
+\begin{aligned}
+\text{a)}\quad \dfrac{2}{5} \times \dfrac{15}{4} &= \dfrac{30}{20} = \dfrac{3}{2} \\
+\text{b)}\quad -\dfrac{3}{7} \times \dfrac{1}{6} &= -\dfrac{3}{42} = -\dfrac{1}{14} \\
+\text{c)}\quad 5 \times \left(-\dfrac{3}{10}\right) &= -\dfrac{15}{10} = -\dfrac{3}{2}
+\end{aligned}
+$$
+
+4. Calcul de $A$, $B$ et $C$ :
+
+$$
+\begin{aligned}
+A &= \dfrac{1}{2} + \dfrac{6}{36} \\
+&= \dfrac{1}{2} + \dfrac{1}{6} \\
+&= \dfrac{3}{6} + \dfrac{1}{6} \\
+&= \dfrac{4}{6} = \dfrac{2}{3}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+B &= \dfrac{5}{4} \times \dfrac{2}{9} \\
+&= \dfrac{10}{36} = \dfrac{5}{18}
+\end{aligned}
+$$
+
+$$
+C = \left(-\dfrac{1}{3}\right) \times 6 = -2
+$$
+
+**Évaluation :** 1. Reste et part de chaque enfant :
+
+$$
+\begin{aligned}
+\text{reste} &= 1 - \dfrac{2}{5} = \dfrac{3}{5} \\
+\text{par enfant} &= \dfrac{3}{5} \div 4 = \dfrac{3}{20}
+\end{aligned}
+$$
+
+2. 2 ha $= 20\,000$ m², donc $20\,000 \times \dfrac{3}{20} = 3\,000$ m². 3. Fraction cultivée par l'aîné :
+
+$$
+\dfrac{5}{6} \times \dfrac{3}{20} = \dfrac{15}{120} = \dfrac{1}{8}
+$$
 
 **Situation de départ :** $\dfrac{3}{4} \div \dfrac{1}{8} = 6$ nœuds.
 
@@ -116,7 +253,16 @@ Une rumeur circule sur WhatsApp : chaque personne qui la reçoit la transfère �
 - Conventions : **$a^1 = a$** ; **$a^0 = 1$** ($a \ne 0$) ; **$a^{-n} = \dfrac{1}{a^n}$**. *$2^{-3} = \dfrac{1}{8}$.*
 - **Signe** : $(-a)^n$ est positif si *n* est pair, négatif si *n* est impair.
 - **Puissances de 10** : $10^n = 1$ suivi de *n* zéros ; $10^{-n} = 0{,}00\ldots01$ (*n* chiffres après la virgule). *$10^4 = 10\,000$ ; $10^{-3} = 0{,}001$.*
-- **Règles** (même base) : $a^m \times a^n = a^{m+n}$ ; $\dfrac{a^m}{a^n} = a^{m-n}$ ; $(a^m)^n = a^{m \times n}$. *$10^3 \times 10^5 = 10^8$ ; $\dfrac{10^7}{10^2} = 10^5$.*
+- **Règles** (même base) :
+
+$$
+a^m \times a^n = a^{m+n} \qquad \dfrac{a^m}{a^n} = a^{m-n} \qquad (a^m)^n = a^{m \times n}
+$$
+
+$$
+10^3 \times 10^5 = 10^8 \qquad \dfrac{10^7}{10^2} = 10^5
+$$
+
 - **Écriture scientifique** : $a \times 10^n$ avec **$1 \le a < 10$**. *$150\,000\,000 = 1{,}5 \times 10^8$ ; $0{,}00042 = 4{,}2 \times 10^{-4}$.*
 
 ### Je m'exerce
@@ -137,7 +283,13 @@ La rumeur de la situation de départ : à l'heure 0, une personne l'envoie à 3 
 1. $81$ ; $-8$ ; $1$ ; $1$ ; $\dfrac{1}{16}$ ; $-16$.
 2. *a)* $10^8$ ; *b)* $10^4$ ; *c)* $10^5$ ; *d)* $10^6$.
 3. $4{,}5 \times 10^4$ ; $7{,}2 \times 10^{-3}$ ; $3{,}02 \times 10^6$ ; $5 \times 10^{-4}$.
-4. $\dfrac{2{,}3 \times 10^8}{6 \times 10^6} = \dfrac{2{,}3}{6} \times 10^2 \approx 0{,}38 \times 100 \approx 38$ fois.
+4. Comparaison des populations :
+
+$$
+\dfrac{2{,}3 \times 10^8}{6 \times 10^6} = \dfrac{2{,}3}{6} \times 10^2 \approx 0{,}38 \times 100 \approx 38
+$$
+
+soit environ 38 fois.
 
 **Évaluation :** 1. Heure 2 : $3^2 = 9$ ; heure 6 : $3^6 = 729$. 2. $3^{12} = 531\,441$ ; $3^{13} = 1\,594\,323$ : à la 13e heure. 3. Elle est très rapide (croissance par puissances) : il faut vérifier une information avant de la partager.
 
@@ -156,15 +308,38 @@ Un terrain rectangulaire mesure (x + 5) m de long et (x + 2) m de large. Le prop
 - Supprimer des parenthèses précédées d'un signe – ; factoriser par un facteur commun.
 
 ### Je retiens
-- **Réduire** : regrouper les termes semblables. *$3x + 5 - x + 2 = 2x + 7$ ; $4x^2 - x^2 + 3x = 3x^2 + 3x$.*
+- **Réduire** : regrouper les termes semblables.
+
+$$
+\begin{aligned}
+3x + 5 - x + 2 &= 2x + 7 \\
+4x^2 - x^2 + 3x &= 3x^2 + 3x
+\end{aligned}
+$$
+
 - **Notations** : $x \times x = x^2$ ; $3 \times x \times x = 3x^2$.
 - **Suppression de parenthèses** :
   - précédées de + : on les supprime sans changer les signes : *$+(a - b) = a - b$* ;
   - précédées de – : on change tous les signes : *$-(a - b + c) = -a + b - c$*.
 - **Simple distributivité** : $k(a + b) = ka + kb$. *$-3(2x - 5) = -6x + 15$.*
 - **Double distributivité** : $(a + b)(c + d) = ac + ad + bc + bd$.
-  *$(x + 5)(x + 2) = x^2 + 2x + 5x + 10 = x^2 + 7x + 10$.*
-- **Factoriser** : écrire sous forme de produit en mettant en évidence un **facteur commun** : *$6x + 9 = 3(2x + 3)$ ; $x^2 - 4x = x(x - 4)$.*
+
+$$
+\begin{aligned}
+(x + 5)(x + 2) &= x^2 + 2x + 5x + 10 \\
+&= x^2 + 7x + 10
+\end{aligned}
+$$
+
+- **Factoriser** : écrire sous forme de produit en mettant en évidence un **facteur commun** :
+
+$$
+\begin{aligned}
+6x + 9 &= 3(2x + 3) \\
+x^2 - 4x &= x(x - 4)
+\end{aligned}
+$$
+
 - Pour vérifier un calcul, on peut remplacer x par une valeur simple dans les deux expressions.
 
 ### Je m'exerce
@@ -185,10 +360,25 @@ Un menuisier fabrique une table carrée de côté x dm et ajoute une bordure de 
 ### Corrigés
 1. *a)* $8a + 5$ ; *b)* $-x^2 + 4x$ ; *c)* $4 - 2x + 3 + 5x = 3x + 7$.
 2. *a)* $12x - 8$ ; *b)* $-2x - 12$ ; *c)* $x^2 - 7x$.
-3. *a)* $x^2 + 4x + 3x + 12 = x^2 + 7x + 12$ ; *b)* $2x^2 + 10x - x - 5 = 2x^2 + 9x - 5$ ; *c)* $6 - 3x - 2x + x^2 = x^2 - 5x + 6$.
+3. Développement et réduction :
+
+$$
+\begin{aligned}
+\text{a)}\quad x^2 + 4x + 3x + 12 &= x^2 + 7x + 12 \\
+\text{b)}\quad 2x^2 + 10x - x - 5 &= 2x^2 + 9x - 5 \\
+\text{c)}\quad 6 - 3x - 2x + x^2 &= x^2 - 5x + 6
+\end{aligned}
+$$
+
 4. *a)* $5(x + 4)$ ; *b)* $6(2a - 3)$ ; *c)* $x(7x + 2)$.
 
-**Évaluation :** 1. $x + 2$ (1 dm de chaque côté). 2. $(x + 2)(x + 2) = x^2 + 2x + 2x + 4 = x^2 + 4x + 4$. 3. $x^2 + 4x + 4 - x^2 = 4x + 4$. 4. $4 \times 8 + 4 = 36$ dm².
+**Évaluation :** 1. $x + 2$ (1 dm de chaque côté). 2. Aire totale développée :
+
+$$
+(x + 2)(x + 2) = x^2 + 2x + 2x + 4 = x^2 + 4x + 4
+$$
+
+3. Aire de la bordure : $x^2 + 4x + 4 - x^2 = 4x + 4$. 4. $4 \times 8 + 4 = 36$ dm².
 
 **Situation de départ :** $(x + 5)(x + 2) = x^2 + 7x + 10$.
 
@@ -214,10 +404,37 @@ On donne $G = (2x + 3)(x - 4) - 2x^2$.
 3. Factorise $10x - 15$. (2 pts)
 
 **Corrigé :**
-Exercice 1 : $A = 3 \times (-4) = -12$ ; $B = -5 + 6 = 1$ ; $C = -1 + 4 = 3$.
-Exercice 2 : $D = \dfrac{5}{6} - \dfrac{2}{12} = \dfrac{10}{12} - \dfrac{2}{12} = \dfrac{8}{12} = \dfrac{2}{3}$ ; $E = -\dfrac{3}{4} \times \dfrac{8}{9} = -\dfrac{24}{36} = -\dfrac{2}{3}$ ; $F = \dfrac{2}{3} \div \dfrac{4}{3} = \dfrac{2}{3} \times \dfrac{3}{4} = \dfrac{1}{2}$.
+Exercice 1 :
+
+$$
+\begin{aligned}
+A &= 3 \times (-4) = -12 \\
+B &= -5 + 6 = 1 \\
+C &= -1 + 4 = 3
+\end{aligned}
+$$
+
+Exercice 2 :
+
+$$
+\begin{aligned}
+D &= \dfrac{5}{6} - \dfrac{2}{12} = \dfrac{10}{12} - \dfrac{2}{12} = \dfrac{8}{12} = \dfrac{2}{3} \\
+E &= -\dfrac{3}{4} \times \dfrac{8}{9} = -\dfrac{24}{36} = -\dfrac{2}{3} \\
+F &= \dfrac{2}{3} \div \dfrac{4}{3} = \dfrac{2}{3} \times \dfrac{3}{4} = \dfrac{1}{2}
+\end{aligned}
+$$
+
 Exercice 3 : 1. $10^{-3}$. 2. $3{,}5 \times 10^{-5}$ ; $7{,}2 \times 10^6$. 3. 5,97 fois dix puissance vingt-quatre kilogrammes (cinq virgule quatre-vingt-dix-sept fois $10^{24}$ kg).
-Exercice 4 : 1. $(2x + 3)(x - 4) = 2x^2 - 8x + 3x - 12 = 2x^2 - 5x - 12$ ; $G = -5x - 12$. 2. $G = 5 - 12 = -7$. 3. $5(2x - 3)$.
+Exercice 4 : 1. Développement de $G$ :
+
+$$
+\begin{aligned}
+(2x + 3)(x - 4) &= 2x^2 - 8x + 3x - 12 = 2x^2 - 5x - 12 \\
+G &= -5x - 12
+\end{aligned}
+$$
+
+2. $G = 5 - 12 = -7$. 3. $5(2x - 3)$.
 
 # Trimestre 2
 
@@ -243,7 +460,20 @@ Au marché, Bénie achète 3 kg de riz et paie avec un billet de 5 000 F. La ven
   2. regrouper les termes en x d'un côté, les nombres de l'autre ;
   3. diviser par le coefficient de x ;
   4. **vérifier**.
-  *Exemple : $5x - 3 = 2x + 9 \rightarrow 5x - 2x = 9 + 3 \rightarrow 3x = 12 \rightarrow x = 4$. Vérification : $5 \times 4 - 3 = 17$ et $2 \times 4 + 9 = 17$.*
+
+Exemple de résolution :
+
+$$
+\begin{aligned}
+5x - 3 &= 2x + 9 \\
+5x - 2x &= 9 + 3 \\
+3x &= 12 \\
+x &= 4
+\end{aligned}
+$$
+
+Vérification : $5 \times 4 - 3 = 17$ et $2 \times 4 + 9 = 17$.
+
 - **Mise en équation** : choisir l'inconnue (dire ce qu'elle représente) ; traduire l'énoncé par une équation ; résoudre ; vérifier et rédiger une phrase-réponse.
 
 ### Je m'exerce
@@ -264,12 +494,63 @@ Pour la fête de la classe, les 42 élèves cotisent. Les filles donnent 500 F c
 ### Corrigés
 1. $3 \times (-2) + 7 = 1$ et $-2 + 3 = 1$ : oui.
 2. *a)* $x = -5$ ; *b)* $x = -4{,}5$ ; *c)* $2x = 16$, $x = 8$ ; *d)* $x = -18$.
-3. *a)* $4x = 12$, $x = 3$ ; *b)* $2x - 6 = 5x + 9 \rightarrow -3x = 15 \rightarrow x = -5$ ; *c)* $3 - x = 2x \rightarrow 3 = 3x \rightarrow x = 1$.
-4. $x + (x + 1) + (x + 2) = 135 \rightarrow 3x + 3 = 135 \rightarrow x = 44$ : 44, 45, 46.
+3. *a)* $4x = 12$, donc $x = 3$.
 
-**Évaluation :** 1. $42 - x$. 2. $500x + 700(42 - x) = 24\,600$. 3. $500x + 29\,400 - 700x = 24\,600 \rightarrow -200x = -4\,800 \rightarrow x = 24$ : 24 filles et 18 garçons. 4. $24 \times 500 + 18 \times 700 = 12\,000 + 12\,600 = 24\,600$ F.
+*b)*
 
-**Situation de départ :** soit p le prix d'un kilo : $5\,000 - 3p = 2\,300 \rightarrow 3p = 2\,700 \rightarrow p = 900$ F.
+$$
+\begin{aligned}
+2x - 6 &= 5x + 9 \\
+-3x &= 15 \\
+x &= -5
+\end{aligned}
+$$
+
+*c)*
+
+$$
+\begin{aligned}
+3 - x &= 2x \\
+3 &= 3x \\
+x &= 1
+\end{aligned}
+$$
+
+4. On note $x$ le plus petit des trois entiers :
+
+$$
+\begin{aligned}
+x + (x + 1) + (x + 2) &= 135 \\
+3x + 3 &= 135 \\
+x &= 44
+\end{aligned}
+$$
+
+soit 44, 45 et 46.
+
+**Évaluation :** 1. $42 - x$. 2. $500x + 700(42 - x) = 24\,600$. 3. Résolution :
+
+$$
+\begin{aligned}
+500x + 29\,400 - 700x &= 24\,600 \\
+-200x &= -4\,800 \\
+x &= 24
+\end{aligned}
+$$
+
+soit 24 filles et 18 garçons. 4. Vérification : $24 \times 500 + 18 \times 700 = 12\,000 + 12\,600 = 24\,600$ F.
+
+**Situation de départ :** soit $p$ le prix d'un kilo :
+
+$$
+\begin{aligned}
+5\,000 - 3p &= 2\,300 \\
+3p &= 2\,700 \\
+p &= 900
+\end{aligned}
+$$
+
+soit 900 F.
 
 ## Leçon 6 — Proportionnalité, pourcentages et vitesse moyenne
 
@@ -288,8 +569,19 @@ Un bus de la société Océan du Nord part de Brazzaville à 6 h et arrive à Po
   *Augmenter de 12 % : $\times 1{,}12$ ; baisser de 20 % : $\times 0{,}8$.*
 - **Retrouver la valeur initiale** : on divise par le coefficient. *Prix final 11 200 après +12 % : $11\,200 \div 1{,}12 = 10\,000$ F.*
 - **Pourcentages successifs** : on multiplie les coefficients (+10 % puis –10 % : $\times 1{,}1 \times 0{,}9 = \times 0{,}99$, soit une baisse de 1 %).
-- **Vitesse moyenne** : **$v = \dfrac{d}{t}$** ; d'où **$d = v \times t$** et **$t = \dfrac{d}{v}$**. Unités : km/h, m/s.
-- **Conversions** : 1 h = 60 min = 3 600 s ; 1 h 30 min = 1,5 h ; 45 min = 0,75 h. *$36\text{ km/h} = \dfrac{36\,000\text{ m}}{3\,600\text{ s}} = 10\text{ m/s}$.*
+- **Vitesse moyenne** :
+
+$$
+v = \dfrac{d}{t} \qquad d = v \times t \qquad t = \dfrac{d}{v}
+$$
+
+Unités : km/h, m/s.
+- **Conversions** : 1 h = 60 min = 3 600 s ; 1 h 30 min = 1,5 h ; 45 min = 0,75 h.
+
+$$
+36\text{ km/h} = \dfrac{36\,000\text{ m}}{3\,600\text{ s}} = 10\text{ m/s}
+$$
+
 - La distance parcourue à vitesse constante est **proportionnelle** à la durée.
 
 ### Je m'exerce
@@ -334,7 +626,11 @@ Un électricien doit poser une échelle de 5 m contre le mur d'une maison de Mou
 - **Théorème de Pythagore** : si un triangle ABC est **rectangle en A**, alors **$BC^2 = AB^2 + AC^2$**.
 - **Réciproque** : si dans un triangle ABC, **$BC^2 = AB^2 + AC^2$**, alors le triangle est **rectangle en A**.
 - **Contraposée** : si $BC^2 \ne AB^2 + AC^2$ (BC étant le plus grand côté), le triangle n'est **pas** rectangle.
-- *La règle du maçon (3-4-5)* : un triangle de côtés 3, 4 et 5 est rectangle car $3^2 + 4^2 = 9 + 16 = 25 = 5^2$.
+- *La règle du maçon (3-4-5)* : un triangle de côtés 3, 4 et 5 est rectangle car
+
+$$
+3^2 + 4^2 = 9 + 16 = 25 = 5^2
+$$
 
 ### Je m'exerce
 1. EFG est rectangle en E ; EF = 6 cm, EG = 8 cm. Calcule FG.
@@ -351,14 +647,41 @@ Un terrain de football scolaire est un rectangle de 90 m sur 45 m.
 *Barème (10 pts) :* diagonale (4) · économie (2) · vérification avec la réciproque (4)
 
 ### Corrigés
-1. $FG^2 = 36 + 64 = 100$, $FG = 10$ cm.
-2. $NP^2 = 169 - 25 = 144$, $NP = 12$ cm.
-3. $7^2 + 24^2 = 49 + 576 = 625 = 25^2$ : rectangle. $6^2 + 9^2 = 36 + 81 = 117 \ne 121 = 11^2$ : pas rectangle.
-4. $d^2 = 100 + 100 = 200$ ; $d = \sqrt{200} \approx 14{,}1$ cm.
+1. $FG^2 = 36 + 64 = 100$, donc $FG = 10$ cm.
+2. $NP^2 = 169 - 25 = 144$, donc $NP = 12$ cm.
+3. Tests avec la réciproque :
 
-**Évaluation :** 1. $d^2 = 90^2 + 45^2 = 8\,100 + 2\,025 = 10\,125$ ; $d \approx 100{,}6$ m, soit environ 101 m. 2. $135 - 100{,}6 \approx 34$ m. 3. $36^2 + 27^2 = 1\,296 + 729 = 2\,025 = 45^2$ : d'après la réciproque de Pythagore, le coin est droit.
+$$
+\begin{aligned}
+7^2 + 24^2 &= 49 + 576 = 625 = 25^2 \\
+6^2 + 9^2 &= 36 + 81 = 117 \ne 121 = 11^2
+\end{aligned}
+$$
 
-**Situation de départ :** distance au mur : $d^2 = 5^2 - 4{,}8^2 = 25 - 23{,}04 = 1{,}96$ ; $d = 1{,}4$ m. Le maçon utilise la règle 3-4-5 (réciproque de Pythagore).
+le premier triangle est rectangle, le second ne l'est pas.
+4. $d^2 = 100 + 100 = 200$, donc $d = \sqrt{200} \approx 14{,}1$ cm.
+
+**Évaluation :** 1. Diagonale du terrain :
+
+$$
+\begin{aligned}
+d^2 &= 90^2 + 45^2 \\
+&= 8\,100 + 2\,025 = 10\,125
+\end{aligned}
+$$
+
+d'où $d \approx 100{,}6$ m, soit environ 101 m. 2. $135 - 100{,}6 \approx 34$ m. 3. $36^2 + 27^2 = 1\,296 + 729 = 2\,025 = 45^2$ : d'après la réciproque de Pythagore, le coin est droit.
+
+**Situation de départ :** distance au mur :
+
+$$
+\begin{aligned}
+d^2 &= 5^2 - 4{,}8^2 \\
+&= 25 - 23{,}04 = 1{,}96
+\end{aligned}
+$$
+
+d'où $d = 1{,}4$ m. Le maçon utilise la règle 3-4-5 (réciproque de Pythagore).
 
 ## Leçon 8 — La droite des milieux et la proportionnalité dans le triangle (Thalès)
 
@@ -378,10 +701,18 @@ Pour mesurer la hauteur d'un manguier de la cour, un élève plante un bâton de
 - Si une droite passe par le milieu d'un côté et est parallèle à un deuxième côté, alors elle coupe le troisième côté en son milieu.
 
 **Proportionnalité dans le triangle (Thalès)** : soit un triangle ABC, M un point de [AB] et N un point de [AC]. Si **(MN) // (BC)**, alors :
-**$\dfrac{AM}{AB} = \dfrac{AN}{AC} = \dfrac{MN}{BC}$**.
+
+$$
+\dfrac{AM}{AB} = \dfrac{AN}{AC} = \dfrac{MN}{BC}
+$$
+
 Les longueurs du petit triangle AMN sont proportionnelles à celles du grand triangle ABC.
 
-*Exemple : AM = 3, AB = 5, BC = 10 et (MN) // (BC) : $MN = BC \times \dfrac{AM}{AB} = 10 \times \dfrac{3}{5} = 6$.*
+Exemple : AM = 3, AB = 5, BC = 10 et (MN) // (BC) :
+
+$$
+MN = BC \times \dfrac{AM}{AB} = 10 \times \dfrac{3}{5} = 6
+$$
 
 ### Je m'exerce
 1. Dans ABC, I et J sont les milieux de [AB] et [AC] ; BC = 9 cm. Que peut-on dire de (IJ) ? Calcule IJ.
@@ -399,11 +730,27 @@ Dans la situation de départ : le pied du bâton est à 4 m de l'extrémité de 
 
 ### Corrigés
 1. (IJ) // (BC) et $IJ = 9 \div 2 = 4{,}5$ cm.
-2. $AN = AC \times \dfrac{AM}{AB} = 15 \times \dfrac{4}{10} = 6$.
-3. $MN = BC \times \dfrac{AN}{AC} = 12 \times \dfrac{6}{9} = 8$.
+2. Calcul de $AN$ :
+
+$$
+AN = AC \times \dfrac{AM}{AB} = 15 \times \dfrac{4}{10} = 6
+$$
+
+3. Calcul de $MN$ :
+
+$$
+MN = BC \times \dfrac{AN}{AC} = 12 \times \dfrac{6}{9} = 8
+$$
+
 4. Dans ABC, (IJ) // (AC) et $IJ = \dfrac{AC}{2}$ ; dans ADC, (LK) // (AC) et $LK = \dfrac{AC}{2}$. Donc (IJ) // (LK) et IJ = LK : IJKL a deux côtés opposés parallèles et de même longueur, c'est un parallélogramme.
 
-**Évaluation :** 1. Le bâton et l'arbre sont tous deux perpendiculaires au sol : ils sont parallèles. 2. Soit O l'extrémité de l'ombre ; dans le grand triangle, $\dfrac{h}{1{,}5} = \dfrac{16}{4} = 4$ ; $h = 6$ m. 3. $1{,}5 \times \dfrac{10}{4} = 3{,}75$ m.
+**Évaluation :** 1. Le bâton et l'arbre sont tous deux perpendiculaires au sol : ils sont parallèles. 2. Soit O l'extrémité de l'ombre ; dans le grand triangle :
+
+$$
+\dfrac{h}{1{,}5} = \dfrac{16}{4} = 4 \quad \Rightarrow \quad h = 6
+$$
+
+soit 6 m. 3. $1{,}5 \times \dfrac{10}{4} = 3{,}75$ m.
 
 **Situation de départ :** on utilise la proportionnalité des longueurs (Thalès) : hauteur $= 1{,}5 \times \dfrac{\text{distance arbre}}{\text{distance bâton}}$.
 
@@ -431,9 +778,37 @@ Une rampe d'accès pour fauteuils roulants doit monter de 0,6 m sur une longueur
 2. I est le milieu de la rampe. À quelle hauteur se trouve-t-il ? Justifie. (2 pts)
 
 **Corrigé :**
-Exercice 1 : 1. *a)* $3x = -15$, $x = -5$ ; *b)* $5x - 10 = 2x + 11 \rightarrow 3x = 21 \rightarrow x = 7$. 2. $42 + n = 2(12 + n) \rightarrow 42 + n = 24 + 2n \rightarrow n = 18$ : dans 18 ans (père 60 ans, fils 30 ans).
+Exercice 1 : 1. *a)* $3x = -15$, donc $x = -5$.
+
+*b)*
+
+$$
+\begin{aligned}
+5x - 10 &= 2x + 11 \\
+3x &= 21 \\
+x &= 7
+\end{aligned}
+$$
+
+2. Mise en équation :
+
+$$
+\begin{aligned}
+42 + n &= 2(12 + n) \\
+42 + n &= 24 + 2n \\
+n &= 18
+\end{aligned}
+$$
+
+soit dans 18 ans (père 60 ans, fils 30 ans).
 Exercice 2 : 1. $9\,000 \times 0{,}75 = 6\,750$ F. 2. $63\,000 \div 1{,}05 = 60\,000$ F. 3. $27 \div 1{,}5 = 18$ km/h.
-Exercice 3 : 1. $9^2 + 12^2 = 81 + 144 = 225 = 15^2$ : rectangle en A (BC est le plus grand côté). 2. $\dfrac{AM}{AB} = \dfrac{3}{9} = \dfrac{1}{3}$ ; $AN = 12 \times \dfrac{1}{3} = 4$ cm ; $MN = 15 \times \dfrac{1}{3} = 5$ cm.
+Exercice 3 : 1. $9^2 + 12^2 = 81 + 144 = 225 = 15^2$ : rectangle en A (BC est le plus grand côté). 2. Thalès :
+
+$$
+\dfrac{AM}{AB} = \dfrac{3}{9} = \dfrac{1}{3}
+$$
+
+d'où $AN = 12 \times \dfrac{1}{3} = 4$ cm et $MN = 15 \times \dfrac{1}{3} = 5$ cm.
 Exercice 4 : 1. $L^2 = 7{,}2^2 + 0{,}6^2 = 51{,}84 + 0{,}36 = 52{,}2$ ; $L \approx 7{,}22$ m. 2. La verticale passant par I est parallèle au mur vertical et passe par le milieu de l'hypoténuse : d'après la droite des milieux, elle coupe le sol au milieu et le segment vertical mesure la moitié de 0,6 m : I est à 0,3 m de haut.
 
 # Trimestre 3
@@ -452,8 +827,12 @@ Une rampe de chargement au port de Pointe-Noire mesure 12 m et fait un angle de 
 
 ### Je retiens
 - Dans un triangle **rectangle**, pour un angle aigu, on distingue l'**hypoténuse** et le **côté adjacent** à l'angle (côté de l'angle qui n'est pas l'hypoténuse).
-- **$\cos(\text{angle}) = \dfrac{\text{côté adjacent}}{\text{hypoténuse}}$**.
-  *Dans ABC rectangle en A : $\cos(ABC) = \dfrac{AB}{BC}$.*
+
+$$
+\cos(\text{angle}) = \dfrac{\text{côté adjacent}}{\text{hypoténuse}}
+$$
+
+*Dans ABC rectangle en A : $\cos(ABC) = \dfrac{AB}{BC}$.*
 - Le cosinus d'un angle aigu est **compris entre 0 et 1** ; il n'a pas d'unité.
 - **Calcul d'une longueur** : côté adjacent $=$ hypoténuse $\times \cos(\text{angle})$ ; hypoténuse $=$ côté adjacent $\div \cos(\text{angle})$.
 - **Calcul d'un angle** : on calcule le cosinus, puis on utilise la touche **$\cos^{-1}$** (ou Arccos) de la calculatrice réglée en **degrés**.
@@ -474,7 +853,12 @@ Résous les deux problèmes de la situation de départ.
 *Barème (10 pts) :* distance (4) · angle (4) · conclusion (2)
 
 ### Corrigés
-1. $\cos(EFG) = \dfrac{EF}{FG}$ ; $\cos(EGF) = \dfrac{EG}{FG}$.
+1. Expressions des cosinus :
+
+$$
+\cos(EFG) = \dfrac{EF}{FG} \qquad \cos(EGF) = \dfrac{EG}{FG}
+$$
+
 2. $AB = 10 \times \cos 35^\circ \approx 8{,}2$ cm.
 3. $EF = DE \div \cos 50^\circ = 4 \div 0{,}643 \approx 6{,}2$ cm.
 4. $\cos = \dfrac{3}{6} = 0{,}5$ : l'angle mesure 60°.
@@ -522,7 +906,13 @@ Le bassin a un rayon de 5 m ; [AB] en est un diamètre.
 3. $AI = \dfrac{BC}{2} = 6{,}5$ cm.
 4. Tracer [OM] puis la perpendiculaire à (OM) passant par M.
 
-**Évaluation :** 1. N'importe où sur le cercle (sauf en A et B) : un triangle inscrit dans un cercle avec un côté diamètre est rectangle. 2. AB = 10 m ; ABC rectangle en C : $BC^2 = 10^2 - 6^2 = 64$ ; BC = 8 m. 3. L'allée doit être perpendiculaire au rayon [OB] au point B : c'est la tangente en B.
+**Évaluation :** 1. N'importe où sur le cercle (sauf en A et B) : un triangle inscrit dans un cercle avec un côté diamètre est rectangle. 2. $AB = 10$ m ; ABC rectangle en C :
+
+$$
+BC^2 = 10^2 - 6^2 = 64
+$$
+
+d'où BC = 8 m. 3. L'allée doit être perpendiculaire au rayon [OB] au point B : c'est la tangente en B.
 
 **Situation de départ :** A et B doivent être diamétralement opposés ; l'allée est tangente au bassin.
 
@@ -542,7 +932,11 @@ Un vendeur de Talangaï vend des cornets de glace en forme de cône et un artisa
 - Une **pyramide** a une **base** polygonale et des **faces latérales triangulaires** qui se rejoignent au **sommet**. La **hauteur** est la distance du sommet au plan de la base. Une pyramide **régulière** a pour base un polygone régulier (carré, triangle équilatéral) et des faces latérales isocèles identiques.
 - Un **cône de révolution** est engendré par un triangle rectangle tournant autour d'un côté de l'angle droit. Il a une base en forme de **disque** de rayon r, une hauteur h, une **génératrice** g ($g^2 = r^2 + h^2$).
 - **Volume** :
-  **$V = \dfrac{\text{aire de la base} \times \text{hauteur}}{3}$**.
+
+$$
+V = \dfrac{\text{aire de la base} \times \text{hauteur}}{3}
+$$
+
   - pyramide : $V = \dfrac{B \times h}{3}$ ;
   - cône : $V = \dfrac{\pi \times r^2 \times h}{3}$.
 - Le volume d'une pyramide (ou d'un cône) est le **tiers** du volume du prisme (ou du cylindre) de même base et de même hauteur.
@@ -565,7 +959,7 @@ Un vendeur de Talangaï vend des cornets de glace en forme de cône et un artisa
 1. 5 faces (1 base carrée + 4 triangles), 8 arêtes, 5 sommets.
 2. $V = \dfrac{36 \times 10}{3} = 120$ cm³.
 3. $V = \dfrac{3{,}14 \times 9 \times 8}{3} = 75{,}36$ cm³.
-4. $g^2 = 36 + 64 = 100$ ; $g = 10$ cm.
+4. $g^2 = 36 + 64 = 100$, donc $g = 10$ cm.
 
 **Évaluation :** 1. r = 2,5 cm ; $V = \dfrac{3{,}14 \times 6{,}25 \times 12}{3} = 78{,}5$ cm³ $\approx 79$ mL. 2. 4 L = 4 000 mL ; $4\,000 \div 78{,}5 \approx 50{,}9$ : 50 cornets pleins. 3. $V = \dfrac{16 \times 2{,}5}{3} \approx 13{,}3$ m³.
 
@@ -585,7 +979,11 @@ Un vendeur de Talangaï vend des cornets de glace en forme de cône et un artisa
 
 ### Je retiens
 - **Moyenne pondérée** : on multiplie chaque valeur par son coefficient (ou son effectif), on additionne, puis on divise par la somme des coefficients (ou l'effectif total).
-  *$m = \dfrac{x_1 \times n_1 + x_2 \times n_2 + \ldots}{n_1 + n_2 + \ldots}$.*
+
+$$
+m = \dfrac{x_1 \times n_1 + x_2 \times n_2 + \ldots}{n_1 + n_2 + \ldots}
+$$
+
 - **Médiane** : valeur qui partage la série **rangée dans l'ordre croissant** en deux groupes de même effectif.
   - effectif impair (2p + 1) : la médiane est la valeur de rang p + 1 ;
   - effectif pair : la médiane est la moyenne des deux valeurs centrales.
@@ -609,7 +1007,12 @@ Deux classes de 4e ont passé le même devoir (notes sur 20) :
 *Barème (10 pts) :* moyennes (3) · médianes (3) · étendues (2) · conclusion (2)
 
 ### Corrigés
-1. $\dfrac{12 \times 3 + 9 \times 3 + 14 \times 2 + 11 \times 2 + 16 \times 1}{11} = \dfrac{36 + 27 + 28 + 22 + 16}{11} = \dfrac{129}{11} \approx 11{,}73$.
+1. Moyenne pondérée de Grâce :
+
+$$
+\dfrac{12 \times 3 + 9 \times 3 + 14 \times 2 + 11 \times 2 + 16 \times 1}{11} = \dfrac{36 + 27 + 28 + 22 + 16}{11} = \dfrac{129}{11} \approx 11{,}73
+$$
+
 2. 7 ; 8 ; 9 ; 10 ; 12 ; 14 ; 15. Médiane : 10 (4e valeur). Étendue : $15 - 7 = 8$.
 3. Rangée : 6 ; 9 ; 10 ; 11 ; 13 ; 16. Médiane : $\dfrac{10 + 11}{2} = 10{,}5$.
 4. $\dfrac{24 + 50 + 96 + 60}{20} = \dfrac{230}{20} = 11{,}5$.
@@ -644,7 +1047,41 @@ Le triangle RST est rectangle en R, RS = 6 cm, RT = 8 cm.
 2. Notes d'un élève : 12 (coef. 2), 8 (coef. 3), 15 (coef. 1). Calcule sa moyenne. (2 pts)
 
 **Corrigé :**
-Exercice 1 : 1. $(-2)^3 = -8$ ; $A = 24 + (-2) = 22$. 2. $B = \dfrac{2}{3} - \dfrac{4}{3} = -\dfrac{2}{3}$. 3. $C = 0{,}0006 \times 3 \times 10^5 = 0{,}0018 \times 10^5 = 180 = 1{,}8 \times 10^2$.
-Exercice 2 : 1. $(x - 3)(2x + 1) = 2x^2 + x - 6x - 3 = 2x^2 - 5x - 3$ ; $D = 2x^2 - 5x - 3 - 2x^2 + 2x = -3x - 3$. 2. $-3x + 2x = 5 - 4 \rightarrow -x = 1 \rightarrow x = -1$. 3. $300h = 2\,000 + 200h \rightarrow 100h = 2\,000 \rightarrow h = 20$ heures.
-Exercice 3 : 1. $ST^2 = 36 + 64 = 100$ ; ST = 10 cm. 2. $\cos(RST) = \dfrac{RS}{ST} = \dfrac{6}{10} = 0{,}6$ ; angle ≈ 53°. 3. Au milieu de l'hypoténuse [ST] ; rayon 5 cm. 4. Droite des milieux : $MN = \dfrac{ST}{2} = 5$ cm.
+Exercice 1 : 1. $(-2)^3 = -8$, donc $A = 24 + (-2) = 22$. 2. $B = \dfrac{2}{3} - \dfrac{4}{3} = -\dfrac{2}{3}$. 3. Écriture scientifique de $C$ :
+
+$$
+C = 0{,}0006 \times 3 \times 10^5 = 0{,}0018 \times 10^5 = 180 = 1{,}8 \times 10^2
+$$
+
+Exercice 2 : 1. Développement de $D$ :
+
+$$
+\begin{aligned}
+(x - 3)(2x + 1) &= 2x^2 + x - 6x - 3 = 2x^2 - 5x - 3 \\
+D &= 2x^2 - 5x - 3 - 2x^2 + 2x = -3x - 3
+\end{aligned}
+$$
+
+2. Résolution :
+
+$$
+\begin{aligned}
+-3x + 2x &= 5 - 4 \\
+-x &= 1 \\
+x &= -1
+\end{aligned}
+$$
+
+3. Égalité des tarifs :
+
+$$
+\begin{aligned}
+300h &= 2\,000 + 200h \\
+100h &= 2\,000 \\
+h &= 20
+\end{aligned}
+$$
+
+soit 20 heures.
+Exercice 3 : 1. $ST^2 = 36 + 64 = 100$, donc ST = 10 cm. 2. $\cos(RST) = \dfrac{RS}{ST} = \dfrac{6}{10} = 0{,}6$ ; angle ≈ 53°. 3. Au milieu de l'hypoténuse [ST] ; rayon 5 cm. 4. Droite des milieux : $MN = \dfrac{ST}{2} = 5$ cm.
 Exercice 4 : 1. $V = \dfrac{3{,}14 \times 16 \times 9}{3} = 150{,}72$ cm³. 2. $\dfrac{24 + 24 + 15}{6} = \dfrac{63}{6} = 10{,}5$.
