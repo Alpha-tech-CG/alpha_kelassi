@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Alert } from 'react-native'
 import * as ImagePicker from 'expo-image-picker'
+import * as SecureStore from 'expo-secure-store'
 import * as FileSystem from 'expo-file-system/legacy'
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator'
 import { supabase } from './supabase'
@@ -82,9 +83,41 @@ async function loadMine(force = false) {
       avatarUrl: avatarPath ? urls[avatarPath] : undefined,
       coverUrl: coverPath ? urls[coverPath] : undefined,
     })
+    // Requête séparée : une colonne absente (migr 091 pas encore appliquée) ne
+    // doit jamais masquer les photos ci-dessus.
+    void notifyRejections(user.id)
   })().catch(() => { /* colonnes absentes (migration non appliquée) ou hors ligne : pas de photo */ })
     .finally(() => { loading = null })
   return loading
+}
+
+// ── Refus de modération : on prévient l'élève une seule fois (migr 091) ──────
+// Le serveur vérifie la photo après coup ; si elle est refusée, il la retire et
+// note la date du refus. Sans ça, la photo disparaissait au rechargement sans un
+// mot. On garde en local la dernière date déjà annoncée, par type de photo.
+const SEEN_REJECT_KEY: Record<PhotoKind, string> = {
+  avatar: 'cognix_photo_avatar_rejet_vu',
+  cover: 'cognix_photo_cover_rejet_vu',
+}
+
+async function notifyRejections(userId: string) {
+  try {
+    const { data, error } = await supabase
+      .from('users').select('avatar_rejected_at, cover_rejected_at').eq('id', userId).maybeSingle()
+    if (error || !data) return
+    const row = data as { avatar_rejected_at?: string | null; cover_rejected_at?: string | null }
+    for (const kind of ['avatar', 'cover'] as PhotoKind[]) {
+      const at = kind === 'avatar' ? row.avatar_rejected_at : row.cover_rejected_at
+      if (!at) continue
+      const seen = await SecureStore.getItemAsync(SEEN_REJECT_KEY[kind]).catch(() => null)
+      if (seen && new Date(seen).getTime() >= new Date(at).getTime()) continue
+      Alert.alert(
+        kind === 'avatar' ? 'Photo de profil' : 'Photo de couverture',
+        `Ta photo de ${kind === 'avatar' ? 'profil' : 'couverture'} n’a pas pu être validée : elle ne respecte pas nos règles. Choisis-en une autre.`,
+      )
+      await SecureStore.setItemAsync(SEEN_REJECT_KEY[kind], at).catch(() => null)
+    }
+  } catch { /* colonnes absentes (migration non appliquée) ou hors ligne : silencieux */ }
 }
 
 // Changement de compte : on oublie les photos du précédent, on relit celles du nouveau.
@@ -167,10 +200,15 @@ export function useMyPhotos() {
     return () => { listeners.delete(setPhotos) }
   }, [])
 
-  const run = useCallback(async (kind: PhotoKind, job: () => Promise<unknown>) => {
+  const run = useCallback(async (kind: PhotoKind, job: () => Promise<unknown>, successMsg?: string) => {
+    const title = kind === 'avatar' ? 'Photo de profil' : 'Photo de couverture'
     setBusy(kind)
-    try { await job() }
-    catch (e) { Alert.alert(kind === 'avatar' ? 'Photo de profil' : 'Photo de couverture', (e as Error).message) }
+    try {
+      // `null` = l'élève a fermé le sélecteur sans choisir : rien à confirmer.
+      const result = await job()
+      if (successMsg && result !== null) Alert.alert(title, successMsg)
+    }
+    catch (e) { Alert.alert(title, (e as Error).message) }
     finally { setBusy(null) }
   }, [])
 
@@ -187,9 +225,9 @@ export function useMyPhotos() {
       ? 'Visible par toi et les membres de tes groupes.'
       : 'Elle remplace le bandeau bleu en haut de ton profil et de l’accueil.',
     options: [
-      { key: 'camera', label: 'Prendre une photo', icon: 'camera', onPress: () => run(kind, () => uploadAndSave(kind, 'camera')) },
-      { key: 'library', label: 'Choisir dans la galerie', icon: 'images', onPress: () => run(kind, () => uploadAndSave(kind, 'library')) },
-      ...(has ? [{ key: 'remove', label: 'Retirer la photo', icon: 'trash-outline' as const, danger: true, onPress: () => run(kind, () => removePhoto(kind)) }] : []),
+      { key: 'camera', label: 'Prendre une photo', icon: 'camera', onPress: () => run(kind, () => uploadAndSave(kind, 'camera'), 'Ta nouvelle photo est enregistrée.') },
+      { key: 'library', label: 'Choisir dans la galerie', icon: 'images', onPress: () => run(kind, () => uploadAndSave(kind, 'library'), 'Ta nouvelle photo est enregistrée.') },
+      ...(has ? [{ key: 'remove', label: 'Retirer la photo', icon: 'trash-outline' as const, danger: true, onPress: () => run(kind, () => removePhoto(kind), 'Photo retirée.') }] : []),
     ],
   }
 

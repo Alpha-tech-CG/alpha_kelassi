@@ -15,6 +15,12 @@ export const PHOTO_COLUMN: Record<ProfilePhotoKind, 'avatar_path' | 'cover_path'
   cover: 'cover_path',
 }
 
+/** Date du dernier refus de modération, par type de photo (migr 091). */
+export const PHOTO_REJECTED_COLUMN: Record<ProfilePhotoKind, 'avatar_rejected_at' | 'cover_rejected_at'> = {
+  avatar: 'avatar_rejected_at',
+  cover: 'cover_rejected_at',
+}
+
 const MIME_BY_EXT: Record<string, string> = {
   jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp',
 }

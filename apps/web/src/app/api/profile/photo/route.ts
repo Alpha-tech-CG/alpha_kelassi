@@ -4,7 +4,7 @@ import { authenticate } from '@/lib/supabase/api'
 import { supabaseAdmin } from '@/lib/admin-guard'
 import { moderateMedia } from '@/lib/moderation'
 import { rateLimit, tooMany } from '@/lib/rate-limit'
-import { PHOTO_COLUMN, PROFILE_MEDIA_BUCKET, validateProfilePhotoPath, type ProfilePhotoKind } from '@/lib/profile/photos'
+import { PHOTO_COLUMN, PHOTO_REJECTED_COLUMN, PROFILE_MEDIA_BUCKET, validateProfilePhotoPath, type ProfilePhotoKind } from '@/lib/profile/photos'
 
 export const maxDuration = 60
 
@@ -32,6 +32,7 @@ export async function POST(req: NextRequest) {
 
   const kind = body.kind as ProfilePhotoKind
   const column = PHOTO_COLUMN[kind]
+  const rejectedColumn = PHOTO_REJECTED_COLUMN[kind]
   let mime: string | null = null
 
   if (body.path) {
@@ -48,7 +49,8 @@ export async function POST(req: NextRequest) {
   const { data: before } = await supabaseAdmin.from('users').select(column).eq('id', user.id).maybeSingle()
   const previous = (before as Record<string, string | null> | null)?.[column] ?? null
 
-  const { error } = await supabaseAdmin.from('users').update({ [column]: body.path }).eq('id', user.id)
+  // L'élève agit (nouvelle photo ou retrait) : un éventuel refus précédent est résolu.
+  const { error } = await supabaseAdmin.from('users').update({ [column]: body.path, [rejectedColumn]: null }).eq('id', user.id)
   if (error) {
     console.error('[/api/profile/photo]', error)
     return NextResponse.json({ error: { code: 'DB_ERROR', message: 'La photo n’a pas pu être enregistrée. Réessaie.' } }, { status: 500 })
@@ -65,8 +67,9 @@ export async function POST(req: NextRequest) {
     if (!file) return
     const verdict = await moderateMedia(new Uint8Array(await file.arrayBuffer()), mime)
     if (verdict.ok) return
-    // Refusée : on la retire seulement si l'élève ne l'a pas déjà remplacée.
-    await supabaseAdmin.from('users').update({ [column]: null }).eq('id', user.id).eq(column, newPath)
+    // Refusée : on la retire seulement si l'élève ne l'a pas déjà remplacée,
+    // et on note la date du refus pour que l'appli puisse le lui dire.
+    await supabaseAdmin.from('users').update({ [column]: null, [rejectedColumn]: new Date().toISOString() }).eq('id', user.id).eq(column, newPath)
     await supabaseAdmin.storage.from(PROFILE_MEDIA_BUCKET).remove([newPath]).catch(() => null)
     await supabaseAdmin.from('moderation_flags').insert({
       message_id: null, flagged_user_id: user.id, reporter_id: user.id,
