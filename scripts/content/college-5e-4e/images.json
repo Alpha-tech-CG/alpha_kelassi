@@ -1,0 +1,956 @@
+{
+ "m5-droite-graduee": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m5-droite-graduee.png?v=1",
+  "caption": "Sur une droite graduée, chaque point a une abscisse : A a pour abscisse –2 ; B et C ont des abscisses opposées",
+  "credit": "",
+  "kind": "figure"
+ },
+ "m5-repere": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m5-repere.png?v=1",
+  "caption": "Dans un repère, un point a deux coordonnées : son abscisse puis son ordonnée",
+  "credit": "",
+  "kind": "figure"
+ },
+ "m5-addition-relatifs": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m5-addition-relatifs.png?v=1",
+  "caption": "Additionner sur la droite graduée : partir de 0, reculer de 7, puis avancer de 4 : on arrive à –3",
+  "credit": "",
+  "kind": "figure"
+ },
+ "m5-fractions-egales": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m5-fractions-egales.png?v=1",
+  "caption": "Fractions égales : 3/4 et 6/8 représentent la même part de la bande",
+  "credit": "",
+  "kind": "figure"
+ },
+ "m5-fractions-somme": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m5-fractions-somme.png?v=1",
+  "caption": "Même dénominateur : on ajoute les numérateurs. Sinon, on réduit d'abord au même dénominateur",
+  "credit": "",
+  "kind": "figure"
+ },
+ "m5-fraction-produit": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m5-fraction-produit.png?v=1",
+  "caption": "Les 2/5 des 3/4 du rectangle : 6 cases sur 20, soit 2/5 × 3/4 = 6/20 = 3/10",
+  "credit": "",
+  "kind": "figure"
+ },
+ "m5-distributivite": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m5-distributivite.png?v=1",
+  "caption": "La distributivité vue avec des aires : l'aire k(a + b) est la somme des aires ka et kb",
+  "credit": "",
+  "kind": "figure"
+ },
+ "m5-proportionnalite": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m5-proportionnalite.png?v=1",
+  "caption": "Les points d'une situation de proportionnalité sont alignés avec l'origine du repère (prix du kilo : 600 F)",
+  "credit": "",
+  "kind": "figure"
+ },
+ "m5-symetrie-centrale": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m5-symetrie-centrale.png?v=1",
+  "caption": "Le triangle A'B'C' est le symétrique du triangle ABC par rapport au point O",
+  "credit": "",
+  "kind": "figure"
+ },
+ "m5-parallelogramme": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m5-parallelogramme.png?v=1",
+  "caption": "Le parallélogramme ABCD : côtés opposés parallèles (flèches) et de même longueur ; ses diagonales se coupent en leur milieu O",
+  "credit": "",
+  "kind": "figure"
+ },
+ "m5-quadrilateres": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m5-quadrilateres.png?v=1",
+  "caption": "Les parallélogrammes particuliers : rectangle, losange et carré",
+  "credit": "",
+  "kind": "figure"
+ },
+ "m5-construction-efgh": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m5-construction-efgh.png?v=1",
+  "caption": "Le parallélogramme EFGH : EF = 5 cm, FG = 3 cm et l'angle EFG = 60° (figure réduite)",
+  "credit": "",
+  "kind": "figure"
+ },
+ "m5-triangle-angles": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m5-triangle-angles.png?v=1",
+  "caption": "Dans tout triangle, la somme des trois angles vaut 180°",
+  "credit": "",
+  "kind": "figure"
+ },
+ "m5-mediatrices": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m5-mediatrices.png?v=1",
+  "caption": "Les trois médiatrices d'un triangle se coupent au centre de son cercle circonscrit",
+  "credit": "",
+  "kind": "figure"
+ },
+ "m5-aires": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m5-aires.png?v=1",
+  "caption": "Aires du parallélogramme, du triangle et du disque (h : hauteur relative à la base b ; r : rayon)",
+  "credit": "",
+  "kind": "figure"
+ },
+ "m5-solides": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m5-solides.png?v=1",
+  "caption": "Volumes du prisme droit et du cylindre : aire de la base multipliée par la hauteur",
+  "credit": "",
+  "kind": "figure"
+ },
+ "m5-diagrammes": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m5-diagrammes.png?v=1",
+  "caption": "Comment 30 élèves viennent au collège : le même relevé en diagramme en bâtons et en diagramme circulaire (À pied : 12/30 × 360° = 144°)",
+  "credit": "",
+  "kind": "figure"
+ },
+ "m4-regle-signes": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m4-regle-signes.png?v=1",
+  "caption": "La règle des signes, valable pour le produit et pour le quotient de deux nombres relatifs",
+  "credit": "",
+  "kind": "figure"
+ },
+ "m4-puissances-10": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m4-puissances-10.png?v=1",
+  "caption": "Les puissances de 10 : chaque pas vers la droite multiplie par 10",
+  "credit": "",
+  "kind": "figure"
+ },
+ "m4-double-distributivite": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m4-double-distributivite.png?v=1",
+  "caption": "La double distributivité vue avec des aires : chaque terme de la première parenthèse multiplie chaque terme de la seconde",
+  "credit": "",
+  "kind": "figure"
+ },
+ "m4-balance": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m4-balance.png?v=1",
+  "caption": "Une équation est comme une balance équilibrée : ce qu'on fait d'un côté, on le fait de l'autre",
+  "credit": "",
+  "kind": "figure"
+ },
+ "m4-distance-duree": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m4-distance-duree.png?v=1",
+  "caption": "À vitesse constante, la distance parcourue est proportionnelle à la durée (ici 60 km/h)",
+  "credit": "",
+  "kind": "figure"
+ },
+ "m4-pythagore": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m4-pythagore.png?v=1",
+  "caption": "Le triangle 3-4-5 est rectangle : le carré construit sur l'hypoténuse (25 carreaux) vaut la somme des deux autres (16 + 9)",
+  "credit": "",
+  "kind": "figure"
+ },
+ "m4-droite-milieux": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m4-droite-milieux.png?v=1",
+  "caption": "La droite des milieux : (IJ) est parallèle à (BC) et IJ vaut la moitié de BC",
+  "credit": "",
+  "kind": "figure"
+ },
+ "m4-thales": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m4-thales.png?v=1",
+  "caption": "Proportionnalité dans le triangle : si (MN) // (BC), les longueurs de AMN sont proportionnelles à celles de ABC",
+  "credit": "",
+  "kind": "figure"
+ },
+ "m4-cosinus": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m4-cosinus.png?v=1",
+  "caption": "Dans le triangle ABC rectangle en A : cos B̂ = côté adjacent ÷ hypoténuse = AB / BC",
+  "credit": "",
+  "kind": "figure"
+ },
+ "m4-cercle-rectangle": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m4-cercle-rectangle.png?v=1",
+  "caption": "Un triangle inscrit dans un cercle dont un côté est un diamètre est rectangle ; son cercle circonscrit a pour diamètre l'hypoténuse",
+  "credit": "",
+  "kind": "figure"
+ },
+ "m4-distance-tangente": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m4-distance-tangente.png?v=1",
+  "caption": "À gauche : la distance d'un point à une droite. À droite : la tangente à un cercle",
+  "credit": "",
+  "kind": "figure"
+ },
+ "m4-pyramide-cone": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m4-pyramide-cone.png?v=1",
+  "caption": "Pyramide et cône de révolution : volume = aire de la base × hauteur ÷ 3",
+  "credit": "",
+  "kind": "figure"
+ },
+ "m4-mediane": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/m4-mediane.png?v=1",
+  "caption": "La médiane partage la série rangée en deux groupes de même effectif ; l'étendue mesure la dispersion",
+  "credit": "",
+  "kind": "figure"
+ },
+ "p5-changements-etat": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p5-changements-etat.png?v=1",
+  "caption": "Les changements d'état : en rouge quand on chauffe, en bleu quand on refroidit",
+  "credit": "",
+  "kind": "figure"
+ },
+ "p5-paliers": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p5-paliers.png?v=1",
+  "caption": "On chauffe de la glace : la température reste à 0 °C pendant la fusion, puis à 100 °C pendant l'ébullition",
+  "credit": "",
+  "kind": "figure"
+ },
+ "p5-eprouvette": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p5-eprouvette.png?v=1",
+  "caption": "Mesurer le volume d'un solide de forme quelconque par déplacement d'eau dans une éprouvette graduée",
+  "credit": "",
+  "kind": "figure"
+ },
+ "p5-flotte-coule": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p5-flotte-coule.png?v=1",
+  "caption": "Le bois d'okoumé flotte, le fer coule ; l'huile, moins dense que l'eau, reste au-dessus",
+  "credit": "",
+  "kind": "figure"
+ },
+ "p5-decantation-filtration": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p5-decantation-filtration.png?v=1",
+  "caption": "Séparer l'eau boueuse : décantation puis filtration. Le filtrat est limpide mais pas forcément potable",
+  "credit": "",
+  "kind": "figure"
+ },
+ "p5-symboles": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p5-symboles.png?v=1",
+  "caption": "Les symboles normalisés des schémas électriques",
+  "credit": "",
+  "kind": "figure"
+ },
+ "p5-circuit-simple": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p5-circuit-simple.png?v=1",
+  "caption": "Schéma d'un circuit simple : une boucle fermée comprenant une pile, un interrupteur et une lampe",
+  "credit": "",
+  "kind": "figure"
+ },
+ "p5-serie": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p5-serie.png?v=1",
+  "caption": "Deux lampes en série avec une pile et un interrupteur : une seule boucle",
+  "credit": "",
+  "kind": "figure"
+ },
+ "p5-derivation": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p5-derivation.png?v=1",
+  "caption": "Deux lampes en dérivation : chaque lampe est sur sa propre branche ; l'interrupteur, sur la partie commune, commande les deux",
+  "credit": "",
+  "kind": "figure"
+ },
+ "p5-amperemetre": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p5-amperemetre.png?v=1",
+  "caption": "L'ampèremètre se branche en série ; en dérivation, l'intensité principale est la somme des intensités des branches",
+  "credit": "",
+  "kind": "figure"
+ },
+ "p5-voltmetre": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p5-voltmetre.png?v=1",
+  "caption": "Mesurer une tension : le voltmètre se branche en dérivation aux bornes du dipôle",
+  "credit": "",
+  "kind": "figure"
+ },
+ "p5-faisceaux": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p5-faisceaux.png?v=1",
+  "caption": "Les rayons lumineux sont des droites fléchées ; un ensemble de rayons forme un faisceau",
+  "credit": "",
+  "kind": "figure"
+ },
+ "p5-ombres": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p5-ombres.png?v=1",
+  "caption": "Une balle éclairée : partie éclairée, ombre propre, cône d'ombre et ombre portée sur l'écran",
+  "credit": "",
+  "kind": "figure"
+ },
+ "p5-eclipses": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p5-eclipses.png?v=1",
+  "caption": "Les deux sortes d'éclipses : la Lune dans l'ombre de la Terre, ou l'ombre de la Lune sur la Terre",
+  "credit": "",
+  "kind": "figure"
+ },
+ "p5-triangle-feu": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p5-triangle-feu.png?v=1",
+  "caption": "Le triangle du feu : une combustion a besoin des trois à la fois",
+  "credit": "",
+  "kind": "figure"
+ },
+ "p4-modele-etats": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p4-modele-etats.png?v=1",
+  "caption": "Le modèle moléculaire : la disposition des molécules dans un solide, un liquide et un gaz",
+  "credit": "",
+  "kind": "figure"
+ },
+ "p4-molecules": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p4-molecules.png?v=1",
+  "caption": "Modèles moléculaires de quelques molécules : chaque boule représente un atome",
+  "credit": "",
+  "kind": "figure"
+ },
+ "p4-composition-air": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p4-composition-air.png?v=1",
+  "caption": "Composition de l'air en volume : environ 4/5 de diazote et 1/5 de dioxygène",
+  "credit": "",
+  "kind": "figure"
+ },
+ "p4-reaction-methane": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p4-reaction-methane.png?v=1",
+  "caption": "Combustion du méthane : les atomes des réactifs se réarrangent pour former les produits",
+  "credit": "",
+  "kind": "figure"
+ },
+ "p4-echelle-ph": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p4-echelle-ph.png?v=1",
+  "caption": "L'échelle de pH : en dessous de 7 la solution est acide, au-dessus elle est basique",
+  "credit": "",
+  "kind": "figure"
+ },
+ "p4-loi-ohm": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p4-loi-ohm.png?v=1",
+  "caption": "Montage pour étudier un conducteur ohmique, et sa caractéristique : une droite passant par l'origine (U = R × I)",
+  "credit": "",
+  "kind": "figure"
+ },
+ "p4-tension-alternative": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p4-tension-alternative.png?v=1",
+  "caption": "La tension du secteur vue à l'oscilloscope : une sinusoïde qui change de signe à chaque demi-période",
+  "credit": "",
+  "kind": "figure"
+ },
+ "p4-aimant": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p4-aimant.png?v=1",
+  "caption": "Un aimant droit, ses deux pôles et son champ magnétique",
+  "credit": "",
+  "kind": "figure"
+ },
+ "p4-chronophotographie": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p4-chronophotographie.png?v=1",
+  "caption": "Chronophotographies : distances égales (uniforme), de plus en plus grandes (accéléré) ou petites (ralenti)",
+  "credit": "",
+  "kind": "figure"
+ },
+ "p4-poids": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p4-poids.png?v=1",
+  "caption": "Représentation du poids d'un objet : un segment fléché vertical, vers le bas, partant du centre de gravité G",
+  "credit": "",
+  "kind": "figure"
+ },
+ "p4-lentille": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p4-lentille.png?v=1",
+  "caption": "Une lentille convergente fait converger un faisceau parallèle à l'axe en son foyer image F'",
+  "credit": "",
+  "kind": "figure"
+ },
+ "p4-prisme": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p4-prisme.png?v=1",
+  "caption": "Le prisme décompose la lumière blanche en un spectre de couleurs : c'est la dispersion",
+  "credit": "",
+  "kind": "figure"
+ },
+ "f5-schema-narratif": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/f5-schema-narratif.png?v=1",
+  "caption": "Le schéma narratif : les cinq étapes d'un récit, du calme initial au nouvel équilibre",
+  "credit": "",
+  "kind": "figure"
+ },
+ "f5-fonctions": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/f5-fonctions.png?v=1",
+  "caption": "Les fonctions dans la phrase : sujet, verbe, complément d'objet direct et complément circonstanciel",
+  "credit": "",
+  "kind": "figure"
+ },
+ "f5-temps-recit": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/f5-temps-recit.png?v=1",
+  "caption": "Dans un récit au passé, l'imparfait installe le décor et le passé simple fait avancer l'action",
+  "credit": "",
+  "kind": "figure"
+ },
+ "f5-rimes": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/f5-rimes.png?v=1",
+  "caption": "Un quatrain (strophe de quatre vers) aux rimes croisées, et les trois dispositions des rimes",
+  "credit": "",
+  "kind": "figure"
+ },
+ "f5-propositions": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/f5-propositions.png?v=1",
+  "caption": "Trois façons de relier les propositions d'une phrase complexe",
+  "credit": "",
+  "kind": "figure"
+ },
+ "f5-lettre-officielle": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/f5-lettre-officielle.png?v=1",
+  "caption": "La mise en page d'une lettre officielle",
+  "credit": "",
+  "kind": "figure"
+ },
+ "f5-participe-passe": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/f5-participe-passe.png?v=1",
+  "caption": "Accorder le participe passé : sans auxiliaire, avec « être » ou avec « avoir »",
+  "credit": "",
+  "kind": "figure"
+ },
+ "f5-formation-mots": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/f5-formation-mots.png?v=1",
+  "caption": "Un mot se construit sur un radical, avec un préfixe et/ou un suffixe",
+  "credit": "",
+  "kind": "figure"
+ },
+ "f4-relative": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/f4-relative.png?v=1",
+  "caption": "La proposition subordonnée relative complète un nom, son antécédent ; le pronom relatif dépend de sa fonction",
+  "credit": "",
+  "kind": "figure"
+ },
+ "f4-discours": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/f4-discours.png?v=1",
+  "caption": "Passer du discours direct au discours indirect : ce qui change",
+  "credit": "",
+  "kind": "figure"
+ },
+ "f4-argumentation": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/f4-argumentation.png?v=1",
+  "caption": "L'architecture d'une argumentation : une thèse, des arguments, chacun appuyé par un exemple",
+  "credit": "",
+  "kind": "figure"
+ },
+ "f4-voix-passive": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/f4-voix-passive.png?v=1",
+  "caption": "Passer de la voix active à la voix passive : le COD devient sujet, le sujet devient complément d'agent",
+  "credit": "",
+  "kind": "figure"
+ },
+ "f4-plan-argumentatif": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/f4-plan-argumentatif.png?v=1",
+  "caption": "Le plan d'un texte argumentatif : introduction, développement en paragraphes, conclusion",
+  "credit": "",
+  "kind": "figure"
+ },
+ "f4-resume": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/f4-resume.png?v=1",
+  "caption": "Les étapes pour résumer un texte",
+  "credit": "",
+  "kind": "figure"
+ },
+ "a4-present-perfect": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/a4-present-perfect.png?v=1",
+  "caption": "Present perfect ou past simple ? Une date précise demande le past simple ; une expérience liée au présent, le present perfect",
+  "credit": "",
+  "kind": "figure"
+ },
+ "a4-past-continuous": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/a4-past-continuous.png?v=1",
+  "caption": "Le past continuous décrit une action en cours ; le past simple, l'action brève qui l'interrompt (when / while)",
+  "credit": "",
+  "kind": "figure"
+ },
+ "a5-routine": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/a5-routine.png?v=1",
+  "caption": "A school day : la routine quotidienne au present simple",
+  "credit": "",
+  "kind": "figure"
+ },
+ "a5-directions": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/a5-directions.png?v=1",
+  "caption": "Asking for and giving directions : go straight on, turn left / right, next to, opposite, between",
+  "credit": "",
+  "kind": "figure"
+ },
+ "a4-email": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/a4-email.png?v=1",
+  "caption": "The layout of an informal e-mail (adresse fictive)",
+  "credit": "",
+  "kind": "figure"
+ },
+ "s5-chaine-alimentaire": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/s5-chaine-alimentaire.png?v=1",
+  "caption": "Une chaîne alimentaire de la mare : chaque être vivant est mangé par le suivant",
+  "credit": "",
+  "kind": "figure"
+ },
+ "s5-echanges-plante": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/s5-echanges-plante.png?v=1",
+  "caption": "Les échanges gazeux d'une feuille : la plante respire jour et nuit, mais à la lumière la photosynthèse domine",
+  "credit": "",
+  "kind": "figure"
+ },
+ "s5-profil-sol": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/s5-profil-sol.png?v=1",
+  "caption": "Le profil d'un sol : des couches (horizons) superposées au-dessus de la roche-mère",
+  "credit": "",
+  "kind": "figure"
+ },
+ "s4-volcan-schema": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/s4-volcan-schema.png?v=1",
+  "caption": "Coupe d'un volcan : le magma de la chambre magmatique monte par la cheminée et sort au cratère",
+  "credit": "",
+  "kind": "figure"
+ },
+ "s4-seisme": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/s4-seisme.png?v=1",
+  "caption": "Un séisme : la rupture se produit au foyer, en profondeur ; l'épicentre est le point de la surface situé juste au-dessus",
+  "credit": "",
+  "kind": "figure"
+ },
+ "s4-double-circulation": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/s4-double-circulation.png?v=1",
+  "caption": "La double circulation : le cœur droit envoie le sang aux poumons, le cœur gauche l'envoie à tous les organes",
+  "credit": "",
+  "kind": "figure"
+ },
+ "h5-commerce-triangulaire": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/h5-commerce-triangulaire.png?v=1",
+  "caption": "Le commerce triangulaire (XVIe-XIXe siècle) : les trois étapes du voyage des navires négriers",
+  "credit": "",
+  "kind": "figure"
+ },
+ "s5-foret": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/s5-foret.jpg?v=1",
+  "caption": "Forêt inondée au nord du Congo : un milieu où vivent de très nombreux êtres vivants",
+  "credit": "<small>Image : JosepMGracia — CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Flooded_rainforest_channel_in_the_Black_Forest,_Republic_of_the_Congo.jpg)</small>"
+ },
+ "s5-elephant": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/s5-elephant.jpg?v=1",
+  "caption": "Éléphants de forêt dans le parc national d'Odzala-Kokoua : des consommateurs de végétaux (herbivores)",
+  "credit": "<small>Image : (c) John P Friel, some rights reserved (CC BY) — CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Loxodonta_cyclotis,_Odzala-Kokoua_National_Park,_Republic_of_the_Congo_53146541.jpg)</small>"
+ },
+ "s5-branchies": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/s5-branchies.jpg?v=1",
+  "caption": "Les branchies rouges d'un poisson : l'organe de respiration dans l'eau",
+  "credit": "<small>Image : Krishna satya 333 — CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fish_gills.jpg)</small>"
+ },
+ "s5-trachees": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/s5-trachees.jpg?v=1",
+  "caption": "Les trachées d'un insecte : un réseau de tubes qui apporte l'air à tous les organes (schéma simplifié)",
+  "credit": "<small>Image : M. Readey — CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Generalized_Insect_Traceal_System.jpg)</small>"
+ },
+ "s5-appareil-respiratoire": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/s5-appareil-respiratoire.jpg?v=1",
+  "caption": "L'appareil respiratoire de l'Homme : voies respiratoires et poumons",
+  "credit": "<small>Image : https://commons.wikimedia.org/wiki/User:Berrucomons — CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Respiratory_system_complete_fr_simplified.svg)</small>"
+ },
+ "s5-stomates": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/s5-stomates.jpg?v=1",
+  "caption": "Épiderme de feuille vu au microscope : les stomates sont les petites ouvertures par où passent les gaz",
+  "credit": "<small>Image : Knowledge genome — CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Epidermal_Cells_and_Stomata_of_a_Monocot_Grass_Leaf.jpg)</small>"
+ },
+ "s5-fleur": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/s5-fleur.jpg?v=1",
+  "caption": "Les parties d'une fleur : pétales, sépales, étamines (organes mâles) et pistil (organe femelle)",
+  "credit": "<small>Image : Mariana Ruiz LadyofHats, translation by Berrucomons — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mature_flower_diagram-fr.svg)</small>"
+ },
+ "s5-germination": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/s5-germination.jpg?v=1",
+  "caption": "Les étapes de la germination d'une graine de haricot",
+  "credit": "<small>Image : HudsonFlagg — CC0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sequential_Steps_of_Bean_Seedling_Germination.svg)</small>"
+ },
+ "s5-manioc": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/s5-manioc.jpg?v=1",
+  "caption": "Tiges de manioc coupées pour le bouturage : chaque bouture donnera une nouvelle plante",
+  "credit": "<small>Image : Judethedeus — CC0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cassava_stems_cut_for_planting.jpg)</small>"
+ },
+ "s5-fraisier": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/s5-fraisier.jpg?v=1",
+  "caption": "Un fraisier et ses stolons : des tiges rampantes qui donnent de nouveaux plants",
+  "credit": "<small>Image : auteur inconnu — CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fragaria_vesca_2.jpg)</small>"
+ },
+ "s5-laterite": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/s5-laterite.jpg?v=1",
+  "caption": "Affleurements de latérite, roche rouge riche en fer, très répandue sous les sols tropicaux",
+  "credit": "<small>Image : Eloquenttheory — CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Laterite_stones_03.jpg)</small>"
+ },
+ "s5-granite": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/s5-granite.jpg?v=1",
+  "caption": "Le granite, roche magmatique dure faite de cristaux visibles",
+  "credit": "<small>Image : Szilas — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Granite,_P%C3%A1tka.jpg)</small>"
+ },
+ "s5-gres": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/s5-gres.jpg?v=1",
+  "caption": "Le grès, roche sédimentaire formée de grains de sable cimentés",
+  "credit": "<small>Image : Szilas — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sandstone,_K%C5%91v%C3%A1g%C3%B3sz%C5%91l%C5%91s.jpg)</small>"
+ },
+ "s5-calcaire": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/s5-calcaire.jpg?v=1",
+  "caption": "Le calcaire, roche sédimentaire que l'eau peut dissoudre et creuser",
+  "credit": "<small>Image : Ingolfson — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Limestone_Formation_In_Waitomo.jpg)</small>"
+ },
+ "s5-anophele": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/s5-anophele.jpg?v=1",
+  "caption": "L'anophèle femelle : en piquant, elle transmet le parasite du paludisme",
+  "credit": "<small>Image : Jim Gathany — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Anopheles_stephensi.jpeg)</small>"
+ },
+ "s5-moustiquaire": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/s5-moustiquaire.jpg?v=1",
+  "caption": "Dormir sous une moustiquaire imprégnée protège du paludisme",
+  "credit": "<small>Image : USAID in Africa — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ruth_Aoko_Owiti,_tucks_in_her_child_(15844308812).jpg)</small>"
+ },
+ "s4-assiette": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/s4-assiette.jpg?v=1",
+  "caption": "Une assiette équilibrée : fruits et légumes, féculents, protéines, laitages, peu de gras et de sucre (schéma en anglais)",
+  "credit": "<small>Image : Lionfish0 — CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Eatwell_Plate.svg)</small>"
+ },
+ "s4-digestif": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/s4-digestif.jpg?v=1",
+  "caption": "L'appareil digestif : le tube digestif et les glandes digestives",
+  "credit": "<small>Image : Mariana Ruiz, Jmarchn. Translated in French by Moez — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Digestive_system_diagram_fr.svg)</small>"
+ },
+ "s4-villosite": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/s4-villosite.jpg?v=1",
+  "caption": "Une villosité intestinale : les nutriments passent dans les vaisseaux sanguins et lymphatiques (légendes en espagnol)",
+  "credit": "<small>Image : Modificado de Snow93 — CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Intestinal_villus_simplified_esp.jpg)</small>"
+ },
+ "s4-coeur": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/s4-coeur.jpg?v=1",
+  "caption": "Le cœur : oreillettes et ventricules ; en bleu le sang pauvre en dioxygène, en rouge le sang riche en dioxygène",
+  "credit": "<small>Image : File:Diagram of the human heart (cropped).svg: Wapcaplet derivative work: Chandr — CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Diagram_of_the_human_heart_(cropped)-fr.svg)</small>"
+ },
+ "s4-sang": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/s4-sang.jpg?v=1",
+  "caption": "Frottis de sang au microscope : de nombreux globules rouges et, au centre, des globules blancs",
+  "credit": "<small>Image : Keith Chambers — CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Normal_Adult_Blood_Smear.JPG)</small>"
+ },
+ "s4-urinaire": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/s4-urinaire.jpg?v=1",
+  "caption": "L'appareil urinaire : deux reins, deux uretères, la vessie et l'urètre",
+  "credit": "<small>Image : Andrewmeyerson — CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Urinary_System_Large_Unlabeled.jpg)</small>"
+ },
+ "s4-genital-f": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/s4-genital-f.jpg?v=1",
+  "caption": "L'appareil reproducteur de la femme (vue de face)",
+  "credit": "<small>Image : Mysid — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Scheme_female_reproductive_system-fr.svg)</small>"
+ },
+ "s4-nerveux": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/s4-nerveux.jpg?v=1",
+  "caption": "Le système nerveux : l'encéphale et la moelle épinière (système nerveux central) et les nerfs",
+  "credit": "<small>Image : Medium69, Jmarchn — CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Nervous_system_diagram-fr.svg)</small>"
+ },
+ "s4-oeil": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/s4-oeil.jpg?v=1",
+  "caption": "Coupe de l'œil : le cristallin forme l'image sur la rétine, le nerf optique la transmet au cerveau",
+  "credit": "<small>Image : Schematic diagram of the human eye en.svg: Rhcastilhos / derivative work: - lyha — CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Schematic_diagram_of_the_human_eye_fr.svg)</small>"
+ },
+ "s4-nyiragongo": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/s4-nyiragongo.jpg?v=1",
+  "caption": "Le lac de lave du Nyiragongo (RDC), volcan à lave très fluide",
+  "credit": "<small>Image : Matti Barthel (https://imaggeo.egu.eu/user/matti/) — CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lava_Lake_of_Mount_Nyiragongo_in_DR_Congo_-_2018.jpg)</small>"
+ },
+ "s4-sismogramme": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/s4-sismogramme.jpg?v=1",
+  "caption": "Un sismographe enregistre les vibrations du sol sur un sismogramme",
+  "credit": "<small>Image : Z22 — CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Seismogram_at_Weston_Observatory.JPG)</small>"
+ },
+ "p5-balance": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p5-balance.jpg?v=1",
+  "caption": "Une balance électronique : elle mesure la masse en grammes",
+  "credit": "<small>Image : Mauro Cateb — CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Electronic_scales.jpg)</small>"
+ },
+ "p5-phases-lune": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p5-phases-lune.png?v=1",
+  "caption": "Les phases de la Lune, de la nouvelle Lune à la pleine Lune puis au dernier croissant",
+  "credit": "",
+  "kind": "figure"
+ },
+ "p5-joint": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p5-joint.jpg?v=1",
+  "caption": "Un joint de dilatation sur un pont : il laisse la place au métal qui s'allonge quand il fait chaud",
+  "credit": "<small>Image : Retaildesigner (talk) — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:USA_Bridge_Expansion_Joint.jpg)</small>"
+ },
+ "p5-bougie": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p5-bougie.jpg?v=1",
+  "caption": "La flamme d'une bougie : une combustion (combustible : la cire ; comburant : le dioxygène de l'air)",
+  "credit": "<small>Image : domdomegg — CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Candle_flame_closeup.jpg)</small>"
+ },
+ "p4-barometre": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p4-barometre.jpg?v=1",
+  "caption": "Un baromètre : il mesure la pression atmosphérique",
+  "credit": "<small>Image : auteur inconnu — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Modern_Aneroid_Barometer.jpg)</small>"
+ },
+ "p4-papier-ph": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p4-papier-ph.jpg?v=1",
+  "caption": "Le papier pH change de couleur selon le pH de la solution ; on compare à l'échelle de la boîte",
+  "credit": "<small>Image : Albarubescens — CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Universal_indicator_paper_for_the_measurement_of_acidity_or_alkalinity_(pH_indicator).jpg)</small>"
+ },
+ "p4-resistances": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p4-resistances.jpg?v=1",
+  "caption": "Des résistances (conducteurs ohmiques) : les anneaux de couleur indiquent leur valeur en ohms",
+  "credit": "<small>Image : auteur inconnu — CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Resistors_color_code.jpg)</small>"
+ },
+ "p4-compteur": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p4-compteur.jpg?v=1",
+  "caption": "Des compteurs électriques : ils mesurent l'énergie consommée en kilowattheures (kWh)",
+  "credit": "<small>Image : Jorge Royan — CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:India_-_Kolkata_electricity_meters_-_3832.jpg)</small>"
+ },
+ "p4-limaille": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p4-limaille.jpg?v=1",
+  "caption": "La limaille de fer dessine les lignes de champ autour d'un aimant droit",
+  "credit": "<small>Image : MikeRun, Vera Wurmsdobler — CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bar-magnet-iron-filings_max.jpg)</small>"
+ },
+ "p4-dynamometre": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p4-dynamometre.jpg?v=1",
+  "caption": "Un dynamomètre : le ressort s'allonge d'autant plus que la force est grande ; on lit la valeur en newtons",
+  "credit": "<small>Image : No machine-readable author provided. Tano4595 assumed (based on copyright claims — CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dinam%C3%B3metro.jpg)</small>"
+ },
+ "p4-loupe": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p4-loupe.jpg?v=1",
+  "caption": "La loupe est une lentille convergente : elle donne une image droite et agrandie d'un objet proche",
+  "credit": "<small>Image : Heptagon — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Magnifying_glass2.jpg)</small>"
+ },
+ "p4-arc-en-ciel": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p4-arc-en-ciel.jpg?v=1",
+  "caption": "Un arc-en-ciel : les gouttes de pluie décomposent la lumière blanche du Soleil",
+  "credit": "<small>Image : Kreuzschnabel — CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2013_Rainbow_over_Washfold.jpg)</small>"
+ },
+ "p4-oscilloscope": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/p4-oscilloscope.jpg?v=1",
+  "caption": "Une tension alternative sinusoïdale affichée sur l'écran d'un oscilloscope",
+  "credit": "<small>Image : Pittigrilli — CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sine_wave_10_kHz_displayed_on_analog_oscilloscope.jpg)</small>"
+ },
+ "h5-kaaba": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/h5-kaaba.jpg?v=1",
+  "caption": "La Kaaba à La Mecque pendant le pèlerinage (photographie de 1886) : le lieu saint de l’islam",
+  "credit": "<small>Image : Post of Switzerland — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kaaba_during_the_Hajj_-_1886.jpg)</small>"
+ },
+ "h5-expansion-islam": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/h5-expansion-islam.jpg?v=1",
+  "caption": "L'expansion de l'islam : sous Mahomet (622-632, rouge foncé), les premiers califes (632-661, orange) et les Omeyyades (661-750, jaune)",
+  "credit": "<small>Image : DieBuche — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Map_of_expansion_of_Caliphate.svg)</small>"
+ },
+ "h5-mali-carte": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/h5-mali-carte.jpg?v=1",
+  "caption": "L'empire du Mali à son apogée (XIVe siècle) : il contrôle les routes de l'or et du sel",
+  "credit": "<small>Image : HetmanTheResearcher — CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Map_of_the_Mali_Empire.png)</small>"
+ },
+ "h5-mansa-moussa": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/h5-mansa-moussa.jpg?v=1",
+  "caption": "Kankou Moussa, roi du Mali, tenant une pépite d'or, sur l'Atlas catalan de 1375",
+  "credit": "<small>Image : attributed to Abraham Cresques — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Catalan_Atlas_BNF_Sheet_6_Mansa_Musa_(cropped).jpg)</small>"
+ },
+ "h5-djinguereber": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/h5-djinguereber.jpg?v=1",
+  "caption": "La mosquée Djingareyber de Tombouctou, construite sous Kankou Moussa (vers 1327)",
+  "credit": "<small>Image : upyernoz — CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Djinguereber_Mosque,_Timbuktu.jpg)</small>"
+ },
+ "h5-kongo-carte": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/h5-kongo-carte.jpg?v=1",
+  "caption": "Situation du royaume Kongo (en vert) en Afrique centrale vers 1600",
+  "credit": "<small>Image : Gabagool — CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kingdom_of_Kongo_1600.png)</small>"
+ },
+ "h5-mbanza-kongo": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/h5-mbanza-kongo.jpg?v=1",
+  "caption": "Mbanza Kongo, capitale du royaume, rebaptisée São Salvador par les Portugais (gravure de 1745)",
+  "credit": "<small>Image : Thomas Astley — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_Bansa,_or_residence_of_the_King_of_Kongo,_called_St._Salvador_(M%27Banza_Kongo),_Astley_1745.jpg)</small>"
+ },
+ "h5-loango-carte": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/h5-loango-carte.jpg?v=1",
+  "caption": "Le royaume de Loango (au nord), le royaume Kongo et leurs voisins au début du XVIIIe siècle (carte en anglais)",
+  "credit": "<small>Image : Nerika — CC BY-SA 2.5, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:KingdomLoango1711.png)</small>"
+ },
+ "h5-bateke": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/h5-bateke.jpg?v=1",
+  "caption": "Des Téké (Batéké) vers 1900, sur les plateaux au nord de Brazzaville",
+  "credit": "<small>Image : Ismoon (talk) 21:16, 23 November 2019 (UTC) with Photoshop, from File: Indigènes — CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bateke,_Congo,_c._1900.jpg)</small>"
+ },
+ "h5-caravelle": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/h5-caravelle.jpg?v=1",
+  "caption": "Une caravelle (réplique) : le navire léger des navigateurs portugais du XVe siècle",
+  "credit": "<small>Image : Lopo Pizarro — CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Caravela_Vera_Cruz.jpg)</small>"
+ },
+ "h5-padrao": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/h5-padrao.jpg?v=1",
+  "caption": "Un padrão, colonne de pierre plantée par Diogo Cão pour marquer les côtes découvertes",
+  "credit": "<small>Image : Victorcouto — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Padr%C3%A3o_de_Diogo_C%C3%A3o_no_Cabo_Negro.jpg)</small>"
+ },
+ "h5-brookes": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/h5-brookes.jpg?v=1",
+  "caption": "Plan du navire négrier britannique « Brookes » (1788) : les captifs entassés dans la cale",
+  "credit": "<small>Image : Plymouth Chapter of the Society for Effecting the Abolition of the Slave Trade — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Slaveshipposter.jpg)</small>"
+ },
+ "g5-relief": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/g5-relief.jpg?v=1",
+  "caption": "Le relief de l'Afrique : plateaux et cuvettes, hautes terres de l'Est, chaînes de l'Atlas et du Cap",
+  "credit": "<small>Image : auteur inconnu — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Topography_of_africa.jpg)</small>"
+ },
+ "g5-climats": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/g5-climats.jpg?v=1",
+  "caption": "Les climats de l'Afrique : équatorial au centre, tropical de part et d'autre, désertique au nord et au sud-ouest (légende en anglais)",
+  "credit": "<small>Image : Enhanced, modified, and vectorized by Ali Zifan. — CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Africa_map_of_K%C3%B6ppen_climate_classification.svg)</small>"
+ },
+ "g5-densite": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/g5-densite.jpg?v=1",
+  "caption": "La densité de population en Afrique : vallée du Nil, golfe de Guinée et hautes terres de l'Est très peuplés",
+  "credit": "<small>Image : Central Intelligence Agency — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Africa_population_density,_2019.jpg)</small>"
+ },
+ "g5-cacao": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/g5-cacao.jpg?v=1",
+  "caption": "Récolte de cabosses de cacao, une grande culture d'exportation en Afrique",
+  "credit": "<small>Image : Abdulazeezabz — CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Man_harvesting_and_opening_cocoa_pods_in_vibrant_tropical_plantation.jpg)</small>"
+ },
+ "g5-cuivre": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/g5-cuivre.jpg?v=1",
+  "caption": "L'entrée d'une mine de cuivre en Zambie, premier producteur de cuivre d'Afrique avec la RDC",
+  "credit": "<small>Image : BlueSalo — CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Zambia_2.JPG)</small>"
+ },
+ "g5-cemac": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/g5-cemac.jpg?v=1",
+  "caption": "La CEEAC et, en son sein, la CEMAC (dont le Congo fait partie) en Afrique centrale",
+  "credit": "<small>Image : BlankMap-Africa.svg: Lokal_Profil derivative work: Wiz9999 (talk) — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:ECCAS_and_CEMAC.svg)</small>"
+ },
+ "f5-griot": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/f5-griot.jpg?v=1",
+  "caption": "Un griot joue du tam-tam : conteurs et griots transmettent les contes oralement",
+  "credit": "<small>Image : Kalamuh 045 — CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vieux_griot_qui_fait_du_tam-tam_04.jpg)</small>"
+ },
+ "f5-pirogue": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/f5-pirogue.jpg?v=1",
+  "caption": "Une pirogue sur le fleuve Congo, décor de nombreux récits d’aventure",
+  "credit": "<small>Image : Happiraphael — CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pirogue_sur_le_fleuve_Congo.jpg)</small>"
+ },
+ "f4-marche": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/f4-marche.jpg?v=1",
+  "caption": "Le marché de Brazzaville (carte postale ancienne) : la nouvelle réaliste puise dans la vie de tous les jours",
+  "credit": "<small>Image : auteur inconnu — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Brazzaville-Le_March%C3%A9.jpg)</small>"
+ },
+ "f4-etudiant-noir": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/f4-etudiant-noir.jpg?v=1",
+  "caption": "« L'Étudiant noir » (1935), journal où Césaire, Senghor et Damas lancent la Négritude",
+  "credit": "<small>Image : Association des étudiants martiniquais en France (Paris, 1935) — CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:L%27Etudiant_noir_issue_01.png)</small>"
+ },
+ "f4-senghor": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/f4-senghor.jpg?v=1",
+  "caption": "Léopold Sédar Senghor (1906-2001), poète de la Négritude, premier président du Sénégal",
+  "credit": "<small>Image : unknown, Présence Congolaise — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:L%C3%A9opold_S%C3%A9dar_Senghor_in_1958.jpg)</small>"
+ },
+ "f4-romanciers": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/f4-romanciers.jpg?v=1",
+  "caption": "Deux grands romanciers congolais : Henri Lopes (1937-2023) et Alain Mabanckou (né en 1966)",
+  "credit": "<small>Portraits via Wikimedia Commons — [Henri Lopes](https://commons.wikimedia.org/wiki/File:Henri_Lopes_-_2012_(cropped).jpg) : Yrial, CC BY-SA 3.0 ; [Alain Mabanckou](https://commons.wikimedia.org/wiki/File:Alain_Mabanckou_01.JPG) : Boberger, CC BY-SA 3.0</small>"
+ },
+ "a5-marche": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/a5-marche.jpg?v=1",
+  "caption": "At the market in Brazzaville : « How much is it? »",
+  "credit": "<small>Image : VOA/Arsène Séverin — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Marchand_de_masques_-_Brazzaville_-_COVID_19.jpg)</small>"
+ },
+ "a5-brazzaville": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/a5-brazzaville.jpg?v=1",
+  "caption": "My town : a view of Brazzaville",
+  "credit": "<small>Image : Allen Chouyy — CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Brazzaville_city_view.jpg)</small>"
+ },
+ "a5-train": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/a5-train.jpg?v=1",
+  "caption": "An old steam locomotive of the Congo-Ocean Railway (CFCO), on display in Pointe-Noire",
+  "credit": "<small>Image : David Stanley — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Train_Pointe_Noire.JPG)</small>"
+ },
+ "a5-gorille": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/a5-gorille.jpg?v=1",
+  "caption": "A western lowland gorilla : « The gorilla is bigger and stronger than the chimpanzee. »",
+  "credit": "<small>Image : Another one of my pictures: This photograph was taken by Medium69 (William Croch — CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gorilla_gorilla_gorilla_(Gorille_des_plaines_de_l%27Ouest)_-_458.jpg)</small>"
+ },
+ "a4-deforestation": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/a4-deforestation.jpg?v=1",
+  "caption": "Deforestation seen from space : the coloured patches show the forest cut between 2001 and 2024 (near Kisangani, 2024)",
+  "credit": "<small>Image : NASA Earth Observatory images by Wanmei Liang, using forest change data from the — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DR_Congo_forest_loss_near_Kisangani_zm_oli_2024.jpg)</small>"
+ },
+ "h4-vitruve": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/h4-vitruve.jpg?v=1",
+  "caption": "L'Homme de Vitruve de Léonard de Vinci (vers 1490) : l'Homme placé au centre du monde, idée clé de l'humanisme",
+  "credit": "<small>Image : Leonardo da Vinci — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Da_Vinci_Vitruve_Luc_Viatour.jpg)</small>"
+ },
+ "h4-gutenberg": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/h4-gutenberg.jpg?v=1",
+  "caption": "Une presse d'imprimerie du type de celle de Gutenberg (vers 1450) : les livres se diffusent plus vite",
+  "credit": "<small>Image : International Printing Museum — CC0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gutenberg_press.png)</small>"
+ },
+ "h4-luther": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/h4-luther.jpg?v=1",
+  "caption": "Martin Luther peint par Lucas Cranach (1528), à l’origine de la Réforme protestante",
+  "credit": "<small>Image : Lucas Cranach the Elder — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lucas_Cranach_d.%C3%84._-_Martin_Luther,_1528_(Veste_Coburg).jpg)</small>"
+ },
+ "h4-bastille": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/h4-bastille.jpg?v=1",
+  "caption": "La prise de la Bastille, le 14 juillet 1789 (peinture de Jean-Pierre Houël)",
+  "credit": "<small>Image : Jean-Pierre Houël — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Prise_de_la_Bastille_clean.jpg)</small>"
+ },
+ "h4-ddhc": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/h4-ddhc.jpg?v=1",
+  "caption": "La Déclaration des droits de l'homme et du citoyen (26 août 1789)",
+  "credit": "<small>Image : auteur inconnu — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Declaration_of_the_Rights_of_Man_and_of_the_Citizen_in_1789.jpg)</small>"
+ },
+ "h4-vapeur": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/h4-vapeur.jpg?v=1",
+  "caption": "Une machine à vapeur de type Watt : la nouvelle énergie de la révolution industrielle",
+  "credit": "<small>Image : Nicolás Pérez — CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Maquina_vapor_Watt_ETSIIM.jpg)</small>"
+ },
+ "h4-brazza": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/h4-brazza.jpg?v=1",
+  "caption": "Pierre Savorgnan de Brazza, explorateur au service de la France (photographie de Nadar)",
+  "credit": "<small>Image : Paul Nadar — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pierre_Savorgnan_de_Brazza_by_Paul_Nadar.jpg)</small>"
+ },
+ "h4-stanley": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/h4-stanley.jpg?v=1",
+  "caption": "Henry Morton Stanley, explorateur au service du roi des Belges Léopold II",
+  "credit": "<small>Image : London Stereoscopic &amp; Photographic Company — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Henry_Morton_Stanley_1.jpg)</small>"
+ },
+ "h4-berlin": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/h4-berlin.jpg?v=1",
+  "caption": "La conférence de Berlin (1884-1885), où les puissances européennes fixent les règles du partage de l’Afrique (gravure allemande)",
+  "credit": "<small>Image : Adalbert von Roessler — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kongokonferenz.jpg)</small>"
+ },
+ "h4-afrique-1913": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/h4-afrique-1913.jpg?v=1",
+  "caption": "L'Afrique colonisée en 1913 : seuls le Liberia et l'Éthiopie restent indépendants (légende en anglais)",
+  "credit": "<small>Image : Eric Gaba (Sting - fr:Sting) — CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Colonial_Africa_1913_map.svg)</small>"
+ },
+ "h4-aef": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/h4-aef.jpg?v=1",
+  "caption": "L'Afrique-Équatoriale française (AEF, en bleu) : Gabon, Moyen-Congo, Oubangui-Chari et Tchad ; capitale Brazzaville",
+  "credit": "<small>Image : Louis7892 — CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Location_French_Equatorial_Africa.svg)</small>"
+ },
+ "h4-cfco": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/h4-cfco.jpg?v=1",
+  "caption": "Des travailleurs forcés sur le chantier du chemin de fer Congo-Océan (1924-1925)",
+  "credit": "<small>Image : auteur inconnu — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Photographie_de_travailleurs_forc%C3%A9s_sur_le_chantier_du_chemin_de_fer_Congo-Oc%C3%A9an_(1924-1925).jpg)</small>"
+ },
+ "g4-europe-relief": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/g4-europe-relief.jpg?v=1",
+  "caption": "Le relief de l'Europe : grandes plaines au nord et à l'est, montagnes jeunes au sud (Alpes, Pyrénées, Carpates)",
+  "credit": "<small>Image : Janwillemvanaalst — CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Europe_topographic_map_2024.jpg)</small>"
+ },
+ "g4-usa-relief": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/g4-usa-relief.jpg?v=1",
+  "caption": "Le relief des États-Unis : les Rocheuses à l’ouest, les grandes plaines au centre, les Appalaches à l’est",
+  "credit": "<small>Image : http://maps.bpl.org — CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:United_States_relief_map_(8346292791).jpg)</small>"
+ },
+ "g4-new-york": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/g4-new-york.jpg?v=1",
+  "caption": "Les gratte-ciel de Manhattan à New York, première place financière du monde",
+  "credit": "<small>Image : Percival Kestreltail — CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lower_Manhattan,_New_York_skyline_from_Liberty_Island_2021.jpg)</small>"
+ },
+ "g4-bresil-relief": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/g4-bresil-relief.jpg?v=1",
+  "caption": "Le relief du Brésil : la grande plaine amazonienne au nord, les plateaux du centre et du sud-est",
+  "credit": "<small>Image : Brazil_location_map.svg : NordNordWest Derivative work : Infomase — CC BY-SA 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Relief_Map_of_Brazil.svg)</small>"
+ },
+ "g4-amazonie": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/g4-amazonie.jpg?v=1",
+  "caption": "La forêt amazonienne, la plus vaste forêt tropicale du monde",
+  "credit": "<small>Image : lubasi — CC BY-SA 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Amazon_Rainforest.jpg)</small>"
+ },
+ "g4-sao-paulo": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/g4-sao-paulo.jpg?v=1",
+  "caption": "São Paulo, poumon économique du Brésil et l’une des plus grandes villes du monde",
+  "credit": "<small>Image : Spicypepper999 — CC0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sao_Paulo_Brazil_Skyline_Aerial,_December_2024.jpg)</small>"
+ },
+ "g4-shanghai": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/g4-shanghai.jpg?v=1",
+  "caption": "Le quartier de Pudong à Shanghai, vitrine de la puissance économique chinoise",
+  "credit": "<small>Image : King of Hearts — CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pudong_Shanghai_November_2017.jpg)</small>"
+ },
+ "g4-chine-relief": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/g4-chine-relief.jpg?v=1",
+  "caption": "Le relief de la Chine : hautes montagnes et plateaux à l'ouest (Tibet), plaines peuplées à l'est",
+  "credit": "<small>Image : uploaded by Fremantleboy 7 Aug. 2007 — Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:China_topography.jpg)</small>"
+ },
+ "g4-tokyo": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/g4-tokyo.jpg?v=1",
+  "caption": "Tokyo, capitale du Japon, au cœur de la plus grande agglomération du monde",
+  "credit": "<small>Image : Ruthsic — CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tokyo_skyline_seen_from_Tokyo_Skytree.jpg)</small>"
+ },
+ "g4-ue": {
+  "url": "https://evtqdztycnttegzoleqb.supabase.co/storage/v1/object/public/course-images/college/g4-ue.jpg?v=1",
+  "caption": "L'Union européenne : les États membres (en bleu) et les pays candidats",
+  "credit": "<small>Image : Giorgi Balakhadze &amp; others — CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:European_Union_member_states_and_candidates_v2.svg)</small>"
+ }
+}
