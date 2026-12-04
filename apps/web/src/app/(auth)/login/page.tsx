@@ -234,12 +234,21 @@ export default function LoginPage(): React.JSX.Element {
           </button>
           </>)}
 
-          <p className="text-center text-xs text-gray-400 mt-6">
-            Pas encore de compte ?{' '}
-            <Link href="/register" className="text-blue-600 font-bold hover:underline">
-              Créer un compte gratuit
-            </Link>
-          </p>
+          {/* Création de compte : un vrai bouton (le petit lien gris passait inaperçu). */}
+          <div className="relative my-6">
+            <div className="absolute inset-0 flex items-center">
+              <div className="w-full border-t border-gray-100" />
+            </div>
+            <div className="relative flex justify-center text-xs">
+              <span className="px-3 bg-white text-gray-500 font-medium">Nouveau sur Cognix ?</span>
+            </div>
+          </div>
+          <Link
+            href="/register"
+            className="block w-full py-3.5 text-center border-2 border-blue-600 text-blue-600 rounded-2xl font-bold text-sm hover:bg-blue-50 transition-colors"
+          >
+            Créer un compte gratuit
+          </Link>
         </div>
       </div>
     </div>

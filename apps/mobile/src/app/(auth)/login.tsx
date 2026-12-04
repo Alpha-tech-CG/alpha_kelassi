@@ -99,7 +99,7 @@ export default function LoginScreen() {
             style={styles.logo}
             resizeMode="contain"
           />
-          <Text style={styles.title}>Bon retour</Text>
+          <Text style={styles.title}>Bienvenue sur Cognix</Text>
           <Text style={styles.subtitle}>Prépare ton examen avec l'IA</Text>
         </View>
 
@@ -200,16 +200,24 @@ export default function LoginScreen() {
               </TouchableOpacity>
             </>
           )}
-        </View>
 
-        <TouchableOpacity
-          style={styles.registerWrap}
-          onPress={() => router.push('/(auth)/register' as any)}
-        >
-          <Text style={styles.registerText}>
-            Pas encore de compte ? <Text style={styles.registerLink}>Crée-le gratuitement</Text>
-          </Text>
-        </TouchableOpacity>
+          {/* Création de compte : un vrai bouton dans la carte (le lien sous
+              la carte, en petit texte sur le mur d'images, passait inaperçu). */}
+          <View style={styles.dividerRow}>
+            <View style={styles.dividerLine} />
+            <Text style={styles.dividerText}>Nouveau sur Cognix ?</Text>
+            <View style={styles.dividerLine} />
+          </View>
+          <TouchableOpacity
+            style={styles.registerButton}
+            onPress={() => router.push('/(auth)/register' as any)}
+            activeOpacity={0.85}
+            accessibilityRole="button"
+            accessibilityLabel="Créer un compte gratuit"
+          >
+            <Text style={styles.registerButtonText}>Créer un compte gratuit</Text>
+          </TouchableOpacity>
+        </View>
       </ScrollView>
       </KeyboardAvoidingView>
     </View>
@@ -299,14 +307,17 @@ const styles = StyleSheet.create({
   },
   buttonDisabled: { opacity: 0.6 },
   buttonText: { fontFamily: fonts.body, color: colors.onPrimary, fontSize: 16 },
-  registerWrap: { marginTop: 24, alignItems: 'center' },
-  registerText: {
-    fontFamily: fonts.regular,
-    fontSize: 14,
-    color: 'rgba(255,255,255,0.88)',
-    textShadowColor: 'rgba(0,0,0,0.4)',
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 4,
+  dividerRow: { flexDirection: 'row', alignItems: 'center', marginTop: 22, marginBottom: 14 },
+  dividerLine: { flex: 1, height: 1, backgroundColor: colors.cardBorder },
+  dividerText: { fontFamily: fonts.regular, fontSize: 13, color: colors.textMuted, marginHorizontal: 10 },
+  registerButton: {
+    borderWidth: 2,
+    borderColor: colors.primary,
+    borderRadius: radius.md,
+    paddingVertical: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+    minHeight: 52,
   },
-  registerLink: { fontFamily: fonts.body, color: '#FFFFFF', textDecorationLine: 'underline' },
+  registerButtonText: { fontFamily: fonts.body, color: colors.primary, fontSize: 16 },
 })
