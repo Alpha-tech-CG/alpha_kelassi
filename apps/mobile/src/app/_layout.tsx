@@ -236,7 +236,12 @@ export default function RootLayout() {
             headerShown: false,
             animation: 'slide_from_right',
             animationDuration: 280,
-            contentStyle: route.name === '(tabs)' ? undefined : { paddingBottom: insets.bottom, backgroundColor: colors.card },
+            // (tabs) : fond du thème obligatoire, sinon le blanc par défaut de la
+            // navigation apparaît dans les coins arrondis de la barre d'onglets
+            // (taches blanches en mode sombre).
+            contentStyle: route.name === '(tabs)'
+              ? { backgroundColor: colors.background }
+              : { paddingBottom: insets.bottom, backgroundColor: colors.card },
           })}
         >
           <Stack.Screen name="(auth)" options={{ animation: 'fade' }} />
