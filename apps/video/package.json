@@ -1,0 +1,30 @@
+{
+  "name": "@alpha-kelassi/video",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Compositions Remotion du Studio Cognix (rendu sur Remotion Lambda)",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "still": "remotion still src/index.ts CourseExplainer --frame=45 --scale=0.5 --props=./sample-props.json",
+    "render:sample": "remotion render src/index.ts CourseExplainer out/sample.mp4 --props=./sample-props.json",
+    "type-check": "tsc --noEmit",
+    "lambda:policy": "remotion lambda policies user",
+    "lambda:deploy-function": "remotion lambda functions deploy --memory=3009 --disk=2048 --timeout=240",
+    "lambda:deploy-site": "remotion lambda sites create src/index.ts --site-name=cognix-studio"
+  },
+  "dependencies": {
+    "@alpha-kelassi/types": "workspace:*",
+    "@remotion/cli": "4.0.543",
+    "@remotion/google-fonts": "4.0.543",
+    "@remotion/lambda": "4.0.543",
+    "@remotion/media": "4.0.543",
+    "katex": "^0.17.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "remotion": "4.0.543"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.18",
+    "typescript": "^5.9.3"
+  }
+}

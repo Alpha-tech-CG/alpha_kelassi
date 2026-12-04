@@ -1,16 +1,20 @@
 import { useEffect, useState } from 'react'
-import { ScrollView, View, Text, TouchableOpacity, StyleSheet, ActivityIndicator } from 'react-native'
+import { ScrollView, View, Text, TouchableOpacity, StyleSheet } from 'react-native'
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import { supabase } from '../../lib/supabase'
-import { colors, radius, cardShadow, subjectAccent, subjectIcon } from '../../lib/theme'
+import { colors, radius, cardShadow, subjectAccent } from '../../lib/theme'
+import { BackButton } from '../../components/BackButton'
+import { CognixLoader } from '../../components/CognixLoader'
+import { markSubjectOpened } from '../../lib/recentSubjects'
 
 interface Course { id: string; title: string; subtitle: string | null; is_premium: boolean }
 
 export default function MatiereDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>()
+  // Accueil : les deux dernières matières ouvertes.
+  useEffect(() => { markSubjectOpened(id) }, [id])
   const router = useRouter()
   const [name, setName] = useState('')
-  const [icon, setIcon] = useState<string | null>(null)
   const [lessons, setLessons] = useState<Course[]>([])
   const [quizCount, setQuizCount] = useState(0)
   const [loading, setLoading] = useState(true)
@@ -18,12 +22,11 @@ export default function MatiereDetailScreen() {
   useEffect(() => {
     async function load() {
       const [{ data: subj }, { data: courses }, { count }] = await Promise.all([
-        supabase.from('subjects').select('name, icon').eq('id', id).single(),
+        supabase.from('subjects').select('name').eq('id', id).single(),
         supabase.from('courses').select('id, title, subtitle, is_premium').eq('subject_id', id).order('position', { ascending: true }).order('created_at', { ascending: false }),
         supabase.from('quizzes').select('id', { count: 'exact', head: true }).eq('subject_id', id),
       ])
       setName((subj as { name?: string })?.name ?? 'Matière')
-      setIcon((subj as { icon?: string | null })?.icon ?? null)
       setLessons((courses ?? []) as Course[])
       setQuizCount(count ?? 0)
       setLoading(false)
@@ -31,17 +34,14 @@ export default function MatiereDetailScreen() {
     load()
   }, [id])
 
-  if (loading) return <ActivityIndicator style={{ flex: 1, backgroundColor: colors.background }} color={colors.primary} />
+  if (loading) return <CognixLoader />
 
   const accent = subjectAccent(name)
 
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => router.back()} hitSlop={12}><Text style={styles.back}>←</Text></TouchableOpacity>
-        <View style={[styles.iconBox, { backgroundColor: accent + '1A' }]}>
-          <Text style={styles.iconText}>{icon || subjectIcon(name)}</Text>
-        </View>
+        <BackButton />
         <Text style={styles.title}>{name}</Text>
       </View>
 
@@ -53,6 +53,16 @@ export default function MatiereDetailScreen() {
             <Text style={styles.quizBannerSub}>{quizCount} quiz disponible{quizCount > 1 ? 's' : ''} pour t'entraîner</Text>
           </View>
           <Text style={styles.quizBannerArrow}>›</Text>
+        </TouchableOpacity>
+
+        {/* Parcours structuré (chapitres → cours, résumé, quiz, vidéo) */}
+        <TouchableOpacity style={styles.parcoursBanner} onPress={() => router.push(`/parcours/${id}` as any)}>
+          
+          <View style={{ flex: 1 }}>
+            <Text style={styles.parcoursTitle}>Parcours structuré</Text>
+            <Text style={styles.parcoursSub}>Chapitres • cours, résumé, quiz & vidéo</Text>
+          </View>
+          <Text style={styles.chevron}>›</Text>
         </TouchableOpacity>
 
         <Text style={styles.sectionTitle}>Cours</Text>
@@ -70,7 +80,6 @@ export default function MatiereDetailScreen() {
                 <Text style={styles.lessonTitle} numberOfLines={2}>{d.title}</Text>
                 {d.subtitle ? <Text style={styles.lessonSub} numberOfLines={1}>{d.subtitle}</Text> : null}
               </View>
-              {d.is_premium && <Text style={styles.premium}>⭐</Text>}
               <Text style={styles.chevron}>›</Text>
             </TouchableOpacity>
           ))
@@ -92,6 +101,13 @@ const styles = StyleSheet.create({
   quizBannerTitle: { color: '#fff', fontSize: 16, fontWeight: '800' },
   quizBannerSub: { color: '#ffffffcc', fontSize: 13, marginTop: 3 },
   quizBannerArrow: { color: '#fff', fontSize: 28, fontWeight: '300' },
+  parcoursBanner: {
+    flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: colors.card,
+    borderRadius: radius.lg, padding: 16, borderWidth: 1, borderColor: colors.primary, ...cardShadow,
+  },
+  parcoursIcon: { fontSize: 26 },
+  parcoursTitle: { fontSize: 16, fontWeight: '800', color: colors.text },
+  parcoursSub: { fontSize: 12, color: colors.textMuted, marginTop: 2 },
   sectionTitle: { fontSize: 18, fontWeight: '800', color: colors.text, marginTop: 10, marginBottom: 2 },
   lessonRow: {
     flexDirection: 'row', alignItems: 'center', backgroundColor: colors.card, borderRadius: radius.md,

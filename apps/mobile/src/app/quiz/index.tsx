@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
-import { ScrollView, View, Text, TouchableOpacity, StyleSheet, ActivityIndicator } from 'react-native'
+import { ScrollView, View, Text, TouchableOpacity, StyleSheet } from 'react-native'
 import { useRouter } from 'expo-router'
 import { supabase } from '../../lib/supabase'
 import { API_URL } from '../../lib/config'
 import { useLevel } from '../../hooks/useLevel'
 import { colors, radius, cardShadow } from '../../lib/theme'
+import { BackButton, BACK_BUTTON_WIDTH } from '../../components/BackButton'
+import { CognixLoader } from '../../components/CognixLoader'
 
 interface Quiz {
   id: string
@@ -40,19 +42,19 @@ export default function QuizListScreen() {
     load()
   }, [ready, level])
 
-  if (loading) return <ActivityIndicator style={{ flex: 1, backgroundColor: colors.background }} color={colors.primary} />
+  if (loading) return <CognixLoader />
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => router.back()} hitSlop={12}><Text style={styles.back}>←</Text></TouchableOpacity>
+        <BackButton />
         <Text style={styles.title}>QCM chronométrés</Text>
-        <View style={{ width: 24 }} />
+        <View style={{ width: BACK_BUTTON_WIDTH }} />
       </View>
 
       {weak.length > 0 && (
         <View style={styles.weakCard}>
-          <Text style={styles.weakTitle}>⚠️  Tes points faibles</Text>
+          <Text style={styles.weakTitle}>Tes points faibles</Text>
           {weak.map((w) => (
             <View key={w.subject_id} style={styles.weakRow}>
               <Text style={styles.weakSubject}>{w.subject_name}</Text>
@@ -64,15 +66,14 @@ export default function QuizListScreen() {
 
       {quizzes.length === 0 ? (
         <View style={styles.empty}>
-          <Text style={styles.emptyIcon}>✅</Text>
+          
           <Text style={styles.emptyText}>Aucun QCM disponible pour le moment.</Text>
         </View>
       ) : (
         quizzes.map((quiz) => (
           <TouchableOpacity key={quiz.id} style={styles.quizCard} onPress={() => router.push(`/quiz/${quiz.id}` as any)}>
-            <View style={styles.quizIcon}><Text style={{ fontSize: 20 }}>✅</Text></View>
             <View style={{ flex: 1 }}>
-              <Text style={styles.quizTitle} numberOfLines={1}>{quiz.title} {quiz.is_premium ? '⭐' : ''}</Text>
+              <Text style={styles.quizTitle} numberOfLines={1}>{quiz.title} {quiz.is_premium ? '· Premium' : ''}</Text>
               <Text style={styles.quizMeta}>
                 {quiz.subjects?.name ? `${quiz.subjects.name} · ` : ''}{Math.round(quiz.time_limit_sec / 60)} min
               </Text>

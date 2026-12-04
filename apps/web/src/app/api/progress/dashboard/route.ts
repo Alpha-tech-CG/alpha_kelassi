@@ -54,7 +54,7 @@ export async function GET() {
   const badgesWithMeta = (badges ?? []).map((b) => ({
     code:      b.badge_code,
     earned_at: b.earned_at,
-    ...(BADGES[b.badge_code as keyof typeof BADGES] ?? { label: b.badge_code, icon: '🏅', description: '' }),
+    ...(BADGES[b.badge_code as keyof typeof BADGES] ?? { label: b.badge_code, description: '' }),
   }))
 
   return NextResponse.json({

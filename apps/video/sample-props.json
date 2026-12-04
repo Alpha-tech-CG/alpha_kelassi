@@ -1,0 +1,22 @@
+{
+  "title": "La cinétique chimique",
+  "subtitle": "Chimie — Terminale C",
+  "style": "tableau_blanc",
+  "format": "16:9",
+  "language": "fr",
+  "disclaimer": null,
+  "showSubtitles": true,
+  "cues": [
+    { "start": 2.6, "end": 5.2, "text": "La cinétique chimique étudie la vitesse" },
+    { "start": 5.2, "end": 7.4, "text": "des réactions chimiques." }
+  ],
+  "scenes": [
+    { "id": "s1", "title": "Introduction", "visualType": "teacher", "visualData": { "keyPhrase": "À quelle vitesse une réaction se fait-elle ?" }, "animation": "fade", "audioUrl": null, "audioSeconds": 5, "words": [] },
+    { "id": "s2", "title": "Définition", "visualType": "definition", "visualData": { "term": "Vitesse volumique", "definition": "Dérivée de l'avancement volumique par rapport au temps.", "formula": "v(t) = \\frac{1}{V}\\frac{dx}{dt}" }, "animation": "write", "audioUrl": null, "audioSeconds": 6, "words": [] },
+    { "id": "s3", "title": "Facteurs cinétiques", "visualType": "bullet_points", "visualData": { "items": ["La température", "La concentration des réactifs", "Un catalyseur"] }, "animation": "slide_up", "audioUrl": null, "audioSeconds": 6, "words": [] },
+    { "id": "s4", "title": "Suivi d'une réaction", "visualType": "diagram", "visualData": { "layout": "flow", "items": ["Prélèvement", "Trempe", "Dosage", "Courbe x(t)"] }, "animation": "pop", "audioUrl": null, "audioSeconds": 6, "words": [] },
+    { "id": "s5", "title": "Exemple", "visualType": "example", "visualData": { "statement": "x passe de 0 à 2 mmol en 10 min.", "steps": ["Vitesse moyenne = Δx / Δt", "= 2 / 10"], "result": "0,2 mmol/min" }, "animation": "fade", "audioUrl": null, "audioSeconds": 6, "words": [] },
+    { "id": "s6", "title": "Teste-toi", "visualType": "quiz", "visualData": { "question": "Quel facteur n'accélère PAS la réaction ?", "choices": ["Chauffer", "Diluer", "Un catalyseur"], "correctIndex": 1, "explanation": "Diluer diminue la concentration, donc la vitesse." }, "animation": "pop", "audioUrl": null, "audioSeconds": 7, "words": [] },
+    { "id": "s7", "title": "Récapitulatif", "visualType": "recap", "visualData": { "points": ["La vitesse est la dérivée de x", "Température et concentration l'augmentent", "Le catalyseur ne se consomme pas"] }, "animation": "write", "audioUrl": null, "audioSeconds": 6, "words": [] }
+  ]
+}

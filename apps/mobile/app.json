@@ -1,52 +1,99 @@
 {
   "expo": {
-    "name": "Kelassi",
+    "name": "Cognix",
     "slug": "kelassi",
-    "version": "1.0.0",
-    "runtimeVersion": "1.0.0",
+    "version": "1.0.21",
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/ad3730f4-1cad-4acb-b4b9-f1f7bf722fcc",
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 0
+    },
     "scheme": "kelassi",
     "orientation": "portrait",
+    "jsEngine": "hermes",
+    "newArchEnabled": false,
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "splash": {
-      "image": "./assets/splash.png",
+      "image": "./assets/splash-blank.png",
       "resizeMode": "contain",
-      "backgroundColor": "#0F8F4F"
+      "backgroundColor": "#00030C"
     },
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.kelassi.app",
-      "buildNumber": "1",
+      "buildNumber": "15",
       "infoPlist": {
-        "NSCameraUsageDescription": "UtilisÃ© pour scanner des documents de cours",
-        "NSMicrophoneUsageDescription": "UtilisÃ© pour les questions vocales Ã  Kelassi",
+        "NSCameraUsageDescription": "Utilisé pour scanner des documents de cours",
+        "NSFaceIDUsageDescription": "Utilisé pour déverrouiller l'application après une période d'inactivité",
         "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#0F8F4F"
+        "backgroundColor": "#00030C"
       },
       "package": "com.kelassi.app",
-      "versionCode": 1,
-      "compileSdkVersion": 35,
-      "targetSdkVersion": 35,
-      "minSdkVersion": 24,
+      "versionCode": 22,
+      "allowBackup": false,
       "permissions": [
         "android.permission.INTERNET",
-        "android.permission.READ_EXTERNAL_STORAGE",
-        "android.permission.WRITE_EXTERNAL_STORAGE"
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ],
+      "blockedPermissions": [
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+        "android.permission.FOREGROUND_SERVICE_MICROPHONE"
       ]
     },
     "plugins": [
       "expo-router",
       "expo-secure-store",
+      "expo-local-authentication",
       [
         "expo-file-system",
         {}
       ],
-      "expo-asset"
+      "expo-asset",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Utilisé pour choisir ta photo de profil et de couverture, la photo de tes groupes, et joindre la photo de ton énoncé à corriger ou à envoyer dans un groupe."
+        }
+      ],
+      "expo-font",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "compileSdkVersion": 36,
+            "targetSdkVersion": 36,
+            "minSdkVersion": 24,
+            "enableProguardInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true,
+            "extraProguardRules": "-keep class com.shockwave.** { *; }\n-dontwarn com.shockwave.**"
+          }
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#1E74E8",
+          "defaultChannel": "rappels-revision"
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Utilisé pour parler à voix haute avec Cognix, ton tuteur, et envoyer des messages vocaux dans tes groupes de révision."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true

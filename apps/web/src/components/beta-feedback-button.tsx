@@ -17,7 +17,7 @@ export function BetaFeedbackButton() {
     if (rating === 0) return
     setLoading(true)
     try {
-      const { data: { session } } = await supabase.auth.getSession()
+      await supabase.auth.getSession()
       await fetch(`${API_URL}/api/feedback`, {
         method:      'POST',
         headers:     { 'Content-Type': 'application/json' },
@@ -44,7 +44,7 @@ export function BetaFeedbackButton() {
         suppressHydrationWarning
         title="Donner un avis"
       >
-        💬 Feedback
+        Feedback
       </button>
 
       {/* Modal */}
@@ -53,13 +53,13 @@ export function BetaFeedbackButton() {
           <div className="bg-white rounded-2xl p-6 w-full max-w-sm shadow-2xl">
             {submitted ? (
               <div className="text-center py-4">
-                <p className="text-3xl mb-2">🙏</p>
+                
                 <p className="font-semibold">Merci pour ton retour !</p>
               </div>
             ) : (
               <>
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="font-bold text-lg">Ton avis sur Kelassi</h3>
+                  <h3 className="font-bold text-lg">Ton avis sur Cognix</h3>
                   <button onClick={() => setOpen(false)} className="text-gray-400 hover:text-gray-600 text-xl leading-none">×</button>
                 </div>
 
@@ -72,7 +72,7 @@ export function BetaFeedbackButton() {
                       onClick={() => setRating(s)}
                       className={`text-2xl transition-transform hover:scale-110 ${s <= rating ? 'grayscale-0' : 'grayscale opacity-30'}`}
                     >
-                      ⭐
+
                     </button>
                   ))}
                 </div>
